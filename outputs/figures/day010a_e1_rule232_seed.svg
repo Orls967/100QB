@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="219" height="244" viewBox="0 0 219 244">
+  <rect x="0" y="0" width="219" height="244" fill="#ffffff"/>
+  <text x="109" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 232 — Single Seed (W=65, T=64)</text>
+  <text x="109" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">h_top=0.836 | Zlib=0.035 | H4/4=0.702</text>
+  <rect x="12" y="40" width="195" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M32 0h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>

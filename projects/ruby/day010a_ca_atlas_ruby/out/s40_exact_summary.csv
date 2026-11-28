@@ -1,0 +1,9 @@
+invariant,measured_value
+rule90_pascal_mismatches,0.00000000
+additivity_linear_max_viol,0.00000000
+additivity_ctrl_min_viol_frac,1.00000000
+preimage_tm_vs_bf_mismatches,0.00000000
+rule184_max_z,0.00000000
+cycle_coverage_mismatches,0.00000000
+cycle_reflection_mismatches,0.00000000
+rule30_midcol_z,1.32812500

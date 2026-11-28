@@ -1,0 +1,7 @@
+rule,transform,popcount,mismatches
+204,identity,31,0
+170,shift_left,31,0
+240,shift_right,31,0
+51,complement,33,0
+15,comp_shift_r,33,0
+85,comp_shift_l,33,0

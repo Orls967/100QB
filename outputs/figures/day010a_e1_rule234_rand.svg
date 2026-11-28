@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 234 — Random Init (W=64, T=64)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho_fin=1.000 | act=0.000 | Derrida=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M1 0h2M5 0h1M7 0h2M10 0h1M12 0h1M16 0h1M18 0h2M21 0h1M23 0h2M27 0h3M31 0h3M35 0h1M38 0h1M43 0h1M47 0h4M52 0h1M54 0h3M58 0h2M61 0h3M0 1h3M4 1h1M6 1h4M11 1h1M15 1h1M17 1h4M22 1h3M26 1h9M37 1h1M42 1h1M46 1h6M53 1h11M0 2h4M5 2h6M14 2h1M16 2h19M36 2h1M41 2h1M45 2h19M0 3h11M13 3h1M15 3h21M40 3h1M44 3h20M0 4h11M12 4h1M14 4h22M39 4h1M43 4h21M0 5h12M13 5h23M38 5h1M42 5h22M0 6h36M37 6h1M41 6h23M0 7h37M40 7h24M0 8h37M39 8h25M0 9h37M38 9h26M0 10h64M0 11h64M0 12h64M0 13h64M0 14h64M0 15h64M0 16h64M0 17h64M0 18h64M0 19h64M0 20h64M0 21h64M0 22h64M0 23h64M0 24h64M0 25h64M0 26h64M0 27h64M0 28h64M0 29h64M0 30h64M0 31h64M0 32h64M0 33h64M0 34h64M0 35h64M0 36h64M0 37h64M0 38h64M0 39h64M0 40h64M0 41h64M0 42h64M0 43h64M0 44h64M0 45h64M0 46h64M0 47h64M0 48h64M0 49h64M0 50h64M0 51h64M0 52h64M0 53h64M0 54h64M0 55h64M0 56h64M0 57h64M0 58h64M0 59h64M0 60h64M0 61h64M0 62h64M0 63h64" fill="#1e3a8a" transform="translate(12,40) scale(3,3)"/>
+</svg>

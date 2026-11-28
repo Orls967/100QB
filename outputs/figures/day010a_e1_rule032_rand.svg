@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 32 — Random Init (W=64, T=64)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho_fin=0.000 | act=0.000 | Derrida=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M1 0h5M7 0h2M10 0h1M12 0h1M14 0h1M17 0h6M24 0h1M27 0h2M30 0h2M33 0h1M35 0h3M39 0h4M44 0h1M46 0h2M49 0h1M51 0h1M53 0h6M60 0h1M62 0h1M6 1h1M9 1h1M11 1h1M13 1h1M23 1h1M29 1h1M32 1h1M34 1h1M38 1h1M43 1h1M45 1h1M48 1h1M50 1h1M52 1h1M59 1h1M61 1h1M10 2h1M12 2h1M33 2h1M44 2h1M49 2h1M51 2h1M60 2h1M11 3h1M50 3h1" fill="#1e3a8a" transform="translate(12,40) scale(3,3)"/>
+</svg>

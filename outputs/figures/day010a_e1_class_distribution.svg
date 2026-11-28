@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <rect x="0" y="0" width="760" height="460" fill="#fafbfc"/>
+  <rect x="1" y="1" width="758" height="458" fill="none" stroke="#d8dee9" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1f2937">S27: A Priori Wolfram Class Distribution Across 256 ECA Rules</text>
+  <text x="380" y="46" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#4b5563">Canonical match=11/12 (91.7%); Rule 110=Class 3 [HIPOTESIS]</text>
+  <rect x="80" y="62" width="650" height="324" fill="#ffffff" stroke="#9ca3af"/>
+  <line x1="80" y1="386.0" x2="730" y2="386.0" stroke="#e5e7eb"/>
+  <text x="72" y="389.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">0</text>
+  <line x1="80" y1="321.2" x2="730" y2="321.2" stroke="#e5e7eb"/>
+  <text x="72" y="324.7" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">36.5</text>
+  <line x1="80" y1="256.4" x2="730" y2="256.4" stroke="#e5e7eb"/>
+  <text x="72" y="259.9" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">73</text>
+  <line x1="80" y1="191.6" x2="730" y2="191.6" stroke="#e5e7eb"/>
+  <text x="72" y="195.1" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">109</text>
+  <line x1="80" y1="126.8" x2="730" y2="126.8" stroke="#e5e7eb"/>
+  <text x="72" y="130.3" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">146</text>
+  <line x1="80" y1="62.0" x2="730" y2="62.0" stroke="#e5e7eb"/>
+  <text x="72" y="65.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">182</text>
+  <rect x="108.6" y="339.8" width="72.8" height="46.2" fill="#64748b" fill-opacity="0.85" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="145.0" y="334.8" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#111827">26</text>
+  <text x="145.0" y="404" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">Class 1</text>
+  <rect x="238.6" y="101.8" width="72.8" height="284.2" fill="#2563eb" fill-opacity="0.85" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="275.0" y="96.8" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#111827">160</text>
+  <text x="275.0" y="404" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">Class 2</text>
+  <rect x="368.6" y="327.4" width="72.8" height="58.6" fill="#dc2626" fill-opacity="0.85" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="405.0" y="322.4" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#111827">33</text>
+  <text x="405.0" y="404" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">Class 3</text>
+  <rect x="498.6" y="380.7" width="72.8" height="5.3" fill="#d97706" fill-opacity="0.85" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="535.0" y="375.7" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#111827">3</text>
+  <text x="535.0" y="404" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">Class 3L</text>
+  <rect x="628.6" y="325.6" width="72.8" height="60.4" fill="#16a34a" fill-opacity="0.85" stroke="#1f2937" stroke-width="0.8"/>
+  <text x="665.0" y="320.6" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#111827">34</text>
+  <text x="665.0" y="404" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">Class 4</text>
+  <text x="18" y="224" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#111827" transform="rotate(-90 18 224)">Rule count</text>
+</svg>

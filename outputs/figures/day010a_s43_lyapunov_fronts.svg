@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <rect x="0" y="0" width="760" height="460" fill="#fafbfc"/>
+  <rect x="1" y="1" width="758" height="458" fill="none" stroke="#d8dee9" stroke-width="1"/>
+  <text x="380" y="28" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1f2937">S43: Rough Lattice Lyapunov Front Speeds vs Time t</text>
+  <text x="380" y="46" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#4b5563">Left/right cone velocity across 8 rules</text>
+  <rect x="78" y="62" width="650" height="338" fill="#ffffff" stroke="#9ca3af"/>
+  <line x1="78" y1="400.0" x2="728" y2="400.0" stroke="#e5e7eb"/>
+  <text x="70" y="403.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">-0.08</text>
+  <line x1="78" y1="332.4" x2="728" y2="332.4" stroke="#e5e7eb"/>
+  <text x="70" y="335.9" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">0.152</text>
+  <line x1="78" y1="264.8" x2="728" y2="264.8" stroke="#e5e7eb"/>
+  <text x="70" y="268.3" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">0.384</text>
+  <line x1="78" y1="197.2" x2="728" y2="197.2" stroke="#e5e7eb"/>
+  <text x="70" y="200.7" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">0.616</text>
+  <line x1="78" y1="129.6" x2="728" y2="129.6" stroke="#e5e7eb"/>
+  <text x="70" y="133.1" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">0.848</text>
+  <line x1="78" y1="62.0" x2="728" y2="62.0" stroke="#e5e7eb"/>
+  <text x="70" y="65.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">1.08</text>
+  <line x1="78.0" y1="62" x2="78.0" y2="400" stroke="#e5e7eb"/>
+  <text x="78.0" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">5.76</text>
+  <line x1="208.0" y1="62" x2="208.0" y2="400" stroke="#e5e7eb"/>
+  <text x="208.0" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">17.9</text>
+  <line x1="338.0" y1="62" x2="338.0" y2="400" stroke="#e5e7eb"/>
+  <text x="338.0" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">30</text>
+  <line x1="468.0" y1="62" x2="468.0" y2="400" stroke="#e5e7eb"/>
+  <text x="468.0" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">42</text>
+  <line x1="598.0" y1="62" x2="598.0" y2="400" stroke="#e5e7eb"/>
+  <text x="598.0" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">54.1</text>
+  <line x1="728.0" y1="62" x2="728.0" y2="400" stroke="#e5e7eb"/>
+  <text x="728.0" y="416" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#374151">66.2</text>
+  <text x="403" y="446" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#111827">Steps t</text>
+  <text x="18" y="231" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#111827" transform="rotate(-90 18 231)">Front speed lambda</text>
+  <polyline fill="none" stroke="#dc2626" stroke-width="2" points="102.1,176.4 188.1,189.5 274.0,197.2 360.0,201.7 532.0,200.1 703.9,196.9"/>
+  <circle cx="102.1" cy="176.4" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="189.5" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="197.2" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="201.7" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="200.1" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="196.9" r="2.8" fill="#dc2626" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#ea580c" stroke-width="2" points="102.1,198.0 188.1,213.9 274.0,218.1 360.0,213.9 532.0,214.5 703.9,215.3"/>
+  <circle cx="102.1" cy="198.0" r="2.8" fill="#ea580c" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="213.9" r="2.8" fill="#ea580c" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="218.1" r="2.8" fill="#ea580c" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="213.9" r="2.8" fill="#ea580c" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="214.5" r="2.8" fill="#ea580c" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="215.3" r="2.8" fill="#ea580c" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#d97706" stroke-width="2" points="102.1,233.3 188.1,245.2 274.0,235.9 360.0,237.8 532.0,250.2 703.9,253.3"/>
+  <circle cx="102.1" cy="233.3" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="245.2" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="235.9" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="237.8" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="250.2" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="253.3" r="2.8" fill="#d97706" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#2563eb" stroke-width="2" points="102.1,85.3 188.1,85.3 274.0,85.3 360.0,85.3 532.0,85.3 703.9,85.3"/>
+  <circle cx="102.1" cy="85.3" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="85.3" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="85.3" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="85.3" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="85.3" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="85.3" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#16a34a" stroke-width="2" points="102.1,232.1 188.1,240.1 274.0,253.4 360.0,258.6 532.0,259.3 703.9,272.3"/>
+  <circle cx="102.1" cy="232.1" r="2.8" fill="#16a34a" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="240.1" r="2.8" fill="#16a34a" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="253.4" r="2.8" fill="#16a34a" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="258.6" r="2.8" fill="#16a34a" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="259.3" r="2.8" fill="#16a34a" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="272.3" r="2.8" fill="#16a34a" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#9333ea" stroke-width="2" points="102.1,85.3 188.1,85.3 274.0,85.3 360.0,85.3 532.0,85.3 703.9,85.3"/>
+  <circle cx="102.1" cy="85.3" r="2.8" fill="#9333ea" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="85.3" r="2.8" fill="#9333ea" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="85.3" r="2.8" fill="#9333ea" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="85.3" r="2.8" fill="#9333ea" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="85.3" r="2.8" fill="#9333ea" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="85.3" r="2.8" fill="#9333ea" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#0891b2" stroke-width="2" points="102.1,285.6 188.1,327.7 274.0,343.3 360.0,351.1 532.0,363.4 703.9,363.0"/>
+  <circle cx="102.1" cy="285.6" r="2.8" fill="#0891b2" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="327.7" r="2.8" fill="#0891b2" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="343.3" r="2.8" fill="#0891b2" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="351.1" r="2.8" fill="#0891b2" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="363.4" r="2.8" fill="#0891b2" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="363.0" r="2.8" fill="#0891b2" stroke="#ffffff" stroke-width="0.7"/>
+  <polyline fill="none" stroke="#64748b" stroke-width="2" points="102.1,376.7 188.1,376.7 274.0,376.7 360.0,376.7 532.0,376.7 703.9,376.7"/>
+  <circle cx="102.1" cy="376.7" r="2.8" fill="#64748b" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="188.1" cy="376.7" r="2.8" fill="#64748b" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="274.0" cy="376.7" r="2.8" fill="#64748b" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="360.0" cy="376.7" r="2.8" fill="#64748b" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="532.0" cy="376.7" r="2.8" fill="#64748b" stroke="#ffffff" stroke-width="0.7"/>
+  <circle cx="703.9" cy="376.7" r="2.8" fill="#64748b" stroke="#ffffff" stroke-width="0.7"/>
+  <rect x="520" y="72" width="200" height="138" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#d1d5db"/>
+  <line x1="528" y1="84" x2="546" y2="84" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="552" y="87" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 30</text>
+  <line x1="528" y1="100" x2="546" y2="100" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="552" y="103" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 45</text>
+  <line x1="528" y1="116" x2="546" y2="116" stroke="#d97706" stroke-width="2.2"/>
+  <text x="552" y="119" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 54</text>
+  <line x1="528" y1="132" x2="546" y2="132" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="552" y="135" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 90</text>
+  <line x1="528" y1="148" x2="546" y2="148" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="552" y="151" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 110</text>
+  <line x1="528" y1="164" x2="546" y2="164" stroke="#9333ea" stroke-width="2.2"/>
+  <text x="552" y="167" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 150</text>
+  <line x1="528" y1="180" x2="546" y2="180" stroke="#0891b2" stroke-width="2.2"/>
+  <text x="552" y="183" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 184</text>
+  <line x1="528" y1="196" x2="546" y2="196" stroke="#64748b" stroke-width="2.2"/>
+  <text x="552" y="199" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1f2937">Rule 204</text>
+</svg>

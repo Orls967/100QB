@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 192 — Random Init (W=64, T=64)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho_fin=0.000 | act=0.000 | Derrida=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M0 0h1M2 0h3M9 0h2M12 0h1M14 0h3M18 0h1M20 0h2M23 0h6M32 0h1M34 0h4M39 0h1M41 0h4M47 0h3M51 0h3M55 0h2M60 0h1M63 0h1M0 1h1M3 1h2M10 1h1M15 1h2M21 1h1M24 1h5M35 1h3M42 1h3M48 1h2M52 1h2M56 1h1M4 2h1M16 2h1M25 2h4M36 2h2M43 2h2M49 2h1M53 2h1M26 3h3M37 3h1M44 3h1M27 4h2M28 5h1" fill="#1e3a8a" transform="translate(12,40) scale(3,3)"/>
+</svg>

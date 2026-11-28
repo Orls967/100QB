@@ -1,0 +1,6 @@
+metric_x,metric_y,pearson_r,spearman_rho
+h4_norm,zlib_ratio,0.38813684,0.50278044
+h4_norm,derrida_speed,0.17563832,0.37229266
+zlib_ratio,derrida_speed,0.82576954,0.75969815
+zlib_ratio,activity,0.36412034,0.58796788
+h4_norm,h_top,0.38039187,0.39561535

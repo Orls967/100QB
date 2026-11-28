@@ -1,0 +1,12 @@
+parameter,threshold
+c1_max_h4_norm,0.08000000
+c1_max_activity,0.01000000
+c3_min_h4_norm,0.70000000
+c3_min_spread,0.30000000
+c3_min_zlib,0.30000000
+c4_min_spread,0.05000000
+c4_max_spread,0.70000000
+c4_min_h4_norm,0.35000000
+c4_min_zlib,0.12000000
+c4_max_zlib,0.55000000
+c4_min_activity,0.02000000

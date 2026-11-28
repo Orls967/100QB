@@ -1,0 +1,14 @@
+rule,expected_class,actual_class,match,h4_norm,activity,derrida_speed,zlib_ratio,role
+0,Class 1,Class 1,1,0.00000000,0.00000000,0.00000000,0.01916504,criterion_literature_memory
+255,Class 1,Class 1,1,0.00000000,0.00000000,0.00000000,0.01916504,criterion_literature_memory
+8,Class 1,Class 1,1,0.00000000,0.00000000,0.00000000,0.02685547,criterion_literature_memory
+32,Class 1,Class 1,1,0.00000000,0.00000000,0.00000000,0.03265381,criterion_literature_memory
+160,Class 1,Class 1,1,0.00000000,0.00000000,0.00000000,0.04455566,criterion_literature_memory
+128,Class 1,Class 1,1,0.00000000,0.00000000,0.00000000,0.03002930,criterion_literature_memory
+4,Class 2,Class 2,1,0.50974434,0.00000000,0.00173611,0.02728271,criterion_literature_memory
+108,Class 2,Class 2,1,0.84642440,0.06054688,0.01128472,0.03997803,criterion_literature_memory
+30,Class 3,Class 3,1,0.97031167,0.49508667,0.60069444,1.00537109,criterion_literature_memory
+45,Class 3,Class 3,1,0.98268483,0.49487305,0.55815972,1.00537109,criterion_literature_memory
+90,Class 3L,Class 1,0,0.00000000,0.00000000,1.00000000,0.38500977,criterion_literature_memory
+150,Class 3L,Class 3L,1,0.97757107,0.50366211,1.00000000,0.53619385,criterion_literature_memory
+110,Class 4,Class 3,0,0.95546430,0.41625977,0.37065972,0.84619141,HIPOTESIS_not_criterion

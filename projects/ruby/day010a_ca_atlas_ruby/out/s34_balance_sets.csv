@@ -1,0 +1,6 @@
+set_name,count,sample_rules
+simple_balanced_pop4,70,15;23;27;29;30;39;43;45;46;51;53;54
+hedlund_balanced_Z,30,15;30;45;51;60;75;85;86;89;90;101;102
+surjective_Z,30,15;30;45;51;60;75;85;86;89;90;101;102
+injective_Z,6,15;51;85;170;204;240
+no_goe_rings_N4_16,6,15;51;85;170;204;240
