@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+require 'rbconfig'
+
+RUBY_BIN = RbConfig.ruby
+LIB_FILES = Dir['bin/ca_atlas', 'lib/**/*.rb'].sort
+
+desc 'Run the single built-in selftest suite'
+task :selftest do
+  sh "#{RUBY_BIN} -w -Ilib bin/ca_atlas selftest"
+end
+
+task default: :selftest
+
+desc 'Run all 85 stages (SCALE=full|small, WORKERS=1|2|4)'
+task :run do
+  scale = ENV.fetch('SCALE', 'full')
+  workers = ENV.fetch('WORKERS', '4')
+  lines = `wc -l #{LIB_FILES.join(' ')}`.lines.last.to_i
+  ruby_ver = `#{RUBY_BIN} -v`.strip
+  arch = `uname -m`.strip
+  cores = `sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4`.strip
+  sh "#{RUBY_BIN} -w -Ilib bin/ca_atlas all --scale #{scale} --workers #{workers} --lines #{lines} --ruby \"#{ruby_ver}\" --arch \"#{arch}\" --cores #{cores}"
+end
+
+desc 'Run a single stage group A..H (use GROUP=A, SCALE=full|small, WORKERS=1|2|4)'
+task :group, [:grp] do |_t, args|
+  grp = (args[:grp] || ENV.fetch('GROUP', 'A')).upcase
+  scale = ENV.fetch('SCALE', 'full')
+  workers = ENV.fetch('WORKERS', '4')
+  lines = `wc -l #{LIB_FILES.join(' ')}`.lines.last.to_i
+  sh "#{RUBY_BIN} -w -Ilib bin/ca_atlas group #{grp} --scale #{scale} --workers #{workers} --lines #{lines}"
+end
+
+desc 'Count Ruby source lines and verify 3500..5500'
+task :lines do
+  system("wc -l #{LIB_FILES.join(' ')}")
+  total = `wc -l #{LIB_FILES.join(' ')}`.lines.last.to_i
+  puts "Total Ruby lines (bin/ca_atlas + lib/**/*.rb): #{total}"
+  abort("Line count #{total} outside [3500, 5500]") unless total.between?(3500, 5500)
+end

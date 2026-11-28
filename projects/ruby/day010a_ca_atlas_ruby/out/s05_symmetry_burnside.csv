@@ -1,0 +1,4 @@
+group,group_order,fixed_counts,burnside_classes,orbit_classes,match
+reflection_only,2,256;64,160.00000000,160,1
+complement_only,2,256;16,136.00000000,136,1
+full_V4_refl_comp,4,256;64;16;16,88.00000000,88,1

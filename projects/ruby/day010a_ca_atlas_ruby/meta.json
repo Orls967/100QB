@@ -1,0 +1,10 @@
+{
+  "day": 10,
+  "session": "a",
+  "topic_no": null,
+  "type": "sim",
+  "language": "ruby",
+  "topic": "Atlas Automata Seluler (Ruby Stdlib, 85 Tahap): ECA 256 Aturan, Totalistik 2/3 Warna, Life-Like Bit-Sliced, Semut Langton, CA Reversibel, Graf de Bruijn & Simetri Burnside",
+  "date": "2026-11-29",
+  "link": "projects/ruby/day010a_ca_atlas_ruby"
+}
