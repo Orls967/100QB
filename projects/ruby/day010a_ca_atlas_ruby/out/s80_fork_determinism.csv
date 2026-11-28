@@ -1,0 +1,5 @@
+workers,result_fnv1a,bit_exact_vs_1p
+1,41fe71eb3ddebb94,1
+2,41fe71eb3ddebb94,1
+4,41fe71eb3ddebb94,1
+100,41fe71eb3ddebb94,1

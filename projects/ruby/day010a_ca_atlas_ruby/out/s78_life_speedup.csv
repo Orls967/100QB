@@ -1,0 +1,3 @@
+engine,median_ms,mad_ms,cells_per_sec
+array_2d_naive,20.70100000,0.12300001,7914593.49740870
+bitsliced_adder,3.67199979,0.16300031,4.461874e+07

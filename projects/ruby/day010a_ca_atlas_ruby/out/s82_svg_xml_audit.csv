@@ -1,0 +1,7 @@
+metric,value
+total_svgs,1505
+valid_xml_svgs,1505
+invalid_xml_svgs,0
+over_60kb_svgs,0
+max_svg_bytes,27476
+total_svg_bytes,7955333

@@ -1,0 +1,677 @@
+{
+  "session": "day010a",
+  "project_path": "projects/ruby/day010a_ca_atlas_ruby",
+  "scale": "full",
+  "master_seed": 20261129,
+  "workers": 4,
+  "run_completed_without_errors": true,
+  "machine": {
+    "arch": "arm64",
+    "cores": 10,
+    "ruby_version": "ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [arm64-darwin27]"
+  },
+  "code_metrics": {
+    "ruby_lines": 4947,
+    "stages_completed": 85,
+    "total_output_files": 1845,
+    "csv_files": 338,
+    "svg_files": 1505,
+    "csv_total_bytes": 1327887,
+    "svg_total_bytes": 7955333,
+    "files_per_family": {
+      "stage_csv": 82,
+      "E8": 2,
+      "E1_seed": 256,
+      "E1_rand": 256,
+      "E1_csv": 256,
+      "Analysis": 19,
+      "E2": 64,
+      "E3": 400,
+      "E4": 1,
+      "E5": 215,
+      "E6": 256,
+      "E7": 36
+    },
+    "total_elapsed_sec": 25.5727
+  },
+  "determinism": {
+    "combined_deterministic_csv_fnv1a": "c13a5b4b4e541ec6",
+    "workers_1_2_4_identical": true,
+    "two_runs_identical": true,
+    "worker_hash_1p": "41fe71eb3ddebb94",
+    "worker_hash_2p": "41fe71eb3ddebb94",
+    "worker_hash_4p": "41fe71eb3ddebb94"
+  },
+  "criteria_summary": {
+    "total": 22,
+    "tercapai": 20,
+    "sebagian": 2,
+    "lainnya": 0
+  },
+  "criteria": {
+    "c1": {
+      "status": "tercapai",
+      "measured": "burnside=88, orbits=88",
+      "threshold": "burnside == orbit_enum == 88 (literature memory)"
+    },
+    "c2": {
+      "status": "tercapai",
+      "measured": "t_max=1023, mismatches=0",
+      "threshold": "mismatches == 0 for t <= 1023"
+    },
+    "c3": {
+      "status": "tercapai",
+      "measured": "trials=10000, linear_max_viol=0, ctrl_min_viol=100.00%",
+      "threshold": "linear==0 viol on >=10k trials & R30/110 >=50%"
+    },
+    "c4": {
+      "status": "tercapai",
+      "measured": "W=400, T_trans=400, max_err=3.89e-16, max_z=0.00, R30_mean_err=0.118",
+      "threshold": "19 densities within 3 SE of min(rho,1-rho); R30 ctrl fails"
+    },
+    "c5": {
+      "status": "tercapai",
+      "measured": "max_N=14, rules=256, total_mismatches=0",
+      "threshold": "0 mismatches for 256 rules, N=4..14"
+    },
+    "c6": {
+      "status": "sebagian",
+      "measured": "inj=6 subset surj_Z=30 (hedlund=30), simple_bal=70, no_goe_rings_N4_16=6",
+      "threshold": "balanced == no_GoE_rings N=4..16 AND injective subset surjective"
+    },
+    "c7": {
+      "status": "tercapai",
+      "measured": "N=4..14, coverage_mism=0, reflection_mism=0",
+      "threshold": "2^N covered & reflection signature identical N<=14"
+    },
+    "c8": {
+      "status": "tercapai",
+      "measured": "T=16384, density=0.50519 +- 0.00391, z=1.33",
+      "threshold": "density in [0.48,0.52] & monobit z<=3 (literature memory)"
+    },
+    "c9": {
+      "status": "tercapai",
+      "measured": "min_pos_speed=0.577, max_ctrl_speed=0.000, gap=0.577",
+      "threshold": "spread>0 for {30,45,90,150} & ==0 for {0,8,204,255}"
+    },
+    "c10": {
+      "status": "tercapai",
+      "measured": "11/12=91.7% (R110=Class 3 [HIPOTESIS])",
+      "threshold": ">= 80% canonical match (R110 excluded as HIPOTESIS)"
+    },
+    "c11": {
+      "status": "tercapai",
+      "measured": "N_rules=3300, spearman=0.823, mid_vs_low_z=42.5 SE, lam0_dens=0.0e+00",
+      "threshold": "Spearman >= 0.30, mid-low >= 3 SE, lam0 uniform"
+    },
+    "c12": {
+      "status": "tercapai",
+      "measured": "blinker=true, block=true, glider=true, R-pent(t_core=1120, t_pop=1103, pop=116, wrap=false), Acorn(t=5206, pop=633)",
+      "threshold": "exact patterns; R-pent t in [1000,1200] & pop in [100,130] (lit memory)"
+    },
+    "c13": {
+      "status": "tercapai",
+      "measured": "RL class=highway P=104 disp=(-2,2) onset=9977; rev=40/40",
+      "threshold": "RL period==104 (<20k steps) & >=20 general ants reversible"
+    },
+    "c14": {
+      "status": "tercapai",
+      "measured": "fredkin=2560 (fail=0), margolus=48 (fail=0)",
+      "threshold": "0 failures on >= 2000 rule/seed pairs"
+    },
+    "c15": {
+      "status": "tercapai",
+      "measured": "rules=2187, non_empty_bins=11/16, H_hist=3.237 bits",
+      "threshold": ">=5 bins & H_hist >= 1.5 bits across 2187 rules"
+    },
+    "c16": {
+      "status": "tercapai",
+      "measured": "1/2/4p=41fe71eb3ddebb94 (w_eq=true, 2x_eq=true), det_csv=c13a5b4b4e541ec6",
+      "threshold": "1/2/4 processes & 2x runs bitwise identical"
+    },
+    "c17": {
+      "status": "tercapai",
+      "measured": "files=1843, svgs=1505 (invalid=0, >60KB=0, max=26.8KB, tot=7.59MB), gallery_links=3010 (broken=0)",
+      "threshold": ">=1200 files, >=700 valid XML SVGs <=60KB, 0 broken gallery links"
+    },
+    "c18": {
+      "status": "tercapai",
+      "measured": "selftest_exit=0",
+      "threshold": "selftest passes (exit 0)"
+    },
+    "c19": {
+      "status": "tercapai",
+      "measured": "vacuous_flags=0, analytic_blank_explained=13",
+      "threshold": "vacuous_flags empty or analytically explained"
+    },
+    "c20": {
+      "status": "tercapai",
+      "measured": "ruby_lines=4947, stages=85, elapsed=25.57s",
+      "threshold": "ruby_lines in [3500,5500] & >=80 stages timed"
+    },
+    "c21": {
+      "status": "sebagian",
+      "measured": "V0..V4 M_cells/s=[12.45M, 14.61M, 1535.09M, 3255.03M, 2432.38M, 3458.71M], monotonic=false",
+      "threshold": "monotonic throughput V0<V1<V2<V3<V4_2p<V4_4p or reported honestly"
+    },
+    "c22": {
+      "status": "tercapai",
+      "measured": "trials=10000, mismatches=0",
+      "threshold": "0 mismatches across >= 10,000 random (rule, W, T) cases"
+    }
+  },
+  "vacuous_flags": [],
+  "analytic_blank_diagrams_count": 13,
+  "stages": [
+    {
+      "id": "S01",
+      "name": "rng_streams",
+      "elapsed_sec": 0.0014,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "truth_tables_min_circuits",
+      "elapsed_sec": 0.004,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "bitset_vs_array_parity",
+      "elapsed_sec": 0.0894,
+      "files": 1
+    },
+    {
+      "id": "S04",
+      "name": "small_fixtures",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "symmetries_burnside",
+      "elapsed_sec": 0.0024,
+      "files": 2
+    },
+    {
+      "id": "S06",
+      "name": "debruijn_transfer_matrices",
+      "elapsed_sec": 0.0016,
+      "files": 1
+    },
+    {
+      "id": "S07",
+      "name": "topological_entropy",
+      "elapsed_sec": 0.0805,
+      "files": 2
+    },
+    {
+      "id": "S08",
+      "name": "e8_exact_summary",
+      "elapsed_sec": 0.0131,
+      "files": 2
+    },
+    {
+      "id": "S09",
+      "name": "e1_rules_000_015",
+      "elapsed_sec": 0.0541,
+      "files": 48
+    },
+    {
+      "id": "S10",
+      "name": "e1_rules_016_031",
+      "elapsed_sec": 0.0613,
+      "files": 48
+    },
+    {
+      "id": "S11",
+      "name": "e1_rules_032_047",
+      "elapsed_sec": 0.0554,
+      "files": 48
+    },
+    {
+      "id": "S12",
+      "name": "e1_rules_048_063",
+      "elapsed_sec": 0.0723,
+      "files": 48
+    },
+    {
+      "id": "S13",
+      "name": "e1_rules_064_079",
+      "elapsed_sec": 0.0734,
+      "files": 48
+    },
+    {
+      "id": "S14",
+      "name": "e1_rules_080_095",
+      "elapsed_sec": 0.0707,
+      "files": 48
+    },
+    {
+      "id": "S15",
+      "name": "e1_rules_096_111",
+      "elapsed_sec": 0.0685,
+      "files": 48
+    },
+    {
+      "id": "S16",
+      "name": "e1_rules_112_127",
+      "elapsed_sec": 0.0658,
+      "files": 48
+    },
+    {
+      "id": "S17",
+      "name": "e1_rules_128_143",
+      "elapsed_sec": 0.0662,
+      "files": 48
+    },
+    {
+      "id": "S18",
+      "name": "e1_rules_144_159",
+      "elapsed_sec": 0.0727,
+      "files": 48
+    },
+    {
+      "id": "S19",
+      "name": "e1_rules_160_175",
+      "elapsed_sec": 0.0624,
+      "files": 48
+    },
+    {
+      "id": "S20",
+      "name": "e1_rules_176_191",
+      "elapsed_sec": 0.0764,
+      "files": 48
+    },
+    {
+      "id": "S21",
+      "name": "e1_rules_192_207",
+      "elapsed_sec": 0.0661,
+      "files": 48
+    },
+    {
+      "id": "S22",
+      "name": "e1_rules_208_223",
+      "elapsed_sec": 0.06,
+      "files": 48
+    },
+    {
+      "id": "S23",
+      "name": "e1_rules_224_239",
+      "elapsed_sec": 0.0549,
+      "files": 48
+    },
+    {
+      "id": "S24",
+      "name": "e1_rules_240_255",
+      "elapsed_sec": 0.0565,
+      "files": 48
+    },
+    {
+      "id": "S25",
+      "name": "e1_family_summary",
+      "elapsed_sec": 0.0051,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "wolfram_classification",
+      "elapsed_sec": 0.0026,
+      "files": 2
+    },
+    {
+      "id": "S27",
+      "name": "canonical_check",
+      "elapsed_sec": 0.0008,
+      "files": 2
+    },
+    {
+      "id": "S28",
+      "name": "density_phase_map",
+      "elapsed_sec": 0.0514,
+      "files": 2
+    },
+    {
+      "id": "S29",
+      "name": "rule90_pascal",
+      "elapsed_sec": 0.0181,
+      "files": 2
+    },
+    {
+      "id": "S30",
+      "name": "additivity_superposition",
+      "elapsed_sec": 0.1602,
+      "files": 2
+    },
+    {
+      "id": "S31",
+      "name": "trivial_bijections",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "preimage_tm_vs_bf",
+      "elapsed_sec": 1.6239,
+      "files": 2
+    },
+    {
+      "id": "S33",
+      "name": "rule184_traffic",
+      "elapsed_sec": 0.7645,
+      "files": 3
+    },
+    {
+      "id": "S34",
+      "name": "goe_balance_sets",
+      "elapsed_sec": 0.0782,
+      "files": 2
+    },
+    {
+      "id": "S35",
+      "name": "cycle_struct_n4_10",
+      "elapsed_sec": 0.0888,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "cycle_struct_n11_14",
+      "elapsed_sec": 1.2191,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "cycle_reflection_parity",
+      "elapsed_sec": 0.0146,
+      "files": 2
+    },
+    {
+      "id": "S38",
+      "name": "rule30_midcol",
+      "elapsed_sec": 0.1277,
+      "files": 2
+    },
+    {
+      "id": "S39",
+      "name": "rule30_autocorr",
+      "elapsed_sec": 0.0252,
+      "files": 2
+    },
+    {
+      "id": "S40",
+      "name": "exact_summary",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "derrida_256",
+      "elapsed_sec": 0.1287,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "damage_controls",
+      "elapsed_sec": 0.0013,
+      "files": 2
+    },
+    {
+      "id": "S43",
+      "name": "lyapunov_fronts",
+      "elapsed_sec": 0.0231,
+      "files": 2
+    },
+    {
+      "id": "S44",
+      "name": "derrida_plot",
+      "elapsed_sec": 0.0315,
+      "files": 2
+    },
+    {
+      "id": "S45",
+      "name": "block_entropy_decay",
+      "elapsed_sec": 0.0032,
+      "files": 2
+    },
+    {
+      "id": "S46",
+      "name": "zlib_vs_time",
+      "elapsed_sec": 0.0079,
+      "files": 2
+    },
+    {
+      "id": "S47",
+      "name": "transient_scaling",
+      "elapsed_sec": 0.0022,
+      "files": 2
+    },
+    {
+      "id": "S48",
+      "name": "spatial_corr",
+      "elapsed_sec": 0.002,
+      "files": 1
+    },
+    {
+      "id": "S49",
+      "name": "cycle_histograms",
+      "elapsed_sec": 0.0013,
+      "files": 1
+    },
+    {
+      "id": "S50",
+      "name": "indicator_corr",
+      "elapsed_sec": 0.0059,
+      "files": 2
+    },
+    {
+      "id": "S51",
+      "name": "rho0_sensitivity",
+      "elapsed_sec": 0.0075,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "complexity_summary",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S53",
+      "name": "e2_metrics_64",
+      "elapsed_sec": 0.0293,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "e2_svgs_64",
+      "elapsed_sec": 0.0523,
+      "files": 65
+    },
+    {
+      "id": "S55",
+      "name": "e3_all_2187",
+      "elapsed_sec": 0.2604,
+      "files": 2
+    },
+    {
+      "id": "S56",
+      "name": "e3_histogram",
+      "elapsed_sec": 0.0015,
+      "files": 2
+    },
+    {
+      "id": "S57",
+      "name": "e3_top100",
+      "elapsed_sec": 0.1616,
+      "files": 101
+    },
+    {
+      "id": "S58",
+      "name": "e3_strat1",
+      "elapsed_sec": 0.0713,
+      "files": 101
+    },
+    {
+      "id": "S59",
+      "name": "e3_strat2",
+      "elapsed_sec": 0.1108,
+      "files": 101
+    },
+    {
+      "id": "S60",
+      "name": "e3_strat3",
+      "elapsed_sec": 0.1373,
+      "files": 101
+    },
+    {
+      "id": "S61",
+      "name": "e4_lambda_3300",
+      "elapsed_sec": 0.4548,
+      "files": 2
+    },
+    {
+      "id": "S62",
+      "name": "e4_lambda_curve",
+      "elapsed_sec": 0.0034,
+      "files": 2
+    },
+    {
+      "id": "S63",
+      "name": "life_exact_patterns",
+      "elapsed_sec": 0.0038,
+      "files": 2
+    },
+    {
+      "id": "S64",
+      "name": "life_methuselahs",
+      "elapsed_sec": 13.3099,
+      "files": 3
+    },
+    {
+      "id": "S65",
+      "name": "e5_selected_bs",
+      "elapsed_sec": 0.8754,
+      "files": 128
+    },
+    {
+      "id": "S66",
+      "name": "e5_random_bs",
+      "elapsed_sec": 0.7475,
+      "files": 87
+    },
+    {
+      "id": "S67",
+      "name": "e5_phase_map",
+      "elapsed_sec": 0.7984,
+      "files": 2
+    },
+    {
+      "id": "S68",
+      "name": "families_summary",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S69",
+      "name": "ant_classic_rl",
+      "elapsed_sec": 0.0063,
+      "files": 2
+    },
+    {
+      "id": "S70",
+      "name": "e6_ants_len1_5",
+      "elapsed_sec": 0.1299,
+      "files": 63
+    },
+    {
+      "id": "S71",
+      "name": "e6_ants_len6",
+      "elapsed_sec": 0.1494,
+      "files": 65
+    },
+    {
+      "id": "S72",
+      "name": "e6_ants_len7",
+      "elapsed_sec": 0.307,
+      "files": 129
+    },
+    {
+      "id": "S73",
+      "name": "ant_reversibility",
+      "elapsed_sec": 0.0067,
+      "files": 1
+    },
+    {
+      "id": "S74",
+      "name": "ant_extras_and_summary",
+      "elapsed_sec": 0.0043,
+      "files": 3
+    },
+    {
+      "id": "S75",
+      "name": "e7_fredkin_reversible",
+      "elapsed_sec": 0.1939,
+      "files": 33
+    },
+    {
+      "id": "S76",
+      "name": "e7_margolus_reversible",
+      "elapsed_sec": 0.2131,
+      "files": 5
+    },
+    {
+      "id": "S77",
+      "name": "optimization_ladder",
+      "elapsed_sec": 1.6228,
+      "files": 4
+    },
+    {
+      "id": "S78",
+      "name": "life_speedup",
+      "elapsed_sec": 0.1245,
+      "files": 2
+    },
+    {
+      "id": "S79",
+      "name": "zlib_roundtrip",
+      "elapsed_sec": 0.0036,
+      "files": 1
+    },
+    {
+      "id": "S80",
+      "name": "fork_determinism",
+      "elapsed_sec": 0.0212,
+      "files": 1
+    },
+    {
+      "id": "S81",
+      "name": "group_timings",
+      "elapsed_sec": 0.001,
+      "files": 2
+    },
+    {
+      "id": "S82",
+      "name": "svg_xml_audit",
+      "elapsed_sec": 0.0898,
+      "files": 1
+    },
+    {
+      "id": "S83",
+      "name": "vacuous_audit",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S84",
+      "name": "gallery_html",
+      "elapsed_sec": 0.0249,
+      "files": 2
+    },
+    {
+      "id": "S85",
+      "name": "manifest_criteria_json",
+      "elapsed_sec": 0.0,
+      "files": 2
+    }
+  ]
+}
