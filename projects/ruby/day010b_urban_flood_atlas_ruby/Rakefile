@@ -1,0 +1,60 @@
+# frozen_string_literal: true
+
+require 'rbconfig'
+
+RUBY_BIN = RbConfig.ruby
+LIB_FILES = Dir['bin/urban_flood_atlas', 'lib/**/*.rb'].sort
+
+def count_effective_lines(files)
+  total_raw = 0
+  total_eff = 0
+  files.each do |f|
+    raw = 0
+    eff = 0
+    File.foreach(f) do |line|
+      raw += 1
+      s = line.strip
+      eff += 1 unless s.empty? || s.start_with?('#')
+    end
+    total_raw += raw
+    total_eff += eff
+    yield(f, raw, eff) if block_given?
+  end
+  [total_raw, total_eff]
+end
+
+desc 'Run the single built-in selftest suite'
+task :selftest do
+  sh "#{RUBY_BIN} -w -Ilib bin/urban_flood_atlas selftest"
+end
+
+task default: :selftest
+
+desc 'Run all 64 stages (SCALE=full|small, WORKERS=1|2|4)'
+task :run do
+  scale = ENV.fetch('SCALE', 'full')
+  workers = ENV.fetch('WORKERS', '4')
+  _raw, eff = count_effective_lines(LIB_FILES)
+  ruby_ver = `#{RUBY_BIN} -v`.strip
+  arch = `uname -m`.strip
+  cores = `sysctl -n hw.ncpu 2>/dev/null || nproc 2>/dev/null || echo 4`.strip
+  sh "#{RUBY_BIN} -w -Ilib bin/urban_flood_atlas all --scale #{scale} --workers #{workers} --lines #{eff} --ruby \"#{ruby_ver}\" --arch \"#{arch}\" --cores #{cores}"
+end
+
+desc 'Run a single stage group A..G (GROUP=A, SCALE=full|small, WORKERS=1|2|4)'
+task :group, [:grp] do |_t, args|
+  grp = (args[:grp] || ENV.fetch('GROUP', 'A')).upcase
+  scale = ENV.fetch('SCALE', 'full')
+  workers = ENV.fetch('WORKERS', '4')
+  _raw, eff = count_effective_lines(LIB_FILES)
+  sh "#{RUBY_BIN} -w -Ilib bin/urban_flood_atlas group #{grp} --scale #{scale} --workers #{workers} --lines #{eff}"
+end
+
+desc 'Count effective Ruby lines in bin/ and lib/ and verify 2500..4500'
+task :lines do
+  raw, eff = count_effective_lines(LIB_FILES) do |f, r, e|
+    puts format('%5d eff (%5d raw) %s', e, r, f)
+  end
+  puts "Total Ruby lines: #{eff} effective (#{raw} raw)"
+  abort("Effective line count #{eff} outside [2500, 4500]") unless eff.between?(2500, 4500)
+end
