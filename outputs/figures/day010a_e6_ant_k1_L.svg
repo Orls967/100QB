@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="64" viewBox="0 0 36 64">
+  <rect x="0" y="0" width="36" height="64" fill="#ffffff"/>
+  <text x="18" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E6 Langton Ant L (k=1)</text>
+  <text x="18" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">bounded_cycle | P=4 | disp=(0,0) (stride=1)</text>
+  <rect x="12" y="40" width="12" height="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+</svg>

@@ -1,0 +1,3 @@
+pattern,grid_size,max_steps,t_pop_stab,t_core_stab,final_pop,peak_pop,boundary_hit
+R_pentomino,1024,1300,1103,1120,116,319,0
+Acorn,2816,5400,5206,5208,633,1057,0

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Curated_B36_S27 (B36/S27) — T=100</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1404-&gt;20 (0.5%)</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M53 0h1M53 1h1M53 2h1M3 8h1M3 9h1M3 10h1M29 15h3M33 24h1M32 25h1M34 25h1M33 26h1M35 29h1M34 30h1M36 30h1M35 31h1M47 41h3" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>

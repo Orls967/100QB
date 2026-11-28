@@ -1,0 +1,7 @@
+margolus_rule,seeds,steps,failures,final_density
+critters,8,40,0,0.32910156
+tron,8,40,0,0.46582031
+rot_cw,8,40,0,0.36914062
+rot_ccw,8,40,0,0.36035156
+billiard_spin,8,40,0,0.33203125
+xor_rot,8,40,0,0.35449219

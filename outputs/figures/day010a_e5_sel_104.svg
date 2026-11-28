@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Curated_B37_S16 (B37/S16) — T=100</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1512-&gt;103 (2.5%)</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M23 0h1M38 0h1M41 0h1M23 1h1M38 1h1M41 1h1M60 1h1M37 2h1M61 2h1M22 4h2M27 4h1M27 5h1M33 8h1M32 9h1M63 11h1M62 12h1M27 13h1M33 13h1M27 14h1M33 14h1M52 14h1M18 15h1M37 15h1M52 15h1M18 16h1M38 16h1M60 16h1M38 17h1M59 17h1M62 18h1M62 19h1M8 20h1M7 21h1M1 22h1M50 22h2M1 23h1M0 24h1M15 26h2M23 26h1M24 27h1M7 29h2M11 31h1M6 32h1M12 32h1M19 32h1M35 32h1M6 33h1M9 33h1M20 33h1M27 33h1M35 33h1M10 34h1M20 34h1M26 34h1M45 35h1M44 36h1M13 37h1M44 37h1M49 37h1M12 38h1M37 38h2M50 38h1M39 39h1M22 41h2M19 44h2M36 44h1M46 44h2M31 45h1M37 45h1M55 45h1M31 46h1M56 46h1M13 50h2M33 52h1M32 53h1M6 56h1M7 57h1M19 57h1M35 57h1M20 58h2M34 58h1M12 59h1M48 59h1M54 59h1M11 60h1M49 60h1M55 60h1M11 61h1M17 62h2M0 63h2M19 63h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>

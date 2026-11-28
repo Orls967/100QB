@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="243" height="226" viewBox="0 0 243 226">
+  <rect x="0" y="0" width="243" height="226" fill="#ffffff"/>
+  <text x="121" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E6 Langton Ant RL (k=2)</text>
+  <text x="121" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">highway | P=104 | disp=(-2,2) (stride=2)</text>
+  <rect x="12" y="40" width="219" height="174" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M53 0h11M52 1h2M55 1h2M60 1h5M49 2h7M57 2h1M60 2h3M64 2h2M49 3h19M48 4h21M48 5h21M48 6h15M64 6h3M68 6h2M47 7h21M69 7h1M46 8h25M45 9h14M61 9h7M69 9h1M71 9h1M44 10h6M51 10h16M68 10h1M70 10h1M43 11h6M50 11h22M42 12h6M49 12h1M52 12h7M60 12h11M41 13h6M49 13h20M70 13h1M40 14h6M50 14h16M67 14h3M39 15h6M53 15h1M55 15h1M57 15h13M38 16h6M54 16h2M57 16h1M60 16h5M66 16h5M37 17h6M57 17h5M63 17h8M36 18h6M58 18h1M61 18h1M64 18h8M35 19h6M67 19h5M34 20h6M66 20h7M33 21h6M66 21h3M70 21h2M32 22h6M67 22h1M31 23h6M30 24h6M29 25h6M28 26h6M27 27h6M26 28h6M25 29h6M24 30h6M23 31h6M22 32h6M21 33h6M20 34h6M19 35h6M18 36h6M17 37h6M16 38h6M15 39h6M14 40h6M13 41h6M12 42h6M11 43h6M10 44h6M9 45h6M8 46h6M7 47h6M6 48h6M5 49h6M4 50h6M3 51h6M2 52h6M1 53h6M0 54h6M0 55h5M1 56h3M2 57h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>

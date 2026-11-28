@@ -1,0 +1,5 @@
+pattern,exact_ok,period
+bitsliced_vs_array_40,1,0
+blinker_period_2,1,2
+block_still_life,1,1
+glider_shift_1_1_per4,1,4

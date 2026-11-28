@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Day_and_Night (B3678/S34678) — T=100</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1434-&gt;390 (9.5%)</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M0 0h3M32 0h1M37 0h1M39 0h1M41 0h1M54 0h4M60 0h1M63 0h1M0 1h1M2 1h1M32 1h2M36 1h1M39 1h1M56 1h1M58 1h2M61 1h2M32 2h4M38 2h2M39 30h1M38 31h3M40 32h1M4 35h1M8 35h2M11 35h1M4 36h5M5 37h6M5 38h1M7 38h1M10 38h1M5 39h1M7 39h2M10 39h1M12 39h1M6 40h9M6 41h8M4 42h9M6 43h7M6 44h7M5 45h6M4 46h8M30 46h1M4 47h6M13 47h1M29 47h2M4 48h8M14 48h2M29 48h1M2 49h1M4 49h12M2 50h13M1 51h14M1 52h11M13 52h2M56 52h2M60 52h1M1 53h9M12 53h1M57 53h1M59 53h1M61 53h2M1 54h9M56 54h1M58 54h6M0 55h11M57 55h1M61 55h3M0 56h10M56 56h2M59 56h5M0 57h9M55 57h9M0 58h8M9 58h1M54 58h1M57 58h7M0 59h6M7 59h3M53 59h1M55 59h9M0 60h4M6 60h1M34 60h1M37 60h2M52 60h1M54 60h10M0 61h6M32 61h1M35 61h3M50 61h1M54 61h10M0 62h5M32 62h6M39 62h1M50 62h1M53 62h11M0 63h3M4 63h1M32 63h1M34 63h1M36 63h4M51 63h1M54 63h10" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>

@@ -1,0 +1,2 @@
+word,steps,ant_class,period,disp_x,disp_y,onset_step,nonzero_cells
+RL,20000,highway,104,-2,2,9977,1872

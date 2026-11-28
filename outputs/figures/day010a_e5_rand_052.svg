@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Rand_052 (B0123/S0125) — T=100</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1466-&gt;226 (5.5%)</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M9 39h1M9 40h3M5 41h1M7 41h5M6 42h7M4 43h1M6 43h5M2 44h1M5 44h7M13 44h1M3 45h9M13 45h1M1 46h11M2 47h11M0 48h11M1 49h11M0 50h1M2 50h8M28 50h2M1 51h10M26 51h1M31 51h1M3 52h7M26 52h6M33 52h1M2 53h1M5 53h1M8 53h1M24 53h9M24 54h11M22 55h12M23 56h12M23 57h12M21 58h13M22 59h11M22 60h10M24 61h5M31 61h1M24 62h1M26 62h1M28 62h1M26 63h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>

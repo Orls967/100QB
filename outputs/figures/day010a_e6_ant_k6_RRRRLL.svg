@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="136" viewBox="0 0 96 136">
+  <rect x="0" y="0" width="96" height="136" fill="#ffffff"/>
+  <text x="48" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E6 Langton Ant RRRRLL (k=6)</text>
+  <text x="48" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">symmetric_growth | P=0 | disp=(0,0) (stride=1)</text>
+  <rect x="12" y="40" width="72" height="84" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M6 0h2M1 1h2M6 1h1M9 1h2M0 2h1M3 2h1M8 2h1M10 2h1M0 3h1M3 3h1M8 3h2M1 4h1M4 4h3M11 4h1M1 5h1M3 5h1M6 5h2M9 5h1M11 5h1M1 6h2M9 6h2M1 7h2M9 7h2M1 8h1M6 8h2M9 8h1M11 8h1M1 9h1M4 9h3M11 9h1M0 10h1M3 10h1M8 10h2M0 11h1M3 11h1M8 11h1M10 11h1M1 12h2M6 12h1M9 12h2M6 13h2" fill="#0f172a" transform="translate(12,40) scale(6,6)"/>
+  <path d="M4 0h2M5 1h1M8 1h1M1 2h1M4 2h1M7 2h1M4 3h1M7 3h1M10 3h1M2 5h1M10 5h1M11 6h1M11 7h1M2 8h1M4 8h1M10 8h1M4 10h1M7 10h1M10 10h1M1 11h1M4 11h1M7 11h1M5 12h1M8 12h1M4 13h2" fill="#2563eb" transform="translate(12,40) scale(6,6)"/>
+  <path d="M7 1h1M3 4h1M7 4h1M10 4h1M4 5h2M3 7h1M5 7h1M5 8h1M3 9h1M7 9h1M10 9h1M7 12h1" fill="#dc2626" transform="translate(12,40) scale(6,6)"/>
+  <path d="M3 1h1M2 2h1M5 2h1M1 3h1M5 3h1M2 4h1M8 4h2M3 6h1M5 6h1M8 6h1M4 7h1M8 7h1M2 9h1M8 9h2M1 10h1M5 10h1M2 11h1M5 11h1M3 12h1" fill="#16a34a" transform="translate(12,40) scale(6,6)"/>
+</svg>

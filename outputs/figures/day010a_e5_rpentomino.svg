@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="372" viewBox="0 0 344 372">
+  <rect x="0" y="0" width="344" height="372" fill="#ffffff"/>
+  <text x="172" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">S64: Conway R-pentomino Central Ash (t=1300)</text>
+  <text x="172" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=116 | t_pop=1103 | t_core=1120 | wrap=false</text>
+  <rect x="12" y="40" width="320" height="320" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M105 63h2M104 64h1M107 64h1M105 65h1M107 65h1M106 66h1M75 67h1M74 68h1M76 68h1M80 68h2M75 69h2M80 69h2M125 71h1M112 72h1M125 72h1M112 73h1M125 73h1M112 74h1M133 75h2M133 76h2M41 81h2M40 82h1M42 82h1M40 83h2M73 83h1M72 84h1M74 84h1M72 85h1M74 85h1M73 86h1M80 86h1M59 87h2M79 87h1M81 87h1M59 88h2M79 88h1M81 88h1M80 89h1M51 91h2M51 92h2M109 92h2M109 93h2M82 94h1M82 95h1M135 95h2M82 96h1M135 96h2M147 100h1M146 101h1M148 101h1M123 102h2M146 102h1M148 102h1M123 103h2M147 103h1M136 105h1M136 106h1M105 107h1M136 107h1M104 108h1M106 108h1M104 109h1M106 109h1M105 110h1M89 112h2M89 113h2" fill="#1e3a8a" transform="translate(12,40) scale(2,2)"/>
+</svg>

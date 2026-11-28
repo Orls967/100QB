@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Vote_59 (B5678/S45678) — T=100</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1473-&gt;109 (2.7%)</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M8 5h2M7 6h4M7 7h4M8 8h2M14 18h3M13 19h5M13 20h5M31 20h2M14 21h3M30 21h4M29 22h5M29 23h4M30 24h2M38 30h2M37 31h5M37 32h6M38 33h5M7 34h2M39 34h4M6 35h4M39 35h4M5 36h5M40 36h2M5 37h4M6 38h2M56 55h3M55 56h5M55 57h5M56 58h4M57 59h2" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
+</svg>
