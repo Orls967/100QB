@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 594 (strat1)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.042 | act=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M3 0h1M7 0h1M9 0h1M17 0h1M20 0h1M23 0h1M25 0h1M27 0h1M30 0h5M36 0h1M40 0h2M43 0h1M0 1h1M3 1h2M6 1h1M9 1h1M11 1h1M15 1h2M18 1h2M21 1h2M24 1h1M26 1h8M36 1h1M40 1h1M43 1h3M47 1h1M1 2h3M9 2h3M16 2h3M22 2h2M25 2h8M36 2h5M44 2h1M2 3h1M10 3h1M17 3h1M23 3h9M37 3h3M24 4h7M38 4h1M25 5h5M26 6h3M27 7h1" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
+  <path d="M0 0h3M5 0h1M10 0h2M14 0h1M16 0h1M18 0h1M22 0h1M24 0h1M26 0h1M29 0h1M37 0h3M44 0h1M46 0h1M2 1h1M10 1h1M17 1h1M23 1h1M25 1h1M37 1h1M39 1h1M24 2h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
+</svg>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 249 (strat1)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.029 | act=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M1 0h1M3 0h1M5 0h2M8 0h1M14 0h2M19 0h1M22 0h1M25 0h1M28 0h1M33 0h1M35 0h2M47 0h1M3 1h1M8 1h1M13 1h1M29 1h1M32 1h2" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
+  <path d="M2 0h1M4 0h1M7 0h1M9 0h1M12 0h2M17 0h1M26 0h1M29 0h4M34 0h1M38 0h3M43 0h2M46 0h1M19 1h6M2 2h3M7 2h3M12 2h3M28 2h4M34 2h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
+</svg>

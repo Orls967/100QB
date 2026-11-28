@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 1950 (strat1)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.026 | act=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M0 0h5M10 0h1M12 0h1M16 0h3M23 0h1M25 0h1M30 0h1M37 0h1M39 0h1M45 0h3" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
+  <path d="M5 0h1M7 0h1M11 0h1M13 0h3M19 0h2M22 0h1M27 0h1M31 0h1M34 0h2M40 0h1M42 0h1M44 0h1M9 1h1M12 1h4M19 1h1M25 1h1M29 1h1M37 1h1M13 2h2" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
+</svg>

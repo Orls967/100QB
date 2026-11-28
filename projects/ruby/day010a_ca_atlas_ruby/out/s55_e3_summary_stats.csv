@@ -1,0 +1,6 @@
+metric,value
+total_rules,2187.00000000
+mean_h2_norm,0.53431562
+mean_zlib_ratio,0.13476136
+mean_comp_score,0.33453849
+mean_activity,0.50685355

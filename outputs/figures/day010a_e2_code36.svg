@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E2 Range-2 Totalistic Code 36 (100100)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho=0.000 | H4/4=0.000 | Zlib=0.123</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M0 0h1M7 0h3M11 0h1M14 0h1M16 0h3M20 0h1M23 0h2M29 0h2M33 0h1M36 0h1M39 0h1M41 0h1M43 0h1M45 0h3M51 0h1M54 0h10M1 1h1M6 1h1M11 1h4M20 1h2M23 1h3M28 1h3M32 1h1M34 1h2M37 1h4M42 1h1M48 1h2M52 1h1M56 1h7M0 2h1M10 2h1M15 2h1M19 2h2M42 2h1M47 2h3M51 2h1M54 2h2M58 2h3M17 3h5M46 3h1M51 3h2M54 3h2M61 3h2M16 4h1M19 4h1M22 4h1M50 4h2M55 4h2M60 4h4M0 5h1M17 5h2M20 5h2M49 5h11M16 6h2M21 6h2M48 6h1M51 6h7M60 6h1M15 7h9M49 7h1M53 7h3M59 7h1M14 8h1M17 8h5M24 8h1M51 8h2M56 8h2M15 9h1M19 9h1M23 9h1M50 9h9M17 10h1M21 10h1M49 10h1M52 10h5M59 10h1M19 11h1M50 11h1M54 11h1M58 11h1M52 12h1M56 12h1M54 13h1" fill="#0f766e" transform="translate(12,40) scale(3,3)"/>
+</svg>

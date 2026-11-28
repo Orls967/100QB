@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E2 Range-2 Totalistic Code 31 (011111)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho=0.940 | H4/4=0.236 | Zlib=0.067</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M1 0h1M3 0h3M7 0h2M11 0h1M13 0h1M17 0h3M21 0h4M26 0h6M33 0h1M35 0h1M37 0h1M39 0h2M42 0h1M44 0h1M48 0h1M52 0h1M57 0h4M0 1h28M30 1h34M26 2h6M0 3h28M30 3h34M26 4h6M0 5h28M30 5h34M26 6h6M0 7h28M30 7h34M26 8h6M0 9h28M30 9h34M26 10h6M0 11h28M30 11h34M26 12h6M0 13h28M30 13h34M26 14h6M0 15h28M30 15h34M26 16h6M0 17h28M30 17h34M26 18h6M0 19h28M30 19h34M26 20h6M0 21h28M30 21h34M26 22h6M0 23h28M30 23h34M26 24h6M0 25h28M30 25h34M26 26h6M0 27h28M30 27h34M26 28h6M0 29h28M30 29h34M26 30h6M0 31h28M30 31h34M26 32h6M0 33h28M30 33h34M26 34h6M0 35h28M30 35h34M26 36h6M0 37h28M30 37h34M26 38h6M0 39h28M30 39h34M26 40h6M0 41h28M30 41h34M26 42h6M0 43h28M30 43h34M26 44h6M0 45h28M30 45h34M26 46h6M0 47h28M30 47h34M26 48h6M0 49h28M30 49h34M26 50h6M0 51h28M30 51h34M26 52h6M0 53h28M30 53h34M26 54h6M0 55h28M30 55h34M26 56h6M0 57h28M30 57h34M26 58h6M0 59h28M30 59h34M26 60h6M0 61h28M30 61h34M26 62h6M0 63h28M30 63h34" fill="#0f766e" transform="translate(12,40) scale(3,3)"/>
+</svg>

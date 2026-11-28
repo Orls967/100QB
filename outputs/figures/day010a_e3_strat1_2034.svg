@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 2034 (strat1)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.039 | act=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M0 0h3M4 0h1M11 0h1M14 0h1M16 0h1M19 0h2M22 0h2M25 0h3M32 0h2M37 0h1M41 0h2M46 0h1M0 1h1M2 1h2M6 1h4M15 1h1M19 1h7M27 1h1M29 1h1M32 1h2M35 1h1M39 1h1M41 1h2M44 1h1M47 1h1M0 2h4M6 2h1M9 2h1M19 2h1M25 2h2M28 2h1M32 2h3M40 2h4M47 2h1M3 3h1M25 3h3M32 3h1M34 3h1M40 3h1M43 3h1M47 3h1M25 4h1M27 4h1M33 4h1M26 5h1" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
+  <path d="M3 0h1M5 0h1M8 0h1M13 0h1M17 0h1M21 0h1M28 0h1M34 0h2M38 0h1M45 0h1M47 0h1M4 1h1M34 1h1M46 1h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
+</svg>

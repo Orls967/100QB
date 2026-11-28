@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E2 Range-2 Totalistic Code 1 (000001)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho=0.005 | H4/4=0.024 | Zlib=0.052</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M1 0h4M6 0h2M9 0h2M12 0h3M17 0h1M19 0h1M22 0h4M29 0h2M34 0h1M36 0h2M40 0h1M42 0h2M46 0h1M48 0h3M55 0h5M61 0h1M63 0h1M0 2h64M0 4h64M0 6h64M0 8h64M0 10h64M0 12h64M0 14h64M0 16h64M0 18h64M0 20h64M0 22h64M0 24h64M0 26h64M0 28h64M0 30h64M0 32h64M0 34h64M0 36h64M0 38h64M0 40h64M0 42h64M0 44h64M0 46h64M0 48h64M0 50h64M0 52h64M0 54h64M0 56h64M0 58h64M0 60h64M0 62h64" fill="#0f766e" transform="translate(12,40) scale(3,3)"/>
+</svg>

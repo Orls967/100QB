@@ -1,0 +1,5 @@
+test_name,measured,threshold,pass
+spearman_lambda_0_05_vs_zlib,0.82324357,0.30000000,1
+mid_minus_low_lambda_z,42.53410469,3.00000000,1
+ctrl_lambda0_final_density,0.00000000,0.00000000,1
+ctrl_lambda0_activity,0.00000000,0.00000000,1

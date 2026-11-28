@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E2 Range-2 Totalistic Code 8 (001000)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho=0.023 | H4/4=0.086 | Zlib=0.082</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M5 0h1M8 0h1M15 0h1M18 0h2M21 0h1M23 0h1M26 0h1M28 0h2M31 0h1M38 0h1M40 0h1M43 0h1M46 0h1M48 0h1M51 0h3M56 0h1M58 0h6M17 1h1M19 1h3M27 1h4M50 1h5M57 1h1M63 1h1M18 2h1M20 2h2M27 2h1M30 2h1M50 2h1M54 2h2M19 3h2" fill="#0f766e" transform="translate(12,40) scale(3,3)"/>
+</svg>

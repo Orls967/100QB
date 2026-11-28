@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
+  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
+  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 1745 (strat1)</text>
+  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.043 | act=0.000</text>
+  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <path d="M0 0h1M5 0h3M15 0h1M17 0h2M22 0h1M24 0h1M26 0h1M30 0h1M38 0h2M42 0h2M0 1h2M4 1h3M8 1h1M10 1h4M15 1h1M18 1h5M24 1h1M26 1h4M31 1h2M34 1h4M39 1h3M44 1h1M47 1h1M0 2h1M2 2h6M9 2h4M15 2h1M18 2h6M25 2h4M32 2h10M44 2h4M0 3h7M10 3h3M15 3h3M19 3h4M26 3h3M32 3h9M42 3h2M45 3h3M0 4h7M10 4h2M13 4h2M16 4h7M26 4h2M29 4h1M31 4h1M33 4h15M0 5h6M7 5h1M9 5h1M11 5h11M23 5h1M25 5h1M27 5h3M31 5h17M0 6h8M9 6h15M25 6h23M0 7h48M0 8h48M0 9h48M0 10h48M0 11h48M0 12h48M0 13h48M0 14h48M0 15h48M0 16h48M0 17h48M0 18h48M0 19h48M0 20h48M0 21h48M0 22h48M0 23h48M0 24h48M0 25h48M0 26h48M0 27h48M0 28h48M0 29h48M0 30h48M0 31h48M0 32h48M0 33h48M0 34h48M0 35h48M0 36h48M0 37h48M0 38h48M0 39h48M0 40h48M0 41h48M0 42h48M0 43h48M0 44h48M0 45h48M0 46h48M0 47h48" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
+  <path d="M1 0h3M8 0h2M12 0h1M16 0h1M20 0h1M23 0h1M25 0h1M28 0h1M32 0h1M34 0h1M37 0h1M41 0h1M44 0h3M2 1h1M14 1h1M30 1h1M45 1h1M8 2h1M16 2h2M24 2h1M42 2h2M13 3h2M29 3h3M7 4h3M23 4h3M30 4h1M8 5h1M24 5h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
+</svg>
