@@ -3,6 +3,15 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010b] — 2026-11-29 · Atlas Genangan Perkotaan Kota Arunika (`UrbanFloodAtlas`, Ruby Murni 64 Tahap)
+
+### Ditambahkan (`day010b`)
+- Proyek Ruby stdlib murni `projects/ruby/day010b_urban_flood_atlas_ruby/` (kota sintetis **Kota Arunika**, tanpa gem eksternal, lolos bersih `ruby -w` di bawah `ruby 4.0.9`, total **3.113 baris Ruby efektif** di `bin/urban_flood_atlas` + `16` berkas `lib/urban_flood_atlas/*.rb`, **17/18** kriteria `tercapai`, **1** `belum tercapai` jujur (`c17`), `vacuous_flags = []`):
+  - **Fondasi Satuan, Hujan Berpasangan & 4 Topologi DAG (`S01`–`S38`)**: Kontrol hujan nol tepat `0.0` (`c2`), `3` *fixture* hitung tangan DAG kecil cocok tepat `0.00e+00` (`c3`), `4` pasangan hujan setara total (`144, 180, 216, 288 mm`, selisih volume `0.00e+00`, `c4`), kemonotonan hujan `4.606x` (`c5`), kedap `L0..L3` (`c6`), kapasitas hijau (`c7`), batas kapasitas cabang $\le 1.000000$ (`c8`), serta indeks pemerataan Jain/Gini tepat pada *fixture* (`[0.250, 1.000]`, `c11`).
+  - **Grid Faktorial `5.120` Skenario & Kebijakan Hijau (`S39`–`S48`)**: Eksekusi paralel `Process.fork` untuk `4 × 8 × 4 × 8 × 5 = 5.120` skenario dengan sisa imbangan volume maks `2.21e-14` (`c1`), anggaran hijau sama `3.20` (`max_err = 4.44e-16`, `c10`), perbedaan puncak hujan karena bentuk hingga `+230.829,2 m^3` (`PairC`), pengurangan genangan oleh `G2` (`UpstreamPriority`) `-34.28%` secara keseluruhan vs keunggulan `G1` (`Uniform`, *win rate* `53.1%`) saat outlet Timur tertutup, serta `87` fenomena *peak-shaving* terdeteksi di grid penuh (`c9`).
+  - **Ensemble Ketidakpastian CRN & Temuan Hipotesis `c17` (`S49`–`S56`)**: `32` jejak temporal 288 langkah + `8 × 256 × 4 = 8.192` replikasi CRN SplitMix64 (residu maks `2.99e-14`, efektivitas intervensi `min |t| = 167.57 SE`, `c16`), mematahkan hipotesis `c17` (`G3` vs `G1` di `D6` `+9.217,6 m^3`, `t = +21.74 SE`, dicatat jujur `belum tercapai`).
+  - **Atlas Visual, Determinisme & Galeri (`S57`–`S64`)**: `4×` eksekusi skala penuh (`WORKERS=1, 2, 4, 4`) & probe `1/2/4` pekerja identik bit demi bit (`906a3717ce6c655f` / `f873534898690334`, `c13`), Zlib *roundtrip* `0` galat (`c14`), total `5.985` berkas (`5.215` CSV + `768` SVG XML valid $\le 11.691\text{ B}$), [`atlas_index.html`](../outputs/day010b/atlas_index.html) (`1.544` tautan, `0` rusak), [`results.json`](../outputs/day010b/results.json), serta [day010b_sim_urban-flood-atlas-ruby.md](project-explanations/day010b_sim_urban-flood-atlas-ruby.md).
+
 ## [Hari 010a] — 2026-11-29 · Atlas Automata Seluler (`ca_atlas`, Ruby Murni 85 Tahap)
 
 ### Ditambahkan (`day010a`)
