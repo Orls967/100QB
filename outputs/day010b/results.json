@@ -1,0 +1,531 @@
+{
+  "session": "day010b",
+  "project_path": "projects/ruby/day010b_urban_flood_atlas_ruby",
+  "scientific_scope": "synthetic_city_kota_arunika_no_real_world_claims",
+  "scale": "full",
+  "master_seed": 2026112902,
+  "workers": 4,
+  "run_completed_without_errors": true,
+  "machine": {
+    "arch": "arm64",
+    "cores": 10,
+    "ruby_version": "ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [arm64-darwin27]"
+  },
+  "code_metrics": {
+    "ruby_effective_lines": 3113,
+    "stages_completed": 64,
+    "total_output_files": 5985,
+    "csv_files": 5215,
+    "svg_files": 768,
+    "csv_total_bytes": 3593290,
+    "svg_total_bytes": 5159246,
+    "files_per_family": {
+      "stage_csv": 62,
+      "scenario_csv": 5120,
+      "large_master_csv": 1,
+      "trace_csv": 32,
+      "E1": 12,
+      "E2": 52,
+      "E3": 96,
+      "E4": 64,
+      "E5": 192,
+      "E6": 160,
+      "E7": 128,
+      "E8": 64
+    },
+    "total_elapsed_sec": 13.9953
+  },
+  "determinism": {
+    "combined_deterministic_csv_fnv1a": "906a3717ce6c655f",
+    "workers_1_2_4_identical": true,
+    "two_runs_identical": true,
+    "worker_hash_1p": "f873534898690334",
+    "worker_hash_2p": "f873534898690334",
+    "worker_hash_4p": "f873534898690334"
+  },
+  "criteria_summary": {
+    "total": 18,
+    "tercapai": 17,
+    "sebagian": 0,
+    "lainnya": 1
+  },
+  "criteria": {
+    "c1": {
+      "status": "tercapai",
+      "measured": "fac=2.21e-14 mc=2.99e-14",
+      "threshold": "max_rel_residual <= 1e-9"
+    },
+    "c2": {
+      "status": "tercapai",
+      "measured": "max_zero_err=0.00e+00",
+      "threshold": "all 4 topos == 0 within 1e-12"
+    },
+    "c3": {
+      "status": "tercapai",
+      "measured": "n=3 max_err=0.00e+00",
+      "threshold": "3 hand fixtures err <= 1e-9"
+    },
+    "c4": {
+      "status": "tercapai",
+      "measured": "max_pair_diff=0.00e+00 m3 shape_max=230829.2 m3",
+      "threshold": "equal total <= 1e-4 m3"
+    },
+    "c5": {
+      "status": "tercapai",
+      "measured": "viol=0 ratio_2x_vs_0.5x=4.606",
+      "threshold": "0 viol and ratio >= 2.0"
+    },
+    "c6": {
+      "status": "tercapai",
+      "measured": "viol=0",
+      "threshold": "0 monotonicity violations across L0..L3"
+    },
+    "c7": {
+      "status": "tercapai",
+      "measured": "viol=0",
+      "threshold": "0 monotonicity violations across green cap"
+    },
+    "c8": {
+      "status": "tercapai",
+      "measured": "max_edge_util=1.000000",
+      "threshold": "max_edge_util <= 1.0 + 1e-9"
+    },
+    "c9": {
+      "status": "tercapai",
+      "measured": "fixture_viol=0 t3_paradox=0 grid_drops=87",
+      "threshold": "0 fixture violations + record cross-grid shifts"
+    },
+    "c10": {
+      "status": "tercapai",
+      "measured": "budget_err=4.44e-16 max_node=0.350",
+      "threshold": "sum(alloc)==3.20 within 1e-9, node<=0.45"
+    },
+    "c11": {
+      "status": "tercapai",
+      "measured": "fix_J=[0.250,1.000] grid_J=[0.250,1.000]",
+      "threshold": "J in [0.25, 1.0] & exact fixtures"
+    },
+    "c12": {
+      "status": "tercapai",
+      "measured": "best_vs_g0=34.28% active_spread=2.13% (6588 m3)",
+      "threshold": "best_vs_G0 >= 5% & G1..G4 spread >= 1%"
+    },
+    "c13": {
+      "status": "tercapai",
+      "measured": "h1=f873534898690334 h2=f873534898690334 h4=f873534898690334",
+      "threshold": "1/2/4 workers & repeat identical"
+    },
+    "c14": {
+      "status": "tercapai",
+      "measured": "mismatches=0",
+      "threshold": "Zlib lossless roundtrip 0 mismatches"
+    },
+    "c15": {
+      "status": "tercapai",
+      "measured": "files=5983 svgs=768 max_svg=11691 B broken=0",
+      "threshold": ">=1200 files, >=700 SVGs <=30720 B, 0 broken"
+    },
+    "c16": {
+      "status": "tercapai",
+      "measured": "min_t_vs_G0=167.57 G2vsG1_t=8.11 G3vsG1_t=16.63",
+      "threshold": "CRN active vs G0 |t| >= 3.0 SE"
+    },
+    "c17": {
+      "status": "belum tercapai",
+      "measured": "shock_G3vsG1=-0.75% D6_G3vsG1_t=21.74 (diff=9217.6 m3) | shock_G2vsG1=-0.68% D6_G2vsG1_t=16.45",
+      "threshold": "Under outlet shock G3 improves >=2% over G1 & D6 CRN |t|>=3 SE"
+    },
+    "c18": {
+      "status": "tercapai",
+      "measured": "selftest=true vacuous_flags=0",
+      "threshold": "selftest ok & 0 vacuous_flags"
+    }
+  },
+  "vacuous_flags": [],
+  "stages": [
+    {
+      "id": "S01",
+      "name": "config_units",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "seed_streams",
+      "elapsed_sec": 0.0018,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "city_grid",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S04",
+      "name": "dag_edges",
+      "elapsed_sec": 0.0011,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "format_schema",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S06",
+      "name": "manual_fixtures",
+      "elapsed_sec": 0.0006,
+      "files": 1
+    },
+    {
+      "id": "S07",
+      "name": "monotonicity_fixtures",
+      "elapsed_sec": 0.0313,
+      "files": 1
+    },
+    {
+      "id": "S08",
+      "name": "selftest_summary",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S09",
+      "name": "rain_profiles",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S10",
+      "name": "rain_pairs",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S11",
+      "name": "volume_units",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S12",
+      "name": "infiltration",
+      "elapsed_sec": 0.0095,
+      "files": 1
+    },
+    {
+      "id": "S13",
+      "name": "land_cover",
+      "elapsed_sec": 0.0376,
+      "files": 1
+    },
+    {
+      "id": "S14",
+      "name": "runoff_matrix",
+      "elapsed_sec": 0.0719,
+      "files": 1
+    },
+    {
+      "id": "S15",
+      "name": "green_capture",
+      "elapsed_sec": 0.0139,
+      "files": 1
+    },
+    {
+      "id": "S16",
+      "name": "subcatchment_balance",
+      "elapsed_sec": 0.0026,
+      "files": 1
+    },
+    {
+      "id": "S17",
+      "name": "hyetograph_stats",
+      "elapsed_sec": 0.0005,
+      "files": 1
+    },
+    {
+      "id": "S18",
+      "name": "rain_bounds_audit",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S19",
+      "name": "topologies",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S20",
+      "name": "dag_check",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S21",
+      "name": "topo_orders",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S22",
+      "name": "capacity_check",
+      "elapsed_sec": 0.0422,
+      "files": 1
+    },
+    {
+      "id": "S23",
+      "name": "node_storage",
+      "elapsed_sec": 0.0026,
+      "files": 1
+    },
+    {
+      "id": "S24",
+      "name": "outlet_export",
+      "elapsed_sec": 0.0102,
+      "files": 1
+    },
+    {
+      "id": "S25",
+      "name": "blockage_fixtures",
+      "elapsed_sec": 0.0311,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "final_storage",
+      "elapsed_sec": 0.0095,
+      "files": 1
+    },
+    {
+      "id": "S27",
+      "name": "small_trace_fixture",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S28",
+      "name": "outlet_hydrograph",
+      "elapsed_sec": 0.0101,
+      "files": 1
+    },
+    {
+      "id": "S29",
+      "name": "depth_conversion",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S30",
+      "name": "peak_locations",
+      "elapsed_sec": 0.0294,
+      "files": 1
+    },
+    {
+      "id": "S31",
+      "name": "zone_hours",
+      "elapsed_sec": 0.0204,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "recession_times",
+      "elapsed_sec": 0.0748,
+      "files": 1
+    },
+    {
+      "id": "S33",
+      "name": "district_metrics",
+      "elapsed_sec": 0.0248,
+      "files": 1
+    },
+    {
+      "id": "S34",
+      "name": "equity_fixtures",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S35",
+      "name": "district_heatmap",
+      "elapsed_sec": 0.0121,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "event_summary",
+      "elapsed_sec": 0.0182,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "zero_rain_control",
+      "elapsed_sec": 0.0075,
+      "files": 1
+    },
+    {
+      "id": "S38",
+      "name": "metric_bounds_audit",
+      "elapsed_sec": 0.0028,
+      "files": 1
+    },
+    {
+      "id": "S39",
+      "name": "green_allocations",
+      "elapsed_sec": 0.0011,
+      "files": 1
+    },
+    {
+      "id": "S40",
+      "name": "budget_parity",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "cover_scenarios",
+      "elapsed_sec": 0.0463,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "drainage_conditions",
+      "elapsed_sec": 0.0737,
+      "files": 1
+    },
+    {
+      "id": "S43",
+      "name": "factorial_design",
+      "elapsed_sec": 0.0008,
+      "files": 1
+    },
+    {
+      "id": "S44",
+      "name": "factorial_parallel_run",
+      "elapsed_sec": 3.3819,
+      "files": 1
+    },
+    {
+      "id": "S45",
+      "name": "scenario_csv_writer",
+      "elapsed_sec": 0.6864,
+      "files": 5121
+    },
+    {
+      "id": "S46",
+      "name": "grid_aggregates",
+      "elapsed_sec": 0.1704,
+      "files": 2
+    },
+    {
+      "id": "S47",
+      "name": "policy_ranking_and_disparity",
+      "elapsed_sec": 0.0205,
+      "files": 2
+    },
+    {
+      "id": "S48",
+      "name": "rain_shape_effects",
+      "elapsed_sec": 0.0032,
+      "files": 1
+    },
+    {
+      "id": "S49",
+      "name": "sentinel_selection",
+      "elapsed_sec": 0.0736,
+      "files": 1
+    },
+    {
+      "id": "S50",
+      "name": "sentinel_traces",
+      "elapsed_sec": 0.2083,
+      "files": 33
+    },
+    {
+      "id": "S51",
+      "name": "crn_monte_carlo",
+      "elapsed_sec": 5.3616,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "crn_paired_contrasts",
+      "elapsed_sec": 0.0093,
+      "files": 1
+    },
+    {
+      "id": "S53",
+      "name": "variance_decomposition",
+      "elapsed_sec": 0.0012,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "soil_infiltration_sweep",
+      "elapsed_sec": 0.194,
+      "files": 1
+    },
+    {
+      "id": "S55",
+      "name": "rain_intensity_sweep",
+      "elapsed_sec": 0.1503,
+      "files": 1
+    },
+    {
+      "id": "S56",
+      "name": "ensemble_convergence",
+      "elapsed_sec": 0.0015,
+      "files": 1
+    },
+    {
+      "id": "S57",
+      "name": "svg_family_e1_e2",
+      "elapsed_sec": 0.3824,
+      "files": 64
+    },
+    {
+      "id": "S58",
+      "name": "svg_family_e3",
+      "elapsed_sec": 0.2798,
+      "files": 96
+    },
+    {
+      "id": "S59",
+      "name": "svg_family_e4_e5",
+      "elapsed_sec": 1.1165,
+      "files": 256
+    },
+    {
+      "id": "S60",
+      "name": "svg_family_e6",
+      "elapsed_sec": 0.7383,
+      "files": 160
+    },
+    {
+      "id": "S61",
+      "name": "svg_family_e7_e8",
+      "elapsed_sec": 0.2531,
+      "files": 192
+    },
+    {
+      "id": "S62",
+      "name": "zlib_and_data_audit",
+      "elapsed_sec": 0.0167,
+      "files": 1
+    },
+    {
+      "id": "S63",
+      "name": "workers_parity_and_gallery",
+      "elapsed_sec": 0.3263,
+      "files": 3
+    },
+    {
+      "id": "S64",
+      "name": "criteria_and_vacuous_audit",
+      "elapsed_sec": 0.0004,
+      "files": 3
+    }
+  ]
+}

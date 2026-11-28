@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="426" height="458" viewBox="0 0 426 458">
+  <rect x="0" y="0" width="426" height="458" fill="#fafbfc"/>
+  <rect x="1" y="1" width="424" height="456" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="213" y="24" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Max Depth (mm): Rain x Policy (T2 + L3)</text>
+  <text x="213" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">Mean across D0..D7</text>
+  <rect x="82" y="56" width="64" height="44" fill="#e6847f" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">293.6</text>
+  <rect x="146" y="56" width="64" height="44" fill="#ecc4c5" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">126.1</text>
+  <rect x="210" y="56" width="64" height="44" fill="#ecc9ca" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">114.9</text>
+  <rect x="274" y="56" width="64" height="44" fill="#ecc1c1" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">135.4</text>
+  <rect x="338" y="56" width="64" height="44" fill="#ebbebe" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">144.0</text>
+  <text x="74" y="82" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R0</text>
+  <rect x="82" y="100" width="64" height="44" fill="#e68480" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">293.0</text>
+  <rect x="146" y="100" width="64" height="44" fill="#ebbfbf" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">140.9</text>
+  <rect x="210" y="100" width="64" height="44" fill="#ebbebe" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">144.0</text>
+  <rect x="274" y="100" width="64" height="44" fill="#ebb7b7" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">160.9</text>
+  <rect x="338" y="100" width="64" height="44" fill="#ebb7b7" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">160.6</text>
+  <text x="74" y="126" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R1</text>
+  <rect x="82" y="144" width="64" height="44" fill="#e5726c" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">340.3</text>
+  <rect x="146" y="144" width="64" height="44" fill="#e78f8c" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">263.9</text>
+  <rect x="210" y="144" width="64" height="44" fill="#e78d89" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">270.4</text>
+  <rect x="274" y="144" width="64" height="44" fill="#e7928e" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">258.6</text>
+  <rect x="338" y="144" width="64" height="44" fill="#e78d89" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">271.0</text>
+  <text x="74" y="170" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R2</text>
+  <rect x="82" y="188" width="64" height="44" fill="#e67e79" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">309.9</text>
+  <rect x="146" y="188" width="64" height="44" fill="#e99e9c" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">225.4</text>
+  <rect x="210" y="188" width="64" height="44" fill="#e89a97" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">237.6</text>
+  <rect x="274" y="188" width="64" height="44" fill="#e9a09e" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">220.9</text>
+  <rect x="338" y="188" width="64" height="44" fill="#e89a97" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">236.5</text>
+  <text x="74" y="214" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R3</text>
+  <rect x="82" y="232" width="64" height="44" fill="#e4655d" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="257" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">375.4</text>
+  <rect x="146" y="232" width="64" height="44" fill="#e6847f" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="257" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">294.8</text>
+  <rect x="210" y="232" width="64" height="44" fill="#e67e79" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="257" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">309.9</text>
+  <rect x="274" y="232" width="64" height="44" fill="#e78a85" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="257" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">279.3</text>
+  <rect x="338" y="232" width="64" height="44" fill="#e67f7a" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="257" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">305.5</text>
+  <text x="74" y="258" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R4</text>
+  <rect x="82" y="276" width="64" height="44" fill="#e46c65" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="301" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">356.4</text>
+  <rect x="146" y="276" width="64" height="44" fill="#e67f79" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="301" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">307.8</text>
+  <rect x="210" y="276" width="64" height="44" fill="#e57a75" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="301" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">318.4</text>
+  <rect x="274" y="276" width="64" height="44" fill="#e6817c" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="301" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">301.4</text>
+  <rect x="338" y="276" width="64" height="44" fill="#e67c76" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="301" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">315.2</text>
+  <text x="74" y="302" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R5</text>
+  <rect x="82" y="320" width="64" height="44" fill="#e1463c" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="345" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">454.9</text>
+  <rect x="146" y="320" width="64" height="44" fill="#e46760" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="345" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">368.0</text>
+  <rect x="210" y="320" width="64" height="44" fill="#e35d55" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="345" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">395.2</text>
+  <rect x="274" y="320" width="64" height="44" fill="#e46d66" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="345" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">354.7</text>
+  <rect x="338" y="320" width="64" height="44" fill="#e36059" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="345" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">386.3</text>
+  <text x="74" y="346" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R6</text>
+  <rect x="82" y="364" width="64" height="44" fill="#e24d44" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="389" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">436.4</text>
+  <rect x="146" y="364" width="64" height="44" fill="#e56f69" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="389" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">348.0</text>
+  <rect x="210" y="364" width="64" height="44" fill="#e46962" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="389" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">363.2</text>
+  <rect x="274" y="364" width="64" height="44" fill="#e5706a" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="389" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">345.7</text>
+  <rect x="338" y="364" width="64" height="44" fill="#e46b64" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="370" y="389" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">359.6</text>
+  <text x="74" y="390" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">R7</text>
+  <text x="114" y="424" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">G0</text>
+  <text x="178" y="424" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">G1</text>
+  <text x="242" y="424" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">G2</text>
+  <text x="306" y="424" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">G3</text>
+  <text x="370" y="424" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">G4</text>
+  <text x="242" y="446" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#0f172a">Green Policy</text>
+  <text x="16" y="232" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#0f172a" transform="rotate(-90 16 232)">Rain Profile</text>
+</svg>
