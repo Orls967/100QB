@@ -1,0 +1,2 @@
+scenario_id,topo_id,rain_id,cover_id,drainage_id,policy_id,rain_m3,infil_capture_m3,export_m3,final_storage_m3,peak_ponding_m3,max_depth_mm,mean_peak_depth_mm,zone_hours,recession_hours,jain_equity,district_gini,rel_residual,max_edge_util
+sc_5060,T3,R7,L2,D3,G4,1152000.000000,322743.343057,265002.446263,564254.210680,728851.610635,359.980737,197.351772,246.250000,24.000000,0.994725,0.037781,2.021099e-15,1.000000

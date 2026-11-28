@@ -1,0 +1,19 @@
+criterion,status,measured,threshold
+c1,tercapai,fac=2.21e-14 mc=2.99e-14,max_rel_residual <= 1e-9
+c2,tercapai,max_zero_err=0.00e+00,all 4 topos == 0 within 1e-12
+c3,tercapai,n=3 max_err=0.00e+00,3 hand fixtures err <= 1e-9
+c4,tercapai,max_pair_diff=0.00e+00 m3 shape_max=230829.2 m3,equal total <= 1e-4 m3
+c5,tercapai,viol=0 ratio_2x_vs_0.5x=4.606,0 viol and ratio >= 2.0
+c6,tercapai,viol=0,0 monotonicity violations across L0..L3
+c7,tercapai,viol=0,0 monotonicity violations across green cap
+c8,tercapai,max_edge_util=1.000000,max_edge_util <= 1.0 + 1e-9
+c9,tercapai,fixture_viol=0 t3_paradox=0 grid_drops=87,0 fixture violations + record cross-grid shifts
+c10,tercapai,budget_err=4.44e-16 max_node=0.350,"sum(alloc)==3.20 within 1e-9, node<=0.45"
+c11,tercapai,"fix_J=[0.250,1.000] grid_J=[0.250,1.000]","J in [0.25, 1.0] & exact fixtures"
+c12,tercapai,best_vs_g0=34.28% active_spread=2.13% (6588 m3),best_vs_G0 >= 5% & G1..G4 spread >= 1%
+c13,tercapai,h1=f873534898690334 h2=f873534898690334 h4=f873534898690334,1/2/4 workers & repeat identical
+c14,tercapai,mismatches=0,Zlib lossless roundtrip 0 mismatches
+c15,tercapai,files=5983 svgs=768 max_svg=11691 B broken=0,">=1200 files, >=700 SVGs <=30720 B, 0 broken"
+c16,tercapai,min_t_vs_G0=167.57 G2vsG1_t=8.11 G3vsG1_t=16.63,CRN active vs G0 |t| >= 3.0 SE
+c17,belum tercapai,shock_G3vsG1=-0.75% D6_G3vsG1_t=21.74 (diff=9217.6 m3) | shock_G2vsG1=-0.68% D6_G2vsG1_t=16.45,Under outlet shock G3 improves >=2% over G1 & D6 CRN |t|>=3 SE
+c18,tercapai,selftest=true vacuous_flags=0,selftest ok & 0 vacuous_flags

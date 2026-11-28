@@ -1,0 +1,5 @@
+topo_id,name,n_nodes,n_edges,n_outlets,sum_edge_cap,sum_outlet_cap
+T0,Parallel_Columns,16,12,4,2240.000000,1200.000000
+T1,Dendritic_Trees,16,15,4,2420.000000,1200.000000
+T2,Converging_Mainstem,16,14,4,2440.000000,1240.000000
+T3,Crosslinked_Mesh,16,18,4,2730.000000,1200.000000

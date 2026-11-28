@@ -1,0 +1,10 @@
+parameter,value,unit
+subcatchment_area_m2,250000.000000,m2
+dt_minutes,5.000000,min
+rain_steps,144,steps
+total_steps,288,steps
+flood_thresh_mm,50.000000,mm
+channel_buffer_m3,1500.000000,m3
+green_budget,3.200000,unit_area_fraction
+green_cap_depth_m,0.030000,m
+green_infil_mm_hr,24.000000,mm/h

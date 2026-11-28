@@ -1,0 +1,2 @@
+workers,scenarios_count,elapsed_sec,throughput_runs_per_s,max_rel_residual,max_edge_util
+4,5120,3.381927,1513.929780,2.209735e-14,1.000000

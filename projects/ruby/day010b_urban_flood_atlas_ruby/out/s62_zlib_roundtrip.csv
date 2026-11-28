@@ -1,0 +1,5 @@
+file,raw_bytes,comp_bytes,comp_ratio,exact_roundtrip
+out/large_s46_all_5120.csv,882298,235216,0.266595,1
+out/traces/trace_01.csv,16908,2434,0.143956,1
+out/s47_policy_ranking.csv,2599,1311,0.504425,1
+out/s51_mc_replications_summary.csv,5233,2545,0.486337,1

@@ -1,0 +1,5 @@
+metric,measured,upper_bound
+rel_residual,7.073848e-15,1.000000e-09
+max_edge_util,1.000000,1.000000
+jain_equity,0.996619,1.000000
+max_depth_mm,351.528399,2000.000000

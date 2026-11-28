@@ -1,0 +1,5 @@
+pair_id,contrast,target_mm,matched_blocks,mean_diff_pond_m3,sd_diff_pond_m3,mean_diff_max_depth_mm,mean_diff_zone_hours,mean_diff_jain,frac_b_higher_pond
+0,PairA_144_Stepped_minus_Uniform,144.000000,640,34569.397346,34949.764919,16.306705,7.188672,0.067712,0.825000
+1,PairB_180_Late_minus_Early,180.000000,640,4121.212434,5254.990938,-18.053371,-35.933203,0.008614,0.871875
+2,PairC_216_Burst_minus_Bimodal,216.000000,640,230829.235938,72578.952910,57.339639,102.749219,0.136120,1.000000
+3,PairD_288_Skew_minus_Triple,288.000000,640,183450.365797,91791.236247,20.243925,37.829688,0.079499,1.000000

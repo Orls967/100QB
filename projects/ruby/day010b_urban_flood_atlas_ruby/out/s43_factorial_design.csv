@@ -1,0 +1,7 @@
+factor,full_levels,active_levels,description
+topologies,4,4,T0_Parallel..T3_Mesh
+rain_profiles,8,8,R0..R7_4_equal_total_pairs
+land_covers,4,4,L0..L3_25pct_to_90pct_imp
+drainage_conditions,8,8,D0..D7_normal_to_compound
+green_policies,5,5,G0_None_plus_4_equal_budget
+total_scenarios,5120,5120,full_factorial_grid

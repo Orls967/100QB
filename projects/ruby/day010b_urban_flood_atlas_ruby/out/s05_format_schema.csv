@@ -1,0 +1,5 @@
+artifact,col_count,convention
+scenario_csv,14,one_row_per_scenario_id_sorted
+sentinel_trace_csv,5,288_steps_x_5_cols
+svg_figure,1,rexml_validated_le_30kb
+results_json,1,pretty_json_criteria_and_hashes

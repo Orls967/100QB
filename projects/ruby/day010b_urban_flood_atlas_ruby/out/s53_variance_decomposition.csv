@@ -1,0 +1,5 @@
+component,value_m3,reference_spread_m3,ratio_to_ref
+mc_sampling_ci95_halfwidth,9713.980761,440632.024459,0.022046
+mc_within_scenario_sd,79297.802135,253527.335432,0.312778
+cross_scenario_factorial_sd,253527.335432,344507.535267,0.735912
+cross_scenario_factorial_iqr,440632.024459,344507.535267,1.279020
