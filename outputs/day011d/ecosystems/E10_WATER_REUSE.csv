@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+10,E10_WATER_REUSE,WaterReuse,water_reuse_ratio,0.350278,purification_util,0.78,416572306632,50258495260,103975659882,225771280514,36566870976,0,0.370246,-0.519754

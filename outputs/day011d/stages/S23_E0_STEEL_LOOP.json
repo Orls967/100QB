@@ -1,0 +1,20 @@
+{
+  "eco_id": 0,
+  "code": "E0_STEEL_LOOP",
+  "name": "SteelLoop",
+  "primary_metric_name": "melt_quality_index",
+  "primary_metric_val": 0.87272,
+  "secondary_metric_name": "scrap_recovery_rate",
+  "secondary_metric_val": 0.854,
+  "material_in_kg": 100000,
+  "reused_kg": 27328,
+  "recovered_kg": 58072,
+  "rejected_kg": 0,
+  "rule_lost_kg": 14600,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 80276,
+  "recovery_ratio": 0.854,
+  "capacity_util": 0.711667,
+  "synth_emission_kg": 23912.0,
+  "benchmark_delta": 0.014
+}

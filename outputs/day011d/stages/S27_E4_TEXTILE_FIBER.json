@@ -1,0 +1,20 @@
+{
+  "eco_id": 4,
+  "code": "E4_TEXTILE_FIBER",
+  "name": "TextileFiber",
+  "primary_metric_name": "fiber_recovery_rate",
+  "primary_metric_val": 0.71,
+  "secondary_metric_name": "fiber_length_retention",
+  "secondary_metric_val": 0.7795,
+  "material_in_kg": 100000,
+  "reused_kg": 41180,
+  "recovered_kg": 29820,
+  "rejected_kg": 0,
+  "rule_lost_kg": 29000,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 52540,
+  "recovery_ratio": 0.71,
+  "capacity_util": 0.591667,
+  "synth_emission_kg": 17395.0,
+  "benchmark_delta": 0.02
+}

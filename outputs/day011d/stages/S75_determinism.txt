@@ -1,0 +1,1 @@
+worker_hashes=['c92b805653e5ecc3', 'c92b805653e5ecc3', 'c92b805653e5ecc3', 'c92b805653e5ecc3'] parity_ok=True

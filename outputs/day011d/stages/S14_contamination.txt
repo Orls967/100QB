@@ -1,0 +1,1 @@
+9 contamination regimes QUAL_0..QUAL_8 (450..5400 ppm)

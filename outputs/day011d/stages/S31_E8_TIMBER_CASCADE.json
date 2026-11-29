@@ -1,0 +1,20 @@
+{
+  "eco_id": 8,
+  "code": "E8_TIMBER_CASCADE",
+  "name": "TimberCascade",
+  "primary_metric_name": "cascade_tier_depth",
+  "primary_metric_val": 2.987,
+  "secondary_metric_name": "timber_reuse_rate",
+  "secondary_metric_val": 0.41715,
+  "material_in_kg": 100000,
+  "reused_kg": 41715,
+  "recovered_kg": 39285,
+  "rejected_kg": 0,
+  "rule_lost_kg": 19000,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 65828,
+  "recovery_ratio": 0.81,
+  "capacity_util": 0.675,
+  "synth_emission_kg": 10935.0,
+  "benchmark_delta": 0.01
+}

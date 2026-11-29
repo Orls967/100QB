@@ -1,0 +1,3 @@
+mass_unit=kg_eq
+contam_unit=ppm
+rate_unit=basis_points_10000

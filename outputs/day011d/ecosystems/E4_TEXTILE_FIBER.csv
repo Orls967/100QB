@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+4,E4_TEXTILE_FIBER,TextileFiber,fiber_recovery_rate,0.223213,fiber_length_retention,0.844883,414723010926,30903991020,61667550999,269509634235,52641834672,0,0.223213,-0.466787

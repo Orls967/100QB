@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+7,E7_BUILD_MINERALS,BuildMinerals,recycled_agg_ratio,0.146151,virgin_mineral_saved,55218756.32819,415187954381,21906763873,38773188136,339007580789,15500421583,0,0.146151,-0.733849

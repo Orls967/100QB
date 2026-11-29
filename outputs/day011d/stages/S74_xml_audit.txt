@@ -1,0 +1,1 @@
+svg_count=4096 max_bytes=2064 xml_ok=True

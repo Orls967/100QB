@@ -1,0 +1,13 @@
+{
+  "num_entities": 544,
+  "unique_entity_ids": 544,
+  "num_roles": 176,
+  "unique_role_jobdesks": 176,
+  "unused_roles": 0,
+  "min_entities_per_role": 3,
+  "max_entities_per_role": 4,
+  "eco_counts_min": 34,
+  "eco_counts_max": 34,
+  "all_roles_ge_3": true,
+  "exact_34_per_eco": true
+}

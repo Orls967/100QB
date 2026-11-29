@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+9,E9_BIO_CYCLE,BioCycle,biogas_yield_index,0.121272,nutrient_recovery_rate,0.179269,414904713135,25718861611,48660585889,309218701977,31306563658,0,0.179269,-0.590731

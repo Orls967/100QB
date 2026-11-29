@@ -1,0 +1,20 @@
+{
+  "eco_id": 6,
+  "code": "E6_EWASTE_HARVEST",
+  "name": "EwasteHarvest",
+  "primary_metric_name": "pcb_harvest_yield",
+  "primary_metric_val": 0.72522,
+  "secondary_metric_name": "hazard_reject_rate",
+  "secondary_metric_val": 0.0,
+  "material_in_kg": 100000,
+  "reused_kg": 29452,
+  "recovered_kg": 47048,
+  "rejected_kg": 0,
+  "rule_lost_kg": 23500,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 65790,
+  "recovery_ratio": 0.765,
+  "capacity_util": 0.6375,
+  "synth_emission_kg": 27540.0,
+  "benchmark_delta": 0.015
+}

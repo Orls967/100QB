@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+8,E8_TIMBER_CASCADE,TimberCascade,cascade_tier_depth,2.05898,timber_reuse_rate,0.075318,413935151985,31176696329,60811019389,287718081437,34229354830,0,0.222227,-0.577773

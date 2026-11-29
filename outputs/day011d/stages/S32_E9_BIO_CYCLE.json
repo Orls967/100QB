@@ -1,0 +1,20 @@
+{
+  "eco_id": 9,
+  "code": "E9_BIO_CYCLE",
+  "name": "BioCycle",
+  "primary_metric_name": "biogas_yield_index",
+  "primary_metric_val": 0.357612,
+  "secondary_metric_name": "nutrient_recovery_rate",
+  "secondary_metric_val": 0.7833,
+  "material_in_kg": 100000,
+  "reused_kg": 45431,
+  "recovered_kg": 32899,
+  "rejected_kg": 0,
+  "rule_lost_kg": 21670,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 54047,
+  "recovery_ratio": 0.7833,
+  "capacity_util": 0.65275,
+  "synth_emission_kg": 11749.5,
+  "benchmark_delta": 0.0133
+}

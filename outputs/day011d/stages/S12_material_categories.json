@@ -1,0 +1,162 @@
+[
+  {
+    "eco_id": 0,
+    "ecosystem": "SteelLoop",
+    "material_category": "ferrous_scrap",
+    "base_yield_bp": 9150,
+    "base_degrade_bp": 320,
+    "reject_thresh_ppm": 4500,
+    "virgin_emission_kg_per_t": 1850,
+    "secondary_emission_kg_per_t": 280
+  },
+  {
+    "eco_id": 1,
+    "ecosystem": "AluCycle",
+    "material_category": "aluminum_alloy",
+    "base_yield_bp": 9250,
+    "base_degrade_bp": 410,
+    "reject_thresh_ppm": 3200,
+    "virgin_emission_kg_per_t": 2400,
+    "secondary_emission_kg_per_t": 220
+  },
+  {
+    "eco_id": 2,
+    "ecosystem": "GlassReturn",
+    "material_category": "cullet_glass",
+    "base_yield_bp": 8950,
+    "base_degrade_bp": 260,
+    "reject_thresh_ppm": 2200,
+    "virgin_emission_kg_per_t": 920,
+    "secondary_emission_kg_per_t": 190
+  },
+  {
+    "eco_id": 3,
+    "ecosystem": "PolymerSort",
+    "material_category": "mixed_polymer",
+    "base_yield_bp": 8100,
+    "base_degrade_bp": 680,
+    "reject_thresh_ppm": 3800,
+    "virgin_emission_kg_per_t": 1620,
+    "secondary_emission_kg_per_t": 310
+  },
+  {
+    "eco_id": 4,
+    "ecosystem": "TextileFiber",
+    "material_category": "recovered_fiber",
+    "base_yield_bp": 7850,
+    "base_degrade_bp": 740,
+    "reject_thresh_ppm": 4100,
+    "virgin_emission_kg_per_t": 1480,
+    "secondary_emission_kg_per_t": 245
+  },
+  {
+    "eco_id": 5,
+    "ecosystem": "BatteryLoop",
+    "material_category": "battery_cells",
+    "base_yield_bp": 8650,
+    "base_degrade_bp": 520,
+    "reject_thresh_ppm": 2500,
+    "virgin_emission_kg_per_t": 2950,
+    "secondary_emission_kg_per_t": 390
+  },
+  {
+    "eco_id": 6,
+    "ecosystem": "EwasteHarvest",
+    "material_category": "electronic_pcb",
+    "base_yield_bp": 8350,
+    "base_degrade_bp": 590,
+    "reject_thresh_ppm": 2800,
+    "virgin_emission_kg_per_t": 2780,
+    "secondary_emission_kg_per_t": 360
+  },
+  {
+    "eco_id": 7,
+    "ecosystem": "BuildMinerals",
+    "material_category": "mineral_aggregate",
+    "base_yield_bp": 9400,
+    "base_degrade_bp": 190,
+    "reject_thresh_ppm": 8500,
+    "virgin_emission_kg_per_t": 640,
+    "secondary_emission_kg_per_t": 120
+  },
+  {
+    "eco_id": 8,
+    "ecosystem": "TimberCascade",
+    "material_category": "cascaded_timber",
+    "base_yield_bp": 8750,
+    "base_degrade_bp": 440,
+    "reject_thresh_ppm": 5200,
+    "virgin_emission_kg_per_t": 780,
+    "secondary_emission_kg_per_t": 135
+  },
+  {
+    "eco_id": 9,
+    "ecosystem": "BioCycle",
+    "material_category": "organic_biomass",
+    "base_yield_bp": 8500,
+    "base_degrade_bp": 490,
+    "reject_thresh_ppm": 6500,
+    "virgin_emission_kg_per_t": 890,
+    "secondary_emission_kg_per_t": 150
+  },
+  {
+    "eco_id": 10,
+    "ecosystem": "WaterReuse",
+    "material_category": "process_water",
+    "base_yield_bp": 9500,
+    "base_degrade_bp": 180,
+    "reject_thresh_ppm": 1800,
+    "virgin_emission_kg_per_t": 520,
+    "secondary_emission_kg_per_t": 95
+  },
+  {
+    "eco_id": 11,
+    "ecosystem": "PackReturn",
+    "material_category": "reusable_packaging",
+    "base_yield_bp": 9100,
+    "base_degrade_bp": 290,
+    "reject_thresh_ppm": 4800,
+    "virgin_emission_kg_per_t": 760,
+    "secondary_emission_kg_per_t": 110
+  },
+  {
+    "eco_id": 12,
+    "ecosystem": "WasteHeatExchange",
+    "material_category": "thermal_steam_gj",
+    "base_yield_bp": 8250,
+    "base_degrade_bp": 610,
+    "reject_thresh_ppm": 3500,
+    "virgin_emission_kg_per_t": 1180,
+    "secondary_emission_kg_per_t": 140
+  },
+  {
+    "eco_id": 13,
+    "ecosystem": "CriticalMinerals",
+    "material_category": "rare_earth_concentrate",
+    "base_yield_bp": 7950,
+    "base_degrade_bp": 650,
+    "reject_thresh_ppm": 1500,
+    "virgin_emission_kg_per_t": 3850,
+    "secondary_emission_kg_per_t": 450
+  },
+  {
+    "eco_id": 14,
+    "ecosystem": "RepairMarket",
+    "material_category": "repairable_assemblies",
+    "base_yield_bp": 8900,
+    "base_degrade_bp": 310,
+    "reject_thresh_ppm": 3600,
+    "virgin_emission_kg_per_t": 1540,
+    "secondary_emission_kg_per_t": 160
+  },
+  {
+    "eco_id": 15,
+    "ecosystem": "DemolitionExchange",
+    "material_category": "structural_components",
+    "base_yield_bp": 9000,
+    "base_degrade_bp": 280,
+    "reject_thresh_ppm": 6000,
+    "virgin_emission_kg_per_t": 1320,
+    "secondary_emission_kg_per_t": 175
+  }
+]

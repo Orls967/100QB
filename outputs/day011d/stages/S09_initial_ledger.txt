@@ -1,0 +1,1 @@
+initial_stock_total_kg=2152265

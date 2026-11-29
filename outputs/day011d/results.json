@@ -1,0 +1,221 @@
+{
+  "project_id": "day011d_mottainai_circular_industry_python",
+  "project_title": "Mottainai: Manajemen Simbiosis Industri Sirkular",
+  "day": 11,
+  "session": "d",
+  "synthetic_scope_disclaimer": "All entities, prices, quality parameters, process profiles, synthetic emissions, and benchmarks are 100% synthetic. Not real-world operational or LCA data.",
+  "runtime": {
+    "python_version": "Python 3.11.18",
+    "numpy_version": "NumPy 2.4.6",
+    "arch": "arm64",
+    "cpus": 10,
+    "workers": 8,
+    "small_mode": false,
+    "elapsed_sec": 214.819
+  },
+  "counts": {
+    "stages_completed": 88,
+    "expected_stages": 88,
+    "scenario_csvs": 51840,
+    "svg_files": 4096,
+    "other_files": 156,
+    "total_output_files": 56092,
+    "effective_python_lines": 7072
+  },
+  "determinism": {
+    "det_csv_fnv1a": "3ac894d0e1f5a0cd",
+    "det_svg_fnv1a": "ebb7ff4eb326211e"
+  },
+  "criteria": [
+    {
+      "id": "C01_ExactDimensions",
+      "description": "544 entities, 176 roles, 16 ecosystems, 336 steps, 51,840 scenarios",
+      "status": "tercapai"
+    },
+    {
+      "id": "C02_RoleCoverage",
+      "description": "All 176 roles used >=3 times with unique jobdesks; 1 role & 1 ecosystem per entity",
+      "status": "tercapai"
+    },
+    {
+      "id": "C03_AllPairsCoverage",
+      "description": "Every scenario covers 295,392 directed pairs with missing_pairs=0 and self_pairs=0",
+      "status": "tercapai"
+    },
+    {
+      "id": "C04_ReferenceTrace",
+      "description": "Reference trace contains all 295,392 unique directed pairs with valid steps",
+      "status": "tercapai"
+    },
+    {
+      "id": "C05_MaterialBalance",
+      "description": "Exact integer material conservation (in == reused+recovered+rejected+lost+stored)",
+      "status": "tercapai"
+    },
+    {
+      "id": "C06_FiniteBounds",
+      "description": "All quantities, quality, capacity, costs, and metrics are finite and bounded",
+      "status": "tercapai"
+    },
+    {
+      "id": "C07_HandFixtures",
+      "description": "Hand-calculated compatibility, rejection, yield, and conversion fixtures match",
+      "status": "tercapai"
+    },
+    {
+      "id": "C08_EcosystemDistinct",
+      "description": "All 16 ecosystem benchmarks are substantively distinct and non-constant",
+      "status": "tercapai"
+    },
+    {
+      "id": "C09_DeterminismParity",
+      "description": "Two full runs and worker counts 1/2/4/8 produce identical hashes",
+      "status": "tercapai"
+    },
+    {
+      "id": "C10_OutputVolumes",
+      "description": ">=51,840 CSVs, >=3,456 valid XML SVGs <=15 KB, >=56,000 total files",
+      "status": "tercapai"
+    },
+    {
+      "id": "C11_AntiVacuous",
+      "description": "vacuous_flags is empty or every flag is explicitly explained",
+      "status": "tercapai"
+    },
+    {
+      "id": "C12_SyntheticScope",
+      "description": "All outputs strictly scoped to synthetic industrial symbiosis model",
+      "status": "tercapai"
+    }
+  ],
+  "vacuous_flags": [],
+  "metrics": {
+    "avg_recovery_ratio": 0.250848,
+    "avg_reject_ratio": 0.654842,
+    "avg_cost_k": 16174.262,
+    "max_balance_residual_kg": 0,
+    "policy_mean_recovery": {
+      "POL_0_NoIncentive": 0.167691,
+      "POL_1_SecondarySubsidy": 0.214222,
+      "POL_2_DisposalFee": 0.21918,
+      "POL_3_TakeBackContract": 0.246711,
+      "POL_4_QualityPriority": 0.289077,
+      "POL_5_OpenMarketplace": 0.227136,
+      "POL_6_QualityGuarantee": 0.334161,
+      "POL_7_CapacityCoord": 0.236802,
+      "POL_8_BalancedPackage": 0.322655
+    },
+    "ecosystem_recovery_ratios": {
+      "E0_STEEL_LOOP": 0.256948,
+      "E1_ALU_CYCLE": 0.293379,
+      "E2_GLASS_RETURN": 0.329631,
+      "E3_POLYMER_SORT": 0.229366,
+      "E4_TEXTILE_FIBER": 0.223213,
+      "E5_BATTERY_LOOP": 0.27734,
+      "E6_EWASTE_HARVEST": 0.255739,
+      "E7_BUILD_MINERALS": 0.146151,
+      "E8_TIMBER_CASCADE": 0.222227,
+      "E9_BIO_CYCLE": 0.179269,
+      "E10_WATER_REUSE": 0.370246,
+      "E11_PACK_RETURN": 0.231506,
+      "E12_WASTE_HEAT_EXCHANGE": 0.254667,
+      "E13_CRITICAL_MINERALS": 0.275174,
+      "E14_REPAIR_MARKET": 0.274012,
+      "E15_DEMOLITION_EXCHANGE": 0.205951
+    },
+    "worker_parity_hashes": [
+      "c92b805653e5ecc3",
+      "c92b805653e5ecc3",
+      "c92b805653e5ecc3",
+      "c92b805653e5ecc3"
+    ],
+    "crn_summary": {
+      "num_sentinels": 48,
+      "replications": 16,
+      "total_crn_evals": 6912,
+      "policy_ci_summary": [
+        {
+          "policy_id": 0,
+          "policy_code": "POL_0_NoIncentive",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.189888,
+          "ci95_half_width": 0.014202,
+          "crn_diff_vs_ctrl": 0.0,
+          "crn_diff_ci95": 0.0
+        },
+        {
+          "policy_id": 1,
+          "policy_code": "POL_1_SecondarySubsidy",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.255593,
+          "ci95_half_width": 0.01549,
+          "crn_diff_vs_ctrl": 0.065705,
+          "crn_diff_ci95": 0.007096
+        },
+        {
+          "policy_id": 2,
+          "policy_code": "POL_2_DisposalFee",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.251809,
+          "ci95_half_width": 0.016548,
+          "crn_diff_vs_ctrl": 0.06192,
+          "crn_diff_ci95": 0.005241
+        },
+        {
+          "policy_id": 3,
+          "policy_code": "POL_3_TakeBackContract",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.291944,
+          "ci95_half_width": 0.017116,
+          "crn_diff_vs_ctrl": 0.102056,
+          "crn_diff_ci95": 0.008162
+        },
+        {
+          "policy_id": 4,
+          "policy_code": "POL_4_QualityPriority",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.323234,
+          "ci95_half_width": 0.020016,
+          "crn_diff_vs_ctrl": 0.133346,
+          "crn_diff_ci95": 0.007428
+        },
+        {
+          "policy_id": 5,
+          "policy_code": "POL_5_OpenMarketplace",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.262491,
+          "ci95_half_width": 0.017097,
+          "crn_diff_vs_ctrl": 0.072602,
+          "crn_diff_ci95": 0.006743
+        },
+        {
+          "policy_id": 6,
+          "policy_code": "POL_6_QualityGuarantee",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.385088,
+          "ci95_half_width": 0.020208,
+          "crn_diff_vs_ctrl": 0.1952,
+          "crn_diff_ci95": 0.010566
+        },
+        {
+          "policy_id": 7,
+          "policy_code": "POL_7_CapacityCoord",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.277168,
+          "ci95_half_width": 0.016851,
+          "crn_diff_vs_ctrl": 0.08728,
+          "crn_diff_ci95": 0.007074
+        },
+        {
+          "policy_id": 8,
+          "policy_code": "POL_8_BalancedPackage",
+          "n_evals": 768,
+          "mean_recovery_ratio": 0.380916,
+          "ci95_half_width": 0.020678,
+          "crn_diff_vs_ctrl": 0.191028,
+          "crn_diff_ci95": 0.013228
+        }
+      ]
+    }
+  }
+}

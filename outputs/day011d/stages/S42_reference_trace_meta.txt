@@ -1,0 +1,1 @@
+path=traces/reference_trace_sc00000.csv rows=295392

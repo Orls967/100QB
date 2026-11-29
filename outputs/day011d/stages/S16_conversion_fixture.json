@@ -1,0 +1,8 @@
+{
+  "clean_reused": 3560,
+  "clean_recovered": 5340,
+  "clean_lost": 1100,
+  "zerocap_stored": 10000,
+  "reject_rejected": 10000,
+  "all_balanced": true
+}

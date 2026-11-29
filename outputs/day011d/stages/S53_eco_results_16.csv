@@ -1,0 +1,17 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,recovery_ratio,virgin_displaced_kg,synth_emission_kg,benchmark_delta
+0,E0_STEEL_LOOP,SteelLoop,melt_quality_index,0.78324,scrap_recovery_rate,0.256948,0.256948,100153289685,141995762525.96,-0.583052
+1,E1_ALU_CYCLE,AluCycle,remelt_efficiency,0.244953,alloy_purity_score,0.690612,0.293379,117124271003,109349369367.975,-0.566621
+2,E2_GLASS_RETURN,GlassReturn,cullet_reuse_rate,0.107951,cullet_contam_ppm,3395.452545,0.329631,122029808014,90359491614.222,-0.480369
+3,E3_POLYMER_SORT,PolymerSort,polymer_sort_yield,0.211362,resin_quality_loss,0.274425,0.229366,74702925468,152465741054.454,-0.490634
+4,E4_TEXTILE_FIBER,TextileFiber,fiber_recovery_rate,0.223213,fiber_length_retention,0.844883,0.223213,68502941094,118423325356.639,-0.466787
+5,E5_BATTERY_LOOP,BatteryLoop,cathode_recovery_rate,0.186275,cell_repurpose_ratio,0.328349,0.27734,104030707691,189354037116.504,-0.50266
+6,E6_EWASTE_HARVEST,EwasteHarvest,pcb_harvest_yield,0.242495,hazard_reject_rate,0.629487,0.255739,91361950696,174742699596.408,-0.494261
+7,E7_BUILD_MINERALS,BuildMinerals,recycled_agg_ratio,0.146151,virgin_mineral_saved,55218756.32819,0.146151,55218756328,66268913298.366,-0.733849
+8,E8_TIMBER_CASCADE,TimberCascade,cascade_tier_depth,2.05898,timber_reuse_rate,0.075318,0.222227,71842960656,68739156063.223,-0.577773
+9,E9_BIO_CYCLE,BioCycle,biogas_yield_index,0.121272,nutrient_recovery_rate,0.179269,0.179269,51321818774,78411984804.997,-0.590731
+10,E10_WATER_REUSE,WaterReuse,water_reuse_ratio,0.350278,purification_util,0.78,0.370246,149607130487,45752238629.294,-0.519754
+11,E11_PACK_RETURN,PackReturn,pack_cycle_count,1.086638,pack_loss_rate,0.768494,0.231506,74768096406,56803953547.148,-0.618494
+12,E12_WASTE_HEAT_EXCHANGE,WasteHeatExchange,heat_match_eff,0.248555,thermal_recovery_gj,380757390.048,0.254667,86728072177,67502073235.73,-0.485333
+13,E13_CRITICAL_MINERALS,CriticalMinerals,ree_recovery_rate,0.18571,process_loss_ratio,0.146319,0.275174,108625076706,208305343041.098,-0.434826
+14,E14_REPAIR_MARKET,RepairMarket,repair_match_rate,0.091056,product_life_ext,1.291381,0.274012,97348300701,79188320028.312,-0.545988
+15,E15_DEMOLITION_EXCHANGE,DemolitionExchange,selective_decon_yield,0.187963,struct_reuse_ratio,0.070597,0.205951,74252548075,91744929024.586,-0.624049

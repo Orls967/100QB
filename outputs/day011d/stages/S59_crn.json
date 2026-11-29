@@ -1,0 +1,88 @@
+{
+  "num_sentinels": 48,
+  "replications": 16,
+  "total_crn_evals": 6912,
+  "policy_ci_summary": [
+    {
+      "policy_id": 0,
+      "policy_code": "POL_0_NoIncentive",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.189888,
+      "ci95_half_width": 0.014202,
+      "crn_diff_vs_ctrl": 0.0,
+      "crn_diff_ci95": 0.0
+    },
+    {
+      "policy_id": 1,
+      "policy_code": "POL_1_SecondarySubsidy",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.255593,
+      "ci95_half_width": 0.01549,
+      "crn_diff_vs_ctrl": 0.065705,
+      "crn_diff_ci95": 0.007096
+    },
+    {
+      "policy_id": 2,
+      "policy_code": "POL_2_DisposalFee",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.251809,
+      "ci95_half_width": 0.016548,
+      "crn_diff_vs_ctrl": 0.06192,
+      "crn_diff_ci95": 0.005241
+    },
+    {
+      "policy_id": 3,
+      "policy_code": "POL_3_TakeBackContract",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.291944,
+      "ci95_half_width": 0.017116,
+      "crn_diff_vs_ctrl": 0.102056,
+      "crn_diff_ci95": 0.008162
+    },
+    {
+      "policy_id": 4,
+      "policy_code": "POL_4_QualityPriority",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.323234,
+      "ci95_half_width": 0.020016,
+      "crn_diff_vs_ctrl": 0.133346,
+      "crn_diff_ci95": 0.007428
+    },
+    {
+      "policy_id": 5,
+      "policy_code": "POL_5_OpenMarketplace",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.262491,
+      "ci95_half_width": 0.017097,
+      "crn_diff_vs_ctrl": 0.072602,
+      "crn_diff_ci95": 0.006743
+    },
+    {
+      "policy_id": 6,
+      "policy_code": "POL_6_QualityGuarantee",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.385088,
+      "ci95_half_width": 0.020208,
+      "crn_diff_vs_ctrl": 0.1952,
+      "crn_diff_ci95": 0.010566
+    },
+    {
+      "policy_id": 7,
+      "policy_code": "POL_7_CapacityCoord",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.277168,
+      "ci95_half_width": 0.016851,
+      "crn_diff_vs_ctrl": 0.08728,
+      "crn_diff_ci95": 0.007074
+    },
+    {
+      "policy_id": 8,
+      "policy_code": "POL_8_BalancedPackage",
+      "n_evals": 768,
+      "mean_recovery_ratio": 0.380916,
+      "ci95_half_width": 0.020678,
+      "crn_diff_vs_ctrl": 0.191028,
+      "crn_diff_ci95": 0.013228
+    }
+  ]
+}

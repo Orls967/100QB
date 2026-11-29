@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+5,E5_BATTERY_LOOP,BatteryLoop,cathode_recovery_rate,0.186275,cell_repurpose_ratio,0.328349,415402497914,37828347231,77379292980,255390021988,44804835715,0,0.27734,-0.50266

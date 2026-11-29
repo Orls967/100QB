@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+0,E0_STEEL_LOOP,SteelLoop,melt_quality_index,0.78324,scrap_recovery_rate,0.256948,414660176437,35778618971,70767433886,276263221000,31850902580,0,0.256948,-0.583052

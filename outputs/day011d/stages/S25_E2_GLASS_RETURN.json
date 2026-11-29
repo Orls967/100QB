@@ -1,0 +1,20 @@
+{
+  "eco_id": 2,
+  "code": "E2_GLASS_RETURN",
+  "name": "GlassReturn",
+  "primary_metric_name": "cullet_reuse_rate",
+  "primary_metric_val": 0.3762,
+  "secondary_metric_name": "cullet_contam_ppm",
+  "secondary_metric_val": 924.0,
+  "material_in_kg": 100000,
+  "reused_kg": 37620,
+  "recovered_kg": 45980,
+  "rejected_kg": 0,
+  "rule_lost_kg": 16400,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 75950,
+  "recovery_ratio": 0.836,
+  "capacity_util": 0.696667,
+  "synth_emission_kg": 15884.0,
+  "benchmark_delta": 0.026
+}

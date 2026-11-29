@@ -1,0 +1,20 @@
+{
+  "eco_id": 3,
+  "code": "E3_POLYMER_SORT",
+  "name": "PolymerSort",
+  "primary_metric_name": "polymer_sort_yield",
+  "primary_metric_val": 0.737,
+  "secondary_metric_name": "resin_quality_loss",
+  "secondary_metric_val": 0.326,
+  "material_in_kg": 100000,
+  "reused_kg": 37955,
+  "recovered_kg": 35745,
+  "rejected_kg": 0,
+  "rule_lost_kg": 26300,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 57486,
+  "recovery_ratio": 0.737,
+  "capacity_util": 0.614167,
+  "synth_emission_kg": 22847.0,
+  "benchmark_delta": 0.017
+}

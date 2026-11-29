@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+15,E15_DEMOLITION_EXCHANGE,DemolitionExchange,selective_decon_yield,0.187963,struct_reuse_ratio,0.070597,415639558523,29342888417,56258441347,302520970703,27517258056,0,0.205951,-0.624049

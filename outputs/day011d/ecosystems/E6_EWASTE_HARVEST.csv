@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+6,E6_EWASTE_HARVEST,EwasteHarvest,pcb_harvest_yield,0.242495,hazard_reject_rate,0.629487,415402612149,34977572139,71257254252,261490731984,47677053774,0,0.255739,-0.494261

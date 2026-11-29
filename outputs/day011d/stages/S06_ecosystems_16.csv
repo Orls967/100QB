@@ -1,0 +1,17 @@
+eco_id,code,name,material_category,primary_metric,secondary_metric,target_rec,target_vsub
+0,E0_STEEL_LOOP,SteelLoop,ferrous_scrap,melt_quality_index,scrap_recovery_rate,0.84,0.72
+1,E1_ALU_CYCLE,AluCycle,aluminum_alloy,remelt_efficiency,alloy_purity_score,0.86,0.76
+2,E2_GLASS_RETURN,GlassReturn,cullet_glass,cullet_reuse_rate,cullet_contam_ppm,0.81,0.68
+3,E3_POLYMER_SORT,PolymerSort,mixed_polymer,polymer_sort_yield,resin_quality_loss,0.72,0.58
+4,E4_TEXTILE_FIBER,TextileFiber,recovered_fiber,fiber_recovery_rate,fiber_length_retention,0.69,0.54
+5,E5_BATTERY_LOOP,BatteryLoop,battery_cells,cathode_recovery_rate,cell_repurpose_ratio,0.78,0.64
+6,E6_EWASTE_HARVEST,EwasteHarvest,electronic_pcb,pcb_harvest_yield,hazard_reject_rate,0.75,0.61
+7,E7_BUILD_MINERALS,BuildMinerals,mineral_aggregate,recycled_agg_ratio,virgin_mineral_saved,0.88,0.79
+8,E8_TIMBER_CASCADE,TimberCascade,cascaded_timber,cascade_tier_depth,timber_reuse_rate,0.8,0.66
+9,E9_BIO_CYCLE,BioCycle,organic_biomass,biogas_yield_index,nutrient_recovery_rate,0.77,0.62
+10,E10_WATER_REUSE,WaterReuse,process_water,water_reuse_ratio,purification_util,0.89,0.81
+11,E11_PACK_RETURN,PackReturn,reusable_packaging,pack_cycle_count,pack_loss_rate,0.85,0.73
+12,E12_WASTE_HEAT_EXCHANGE,WasteHeatExchange,thermal_steam_gj,heat_match_eff,thermal_recovery_gj,0.74,0.6
+13,E13_CRITICAL_MINERALS,CriticalMinerals,rare_earth_concentrate,ree_recovery_rate,process_loss_ratio,0.71,0.57
+14,E14_REPAIR_MARKET,RepairMarket,repairable_assemblies,repair_match_rate,product_life_ext,0.82,0.7
+15,E15_DEMOLITION_EXCHANGE,DemolitionExchange,structural_components,selective_decon_yield,struct_reuse_ratio,0.83,0.71

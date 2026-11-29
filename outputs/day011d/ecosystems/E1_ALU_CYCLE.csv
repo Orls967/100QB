@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+1,E1_ALU_CYCLE,AluCycle,remelt_efficiency,0.244953,alloy_purity_score,0.690612,415859014857,40342298036,81662150926,258646992465,35207573430,0,0.293379,-0.566621

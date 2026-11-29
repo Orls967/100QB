@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+11,E11_PACK_RETURN,PackReturn,pack_cycle_count,1.086638,pack_loss_rate,0.768494,415217028036,32524000416,63601108599,289844461163,29247457858,0,0.231506,-0.618494

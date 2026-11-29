@@ -1,0 +1,7 @@
+{
+  "num_policies": 9,
+  "control_policy": "POL_0_NoIncentive",
+  "max_subsidy_per_t": 32,
+  "max_disposal_fee_per_t": 48,
+  "all_distinct": true
+}

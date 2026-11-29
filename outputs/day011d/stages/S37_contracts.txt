@@ -1,0 +1,1 @@
+4 contract regimes CONT_0..CONT_3 active

@@ -1,0 +1,1 @@
+zerocap_stored=10000

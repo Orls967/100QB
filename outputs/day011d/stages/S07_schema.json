@@ -1,0 +1,11 @@
+{
+  "entity_schema": [
+    "entity_id",
+    "role_id",
+    "ecosystem_id",
+    "capacity_kg",
+    "unit_cost",
+    "qual_tol_ppm",
+    "op_state"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "eco_id": 1,
+  "code": "E1_ALU_CYCLE",
+  "name": "AluCycle",
+  "primary_metric_name": "remelt_efficiency",
+  "primary_metric_val": 0.810373,
+  "secondary_metric_name": "alloy_purity_score",
+  "secondary_metric_val": 0.8576,
+  "material_in_kg": 100000,
+  "reused_kg": 33148,
+  "recovered_kg": 52952,
+  "rejected_kg": 0,
+  "rule_lost_kg": 13900,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 82656,
+  "recovery_ratio": 0.861,
+  "capacity_util": 0.7175,
+  "synth_emission_kg": 18942.0,
+  "benchmark_delta": 0.001
+}

@@ -1,0 +1,14 @@
+{
+  "C01_ExactDimensions": "tercapai",
+  "C02_RoleCoverage": "tercapai",
+  "C03_AllPairsCoverage": "tercapai",
+  "C04_ReferenceTrace": "tercapai",
+  "C05_MaterialBalance": "tercapai",
+  "C06_FiniteBounds": "tercapai",
+  "C07_HandFixtures": "tercapai",
+  "C08_EcosystemDistinct": "tercapai",
+  "C09_DeterminismParity": "tercapai",
+  "C10_OutputVolumes": "tercapai",
+  "C11_AntiVacuous": "tercapai",
+  "C12_SyntheticScope": "tercapai"
+}

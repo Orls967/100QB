@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+13,E13_CRITICAL_MINERALS,CriticalMinerals,ree_recovery_rate,0.18571,process_loss_ratio,0.146319,415526856409,37174605313,77167580694,240385225039,60799445363,0,0.275174,-0.434826

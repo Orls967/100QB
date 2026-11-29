@@ -1,0 +1,1 @@
+Rejected offers incur search_cost and disposal_fee_per_t

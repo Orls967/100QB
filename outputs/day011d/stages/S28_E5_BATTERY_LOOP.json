@@ -1,0 +1,20 @@
+{
+  "eco_id": 5,
+  "code": "E5_BATTERY_LOOP",
+  "name": "BatteryLoop",
+  "primary_metric_name": "cathode_recovery_rate",
+  "primary_metric_val": 0.54217,
+  "secondary_metric_name": "cell_repurpose_ratio",
+  "secondary_metric_val": 0.319992,
+  "material_in_kg": 100000,
+  "reused_kg": 25513,
+  "recovered_kg": 54217,
+  "rejected_kg": 0,
+  "rule_lost_kg": 20270,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 71948,
+  "recovery_ratio": 0.7973,
+  "capacity_util": 0.664417,
+  "synth_emission_kg": 31094.7,
+  "benchmark_delta": 0.0173
+}

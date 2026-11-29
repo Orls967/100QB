@@ -1,0 +1,1 @@
+ref_sc=0 accepted_pairs=165021 rejected_pairs=130371 residual=0

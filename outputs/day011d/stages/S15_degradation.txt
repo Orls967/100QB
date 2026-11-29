@@ -1,0 +1,1 @@
+Per-transfer quality degradation applied by ecosystem base_degrade_bp // 3

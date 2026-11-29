@@ -1,0 +1,1 @@
+svgs=4096 max_bytes=2064

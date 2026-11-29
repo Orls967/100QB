@@ -1,0 +1,1 @@
+Quality gate: eff_contam <= tol_ppm; penalty_bp = (eff_contam * 1150) // tol_ppm

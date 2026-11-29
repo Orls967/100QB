@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,recovery_ratio,benchmark_delta
+2,E2_GLASS_RETURN,GlassReturn,cullet_reuse_rate,0.107951,cullet_contam_ppm,3395.452545,414756441153,44773498117,91943270423,233696209044,44343463569,0,0.329631,-0.480369

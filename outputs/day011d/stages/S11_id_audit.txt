@@ -1,0 +1,3 @@
+unique_entities=544
+unique_jobdesks=176
+all_roles_ge_3=True

@@ -1,0 +1,20 @@
+{
+  "eco_id": 7,
+  "code": "E7_BUILD_MINERALS",
+  "name": "BuildMinerals",
+  "primary_metric_name": "recycled_agg_ratio",
+  "primary_metric_val": 0.8833,
+  "secondary_metric_name": "virgin_mineral_saved",
+  "secondary_metric_val": 80.3803,
+  "material_in_kg": 100000,
+  "reused_kg": 39748,
+  "recovered_kg": 48582,
+  "rejected_kg": 0,
+  "rule_lost_kg": 11670,
+  "stored_kg": 0,
+  "virgin_displaced_kg": 80380,
+  "recovery_ratio": 0.8833,
+  "capacity_util": 0.736083,
+  "synth_emission_kg": 10599.6,
+  "benchmark_delta": 0.0033
+}
