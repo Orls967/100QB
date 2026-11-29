@@ -1,0 +1,2 @@
+scenario_id,enc_profile,weather,uncert,fuel_bud,coord_pol,traffic_mix,encounters,miss_km,risk_acc,man_done,man_denied,fuel_used,svc_conf,post_cam,coord_t,e0_decay,e1_eq,e2_pol,e3_sso,e4_plane,e5_trans,e6_meo,e7_nav,e8_geo,e9_disp,e10_heo,e11_svc,expected_pairs,observed_pairs,missing_pairs,self_pairs,digest_hex
+sc_31941,EP6_GEO_DRIFT_CONFLICT,W1_MODERATE,U0_TIGHT,FB3_SURGE,CP0_UNCOORDINATED,5,638,1.1307,10.5008,638,0,26.3934,0,26.7960,19.2500,0.0103,0.8330,0.0297,1.4722,0.0830,0.0570,2.2125,0.9977,0.1280,0.9130,0.0550,1.6635,186192,186192,0,0,cea4df80617696c5
