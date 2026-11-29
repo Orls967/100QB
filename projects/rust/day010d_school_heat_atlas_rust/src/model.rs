@@ -191,6 +191,7 @@ pub struct SimConfig {
     pub hvac_cap_mult: f64,
     pub power_cap_mult: f64,
     pub t_init_c: f64,
+    pub night_vent_mult: f64,
     pub gains_enabled: bool,
     pub coupling_enabled: bool,
     pub record_trace: bool,
@@ -210,6 +211,7 @@ impl Default for SimConfig {
             hvac_cap_mult: 1.0,
             power_cap_mult: 1.0,
             t_init_c: T_INIT_DEFAULT_C,
+            night_vent_mult: 1.0,
             gains_enabled: true,
             coupling_enabled: true,
             record_trace: false,
@@ -311,6 +313,24 @@ pub fn simulate(
     } else {
         None
     };
+
+    // Precompute sparse ascending-order coupling neighbors so summation order is identical to 0..N_ZONES
+    let mut nbr_len = [0usize; N_ZONES];
+    let mut nbr_idx = [[0usize; 5]; N_ZONES];
+    let mut nbr_w = [[0.0_f64; 5]; N_ZONES];
+    if cfg.coupling_enabled {
+        for i in 0..N_ZONES {
+            let mut k = 0usize;
+            for j in 0..N_ZONES {
+                if i != j && coupling[i][j] > 0.0 {
+                    nbr_idx[i][k] = j;
+                    nbr_w[i][k] = coupling[i][j];
+                    k += 1;
+                }
+            }
+            nbr_len[i] = k;
+        }
+    }
 
     for step in 0..N_STEPS {
         let t_out = weather.t_out[step];
@@ -439,13 +459,19 @@ pub fn simulate(
         let mut step_occ_t = 0.0_f64;
 
         for i in 0..N_ZONES {
-            let q_ext = ua_eff[i] * (t_out - t[i]);
+            let ua_step = if cfg.night_vent_mult != 1.0 && (tod_hr >= 19.0 || tod_hr < 6.0) && t[i] > t_out + 0.5 {
+                ua_eff[i] * cfg.night_vent_mult
+            } else {
+                ua_eff[i]
+            };
+            let q_ext = ua_step * (t_out - t[i]);
             let mut q_coup = 0.0_f64;
             if cfg.coupling_enabled {
-                for j in 0..N_ZONES {
-                    if i != j && coupling[i][j] > 0.0 {
-                        q_coup += coupling[i][j] * (t[j] - t[i]);
-                    }
+                let ti = t[i];
+                let len = nbr_len[i];
+                for k in 0..len {
+                    let j = nbr_idx[i][k];
+                    q_coup += nbr_w[i][k] * (t[j] - ti);
                 }
             }
             let q_sol = a_sol_eff[i] * i_sol;

@@ -1,0 +1,302 @@
+{
+  "mode": "optimized",
+  "runs": [
+    {
+      "run": 1,
+      "wall_sec": 1.524,
+      "reported_total_sec": 1.5198,
+      "det_fnv1a": "2d8ed0d50f6cf2e3",
+      "worker_1p": "0c20ad6ef4640673",
+      "c11_status": "belum tercapai",
+      "c11_measured": "range_viol=12",
+      "vacuous_flags_count": 0,
+      "file_sha256_count": 11097,
+      "all_files_digest": "1aeb88c17872f467e465c0e955dad00db2f831804f91a7e40c7ab2d727b22163",
+      "s41": 0.1285,
+      "s42": 0.2914,
+      "s51": 0.1354,
+      "svg_s57_s61": 0.0673
+    },
+    {
+      "run": 2,
+      "wall_sec": 1.5583,
+      "reported_total_sec": 1.5542,
+      "det_fnv1a": "2d8ed0d50f6cf2e3",
+      "worker_1p": "0c20ad6ef4640673",
+      "c11_status": "belum tercapai",
+      "c11_measured": "range_viol=12",
+      "vacuous_flags_count": 0,
+      "file_sha256_count": 11097,
+      "all_files_digest": "1aeb88c17872f467e465c0e955dad00db2f831804f91a7e40c7ab2d727b22163",
+      "s41": 0.1287,
+      "s42": 0.2334,
+      "s51": 0.1292,
+      "svg_s57_s61": 0.0622
+    },
+    {
+      "run": 3,
+      "wall_sec": 1.5584,
+      "reported_total_sec": 1.5542,
+      "det_fnv1a": "2d8ed0d50f6cf2e3",
+      "worker_1p": "0c20ad6ef4640673",
+      "c11_status": "belum tercapai",
+      "c11_measured": "range_viol=12",
+      "vacuous_flags_count": 0,
+      "file_sha256_count": 11097,
+      "all_files_digest": "1aeb88c17872f467e465c0e955dad00db2f831804f91a7e40c7ab2d727b22163",
+      "s41": 0.127,
+      "s42": 0.2122,
+      "s51": 0.1313,
+      "svg_s57_s61": 0.0592
+    },
+    {
+      "run": 4,
+      "wall_sec": 1.5117,
+      "reported_total_sec": 1.5079,
+      "det_fnv1a": "2d8ed0d50f6cf2e3",
+      "worker_1p": "0c20ad6ef4640673",
+      "c11_status": "belum tercapai",
+      "c11_measured": "range_viol=12",
+      "vacuous_flags_count": 0,
+      "file_sha256_count": 11097,
+      "all_files_digest": "1aeb88c17872f467e465c0e955dad00db2f831804f91a7e40c7ab2d727b22163",
+      "s41": 0.1312,
+      "s42": 0.2204,
+      "s51": 0.1348,
+      "svg_s57_s61": 0.0627
+    },
+    {
+      "run": 5,
+      "wall_sec": 1.4998,
+      "reported_total_sec": 1.4955,
+      "det_fnv1a": "2d8ed0d50f6cf2e3",
+      "worker_1p": "0c20ad6ef4640673",
+      "c11_status": "belum tercapai",
+      "c11_measured": "range_viol=12",
+      "vacuous_flags_count": 0,
+      "file_sha256_count": 11097,
+      "all_files_digest": "1aeb88c17872f467e465c0e955dad00db2f831804f91a7e40c7ab2d727b22163",
+      "s41": 0.128,
+      "s42": 0.2225,
+      "s51": 0.1323,
+      "svg_s57_s61": 0.0613
+    }
+  ],
+  "summary": {
+    "wall_sec": {
+      "median": 1.524,
+      "mad": 0.0242,
+      "vals": [
+        1.524,
+        1.5583,
+        1.5584,
+        1.5117,
+        1.4998
+      ]
+    },
+    "reported_total_sec": {
+      "median": 1.5198,
+      "mad": 0.0243,
+      "vals": [
+        1.5198,
+        1.5542,
+        1.5542,
+        1.5079,
+        1.4955
+      ]
+    },
+    "s41": {
+      "median": 0.1285,
+      "mad": 0.0005,
+      "vals": [
+        0.1285,
+        0.1287,
+        0.127,
+        0.1312,
+        0.128
+      ]
+    },
+    "s42": {
+      "median": 0.2225,
+      "mad": 0.0103,
+      "vals": [
+        0.2914,
+        0.2334,
+        0.2122,
+        0.2204,
+        0.2225
+      ]
+    },
+    "s51": {
+      "median": 0.1323,
+      "mad": 0.0025,
+      "vals": [
+        0.1354,
+        0.1292,
+        0.1313,
+        0.1348,
+        0.1323
+      ]
+    },
+    "svg_s57_s61": {
+      "median": 0.0622,
+      "mad": 0.0009,
+      "vals": [
+        0.0673,
+        0.0622,
+        0.0592,
+        0.0627,
+        0.0613
+      ]
+    }
+  },
+  "all_files_digest": "1aeb88c17872f467e465c0e955dad00db2f831804f91a7e40c7ab2d727b22163",
+  "file_sha256_count": 11097,
+  "c11_violations_count": 12,
+  "c11_violations": [
+    {
+      "scenario_id": "sc_09681",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O0",
+      "power_id": "P0",
+      "max_temp_c": 80.478119,
+      "occ_weighted_mean_c": 56.80559,
+      "max_rel_residual": 1.759815e-16
+    },
+    {
+      "scenario_id": "sc_09682",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O0",
+      "power_id": "P1",
+      "max_temp_c": 80.478119,
+      "occ_weighted_mean_c": 56.80559,
+      "max_rel_residual": 1.759815e-16
+    },
+    {
+      "scenario_id": "sc_09683",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O0",
+      "power_id": "P2",
+      "max_temp_c": 80.478119,
+      "occ_weighted_mean_c": 56.80559,
+      "max_rel_residual": 1.759815e-16
+    },
+    {
+      "scenario_id": "sc_09684",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O0",
+      "power_id": "P3",
+      "max_temp_c": 80.478119,
+      "occ_weighted_mean_c": 56.80559,
+      "max_rel_residual": 1.759815e-16
+    },
+    {
+      "scenario_id": "sc_09685",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O1",
+      "power_id": "P0",
+      "max_temp_c": 81.604218,
+      "occ_weighted_mean_c": 61.035197,
+      "max_rel_residual": 1.488838e-15
+    },
+    {
+      "scenario_id": "sc_09686",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O1",
+      "power_id": "P1",
+      "max_temp_c": 81.604218,
+      "occ_weighted_mean_c": 61.035197,
+      "max_rel_residual": 1.488838e-15
+    },
+    {
+      "scenario_id": "sc_09687",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O1",
+      "power_id": "P2",
+      "max_temp_c": 81.604218,
+      "occ_weighted_mean_c": 61.035197,
+      "max_rel_residual": 1.488838e-15
+    },
+    {
+      "scenario_id": "sc_09688",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O1",
+      "power_id": "P3",
+      "max_temp_c": 81.604218,
+      "occ_weighted_mean_c": 61.035197,
+      "max_rel_residual": 1.488838e-15
+    },
+    {
+      "scenario_id": "sc_09693",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O3",
+      "power_id": "P0",
+      "max_temp_c": 80.754541,
+      "occ_weighted_mean_c": 57.842976,
+      "max_rel_residual": 3.274077e-16
+    },
+    {
+      "scenario_id": "sc_09694",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O3",
+      "power_id": "P1",
+      "max_temp_c": 80.754541,
+      "occ_weighted_mean_c": 57.842976,
+      "max_rel_residual": 3.274077e-16
+    },
+    {
+      "scenario_id": "sc_09695",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O3",
+      "power_id": "P2",
+      "max_temp_c": 80.754541,
+      "occ_weighted_mean_c": 57.842976,
+      "max_rel_residual": 3.274077e-16
+    },
+    {
+      "scenario_id": "sc_09696",
+      "weather_id": "W7",
+      "building_id": "B2",
+      "retrofit_id": "R1",
+      "hvac_id": "H0",
+      "occ_id": "O3",
+      "power_id": "P3",
+      "max_temp_c": 80.754541,
+      "occ_weighted_mean_c": 57.842976,
+      "max_rel_residual": 3.274077e-16
+    }
+  ]
+}

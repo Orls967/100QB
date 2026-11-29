@@ -1,0 +1,5 @@
+mitigation,retrofit_id,night_vent_mult,max_temp_c,occ_dh_over,below_80c
+M0_Unmitigated_H0_R1,R1,1.000000,81.604218,848475.567410,0
+M1_SolarShade_H0_R2,R2,1.000000,61.043306,554930.113831,1
+M2_NightVent3x_H0_R1,R1,3.000000,76.161545,667294.715042,1
+M3_Shade_Plus_NightVent,R2,3.000000,59.675026,475899.511325,1

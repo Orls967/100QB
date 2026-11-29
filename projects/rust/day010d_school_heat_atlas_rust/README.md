@@ -33,3 +33,5 @@ cargo run --release -- workers 4
 - `out/traces/trace_01.csv..trace_32.csv` — 32 deterministic sentinel 672-step traces
 - `../../../outputs/figures/day010d_*.svg` — Hand-written XML-validated SVGs (<= 30 KB each)
 - `../../../outputs/day010d/atlas_index.html` & `results.json` — Static gallery & criteria manifest
+- `out/s65_c11_mitigation_audit.csv` — Separate follow-up passive mitigation audit for the 12 `c11` cases (`R2` shading `61.04 °C`, night-flush `76.16 °C`)
+- `benchmark_baseline.json` & `benchmark_optimized.json` — 5-run `WORKERS=4` audit (`1.8900 s` → `1.5198 s` median, `-19.59%`, all 11,097 scientific files 100% byte-identical)

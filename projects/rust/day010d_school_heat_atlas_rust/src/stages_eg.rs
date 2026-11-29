@@ -629,4 +629,23 @@ fn run_group_g(
     let crit_rows: Vec<Vec<Cell>> = ctx.criteria.iter().map(|(k, c)| vec![Cell::Str(k.clone()), Cell::Str(c.status.clone()), Cell::Str(c.measured.clone()), Cell::Str(c.threshold.clone())]).collect();
     ctx.write_csv("S64", "out/s64_criteria_summary.csv", &["criterion", "status", "measured", "threshold"], &crit_rows, false, true, "stage_csv");
     ctx.record_stage("S64", "criteria_and_results", t64.elapsed().as_secs_f64(), 2);
+
+    // Separate follow-up mitigation audit for c11 (W7 + B2 + O1 + H0): does NOT modify c11!
+    let mut mit_rows = Vec::new();
+    for (lbl, ri, nvm) in [
+        ("M0_Unmitigated_H0_R1", 1usize, 1.0_f64),
+        ("M1_SolarShade_H0_R2", 2, 1.0),
+        ("M2_NightVent3x_H0_R1", 1, 3.0),
+        ("M3_Shade_Plus_NightVent", 2, 3.0),
+    ] {
+        let mut cfg = SimConfig::default();
+        cfg.building_idx = 2; cfg.retrofit_idx = ri; cfg.hvac_idx = 0; cfg.occ_idx = 1; cfg.power_idx = 0; cfg.night_vent_mult = nvm;
+        let res = simulate(&weathers[7], &cfg, coupling);
+        mit_rows.push(vec![
+            Cell::Str(lbl.into()), Cell::Str(RETROFITS[ri].code.into()), Cell::Float(nvm),
+            Cell::Float(res.max_temp_c), Cell::Float(res.occ_degree_hours_over),
+            Cell::Int(if res.max_temp_c <= 80.0 { 1 } else { 0 }),
+        ]);
+    }
+    ctx.write_csv("S64", "out/s65_c11_mitigation_audit.csv", &["mitigation", "retrofit_id", "night_vent_mult", "max_temp_c", "occ_dh_over", "below_80c"], &mit_rows, false, true, "stage_csv");
 }

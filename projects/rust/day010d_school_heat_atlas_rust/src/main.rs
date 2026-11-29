@@ -42,14 +42,17 @@ fn count_effective_rust_lines() -> usize {
 }
 
 fn hash_worker_run(workers: usize, small: bool) -> u64 {
+    use std::fmt::Write;
     let weathers = all_profiles();
     let coupling = build_coupling_matrix();
     let jobs = build_factorial_jobs(small);
     let recs = run_factorial(&jobs, &weathers, &coupling, workers);
     let mut h = stats::FNV_OFFSET;
+    let mut buf = String::with_capacity(64);
     for r in &recs {
-        let s = format!("{}:{:.6}:{:.6}:{:.6}", r.sc_num, r.max_temp_c, r.occ_degree_hours_over, r.elec_kwh);
-        h = stats::fnv1a_bytes(s.as_bytes(), h);
+        buf.clear();
+        let _ = write!(buf, "{}:{:.6}:{:.6}:{:.6}", r.sc_num, r.max_temp_c, r.occ_degree_hours_over, r.elec_kwh);
+        h = stats::fnv1a_bytes(buf.as_bytes(), h);
     }
     h
 }

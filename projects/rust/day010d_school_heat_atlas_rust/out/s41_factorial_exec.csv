@@ -1,2 +1,2 @@
 workers,scenarios,elapsed_sec,max_rel_residual,max_power_overage_w
-1,10240,0.670212,1.990177e-14,2.182787e-11
+4,10240,0.142934,1.990177e-14,2.182787e-11

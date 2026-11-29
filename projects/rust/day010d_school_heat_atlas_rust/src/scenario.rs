@@ -141,6 +141,7 @@ pub fn write_scenario_batch(
     let small = ctx.small;
 
     let metas: Vec<(String, usize, u64)> = parallel_map(records, ctx.workers, |r| {
+        use std::fmt::Write;
         let rel = format!("out/scenarios/sc_{:05}.csv", r.sc_num);
         let disk = if small {
             let trimmed = rel.strip_prefix("out/").unwrap_or(&rel);
@@ -148,8 +149,11 @@ pub fn write_scenario_batch(
         } else {
             Path::new(&rel).to_path_buf()
         };
-        let row = format!(
-            "sc_{:05},{},{},{},{},{},{},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},Z{:02},{:.6},{:.6e}\n",
+        let mut content = String::with_capacity(hdr.len() + 192);
+        content.push_str(&hdr);
+        let _ = writeln!(
+            content,
+            "sc_{:05},{},{},{},{},{},{},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},{:.6},Z{:02},{:.6},{:.6e}",
             r.sc_num,
             weathers[r.wi].code,
             BUILDING_TYPES[r.bi].code,
@@ -170,9 +174,6 @@ pub fn write_scenario_batch(
             r.jain_dh,
             r.max_rel_res,
         );
-        let mut content = String::with_capacity(hdr.len() + row.len());
-        content.push_str(&hdr);
-        content.push_str(&row);
         fs::write(&disk, content.as_bytes()).expect("write scenario csv failed");
         let h = stats::fnv1a_bytes(content.as_bytes(), stats::FNV_OFFSET);
         (rel, content.len(), h)
