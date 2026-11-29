@@ -1,0 +1,2 @@
+scenario_id,catch_id,ambient_id,pkg_id,demand_id,dispatch_id,cap_id,fill_rate_pct,spoil_pct,spoiled_kg,mean_exposure_ch,mean_arrival_q,mean_travel_hr,ending_stock_kg,hub_util_pct,fleet_util_pct,disparity_pct,jain_district,cost_units,mass_bal_err_kg
+sc_02461,C1,A1,K0,D2,P1,W4,99.3538,0.0000,0.00,59.5788,84.0335,1.1712,79.88,6.7530,19.0848,1.4598,0.999972,0.0,1.09e-11
