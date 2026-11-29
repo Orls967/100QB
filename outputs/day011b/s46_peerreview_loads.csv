@@ -1,0 +1,5 @@
+load_level,code,count,mean_review_delay,mean_max_role_load,mean_repeatability
+0,RL0_LIGHT,7680,1.3350,0.1062,0.8252
+1,RL1_NOMINAL,7680,1.8350,0.1062,0.8252
+2,RL2_HEAVY,7680,2.4350,0.1062,0.8250
+3,RL3_OVERLOADED,7680,3.1350,0.1062,0.8250

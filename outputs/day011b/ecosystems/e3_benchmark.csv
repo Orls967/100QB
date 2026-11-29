@@ -1,0 +1,5 @@
+data_policy,ecosystem,primary_metric,mean_val,count
+DP0_CLOSED,E3_AGRICULTURE_TRIALS,trial_repro_rate,0.3754,7680
+DP1_EMBARGOED,E3_AGRICULTURE_TRIALS,trial_repro_rate,0.8015,7680
+DP2_FAIR_OPEN,E3_AGRICULTURE_TRIALS,trial_repro_rate,0.8017,7680
+DP3_LIVE_STREAM,E3_AGRICULTURE_TRIALS,trial_repro_rate,0.8016,7680

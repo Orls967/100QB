@@ -1,0 +1,4 @@
+data_policy,policy_code,mean_diff_repeat,ci95_lo,ci95_hi,mean_diff_fp,mean_diff_consensus,mean_diff_transfer,sentinels_improved
+1,DP1_EMBARGOED,0.6358,0.6158,0.6559,0.0000,-99.9053,0.0800,22
+2,DP2_FAIR_OPEN,0.6358,0.6157,0.6558,0.0000,-102.8896,0.1600,22
+3,DP3_LIVE_STREAM,0.6358,0.6158,0.6559,0.0000,-105.5488,0.2400,22

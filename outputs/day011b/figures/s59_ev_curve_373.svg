@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="64" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Evidence Exchange Curve #373</text>
+<text x="64" y="42" font-family="sans-serif" font-size="11" fill="#475569">FAIR Open vs Closed</text>
+<line x1="64" y1="56" x2="64" y2="302" stroke="#334155" stroke-width="1.2"/>
+<line x1="64" y1="302" x2="616" y2="302" stroke="#334155" stroke-width="1.2"/>
+<text x="340" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">Wave</text>
+<text x="16" y="179" font-family="sans-serif" font-size="10" fill="#334155" transform="rotate(-90 16 179)">Repeatability</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="64.00,189.84 114.18,178.40 164.36,166.96 214.55,155.52 264.73,144.08 314.91,132.64 365.09,121.20 415.27,109.76 465.45,98.32 515.64,86.88 565.82,75.44 616.00,64.00"/>
+<rect x="64.0" y="322.0" width="10" height="6" fill="#16a34a"/>
+<text x="78.0" y="330.0" font-family="sans-serif" font-size="9" fill="#1e293b">FAIR_OPEN</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="64.00,217.88 114.18,212.11 164.36,206.33 214.55,200.55 264.73,194.78 314.91,189.00 365.09,183.22 415.27,177.45 465.45,171.67 515.64,165.90 565.82,160.12 616.00,154.34"/>
+<rect x="204.0" y="322.0" width="10" height="6" fill="#dc2626"/>
+<text x="218.0" y="330.0" font-family="sans-serif" font-size="9" fill="#1e293b">CLOSED</text>
+</svg>

@@ -1,0 +1,5 @@
+data_policy,policy_code,count,mean_fp,high_fp_scenarios,low_repeat_count,mean_consensus_lag
+0,DP0_CLOSED,7680,0.0000,0,4800,129.9802
+1,DP1_EMBARGOED,7680,0.0000,0,0,34.3974
+2,DP2_FAIR_OPEN,7680,0.0000,0,0,31.5130
+3,DP3_LIVE_STREAM,7680,0.0000,0,0,28.9105

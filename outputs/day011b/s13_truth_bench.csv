@@ -1,0 +1,2 @@
+stage,challenge,noise_regime,validated_claims,fp_rate,e0_calib_err,e4_param_err,observed_pairs
+S13,CH3_BENCH_LEAKAGE,N3_HIGH,60,0.0000,0.2440,0.2818,112560

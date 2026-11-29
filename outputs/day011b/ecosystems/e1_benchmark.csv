@@ -1,0 +1,5 @@
+data_policy,ecosystem,primary_metric,mean_val,count
+DP0_CLOSED,E1_OCEAN_CRYOSPHERE,obs_coverage,0.7123,7680
+DP1_EMBARGOED,E1_OCEAN_CRYOSPHERE,obs_coverage,0.8347,7680
+DP2_FAIR_OPEN,E1_OCEAN_CRYOSPHERE,obs_coverage,0.9300,7680
+DP3_LIVE_STREAM,E1_OCEAN_CRYOSPHERE,obs_coverage,1.0000,7680

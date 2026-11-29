@@ -1,0 +1,5 @@
+data_policy,ecosystem,primary_metric,mean_val,count
+DP0_CLOSED,E0_CLIMATE_SYSTEMS,calib_error,0.1536,7680
+DP1_EMBARGOED,E0_CLIMATE_SYSTEMS,calib_error,0.1480,7680
+DP2_FAIR_OPEN,E0_CLIMATE_SYSTEMS,calib_error,0.1430,7680
+DP3_LIVE_STREAM,E0_CLIMATE_SYSTEMS,calib_error,0.1387,7680

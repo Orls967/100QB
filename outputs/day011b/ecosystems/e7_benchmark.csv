@@ -1,0 +1,5 @@
+data_policy,ecosystem,primary_metric,mean_val,count
+DP0_CLOSED,E7_AI_COMPUTING,leakage_detect_rate,0.5603,7680
+DP1_EMBARGOED,E7_AI_COMPUTING,leakage_detect_rate,0.6703,7680
+DP2_FAIR_OPEN,E7_AI_COMPUTING,leakage_detect_rate,0.7803,7680
+DP3_LIVE_STREAM,E7_AI_COMPUTING,leakage_detect_rate,0.8903,7680

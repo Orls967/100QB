@@ -1,0 +1,5 @@
+fixture_id,true_signal,method_quality,noise_bias,updated_belief,within_bounds
+FIX_PERFECT_EVIDENCE,0.8500,0.9500,0.0000,0.6125,true
+FIX_MODERATE_NOISE,0.7200,0.7600,0.2600,0.5433,true
+FIX_SEVERE_NOISE,0.6400,0.6200,0.6200,0.4784,true
+FIX_LOW_PRIOR_HIGH_Q,0.8000,0.9200,0.1200,0.4075,true

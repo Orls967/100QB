@@ -1,0 +1,5 @@
+data_policy,ecosystem,primary_metric,mean_val,count
+DP0_CLOSED,E5_ENERGY_SYSTEMS,model_repro_rate,0.2661,7680
+DP1_EMBARGOED,E5_ENERGY_SYSTEMS,model_repro_rate,0.7013,7680
+DP2_FAIR_OPEN,E5_ENERGY_SYSTEMS,model_repro_rate,0.7715,7680
+DP3_LIVE_STREAM,E5_ENERGY_SYSTEMS,model_repro_rate,0.8413,7680

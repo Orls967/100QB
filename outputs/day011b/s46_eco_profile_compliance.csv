@@ -1,0 +1,10 @@
+ecosystem_id,code,target_metric,ideal_target,observed_mean,within_tolerance_pct
+0,E0_CLIMATE_SYSTEMS,calib_error,0.0500,0.1458,0.8688
+1,E1_OCEAN_CRYOSPHERE,obs_coverage,0.9000,0.8693,1.0000
+2,E2_BIODIVERSITY_METHODS,detect_recall,0.8800,0.7905,0.8438
+3,E3_AGRICULTURE_TRIALS,trial_repro_rate,0.8500,0.6951,0.8425
+4,E4_PUBLIC_HEALTH_MODELS,param_est_error,0.0800,0.1677,0.8250
+5,E5_ENERGY_SYSTEMS,model_repro_rate,0.8600,0.6450,0.8362
+6,E6_MATERIALS_SCIENCE,prop_repl_rate,0.8400,0.7600,0.8438
+7,E7_AI_COMPUTING,leakage_detect_rate,0.9200,0.7253,0.6297
+8,E8_DISASTER_RESILIENCE,consensus_step,24.0000,56.2003,0.8363

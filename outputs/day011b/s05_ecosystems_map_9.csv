@@ -1,0 +1,10 @@
+ecosystem_id,code,name,entity_count,primary_metric,goal
+0,E0_CLIMATE_SYSTEMS,"Climate Systems",38,calib_error,"Calibrate predictions against synthetic ground truth"
+1,E1_OCEAN_CRYOSPHERE,"Ocean & Cryosphere",38,obs_coverage,"Maximize observation coverage and synthetic field reconstruction"
+2,E2_BIODIVERSITY_METHODS,"Biodiversity Methods",38,detect_recall,"Maximize detection recall and observation replication"
+3,E3_AGRICULTURE_TRIALS,"Agriculture Trials",37,trial_repro_rate,"Maximize reproducibility of synthetic experimental trials"
+4,E4_PUBLIC_HEALTH_MODELS,"Public Health Models",37,param_est_error,"Minimize parameter estimation error on synthetic data (non-clinical)"
+5,E5_ENERGY_SYSTEMS,"Energy Systems",37,model_repro_rate,"Maximize model reproducibility and minimize synthetic estimation error"
+6,E6_MATERIALS_SCIENCE,"Materials Science",37,prop_repl_rate,"Maximize replication rate of model-predicted material properties"
+7,E7_AI_COMPUTING,"AI & Computing",37,leakage_detect_rate,"Maximize benchmark leakage detection and result reproduction"
+8,E8_DISASTER_RESILIENCE,"Disaster Resilience",37,consensus_step,"Minimize time to verified consensus and calibrate synthetic models"
