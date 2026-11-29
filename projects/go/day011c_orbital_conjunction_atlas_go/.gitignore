@@ -1,0 +1,6 @@
+out/
+out_run2/
+*.exe
+*.test
+bin/
+.DS_Store
