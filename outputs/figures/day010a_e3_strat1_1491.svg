@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 1491 (strat1)</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.053 | act=0.000</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M0 0h1M2 0h1M6 0h1M9 0h2M12 0h1M14 0h4M23 0h3M28 0h1M32 0h3M38 0h1M41 0h1M44 0h1M46 0h2M5 1h2M15 1h2M18 1h1M22 1h1M24 1h1M26 1h3M31 1h1M33 1h1M38 1h1M41 1h3M47 1h1M4 2h1M27 2h1M29 2h2M37 2h2M42 2h1M44 2h1M31 3h1M45 3h1M44 4h3M45 5h1M44 6h1M46 6h1M44 7h1M46 7h1M43 8h2M46 8h2" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
-  <path d="M5 0h1M11 0h1M13 0h1M19 0h1M22 0h1M27 0h1M31 0h1M35 0h3M42 0h1M2 1h2M7 1h2M29 1h1M36 1h1M39 1h2M44 1h1M0 2h1M14 2h1M18 2h2M21 2h2M24 2h1M31 2h1M33 2h2M46 2h2M3 3h3M26 3h2M36 3h1M39 3h1M41 3h2M44 3h1M47 3h1M4 4h1M30 4h3M31 5h1M43 5h1M47 5h1M45 6h1M43 7h1M47 7h1M0 9h1M42 9h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
-</svg>

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="219" height="244" viewBox="0 0 219 244">
-  <rect x="0" y="0" width="219" height="244" fill="#ffffff"/>
-  <text x="109" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 74 — Single Seed (W=65, T=64)</text>
-  <text x="109" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">h_top=0.916 | Zlib=0.225 | H4/4=0.846</text>
-  <rect x="12" y="40" width="195" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M32 0h1M31 1h1M30 2h1M29 3h1M28 4h1M27 5h1M26 6h1M25 7h1M24 8h1M23 9h1M22 10h1M21 11h1M20 12h1M19 13h1M18 14h1M17 15h1M16 16h1M15 17h1M14 18h1M13 19h1M12 20h1M11 21h1M10 22h1M9 23h1M8 24h1M7 25h1M6 26h1M5 27h1M4 28h1M3 29h1M2 30h1M1 31h1M0 32h1M64 33h1M63 34h1M62 35h1M61 36h1M60 37h1M59 38h1M58 39h1M57 40h1M56 41h1M55 42h1M54 43h1M53 44h1M52 45h1M51 46h1M50 47h1M49 48h1M48 49h1M47 50h1M46 51h1M45 52h1M44 53h1M43 54h1M42 55h1M41 56h1M40 57h1M39 58h1M38 59h1M37 60h1M36 61h1M35 62h1M34 63h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>

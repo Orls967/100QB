@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Bundel SVG massal per sesi menjadi ``svgs_all.tar.gz`` (deterministik; hanya stdlib).
+
+  bundle   buat arsip untuk semua kumpulan yang dikenal
+  verify   bandingkan isi arsip dengan berkas di disk (bit-demi-bit)
+  extract  KUMPULAN TUJUAN   tulis ulang SVG dari arsip ke folder TUJUAN
+Kumpulan = nama sesi, mis. 011d, 010a. Sumber kebenaran tetap generator tiap sesi.
+"""
+from __future__ import annotations
+
+import gzip
+import io
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SETS = {
+    "011d": ("outputs/day011d/svgs", "*.svg"),
+    "011c": ("outputs/day011c/figures", "*.svg"),
+    "011b": ("outputs/day011b/figures", "*.svg"),
+    "011a": ("outputs/day011a/figures", "*.svg"),
+    "010j": ("outputs/day010j/figures", "*.svg"),
+    "010i": ("outputs/day010i/figures", "*.svg"),
+}
+for _s in ["010a", "010b", "010c", "010d", "010e", "010f", "010g", "010h"]:
+    SETS[_s] = ("outputs/figures", f"day{_s}_*.svg")
+
+
+def files(s: str):
+    d, pat = SETS[s]
+    return sorted((ROOT / d).glob(pat))
+
+
+def archive(s: str) -> Path:
+    return ROOT / "outputs" / f"day{s}" / "svgs_all.tar.gz"
+
+
+def bundle(s: str) -> dict:
+    fs = files(s)
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tf:
+        for f in fs:
+            data = f.read_bytes()
+            ti = tarfile.TarInfo(name=f.name)
+            ti.size, ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname, ti.mode = len(data), 0, 0, 0, "", "", 0o644
+            tf.addfile(ti, io.BytesIO(data))
+    out = archive(s)
+    with open(out, "wb") as ro:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=ro, compresslevel=9, mtime=0) as gz:
+            gz.write(buf.getvalue())
+    raw = sum(f.stat().st_size for f in fs)
+    return {"set": s, "files": len(fs), "raw_mb": round(raw / 1e6, 2), "tar_gz_mb": round(out.stat().st_size / 1e6, 2)}
+
+
+def verify(s: str) -> dict:
+    fs = {f.name: f for f in files(s)}
+    bad = missing = 0
+    with tarfile.open(archive(s), "r:gz") as tf:
+        names = set()
+        for m in tf:
+            names.add(m.name)
+            src = fs.get(m.name)
+            if src is None:
+                missing += 1
+            elif tf.extractfile(m).read() != src.read_bytes():
+                bad += 1
+    extra = len(set(fs) - names)
+    return {"set": s, "status": "OK" if not (bad or missing or extra) else "GAGAL", "files": len(fs),
+            "mismatch": bad, "missing_on_disk": missing, "missing_in_archive": extra}
+
+
+def extract(s: str, dest: Path) -> int:
+    dest.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with tarfile.open(archive(s), "r:gz") as tf:
+        for m in tf:
+            (dest / m.name).write_bytes(tf.extractfile(m).read())
+            n += 1
+    return n
+
+
+def main(argv) -> int:
+    cmd = argv[1] if len(argv) > 1 else "bundle"
+    if cmd == "bundle":
+        for s in SETS:
+            print(bundle(s), flush=True)
+        return 0
+    if cmd == "verify":
+        bad = 0
+        for s in SETS:
+            r = verify(s)
+            print(r, flush=True)
+            bad += r["status"] != "OK"
+        return 1 if bad else 0
+    if cmd == "extract" and len(argv) == 4:
+        print(extract(argv[2], Path(argv[3])), "berkas ditulis")
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

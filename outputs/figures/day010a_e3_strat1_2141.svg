@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 2141 (strat1)</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.045 | act=0.000</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M0 0h1M2 0h1M4 0h1M7 0h1M9 0h2M15 0h1M18 0h3M25 0h1M27 0h1M31 0h1M41 0h1M45 0h1M7 1h1M11 1h1M15 1h1M19 1h1M21 1h1M24 1h2M27 1h1M30 1h2M44 1h4M7 2h1M14 2h1M22 2h2M28 2h2M32 2h1M43 2h1M45 2h2M13 3h2M24 3h1M30 3h4M43 3h1M23 4h2M29 4h1M31 4h2M43 4h1M29 5h1M44 5h1M29 6h1M30 7h1" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
-  <path d="M1 0h1M3 0h1M5 0h2M12 0h1M16 0h2M21 0h1M23 0h1M26 0h1M30 0h1M34 0h1M37 0h2M44 0h1M47 0h1M0 1h7M14 1h1M16 1h3M20 1h1M22 1h1M26 1h1M28 1h1M32 1h1M37 1h2M40 1h3M0 2h7M8 2h5M15 2h7M25 2h3M31 2h1M34 2h2M37 2h6M47 2h1M0 3h13M15 3h8M25 3h4M34 3h9M46 3h2M0 4h23M25 4h4M33 4h10M44 4h1M46 4h2M0 5h29M32 5h12M45 5h3M0 6h29M30 6h1M32 6h16M0 7h30M31 7h17M0 8h48M0 9h48M0 10h48M0 11h48M0 12h48M0 13h48M0 14h48M0 15h48M0 16h48M0 17h48M0 18h48M0 19h48M0 20h48M0 21h48M0 22h48M0 23h48M0 24h48M0 25h48M0 26h48M0 27h48M0 28h48M0 29h48M0 30h48M0 31h48M0 32h48M0 33h48M0 34h48M0 35h48M0 36h48M0 37h48M0 38h48M0 39h48M0 40h48M0 41h48M0 42h48M0 43h48M0 44h48M0 45h48M0 46h48M0 47h48" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
-</svg>

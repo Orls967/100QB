@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Rand_014 (B57/S145678) — T=100</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1487-&gt;78 (1.9%)</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M25 7h1M26 8h3M57 8h2M26 9h4M26 10h4M0 11h1M27 11h2M0 12h1M16 12h2M40 12h1M19 13h1M39 13h1M19 14h1M47 14h2M4 17h1M3 18h1M30 18h2M43 18h1M53 18h1M42 19h1M53 19h1M50 22h2M47 23h1M48 24h1M2 25h1M22 25h1M58 25h1M1 26h1M23 26h1M59 26h1M10 33h1M46 33h1M10 34h1M45 34h1M12 38h2M41 41h1M40 42h1M10 43h1M34 43h1M55 43h2M10 44h1M35 44h1M15 45h2M30 47h1M25 48h2M30 48h1M35 49h1M36 50h1M16 55h1M16 56h1M3 58h2M44 58h1M43 59h1M33 60h1M40 60h2M27 61h1M34 61h1M27 62h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>

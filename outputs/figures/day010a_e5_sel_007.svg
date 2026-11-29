@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Morley (B368/S245) — T=100</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1361-&gt;147 (3.6%)</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M31 0h1M59 0h1M61 0h2M43 3h1M43 4h1M43 5h1M27 19h2M26 20h1M29 20h4M25 21h1M27 21h1M30 21h3M25 22h1M29 22h1M26 23h1M28 23h1M22 24h2M22 25h1M24 25h1M35 25h1M23 26h1M25 26h1M34 26h2M23 27h3M34 27h2M23 28h3M25 29h1M22 30h2M25 30h1M22 31h1M25 31h2M25 32h1M50 37h1M50 38h1M21 39h1M50 39h1M19 40h3M18 41h2M53 48h2M52 49h1M54 50h2M54 51h1M57 52h1M36 53h1M52 53h2M56 53h3M34 54h2M53 54h2M56 54h3M9 55h2M34 55h1M38 55h1M40 55h2M52 55h1M56 55h3M9 56h2M34 56h1M36 56h3M42 56h1M55 56h1M10 57h1M35 57h3M39 57h1M41 57h2M54 57h2M57 57h1M40 58h3M53 58h1M55 58h2M62 58h1M0 59h1M37 59h2M54 59h1M62 59h2M37 60h3M41 60h1M56 60h3M61 60h1M36 61h3M40 61h1M59 61h1M61 61h3M0 62h1M31 62h1M37 62h1M39 62h1M56 62h1M59 62h2M62 62h1M31 63h1M59 63h3M63 63h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>

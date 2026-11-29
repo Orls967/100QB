@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="219" height="244" viewBox="0 0 219 244">
-  <rect x="0" y="0" width="219" height="244" fill="#ffffff"/>
-  <text x="109" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 95 — Single Seed (W=65, T=64)</text>
-  <text x="109" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">h_top=0.811 | Zlib=0.036 | H4/4=0.758</text>
-  <rect x="12" y="40" width="195" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M32 0h1M0 1h65M0 3h65M0 5h65M0 7h65M0 9h65M0 11h65M0 13h65M0 15h65M0 17h65M0 19h65M0 21h65M0 23h65M0 25h65M0 27h65M0 29h65M0 31h65M0 33h65M0 35h65M0 37h65M0 39h65M0 41h65M0 43h65M0 45h65M0 47h65M0 49h65M0 51h65M0 53h65M0 55h65M0 57h65M0 59h65M0 61h65M0 63h65" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>

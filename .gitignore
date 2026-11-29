@@ -66,3 +66,10 @@ projects/*/day01*/out/scenarios/*.csv
 outputs/day011*/traces/reference_trace_sc*.csv
 outputs/day011*/traces/ref_all_pairs_*.csv
 outputs/day01[01]?/large_s48_all_*.csv
+
+# SVG massal per sesi: salinan padat di outputs/dayXXX/svgs_all.tar.gz (scripts/bundle_svgs.py extract);
+# 24 pertama + yang dirujuk dokumen tetap terlacak. Berkas lain tetap ada di disk.
+outputs/day011[a-d]/figures/*.svg
+outputs/day011d/svgs/*.svg
+outputs/day010[ij]/figures/*.svg
+outputs/figures/day010[a-h]_*.svg

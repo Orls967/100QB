@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="267" height="265" viewBox="0 0 267 265">
-  <rect x="0" y="0" width="267" height="265" fill="#ffffff"/>
-  <text x="133" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">S69: Classic Langton's Ant RL (T=20000)</text>
-  <text x="133" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">class=highway | period=104 | disp=(-2,2) | onset=9977 (stride=3)</text>
-  <rect x="12" y="40" width="243" height="213" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M67 0h8M64 1h5M70 1h1M72 1h4M64 2h14M64 3h14M63 4h16M62 5h18M61 6h19M60 7h20M59 8h5M65 8h15M58 9h5M65 9h14M57 10h5M67 10h12M56 11h5M68 11h1M70 11h10M55 12h5M70 12h10M54 13h5M76 13h5M53 14h5M76 14h4M52 15h5M51 16h5M50 17h5M49 18h5M48 19h5M47 20h5M46 21h5M45 22h5M44 23h5M43 24h5M42 25h5M41 26h5M40 27h5M39 28h5M38 29h5M37 30h5M36 31h5M35 32h5M34 33h5M33 34h5M32 35h5M31 36h5M30 37h5M29 38h5M28 39h5M27 40h5M26 41h5M25 42h5M24 43h5M23 44h5M22 45h5M21 46h5M20 47h5M19 48h5M18 49h5M17 50h5M16 51h5M15 52h5M14 53h5M13 54h5M12 55h5M11 56h5M10 57h5M9 58h5M8 59h5M7 60h5M6 61h5M5 62h5M4 63h5M3 64h5M2 65h5M1 66h5M0 67h5M0 68h4M0 69h3M1 70h1" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 1566 (strat1)</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.000 | Zlib=0.035 | act=0.000</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M0 0h1M3 0h1M5 0h1M14 0h1M21 0h1M26 0h2M33 0h2M39 0h1M41 0h1M43 0h1M47 0h1M0 1h1M3 1h1M5 1h4M10 1h3M15 1h1M18 1h3M25 1h5M31 1h3M41 1h2M47 1h1M6 2h6M19 2h1M26 2h3M32 2h1M46 2h1M7 3h4M27 3h1M8 4h2" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
-  <path d="M1 0h2M6 0h1M8 0h3M12 0h2M15 0h1M18 0h2M25 0h1M28 0h1M30 0h1M32 0h1M42 0h1M44 0h3M9 1h1M45 1h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
-</svg>

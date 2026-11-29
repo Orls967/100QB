@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="219" height="244" viewBox="0 0 219 244">
-  <rect x="0" y="0" width="219" height="244" fill="#ffffff"/>
-  <text x="109" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 29 — Single Seed (W=65, T=64)</text>
-  <text x="109" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">h_top=0.879 | Zlib=0.035 | H4/4=0.911</text>
-  <rect x="12" y="40" width="195" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M32 0h1M0 1h31M32 1h33M32 2h1M0 3h31M32 3h33M32 4h1M0 5h31M32 5h33M32 6h1M0 7h31M32 7h33M32 8h1M0 9h31M32 9h33M32 10h1M0 11h31M32 11h33M32 12h1M0 13h31M32 13h33M32 14h1M0 15h31M32 15h33M32 16h1M0 17h31M32 17h33M32 18h1M0 19h31M32 19h33M32 20h1M0 21h31M32 21h33M32 22h1M0 23h31M32 23h33M32 24h1M0 25h31M32 25h33M32 26h1M0 27h31M32 27h33M32 28h1M0 29h31M32 29h33M32 30h1M0 31h31M32 31h33M32 32h1M0 33h31M32 33h33M32 34h1M0 35h31M32 35h33M32 36h1M0 37h31M32 37h33M32 38h1M0 39h31M32 39h33M32 40h1M0 41h31M32 41h33M32 42h1M0 43h31M32 43h33M32 44h1M0 45h31M32 45h33M32 46h1M0 47h31M32 47h33M32 48h1M0 49h31M32 49h33M32 50h1M0 51h31M32 51h33M32 52h1M0 53h31M32 53h33M32 54h1M0 55h31M32 55h33M32 56h1M0 57h31M32 57h33M32 58h1M0 59h31M32 59h33M32 60h1M0 61h31M32 61h33M32 62h1M0 63h31M32 63h33" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>

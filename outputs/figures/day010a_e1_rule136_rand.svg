@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">ECA Rule 136 — Random Init (W=64, T=64)</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">rho_fin=0.000 | act=0.000 | Derrida=0.000</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M9 0h3M14 0h1M16 0h2M19 0h1M25 0h2M32 0h2M35 0h1M37 0h4M43 0h1M45 0h1M47 0h1M49 0h2M53 0h1M55 0h1M58 0h1M60 0h4M9 1h2M16 1h1M25 1h1M32 1h1M37 1h3M49 1h1M60 1h3M9 2h1M37 2h2M60 2h2M37 3h1M60 3h1" fill="#1e3a8a" transform="translate(12,40) scale(3,3)"/>
-</svg>

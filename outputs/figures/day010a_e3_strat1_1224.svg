@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E3 3-Color Code 1224 (strat1)</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">H2=0.138 | Zlib=0.041 | act=0.000</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M3 0h1M5 0h1M7 0h3M11 0h2M14 0h2M17 0h1M20 0h1M22 0h1M25 0h1M27 0h3M31 0h1M33 0h1M39 0h1M44 0h1M46 0h1M1 1h1M4 1h1M6 1h2M15 1h2M26 1h2M29 1h2M35 1h2M41 1h1M45 1h1M5 2h3M15 2h2M19 2h2M22 2h2M26 2h5M32 2h2M35 2h2M39 2h1M5 3h1M7 3h1M15 3h2M19 3h5M26 3h1M30 3h7M41 3h1M6 4h1M15 4h2M19 4h1M23 4h1M30 4h1M36 4h1M15 5h2M15 6h2M15 7h2M15 8h2M15 9h2M15 10h2M15 11h2M15 12h2M15 13h2M15 14h2M15 15h2M15 16h2M15 17h2M15 18h2M15 19h2M15 20h2M15 21h2M15 22h2M15 23h2M15 24h2M15 25h2M15 26h2M15 27h2M15 28h2M15 29h2M15 30h2M15 31h2M15 32h2M15 33h2M15 34h2M15 35h2M15 36h2M15 37h2M15 38h2M15 39h2M15 40h2M15 41h2M15 42h2M15 43h2M15 44h2M15 45h2M15 46h2M15 47h2" fill="#1e3a8a" transform="translate(12,40) scale(4,4)"/>
-  <path d="M1 0h1M10 0h1M13 0h1M19 0h1M21 0h1M23 0h1M32 0h1M34 0h1M37 0h2M40 0h3M47 0h1M20 1h1M22 1h1M33 1h1M38 1h3M40 2h1" fill="#f59e0b" transform="translate(12,40) scale(4,4)"/>
-</svg>

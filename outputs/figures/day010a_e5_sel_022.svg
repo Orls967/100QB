@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="216" height="244" viewBox="0 0 216 244">
-  <rect x="0" y="0" width="216" height="244" fill="#ffffff"/>
-  <text x="108" y="18" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#111827">E5 Stains (B3678/S235678) — T=100</text>
-  <text x="108" y="32" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.5" fill="#4b5563">pop=1452-&gt;4020 (98.1%)</text>
-  <rect x="12" y="40" width="192" height="192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <path d="M0 0h46M48 0h16M0 1h64M0 2h15M17 2h47M0 3h15M17 3h41M60 3h4M0 4h40M42 4h16M60 4h4M0 5h40M42 5h22M1 6h62M1 7h62M0 8h64M0 9h64M0 10h64M0 11h64M0 12h64M0 13h64M0 14h64M0 15h64M0 16h64M0 17h64M0 18h58M60 18h4M0 19h58M61 19h3M0 20h59M61 20h3M0 21h15M16 21h1M18 21h46M0 22h14M19 22h45M0 23h15M16 23h1M18 23h46M0 24h64M0 25h10M12 25h52M0 26h10M12 26h52M0 27h64M0 28h64M0 29h64M0 30h64M0 31h64M0 32h64M0 33h64M0 34h64M0 35h64M0 36h64M0 37h64M0 38h64M1 39h62M1 40h62M0 41h64M0 42h64M0 43h64M0 44h64M0 45h64M0 46h49M51 46h13M0 47h49M51 47h13M0 48h64M0 49h64M0 50h31M33 50h31M0 51h31M33 51h19M54 51h10M0 52h52M54 52h10M0 53h64M0 54h64M0 55h64M0 56h64M0 57h11M13 57h51M0 58h11M13 58h51M0 59h38M40 59h24M0 60h22M24 60h14M40 60h24M0 61h21M25 61h39M0 62h21M25 62h39M0 63h22M24 63h22M48 63h16" fill="#0f172a" transform="translate(12,40) scale(3,3)"/>
-</svg>
