@@ -162,7 +162,8 @@ int main(int argc, char **argv) {
                 int L = Ls[tk.li];
                 uint64_t sd = vicsek::splitmix64_mix(vicsek::MASTER_SEED ^ static_cast<uint64_t>(L * 1000 + tk.ei * 10 + tk.rep));
                 vicsek::Sim sim(4 * L * L, static_cast<double>(L), etas[tk.ei], sd);
-                for (int t = 0; t < 2000; ++t) sim.step_cell_list(false);
+                int warmup = 2000 * (L / 16) * (L / 16);
+                for (int t = 0; t < warmup; ++t) sim.step_cell_list(false);
                 double s1 = 0, s2 = 0, s4 = 0;
                 for (int t = 0; t < 4000; ++t) {
                     sim.step_cell_list(false);
