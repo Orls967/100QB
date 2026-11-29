@@ -143,18 +143,33 @@ type CoverageResult struct {
 	Trace          *TraceSeries
 }
 
-func SimulateCoverage(p SimParams) CoverageResult {
-	arch := Constellations[p.ArchIdx]
-	incRad := Inclinations[p.IncIdx].IncDeg * DegToRad
-	theta0 := Epochs[p.EpochIdx].ThetaDeg * DegToRad
-	layout := GroundLayouts[p.LayoutIdx]
+type OrbitGeom struct {
+	ArchIdx     int
+	NSats       int
+	SatPlane    []int
+	Pos         []Vec3 // [step * nSats + s]
+	MaxRadErrKm float64
+}
 
+type SiteGeom struct {
+	ArchIdx     int
+	NSats       int
+	SatPlane    []int
+	MaxRadErrKm float64
+	Elev        []float64 // [(step * NSites + k) * nSats + s]
+	Dist        []float64 // [(step * NSites + k) * nSats + s]
+}
+
+// ComputeOrbitGeom precomputes ECEF satellite positions for (arch, inc, phase, epoch).
+func ComputeOrbitGeom(ai, ii, phi, ei int) OrbitGeom {
+	arch := Constellations[ai]
+	incRad := Inclinations[ii].IncDeg * DegToRad
+	theta0 := Epochs[ei].ThetaDeg * DegToRad
 	rKm := EarthRadiusKm + arch.AltKm
 	nRate := AngularRate(rKm)
 	nSats := arch.Planes * arch.SatsPerPl
-	fFactor := PhasingSchemes[p.PhaseIdx].FactorF
+	fFactor := PhasingSchemes[phi].FactorF
 
-	// Precompute satellite orbital phase parameters
 	satPlane := make([]int, nSats)
 	satRaan := make([]float64, nSats)
 	satU0 := make([]float64, nSats)
@@ -164,18 +179,80 @@ func SimulateCoverage(p SimParams) CoverageResult {
 		for s := 0; s < arch.SatsPerPl; s++ {
 			satPlane[idx] = pl
 			satRaan[idx] = raan
-			uBase := 2.0*math.Pi*float64(s)/float64(arch.SatsPerPl) +
+			satU0[idx] = 2.0*math.Pi*float64(s)/float64(arch.SatsPerPl) +
 				2.0*math.Pi*float64(pl*fFactor)/float64(nSats)
-			satU0[idx] = uBase
 			idx++
 		}
 	}
 
+	posArr := make([]Vec3, NSteps*nSats)
+	maxRadErr := 0.0
+	for step := 0; step < NSteps; step++ {
+		tSec := float64(step) * StepSec
+		base := step * nSats
+		for s := 0; s < nSats; s++ {
+			pos := SatPosECEF(rKm, incRad, satRaan[s], satU0[s], nRate, theta0, tSec)
+			posArr[base+s] = pos
+			rErr := math.Abs(pos.Norm() - rKm)
+			if rErr > maxRadErr {
+				maxRadErr = rErr
+			}
+		}
+	}
+	return OrbitGeom{
+		ArchIdx:     ai,
+		NSats:       nSats,
+		SatPlane:    satPlane,
+		Pos:         posArr,
+		MaxRadErrKm: maxRadErr,
+	}
+}
+
+// ComputeSiteGeom precomputes elevation angles and slant ranges for a ground layout.
+func ComputeSiteGeom(og *OrbitGeom, li int) SiteGeom {
+	layout := GroundLayouts[li]
 	var sitePos [NSites]Vec3
 	var siteZen [NSites]Vec3
 	for k := 0; k < NSites; k++ {
 		sitePos[k], siteZen[k] = SiteECEF(layout.Sites[k].LatDeg, layout.Sites[k].LonDeg)
 	}
+	nSats := og.NSats
+	total := NSteps * NSites * nSats
+	elev := make([]float64, total)
+	dist := make([]float64, total)
+	for step := 0; step < NSteps; step++ {
+		posBase := step * nSats
+		for k := 0; k < NSites; k++ {
+			outBase := (step*NSites + k) * nSats
+			sp := sitePos[k]
+			sz := siteZen[k]
+			for s := 0; s < nSats; s++ {
+				el, d := ElevationAndSlant(og.Pos[posBase+s], sp, sz)
+				elev[outBase+s] = el
+				dist[outBase+s] = d
+			}
+		}
+	}
+	return SiteGeom{
+		ArchIdx:     og.ArchIdx,
+		NSats:       nSats,
+		SatPlane:    og.SatPlane,
+		MaxRadErrKm: og.MaxRadErrKm,
+		Elev:        elev,
+		Dist:        dist,
+	}
+}
+
+func SimulateCoverage(p SimParams) CoverageResult {
+	og := ComputeOrbitGeom(p.ArchIdx, p.IncIdx, p.PhaseIdx, p.EpochIdx)
+	sg := ComputeSiteGeom(&og, p.LayoutIdx)
+	return SimulateCoverageWithGeom(p, &sg)
+}
+
+func SimulateCoverageWithGeom(p SimParams, sg *SiteGeom) CoverageResult {
+	arch := Constellations[p.ArchIdx]
+	nSats := sg.NSats
+	satPlane := sg.SatPlane
 
 	var trace *TraceSeries
 	if p.RecordTrace {
@@ -212,21 +289,16 @@ func SimulateCoverage(p SimParams) CoverageResult {
 
 	totalVisSum := 0
 	minVis := nSats
-	maxRadErr := 0.0
 	horizonViol := 0
 	noVisSvcViol := 0
 
-	satElev := make([]float64, nSats)
-	satDist := make([]float64, nSats)
 	satVis := make([]bool, nSats)
+	satUp := make([]bool, nSats)
 
 	for step := 0; step < NSteps; step++ {
-		tSec := float64(step) * StepSec
 		inFailWin := p.FailureIdx != 0 && step >= p.FailStart && step < (p.FailStart+p.FailDuration)
 
 		activeSats := 0
-		satPositions := make([]Vec3, nSats)
-		satUp := make([]bool, nSats)
 		for s := 0; s < nSats; s++ {
 			down := false
 			if inFailWin {
@@ -240,12 +312,6 @@ func SimulateCoverage(p SimParams) CoverageResult {
 			if !down {
 				activeSats++
 			}
-			pos := SatPosECEF(rKm, incRad, satRaan[s], satU0[s], nRate, theta0, tSec)
-			satPositions[s] = pos
-			rErr := math.Abs(pos.Norm() - rKm)
-			if rErr > maxRadErr {
-				maxRadErr = rErr
-			}
 		}
 
 		for k := 0; k < NSites; k++ {
@@ -256,17 +322,17 @@ func SimulateCoverage(p SimParams) CoverageResult {
 			bestSlantIdx := -1
 			bestSlant := 1e18
 
+			gBase := (step*NSites + k) * nSats
+			elevSlice := sg.Elev[gBase : gBase+nSats]
+			distSlice := sg.Dist[gBase : gBase+nSats]
+
 			for s := 0; s < nSats; s++ {
 				if !satUp[s] || siteDown {
 					satVis[s] = false
 					continue
 				}
-				el, dist := ElevationAndSlant(satPositions[s], sitePos[k], siteZen[k])
-				satElev[s] = el
-				satDist[s] = dist
-				if el < 0.0 && dist < HorizonMaxSlantKm(rKm, 0.0) {
-					// sanity horizon relation only; valid below horizon never visible
-				}
+				el := elevSlice[s]
+				dist := distSlice[s]
 				vis := el >= p.MaskDeg && dist <= arch.MaxSlantKm
 				if vis && el < 0.0 {
 					horizonViol++
@@ -309,7 +375,7 @@ func SimulateCoverage(p SimParams) CoverageResult {
 						handovers[r][k]++
 					}
 					curSat[r][k] = pk
-					slants[r] = append(slants[r], satDist[pk])
+					slants[r] = append(slants[r], distSlice[pk])
 					if curGap[r][k] > 0 {
 						if curGap[r][k] > maxGap[r][k] {
 							maxGap[r][k] = curGap[r][k]
@@ -343,8 +409,8 @@ func SimulateCoverage(p SimParams) CoverageResult {
 				trace.VisCountSite0[step] = float64(visCount)
 				if picks[0] >= 0 {
 					trace.ServedR0[step] = 1.0
-					trace.ElevR0[step] = satElev[picks[0]]
-					trace.SlantR0[step] = satDist[picks[0]]
+					trace.ElevR0[step] = elevSlice[picks[0]]
+					trace.SlantR0[step] = distSlice[picks[0]]
 				}
 				trace.ActiveFrac[step] = float64(activeSats) / float64(nSats)
 			}
@@ -354,11 +420,12 @@ func SimulateCoverage(p SimParams) CoverageResult {
 	var out CoverageResult
 	out.MeanVisSats = float64(totalVisSum) / float64(NSteps*NSites)
 	out.MinVisSats = minVis
-	out.MaxRadiusErrKm = maxRadErr
+	out.MaxRadiusErrKm = sg.MaxRadErrKm
 	out.HorizonViol = horizonViol
 	out.NoVisSvcViol = noVisSvcViol
 	out.Trace = trace
 
+	var sortScratch []float64
 	for r := 0; r < 3; r++ {
 		totServed := 0
 		totGaps := 0
@@ -384,9 +451,14 @@ func SimulateCoverage(p SimParams) CoverageResult {
 		}
 		p95 := 0.0
 		if len(slants[r]) > 0 {
-			sSorted := append([]float64(nil), slants[r]...)
-			sort.Float64s(sSorted)
-			p95 = Quantile(sSorted, 0.95)
+			if cap(sortScratch) < len(slants[r]) {
+				sortScratch = make([]float64, len(slants[r]))
+			} else {
+				sortScratch = sortScratch[:len(slants[r])]
+			}
+			copy(sortScratch, slants[r])
+			sort.Float64s(sortScratch)
+			p95 = Quantile(sortScratch, 0.95)
 		}
 		recErr := (totServed + totGaps) - (NSteps * NSites)
 		if recErr < 0 {

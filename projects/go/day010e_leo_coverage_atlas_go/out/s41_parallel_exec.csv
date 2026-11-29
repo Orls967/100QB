@@ -1,2 +1,2 @@
 workers,scenarios,elapsed_sec,max_rad_err_km,reconcile_err
-4,10240,4.074523,3.637979e-12,0
+4,10240,0.869879,3.637979e-12,0

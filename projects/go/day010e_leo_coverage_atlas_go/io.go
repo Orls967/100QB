@@ -363,12 +363,12 @@ func (c *RunContext) WriteResultsJSON(workerHashes [3]uint64, repeatIdentical bo
 	}
 
 	payload := map[string]any{
-		"session":          "day010e",
-		"project_path":     "projects/go/day010e_leo_coverage_atlas_go",
-		"scientific_scope": "synthetic_archipelago_kepulauan_sagara_no_real_sla_claim",
-		"scale":            scaleStr,
-		"master_seed":      MasterSeed,
-		"workers":          c.Workers,
+		"session":                      "day010e",
+		"project_path":                 "projects/go/day010e_leo_coverage_atlas_go",
+		"scientific_scope":             "synthetic_archipelago_kepulauan_sagara_no_real_sla_claim",
+		"scale":                        scaleStr,
+		"master_seed":                  MasterSeed,
+		"workers":                      c.Workers,
 		"run_completed_without_errors": true,
 		"machine": map[string]any{
 			"arch":       c.Arch,
@@ -376,15 +376,15 @@ func (c *RunContext) WriteResultsJSON(workerHashes [3]uint64, repeatIdentical bo
 			"go_version": c.GoVer,
 		},
 		"code_metrics": map[string]any{
-			"go_effective_lines":  c.GoLines,
-			"stages_completed":    len(c.Stages),
-			"total_output_files":  len(c.Files) + 2,
-			"csv_files":           csvFiles,
-			"svg_files":           svgFiles,
-			"csv_total_bytes":     csvBytes,
-			"svg_total_bytes":     svgBytes,
-			"files_per_family":    famCounts,
-			"total_elapsed_sec":   math.Round(c.TotalElapsedSec*10000.0) / 10000.0,
+			"go_effective_lines": c.GoLines,
+			"stages_completed":   len(c.Stages),
+			"total_output_files": len(c.Files) + 2,
+			"csv_files":          csvFiles,
+			"svg_files":          svgFiles,
+			"csv_total_bytes":    csvBytes,
+			"svg_total_bytes":    svgBytes,
+			"files_per_family":   famCounts,
+			"total_elapsed_sec":  math.Round(c.TotalElapsedSec*10000.0) / 10000.0,
 		},
 		"determinism": map[string]any{
 			"combined_deterministic_csv_fnv1a": c.CombinedCSVHashHex(),

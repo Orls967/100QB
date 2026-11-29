@@ -41,13 +41,21 @@ func RenderXY(title, subtitle, xLabel, yLabel string, series []XYSeries, refY *f
 	yMin, yMax := math.Inf(1), math.Inf(-1)
 	for _, sr := range series {
 		for _, v := range sr.Vals {
-			if v < yMin { yMin = v }
-			if v > yMax { yMax = v }
+			if v < yMin {
+				yMin = v
+			}
+			if v > yMax {
+				yMax = v
+			}
 		}
 	}
 	if refY != nil {
-		if *refY < yMin { yMin = *refY }
-		if *refY > yMax { yMax = *refY }
+		if *refY < yMin {
+			yMin = *refY
+		}
+		if *refY > yMax {
+			yMax = *refY
+		}
 	}
 	if math.IsInf(yMin, 0) || math.IsInf(yMax, 0) {
 		yMin, yMax = 0, 1
@@ -127,7 +135,9 @@ func RenderBars(title, subtitle, yLabel string, items []BarItem) string {
 	)
 	yMax := 1e-9
 	for _, it := range items {
-		if it.Val > yMax { yMax = it.Val }
+		if it.Val > yMax {
+			yMax = it.Val
+		}
 	}
 	yMax *= 1.12
 
@@ -143,13 +153,17 @@ func RenderBars(title, subtitle, yLabel string, items []BarItem) string {
 	bw := slot * 0.62
 	for i, it := range items {
 		v := it.Val
-		if v < 0 { v = 0 }
+		if v < 0 {
+			v = 0
+		}
 		bh := (v / yMax) * ph
 		bx := ml + float64(i)*slot + (slot-bw)*0.5
 		by := mt + ph - bh
 		sb.WriteString(fmt.Sprintf("<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" fill=\"%s\" rx=\"2\"/>\n", bx, by, bw, bh, it.Color))
 		ty := by - 4.0
-		if ty < mt+10.0 { ty = mt + 10.0 }
+		if ty < mt+10.0 {
+			ty = mt + 10.0
+		}
 		sb.WriteString(fmt.Sprintf("<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"#0f172a\">%.1f</text>\n", bx+bw*0.5, ty, it.Val))
 		sb.WriteString(fmt.Sprintf("<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10\" fill=\"#334155\">%s</text>\n", bx+bw*0.5, mt+ph+16.0, EscapeXML(it.Label)))
 	}
@@ -169,11 +183,17 @@ func RenderHeatmap(title, subtitle string, rowLabels, colLabels []string, matrix
 	vmin, vmax := math.Inf(1), math.Inf(-1)
 	for _, row := range matrix {
 		for _, v := range row {
-			if v < vmin { vmin = v }
-			if v > vmax { vmax = v }
+			if v < vmin {
+				vmin = v
+			}
+			if v > vmax {
+				vmax = v
+			}
 		}
 	}
-	if math.Abs(vmax-vmin) < 1e-12 { vmax = vmin + 1.0 }
+	if math.Abs(vmax-vmin) < 1e-12 {
+		vmax = vmin + 1.0
+	}
 	cw := pw / float64(len(colLabels))
 	ch := ph / float64(len(rowLabels))
 
@@ -190,8 +210,12 @@ func RenderHeatmap(title, subtitle string, rowLabels, colLabels []string, matrix
 		for ci := range colLabels {
 			v := matrix[ri][ci]
 			t := (v - vmin) / (vmax - vmin)
-			if t < 0 { t = 0 }
-			if t > 1 { t = 1 }
+			if t < 0 {
+				t = 0
+			}
+			if t > 1 {
+				t = 1
+			}
 			frac := t
 			if highIsGood {
 				frac = 1.0 - t
@@ -202,7 +226,9 @@ func RenderHeatmap(title, subtitle string, rowLabels, colLabels []string, matrix
 			x := ml + float64(ci)*cw
 			sb.WriteString(fmt.Sprintf("<rect x=\"%.1f\" y=\"%.1f\" width=\"%.1f\" height=\"%.1f\" fill=\"rgb(%d,%d,%d)\" stroke=\"#ffffff\"/>\n", x, y, cw, ch, r, g, b))
 			tc := "#0f172a"
-			if frac > 0.58 { tc = "#ffffff" }
+			if frac > 0.58 {
+				tc = "#ffffff"
+			}
 			sb.WriteString(fmt.Sprintf("<text x=\"%.1f\" y=\"%.1f\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"9.5\" fill=\"%s\">%.1f</text>\n", x+cw*0.5, y+ch*0.55, tc, v))
 		}
 	}
@@ -245,7 +271,11 @@ func RenderOrbitSchematic(title, subtitle string, archIdx, incIdx, layoutIdx int
 		pct := siteSvc[k]
 		bw := 210.0 * (pct / 100.0)
 		col := "#0d9488"
-		if pct < 75.0 { col = "#dc2626" } else if pct < 92.0 { col = "#f59e0b" }
+		if pct < 75.0 {
+			col = "#dc2626"
+		} else if pct < 92.0 {
+			col = "#f59e0b"
+		}
 		sb.WriteString(fmt.Sprintf("<rect x=\"415\" y=\"%.1f\" width=\"280\" height=\"44\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" rx=\"5\"/>\n", by))
 		sb.WriteString(fmt.Sprintf("<text x=\"424\" y=\"%.1f\" font-family=\"sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#0f172a\">%s (%.1f, %.1f)</text>\n", by+16.0, EscapeXML(layout.Sites[k].Name), layout.Sites[k].LatDeg, layout.Sites[k].LonDeg))
 		sb.WriteString(fmt.Sprintf("<rect x=\"424\" y=\"%.1f\" width=\"210\" height=\"10\" fill=\"#e2e8f0\" rx=\"2\"/>\n", by+24.0))

@@ -1,0 +1,96 @@
+{
+  "mode": "baseline",
+  "runs": [
+    {
+      "run": 1,
+      "wall_sec": 26.897340041,
+      "reported_total_sec": 26.85,
+      "s41": 4.0136,
+      "s42": 0.2269,
+      "s51": 0.8062,
+      "svg_s57_s61": 0.21910000000000002,
+      "det_csv_fnv1a": "e247e6cdce28d685",
+      "c10_measured": "h1=b3127552962c0f56 repeat=true",
+      "vacuous_flags": [],
+      "criteria_met": 15
+    },
+    {
+      "run": 2,
+      "wall_sec": 27.063417084,
+      "reported_total_sec": 27.0591,
+      "s41": 4.1689,
+      "s42": 0.2023,
+      "s51": 0.8742,
+      "svg_s57_s61": 0.23870000000000002,
+      "det_csv_fnv1a": "e247e6cdce28d685",
+      "c10_measured": "h1=b3127552962c0f56 repeat=true",
+      "vacuous_flags": [],
+      "criteria_met": 15
+    },
+    {
+      "run": 3,
+      "wall_sec": 27.207680292,
+      "reported_total_sec": 27.1776,
+      "s41": 4.178,
+      "s42": 0.1931,
+      "s51": 0.8281,
+      "svg_s57_s61": 0.22089999999999999,
+      "det_csv_fnv1a": "e247e6cdce28d685",
+      "c10_measured": "h1=b3127552962c0f56 repeat=true",
+      "vacuous_flags": [],
+      "criteria_met": 15
+    },
+    {
+      "run": 4,
+      "wall_sec": 26.929610957999998,
+      "reported_total_sec": 26.9251,
+      "s41": 4.114,
+      "s42": 0.2252,
+      "s51": 0.828,
+      "svg_s57_s61": 0.21919999999999998,
+      "det_csv_fnv1a": "e247e6cdce28d685",
+      "c10_measured": "h1=b3127552962c0f56 repeat=true",
+      "vacuous_flags": [],
+      "criteria_met": 15
+    },
+    {
+      "run": 5,
+      "wall_sec": 27.177087291000007,
+      "reported_total_sec": 27.1726,
+      "s41": 4.1767,
+      "s42": 0.2007,
+      "s51": 0.8319,
+      "svg_s57_s61": 0.2178,
+      "det_csv_fnv1a": "e247e6cdce28d685",
+      "c10_measured": "h1=b3127552962c0f56 repeat=true",
+      "vacuous_flags": [],
+      "criteria_met": 15
+    }
+  ],
+  "medians": {
+    "wall_sec": {
+      "median": 27.063417084,
+      "mad": 0.1338061260000032
+    },
+    "reported_total_sec": {
+      "median": 27.0591,
+      "mad": 0.11850000000000094
+    },
+    "s41": {
+      "median": 4.1689,
+      "mad": 0.009100000000000108
+    },
+    "s42": {
+      "median": 0.2023,
+      "mad": 0.009200000000000014
+    },
+    "s51": {
+      "median": 0.8281,
+      "mad": 0.0038000000000000256
+    },
+    "svg_s57_s61": {
+      "median": 0.21919999999999998,
+      "mad": 0.0013999999999999846
+    }
+  }
+}

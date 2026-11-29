@@ -92,19 +92,27 @@ func RunGroupsEG(ctx *RunContext, m *SharedMetrics10e, workerHashes [3]uint64, r
 	aggRows := [][]any{AggregateRow("overall", "ALL", allRefs)}
 	for _, a := range Constellations {
 		sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ai == a.Idx })
-		if len(sub) > 0 { aggRows = append(aggRows, AggregateRow("arch", a.Code, sub)) }
+		if len(sub) > 0 {
+			aggRows = append(aggRows, AggregateRow("arch", a.Code, sub))
+		}
 	}
 	for _, inc := range Inclinations {
 		sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ii == inc.Idx })
-		if len(sub) > 0 { aggRows = append(aggRows, AggregateRow("inc", inc.Code, sub)) }
+		if len(sub) > 0 {
+			aggRows = append(aggRows, AggregateRow("inc", inc.Code, sub))
+		}
 	}
 	for _, l := range GroundLayouts {
 		sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Li == l.Idx })
-		if len(sub) > 0 { aggRows = append(aggRows, AggregateRow("layout", l.Code, sub)) }
+		if len(sub) > 0 {
+			aggRows = append(aggRows, AggregateRow("layout", l.Code, sub))
+		}
 	}
 	for _, fm := range FailureModes {
 		sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Fi == fm.Idx })
-		if len(sub) > 0 { aggRows = append(aggRows, AggregateRow("failure", fm.Code, sub)) }
+		if len(sub) > 0 {
+			aggRows = append(aggRows, AggregateRow("failure", fm.Code, sub))
+		}
 	}
 	ctx.WriteCSV("S43", "out/s43_regime_aggregates.csv", []string{"group_type", "group_value", "n_scenarios", "mean_r0_svc_pct", "med_r0_svc_pct", "iqr_r0_svc_pct", "mean_r0_gap_min", "mean_r0_ho", "mean_r2_ho", "mean_r0_slant_km", "mean_r0_jain", "mean_vis_sats"}, aggRows, true, false, "stage_csv")
 	ctx.RecordStage("S43", "regime_aggregates", time.Since(t43).Seconds(), 2)
@@ -144,7 +152,9 @@ func RunGroupsEG(ctx *RunContext, m *SharedMetrics10e, workerHashes [3]uint64, r
 	var eqRows [][]any
 	for _, l := range GroundLayouts {
 		sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Li == l.Idx })
-		if len(sub) == 0 { continue }
+		if len(sub) == 0 {
+			continue
+		}
 		jns := make([]float64, len(sub))
 		gns := make([]float64, len(sub))
 		var sMeans [NSites]float64
@@ -155,7 +165,9 @@ func RunGroupsEG(ctx *RunContext, m *SharedMetrics10e, workerHashes [3]uint64, r
 				sMeans[k] += r.Rules[0].SiteServicePct[k]
 			}
 		}
-		for k := 0; k < NSites; k++ { sMeans[k] /= float64(len(sub)) }
+		for k := 0; k < NSites; k++ {
+			sMeans[k] /= float64(len(sub))
+		}
 		eqRows = append(eqRows, []any{l.Code, Mean(jns), Mean(gns), sMeans[0], sMeans[1], sMeans[2], sMeans[3], sMeans[4]})
 	}
 	ctx.WriteCSV("S46", "out/s46_site_equity.csv", []string{"layout_id", "mean_jain", "mean_gini", "site0_pct", "site1_pct", "site2_pct", "site3_pct", "site4_pct"}, eqRows, true, false, "stage_csv")
@@ -175,7 +187,9 @@ func RunGroupsEG(ctx *RunContext, m *SharedMetrics10e, workerHashes [3]uint64, r
 	t48 := time.Now()
 	var idxRows [][]any
 	step := len(recs) / 10
-	if step < 1 { step = 1 }
+	if step < 1 {
+		step = 1
+	}
 	for k := 0; k < len(recs) && len(idxRows) < 10; k += step {
 		r := recs[k]
 		idxRows = append(idxRows, []any{fmt.Sprintf("sc_%05d", r.ScNum), Constellations[r.Ai].Code, FailureModes[r.Fi].Code, r.Rules[0].ServicePct, r.Rules[2].HandoverCount})
@@ -219,7 +233,9 @@ func runGroupF(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord) {
 
 	t50 := time.Now()
 	nReps := 64
-	if ctx.Small { nReps = 16 }
+	if ctx.Small {
+		nReps = 16
+	}
 	var seedRows [][]any
 	for cid, tup := range Sentinels10e {
 		for _, rep := range []int{0, 1, nReps - 1} {
@@ -231,6 +247,19 @@ func runGroupF(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord) {
 	ctx.RecordStage("S50", "replicate_seeds", time.Since(t50).Seconds(), 1)
 
 	t51 := time.Now()
+	type geomTask struct{ cid, ei int }
+	gTasks := make([]geomTask, 0, len(Sentinels10e)*len(Epochs))
+	for cid := range Sentinels10e {
+		for ei := range Epochs {
+			gTasks = append(gTasks, geomTask{cid, ei})
+		}
+	}
+	geoms := ParallelMap(gTasks, ctx.Workers, func(gt geomTask) SiteGeom {
+		tup := Sentinels10e[gt.cid]
+		og := ComputeOrbitGeom(tup[0], tup[1], tup[2], gt.ei)
+		return ComputeSiteGeom(&og, tup[3])
+	})
+
 	type crnTask struct{ cid, rep int }
 	tasks := make([]crnTask, 0, len(Sentinels10e)*nReps)
 	for cid := range Sentinels10e {
@@ -251,7 +280,7 @@ func runGroupF(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord) {
 		p.FailStart = sh.FailStart
 		p.FailDuration = sh.FailDuration
 		p.MaskDeg = sh.MaskDeg
-		res := SimulateCoverage(p)
+		res := SimulateCoverageWithGeom(p, &geoms[t.cid*len(Epochs)+sh.EpochIdx])
 		return crnOut{
 			cid: t.cid, rep: t.rep,
 			svc: [3]float64{res.Rules[0].ServicePct, res.Rules[1].ServicePct, res.Rules[2].ServicePct},
@@ -303,7 +332,9 @@ func runGroupF(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord) {
 		mu, lo, hi := CI95(dHO)
 		se := SE(dHO)
 		tStat := 0.0
-		if se > 1e-12 { tStat = mu / se }
+		if se > 1e-12 {
+			tStat = mu / se
+		}
 		conRows = append(conRows, []any{fmt.Sprintf("SN%02d", c+1), "R2_minus_R0_handovers", nReps, mu, se, tStat, lo, hi})
 	}
 	ctx.WriteCSV("S53", "out/s53_crn_contrasts.csv", []string{"sentinel_id", "contrast", "reps", "mean_diff_ho", "se_diff", "t_stat", "ci95_lo", "ci95_hi"}, conRows, true, false, "stage_csv")
@@ -335,7 +366,9 @@ func runGroupF(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord) {
 		xs := gridHO[cid][0]
 		fullSD := SD(xs)
 		for _, ns := range []int{8, 16, 32, 64} {
-			if ns > nReps { continue }
+			if ns > nReps {
+				continue
+			}
 			sub := xs[:ns]
 			cRows = append(cRows, []any{fmt.Sprintf("SN%02d", cid+1), ns, Mean(sub), SE(sub), fullSD / math.Sqrt(float64(ns))})
 		}
@@ -350,7 +383,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 	t57 := time.Now()
 	c57 := 0
 	aLim := len(Constellations)
-	if ctx.Small { aLim = 4 }
+	if ctx.Small {
+		aLim = 4
+	}
 	for ai := 0; ai < aLim; ai++ {
 		res := SimulateCoverage(DefaultSimParams(ai, 1, 1, 1, 0, 0))
 		s := RenderOrbitSchematic(fmt.Sprintf("E1 Orbit %s (%s)", Constellations[ai].Code, Constellations[ai].Name), "Kepulauan Sagara site service (%) under nominal circular orbit", ai, 1, 1, res.Rules[0].SiteServicePct)
@@ -363,7 +398,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 			for ai, a := range Constellations {
 				sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ai == ai && r.Ii == ii })
 				v := make([]float64, len(sub))
-				for k, r := range sub { v[k] = r.Rules[0].ServicePct }
+				for k, r := range sub {
+					v[k] = r.Rules[0].ServicePct
+				}
 				bars[ai] = BarItem{a.Code, Mean(v), "#0284c7"}
 			}
 			s := RenderBars(fmt.Sprintf("E1 Inclination %s (%.0f deg)", Inclinations[ii].Code, Inclinations[ii].IncDeg), "Mean service (%) across A0..A7", "Service %", bars)
@@ -377,7 +414,11 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 					bars := make([]BarItem, 4)
 					for ii, inc := range Inclinations {
 						var pts []float64
-						for _, r := range sub { if r.Ii == ii { pts = append(pts, r.Rules[0].ServicePct) } }
+						for _, r := range sub {
+							if r.Ii == ii {
+								pts = append(pts, r.Rules[0].ServicePct)
+							}
+						}
 						bars[ii] = BarItem{inc.Code, Mean(pts), "#0d9488"}
 					}
 					fnm := fmt.Sprintf("day010e_E2_a%d_l%d_f%d.svg", ai, li, fi)
@@ -394,7 +435,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 				for ai, a := range Constellations {
 					sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ai == ai && r.Li == li && r.Fi == fi })
 					pts := make([]float64, len(sub))
-					for k, r := range sub { pts[k] = r.MeanVisSats }
+					for k, r := range sub {
+						pts[k] = r.MeanVisSats
+					}
 					bars[ai] = BarItem{a.Code, Mean(pts), "#2563eb"}
 				}
 				fnm := fmt.Sprintf("day010e_E2_vis_l%d_f%d.svg", li, fi)
@@ -408,7 +451,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 			for ai, a := range Constellations {
 				sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ai == ai && r.Ii == ii })
 				pts := make([]float64, len(sub))
-				for k, r := range sub { pts[k] = r.MeanVisSats }
+				for k, r := range sub {
+					pts[k] = r.MeanVisSats
+				}
 				bars[ai] = BarItem{a.Code, Mean(pts), "#7c3aed"}
 			}
 			fnm := fmt.Sprintf("day010e_E2_vis_i%d.svg", ii)
@@ -431,13 +476,20 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 					for rr := 0; rr < 3; rr++ {
 						pts := make([]float64, len(sub))
 						for k, r := range sub {
-							if metric == 0 { pts[k] = r.Rules[rr].ServicePct } else { pts[k] = float64(r.Rules[rr].HandoverCount) }
+							if metric == 0 {
+								pts[k] = r.Rules[rr].ServicePct
+							} else {
+								pts[k] = float64(r.Rules[rr].HandoverCount)
+							}
 						}
 						bars[rr] = BarItem{HandoverRules[rr].Code, Mean(pts), []string{"#0284c7", "#0d9488", "#d97706"}[rr]}
 					}
 					mtag := "svc"
 					yl := "Service %"
-					if metric == 1 { mtag = "ho"; yl = "Handovers" }
+					if metric == 1 {
+						mtag = "ho"
+						yl = "Handovers"
+					}
 					fnm := fmt.Sprintf("day010e_E3_a%d_l%d_%s.svg", ai, li, mtag)
 					s := RenderBars(fmt.Sprintf("E3 Handover %s %s (%s)", Constellations[ai].Code, GroundLayouts[li].Code, mtag), "R0 MaxElev vs R1 MinSlant vs R2 Retention", yl, bars)
 					ctx.RegisterSVG("S58", fnm, "E3", fmt.Sprintf("Handover %s %s %s", Constellations[ai].Code, GroundLayouts[li].Code, mtag), "Rule comparison", s)
@@ -460,7 +512,11 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 					bars := make([]BarItem, 5)
 					for li, l := range GroundLayouts {
 						var pts []float64
-						for _, r := range sub { if r.Li == li { pts = append(pts, r.Rules[0].ServicePct) } }
+						for _, r := range sub {
+							if r.Li == li {
+								pts = append(pts, r.Rules[0].ServicePct)
+							}
+						}
 						bars[li] = BarItem{l.Code, Mean(pts), "#dc2626"}
 					}
 					fnm := fmt.Sprintf("day010e_E4_a%d_i%d_f%d.svg", ai, ii, fi)
@@ -483,13 +539,19 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 							sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ai == ai && r.Li == li && r.Ii == ii && r.Fi == fi })
 							pts := make([]float64, len(sub))
 							for k, r := range sub {
-								if metric == 0 { pts[k] = r.Rules[0].ServicePct } else { pts[k] = r.Rules[0].LongestGapMin }
+								if metric == 0 {
+									pts[k] = r.Rules[0].ServicePct
+								} else {
+									pts[k] = r.Rules[0].LongestGapMin
+								}
 							}
 							mat[ii][fi] = Mean(pts)
 						}
 					}
 					mtag := "svc"
-					if metric == 1 { mtag = "gap" }
+					if metric == 1 {
+						mtag = "gap"
+					}
 					fnm := fmt.Sprintf("day010e_E5_a%d_l%d_%s.svg", ai, li, mtag)
 					s := RenderHeatmap(fmt.Sprintf("E5 Service Matrix %s %s (%s)", Constellations[ai].Code, GroundLayouts[li].Code, mtag), "Inclination (rows) x Failure (cols)", rlbls, clbls, mat, metric == 0)
 					ctx.RegisterSVG("S59", fnm, "E5", fmt.Sprintf("Matrix %s %s %s", Constellations[ai].Code, GroundLayouts[li].Code, mtag), "Inc x Failure matrix", s)
@@ -514,16 +576,24 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 						for phi := 0; phi < 4; phi++ {
 							mat[phi] = make([]float64, 5)
 							for li := 0; li < 5; li++ {
-								sub := filterRecs(recs, func(r *ScenarioRecord) bool { return r.Ai == ai && r.Ii == ii && r.Phi == phi && r.Li == li && r.Fi == fi })
+								sub := filterRecs(recs, func(r *ScenarioRecord) bool {
+									return r.Ai == ai && r.Ii == ii && r.Phi == phi && r.Li == li && r.Fi == fi
+								})
 								pts := make([]float64, len(sub))
 								for k, r := range sub {
-									if metric == 0 { pts[k] = r.Rules[0].ServicePct } else { pts[k] = float64(r.Rules[2].HandoverCount) }
+									if metric == 0 {
+										pts[k] = r.Rules[0].ServicePct
+									} else {
+										pts[k] = float64(r.Rules[2].HandoverCount)
+									}
 								}
 								mat[phi][li] = Mean(pts)
 							}
 						}
 						mtag := "svc"
-						if metric == 1 { mtag = "r2ho" }
+						if metric == 1 {
+							mtag = "r2ho"
+						}
 						fnm := fmt.Sprintf("day010e_E6_a%d_i%d_f%d_%s.svg", ai, ii, fi, mtag)
 						s := RenderHeatmap(fmt.Sprintf("E6 Factorial %s %s %s (%s)", Constellations[ai].Code, Inclinations[ii].Code, FailureModes[fi].Code, mtag), "Phasing (rows) x Layout (cols)", rlbls, clbls, mat, metric == 0)
 						ctx.RegisterSVG("S60", fnm, "E6", fmt.Sprintf("Factorial %s %s %s", Constellations[ai].Code, Inclinations[ii].Code, mtag), "Phasing x Layout matrix", s)
@@ -539,7 +609,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 	t61 := time.Now()
 	c61 := 0
 	snLim := len(Sentinels10e)
-	if ctx.Small { snLim = 4 }
+	if ctx.Small {
+		snLim = 4
+	}
 	for sid := 0; sid < snLim; sid++ {
 		tup := Sentinels10e[sid]
 		p := DefaultSimParams(tup[0], tup[1], tup[2], tup[3], tup[4], 0)
@@ -573,7 +645,11 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 				bars := make([]BarItem, 4)
 				for fi, fm := range FailureModes {
 					var pts []float64
-					for _, r := range sub { if r.Fi == fi { pts = append(pts, r.Rules[0].LongestGapMin) } }
+					for _, r := range sub {
+						if r.Fi == fi {
+							pts = append(pts, r.Rules[0].LongestGapMin)
+						}
+					}
 					bars[fi] = BarItem{fm.Code, Mean(pts), "#dc2626"}
 				}
 				s := RenderBars(fmt.Sprintf("E7 %s %s Longest Gap", Constellations[ai].Code, Epochs[ei].Code), "Mean longest gap (min) across failures", "Gap (min)", bars)
@@ -590,7 +666,11 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 					bars := make([]BarItem, 8)
 					for ai, a := range Constellations {
 						var pts []float64
-						for _, r := range sub { if r.Ai == ai { pts = append(pts, r.Rules[0].ServicePct) } }
+						for _, r := range sub {
+							if r.Ai == ai {
+								pts = append(pts, r.Rules[0].ServicePct)
+							}
+						}
 						bars[ai] = BarItem{a.Code, Mean(pts), "#2563eb"}
 					}
 					s := RenderBars(fmt.Sprintf("E8 %s %s %s", GroundLayouts[li].Code, PhasingSchemes[phi].Code, FailureModes[fi].Code), "Service % across A0..A7", "Service %", bars)
@@ -606,7 +686,11 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 				bars := make([]BarItem, 8)
 				for ai, a := range Constellations {
 					var pts []float64
-					for _, r := range sub { if r.Ai == ai { pts = append(pts, r.Rules[0].JainSite) } }
+					for _, r := range sub {
+						if r.Ai == ai {
+							pts = append(pts, r.Rules[0].JainSite)
+						}
+					}
 					bars[ai] = BarItem{a.Code, Mean(pts), "#059669"}
 				}
 				s := RenderBars(fmt.Sprintf("E8 Equity %s %s", GroundLayouts[li].Code, FailureModes[fi].Code), "Mean site Jain equity across A0..A7", "Jain Equity", bars)
@@ -625,7 +709,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 	}
 	rawB, compB, rleOK := RLERoundtrip(sampleI64)
 	rleFlag := 0
-	if rleOK { rleFlag = 1 }
+	if rleOK {
+		rleFlag = 1
+	}
 	gLinks, broken := ctx.WriteGalleryHTML()
 	ctx.WriteCSV("S62", "out/s62_gallery_rle_audit.csv", []string{"raw_bytes", "comp_bytes", "exact_roundtrip", "total_svgs", "gallery_links", "broken_links"}, [][]any{
 		{rawB, compB, rleFlag, len(ctx.SvgCatalog), gLinks, broken},
@@ -636,8 +722,12 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 	t63 := time.Now()
 	parityOK := workerHashes[0] == workerHashes[1] && workerHashes[1] == workerHashes[2]
 	m1, m2, m4 := 1, 0, 0
-	if workerHashes[1] == workerHashes[0] { m2 = 1 }
-	if workerHashes[2] == workerHashes[0] { m4 = 1 }
+	if workerHashes[1] == workerHashes[0] {
+		m2 = 1
+	}
+	if workerHashes[2] == workerHashes[0] {
+		m4 = 1
+	}
 	ctx.WriteCSV("S63", "out/s63_workers_parity.csv", []string{"workers", "fnv1a", "match_1p"}, [][]any{
 		{1, fmt.Sprintf("%016x", workerHashes[0]), m1},
 		{2, fmt.Sprintf("%016x", workerHashes[1]), m2},
@@ -648,7 +738,9 @@ func runGroupG(ctx *RunContext, m *SharedMetrics10e, recs []ScenarioRecord, work
 	// S64: 15 a priori criteria & vacuous_flags -> results.json
 	t64 := time.Now()
 	st := func(ok bool) string {
-		if ok { return "tercapai" }
+		if ok {
+			return "tercapai"
+		}
 		return "belum tercapai"
 	}
 	svgsOK := ctx.Small || (len(ctx.SvgCatalog) >= 700 && broken == 0 && len(recs) >= 10240)

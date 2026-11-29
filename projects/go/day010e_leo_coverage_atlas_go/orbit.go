@@ -31,13 +31,13 @@ func (v Vec3) Dot(o Vec3) float64 {
 }
 
 type ConstellationArch struct {
-	Idx         int
-	Code        string
-	Name        string
-	Planes      int
-	SatsPerPl   int
-	AltKm       float64
-	MaxSlantKm  float64
+	Idx        int
+	Code       string
+	Name       string
+	Planes     int
+	SatsPerPl  int
+	AltKm      float64
+	MaxSlantKm float64
 }
 
 var Constellations = []ConstellationArch{

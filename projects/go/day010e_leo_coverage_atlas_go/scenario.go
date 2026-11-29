@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strconv"
 )
 
 type FactorialJob struct {
@@ -73,25 +74,71 @@ func BuildFactorialJobs(small bool) []FactorialJob {
 }
 
 func RunFactorial(jobs []FactorialJob, workers int) []ScenarioRecord {
-	return ParallelMap(jobs, workers, func(j FactorialJob) ScenarioRecord {
-		p := DefaultSimParams(j.Ai, j.Ii, j.Phi, j.Li, j.Fi, j.Ei)
-		res := SimulateCoverage(p)
-		return ScenarioRecord{
-			ScNum:        j.ScNum,
-			Ai:           j.Ai,
-			Ii:           j.Ii,
-			Phi:          j.Phi,
-			Li:           j.Li,
-			Fi:           j.Fi,
-			Ei:           j.Ei,
-			MeanVisSats:  res.MeanVisSats,
-			MinVisSats:   res.MinVisSats,
-			MaxRadErrKm:  res.MaxRadiusErrKm,
-			HorizonViol:  res.HorizonViol,
-			NoVisSvcViol: res.NoVisSvcViol,
-			Rules:        res.Rules,
+	type orbitKey struct{ ai, ii, phi, ei int }
+	type jobEntry struct {
+		outIdx int
+		job    FactorialJob
+	}
+	groupIdx := make(map[orbitKey]int, 512)
+	var groups [][]jobEntry
+	for i, j := range jobs {
+		k := orbitKey{j.Ai, j.Ii, j.Phi, j.Ei}
+		gi, ok := groupIdx[k]
+		if !ok {
+			gi = len(groups)
+			groupIdx[k] = gi
+			groups = append(groups, nil)
 		}
+		groups[gi] = append(groups[gi], jobEntry{outIdx: i, job: j})
+	}
+
+	type outPair struct {
+		outIdx int
+		rec    ScenarioRecord
+	}
+	groupResults := ParallelMap(groups, workers, func(g []jobEntry) []outPair {
+		first := g[0].job
+		og := ComputeOrbitGeom(first.Ai, first.Ii, first.Phi, first.Ei)
+		var layoutCache [5]SiteGeom
+		var layoutReady [5]bool
+		out := make([]outPair, len(g))
+		for idx, item := range g {
+			j := item.job
+			if !layoutReady[j.Li] {
+				layoutCache[j.Li] = ComputeSiteGeom(&og, j.Li)
+				layoutReady[j.Li] = true
+			}
+			p := DefaultSimParams(j.Ai, j.Ii, j.Phi, j.Li, j.Fi, j.Ei)
+			res := SimulateCoverageWithGeom(p, &layoutCache[j.Li])
+			out[idx] = outPair{
+				outIdx: item.outIdx,
+				rec: ScenarioRecord{
+					ScNum:        j.ScNum,
+					Ai:           j.Ai,
+					Ii:           j.Ii,
+					Phi:          j.Phi,
+					Li:           j.Li,
+					Fi:           j.Fi,
+					Ei:           j.Ei,
+					MeanVisSats:  res.MeanVisSats,
+					MinVisSats:   res.MinVisSats,
+					MaxRadErrKm:  res.MaxRadiusErrKm,
+					HorizonViol:  res.HorizonViol,
+					NoVisSvcViol: res.NoVisSvcViol,
+					Rules:        res.Rules,
+				},
+			}
+		}
+		return out
 	})
+
+	recs := make([]ScenarioRecord, len(jobs))
+	for _, gOut := range groupResults {
+		for _, p := range gOut {
+			recs[p.outIdx] = p.rec
+		}
+	}
+	return recs
 }
 
 func WriteScenarioBatch(ctx *RunContext, recs []ScenarioRecord) {
@@ -118,21 +165,62 @@ func WriteScenarioBatch(ctx *RunContext, recs []ScenarioRecord) {
 		if small {
 			disk = filepath.Join("out_small", rel[4:])
 		}
-		line := fmt.Sprintf(
-			"sc_%05d,%s,%s,%s,%s,%s,%s,%.6f,%d,%.6f,%.6f,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.6f,%.6f,%.6f,%d,%.6f\n",
-			r.ScNum,
-			Constellations[r.Ai].Code, Inclinations[r.Ii].Code, PhasingSchemes[r.Phi].Code,
-			GroundLayouts[r.Li].Code, FailureModes[r.Fi].Code, Epochs[r.Ei].Code,
-			r.MeanVisSats, r.MinVisSats,
-			r.Rules[0].ServicePct, r.Rules[0].LongestGapMin, r.Rules[0].HandoverCount, r.Rules[0].MeanSlantKm, r.Rules[0].P95SlantKm, r.Rules[0].RecoveryMin, r.Rules[0].JainSite,
-			r.Rules[1].ServicePct, r.Rules[1].HandoverCount, r.Rules[1].MeanSlantKm,
-			r.Rules[2].ServicePct, r.Rules[2].LongestGapMin, r.Rules[2].HandoverCount, r.Rules[2].MeanSlantKm,
-		)
-		content := hdr + line
-		if err := os.WriteFile(disk, []byte(content), 0o644); err != nil {
+		buf := make([]byte, 0, len(hdr)+256)
+		buf = append(buf, hdr...)
+		buf = append(buf, "sc_"...)
+		// zero-pad 5 digits
+		n := r.ScNum
+		buf = append(buf, byte('0'+(n/10000)%10), byte('0'+(n/1000)%10), byte('0'+(n/100)%10), byte('0'+(n/10)%10), byte('0'+n%10))
+		buf = append(buf, ',')
+		buf = append(buf, Constellations[r.Ai].Code...)
+		buf = append(buf, ',')
+		buf = append(buf, Inclinations[r.Ii].Code...)
+		buf = append(buf, ',')
+		buf = append(buf, PhasingSchemes[r.Phi].Code...)
+		buf = append(buf, ',')
+		buf = append(buf, GroundLayouts[r.Li].Code...)
+		buf = append(buf, ',')
+		buf = append(buf, FailureModes[r.Fi].Code...)
+		buf = append(buf, ',')
+		buf = append(buf, Epochs[r.Ei].Code...)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.MeanVisSats, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendInt(buf, int64(r.MinVisSats), 10)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[0].ServicePct, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[0].LongestGapMin, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendInt(buf, int64(r.Rules[0].HandoverCount), 10)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[0].MeanSlantKm, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[0].P95SlantKm, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[0].RecoveryMin, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[0].JainSite, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[1].ServicePct, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendInt(buf, int64(r.Rules[1].HandoverCount), 10)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[1].MeanSlantKm, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[2].ServicePct, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[2].LongestGapMin, 'f', 6, 64)
+		buf = append(buf, ',')
+		buf = strconv.AppendInt(buf, int64(r.Rules[2].HandoverCount), 10)
+		buf = append(buf, ',')
+		buf = strconv.AppendFloat(buf, r.Rules[2].MeanSlantKm, 'f', 6, 64)
+		buf = append(buf, '\n')
+
+		if err := os.WriteFile(disk, buf, 0o644); err != nil {
 			panic(err)
 		}
-		return meta{rel: rel, bytes: len(content), h: FNV1aBytes([]byte(content), FNVOffset)}
+		return meta{rel: rel, bytes: len(buf), h: FNV1aBytes(buf, FNVOffset)}
 	})
 
 	for _, m := range metas {

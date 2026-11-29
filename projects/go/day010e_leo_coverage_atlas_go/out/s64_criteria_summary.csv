@@ -12,5 +12,5 @@ c10,tercapai,h1=b3127552962c0f56 repeat=true,1/2/4 workers & repeat identical
 c11,tercapai,sc=10240 svgs=768 broken=0,">=10240 sc, >=700 SVG <=30KB, 0 broken"
 c12,tercapai,vacuous_flags=0,vacuous_flags == 0
 c13,tercapai,synthetic_archipelago_kepulauan_sagara_no_real_sla_claim,explicit synthetic scope & no real SLA claims
-c14,tercapai,effective_lines=2569 stdlib_only=true,2500 <= Go effective lines <= 4500
+c14,tercapai,effective_lines=2841 stdlib_only=true,2500 <= Go effective lines <= 4500
 c15,tercapai,selftest=true,selftest pass

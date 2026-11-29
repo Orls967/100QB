@@ -16,11 +16,11 @@
       "stage_csv": 59,
       "trace_csv": 32
     },
-    "go_effective_lines": 2569,
+    "go_effective_lines": 2841,
     "stages_completed": 64,
     "svg_files": 768,
     "svg_total_bytes": 2983706,
-    "total_elapsed_sec": 27.4848,
+    "total_elapsed_sec": 6.516,
     "total_output_files": 11102
   },
   "criteria": {
@@ -51,7 +51,7 @@
     },
     "c14": {
       "status": "tercapai",
-      "measured": "effective_lines=2569 stdlib_only=true",
+      "measured": "effective_lines=2841 stdlib_only=true",
       "threshold": "2500 \u003c= Go effective lines \u003c= 4500"
     },
     "c15": {
@@ -129,7 +129,7 @@
     {
       "id": "S01",
       "name": "units_config",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0.0002,
       "files": 1
     },
     {
@@ -165,7 +165,7 @@
     {
       "id": "S07",
       "name": "geometry_check",
-      "elapsed_sec": 0,
+      "elapsed_sec": 0.0001,
       "files": 1
     },
     {
@@ -183,175 +183,175 @@
     {
       "id": "S10",
       "name": "inclinations",
-      "elapsed_sec": 0.004,
+      "elapsed_sec": 0.003,
       "files": 1
     },
     {
       "id": "S11",
       "name": "phasing",
-      "elapsed_sec": 0.0027,
+      "elapsed_sec": 0.0021,
       "files": 1
     },
     {
       "id": "S12",
       "name": "orbit_coords",
-      "elapsed_sec": 0.0039,
+      "elapsed_sec": 0.0027,
       "files": 1
     },
     {
       "id": "S13",
       "name": "orbital_periods",
-      "elapsed_sec": 0.0038,
+      "elapsed_sec": 0.0026,
       "files": 1
     },
     {
       "id": "S14",
       "name": "earth_rotation",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0024,
       "files": 1
     },
     {
       "id": "S15",
       "name": "coord_transforms",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0025,
       "files": 1
     },
     {
       "id": "S16",
       "name": "radius_validation",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0024,
       "files": 1
     },
     {
       "id": "S17",
       "name": "equatorial_fixture",
-      "elapsed_sec": 0.004,
+      "elapsed_sec": 0.0023,
       "files": 1
     },
     {
       "id": "S18",
       "name": "range_audit",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0023,
       "files": 1
     },
     {
       "id": "S19",
       "name": "elevation_mask_sweep",
-      "elapsed_sec": 0.0086,
+      "elapsed_sec": 0.0058,
       "files": 1
     },
     {
       "id": "S20",
       "name": "slant_distances",
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S21",
       "name": "mask_thresholds",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S22",
       "name": "visible_status",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0007,
       "files": 1
     },
     {
       "id": "S23",
       "name": "three_selection_rules",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S24",
       "name": "handovers",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S25",
       "name": "gaps_summary",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S26",
       "name": "horizon_relations",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0007,
       "files": 1
     },
     {
       "id": "S27",
       "name": "zenith_horizon_fixtures",
-      "elapsed_sec": 0.001,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S28",
       "name": "site_summary",
-      "elapsed_sec": 0.0009,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S29",
       "name": "failure_profiles",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0023,
       "files": 1
     },
     {
       "id": "S30",
       "name": "sat_failure",
-      "elapsed_sec": 0.0039,
+      "elapsed_sec": 0.0023,
       "files": 1
     },
     {
       "id": "S31",
       "name": "plane_failure",
-      "elapsed_sec": 0.0038,
+      "elapsed_sec": 0.0024,
       "files": 1
     },
     {
       "id": "S32",
       "name": "gs_failure",
-      "elapsed_sec": 0.0036,
+      "elapsed_sec": 0.0023,
       "files": 1
     },
     {
       "id": "S33",
       "name": "continuity",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0022,
       "files": 1
     },
     {
       "id": "S34",
       "name": "recovery",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0025,
       "files": 1
     },
     {
       "id": "S35",
       "name": "outage_windows",
-      "elapsed_sec": 0.0036,
+      "elapsed_sec": 0.0024,
       "files": 1
     },
     {
       "id": "S36",
       "name": "baseline_control",
-      "elapsed_sec": 0.0036,
+      "elapsed_sec": 0.0023,
       "files": 1
     },
     {
       "id": "S37",
       "name": "bounds_audit",
-      "elapsed_sec": 0.0038,
+      "elapsed_sec": 0.013,
       "files": 1
     },
     {
       "id": "S38",
       "name": "reliability_summary",
-      "elapsed_sec": 0.0045,
+      "elapsed_sec": 0.0126,
       "files": 1
     },
     {
@@ -363,31 +363,31 @@
     {
       "id": "S40",
       "name": "count_check",
-      "elapsed_sec": 0,
+      "elapsed_sec": 0.0001,
       "files": 1
     },
     {
       "id": "S41",
       "name": "parallel_exec",
-      "elapsed_sec": 4.0745,
+      "elapsed_sec": 0.8699,
       "files": 1
     },
     {
       "id": "S42",
       "name": "write_scenario_csvs",
-      "elapsed_sec": 0.2563,
+      "elapsed_sec": 0.2628,
       "files": 10241
     },
     {
       "id": "S43",
       "name": "regime_aggregates",
-      "elapsed_sec": 0.0116,
+      "elapsed_sec": 0.0115,
       "files": 2
     },
     {
       "id": "S44",
       "name": "arch_ranking",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0008,
       "files": 1
     },
     {
@@ -405,7 +405,7 @@
     {
       "id": "S47",
       "name": "mask_sensitivity",
-      "elapsed_sec": 0.0092,
+      "elapsed_sec": 0.0062,
       "files": 1
     },
     {
@@ -417,7 +417,7 @@
     {
       "id": "S49",
       "name": "sentinels_and_traces",
-      "elapsed_sec": 0.043,
+      "elapsed_sec": 0.0335,
       "files": 33
     },
     {
@@ -429,7 +429,7 @@
     {
       "id": "S51",
       "name": "crn_ensemble",
-      "elapsed_sec": 0.8334,
+      "elapsed_sec": 0.141,
       "files": 1
     },
     {
@@ -447,13 +447,13 @@
     {
       "id": "S54",
       "name": "failure_timing_sweep",
-      "elapsed_sec": 0.0037,
+      "elapsed_sec": 0.0025,
       "files": 1
     },
     {
       "id": "S55",
       "name": "epoch_sensitivity",
-      "elapsed_sec": 0.0058,
+      "elapsed_sec": 0.0036,
       "files": 1
     },
     {
@@ -465,37 +465,37 @@
     {
       "id": "S57",
       "name": "svg_orbit_visibility",
-      "elapsed_sec": 0.0167,
+      "elapsed_sec": 0.0122,
       "files": 60
     },
     {
       "id": "S58",
       "name": "svg_handovers",
-      "elapsed_sec": 0.0078,
+      "elapsed_sec": 0.024,
       "files": 80
     },
     {
       "id": "S59",
       "name": "svg_failures_service",
-      "elapsed_sec": 0.0479,
+      "elapsed_sec": 0.0273,
       "files": 192
     },
     {
       "id": "S60",
       "name": "svg_factorial_matrices",
-      "elapsed_sec": 0.0809,
+      "elapsed_sec": 0.0813,
       "files": 256
     },
     {
       "id": "S61",
       "name": "svg_ensemble_summary",
-      "elapsed_sec": 0.0921,
+      "elapsed_sec": 0.0735,
       "files": 180
     },
     {
       "id": "S62",
       "name": "gallery_and_rle",
-      "elapsed_sec": 0.0034,
+      "elapsed_sec": 0.0033,
       "files": 2
     },
     {
@@ -507,7 +507,7 @@
     {
       "id": "S64",
       "name": "criteria_and_results",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0,
       "files": 2
     }
   ],
