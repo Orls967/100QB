@@ -1,0 +1,2 @@
+scenario_id,traffic_id,network_id,mitig_id,occ_id,wind_id,pop_id,l_day_eq_db,l_night_db,l_max_db,hours_above_55,occ_exposure_idx,district_disparity_db,jain_district,improved_receivers,energy_delta_pct,cost_units
+sc_09882,T5,N0,M2,O3,W2,P1,63.024445,59.972911,71.573235,23.625000,61.160320,1.609571,0.999913,53,-14.798932,120.0
