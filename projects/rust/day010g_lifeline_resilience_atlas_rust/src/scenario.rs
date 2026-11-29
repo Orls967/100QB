@@ -168,46 +168,71 @@ pub fn write_scenario_batch(ctx: &mut RunContext, recs: &[ScenarioRecord]) {
         hash: u64,
     }
 
-    let metas = parallel_map(recs, ctx.workers, |r| {
-        let rel = format!("out/scenarios/sc_{:05}.csv", r.sc_num);
-        let disk = if small { format!("out_small/{}", &rel[4..]) } else { rel.clone() };
-        let mut buf = String::with_capacity(hdr.len() + 220);
-        buf.push_str(&hdr);
-        let _ = writeln!(
-            buf,
-            "sc_{:05},{},{},{},{},{},{},{:.4},{:.4},{:.4},{:.4},{},{:.4},{:.4},{:.4},{:.2},{:.2},{:.2},{:.4},{:.4},{:.6},{:.1}",
-            r.sc_num,
-            QUAKES[r.qi].code,
-            SOILS[r.gi].code,
-            RETROFITS[r.ri].code,
-            DEP_CONFIGS[r.di].code,
-            CREW_POLICIES[r.ci].code,
-            RESPONSE_CAPS[r.pi].code,
-            r.road_fail_pct,
-            r.power_fail_pct,
-            r.water_fail_pct,
-            r.fac_fail_pct,
-            r.init_fac_active,
-            r.init_road_access_pct,
-            r.init_power_avail_pct,
-            r.init_water_avail_pct,
-            r.t50_hr,
-            r.t90_hr,
-            r.t100_hr,
-            r.weighted_loss_hr,
-            r.disparity_hr,
-            r.jain_district,
-            r.cost_units
-        );
-        fs::write(&disk, buf.as_bytes()).expect("write scenario csv");
-        Meta {
-            rel,
-            bytes: buf.len(),
-            hash: fnv1a_bytes(buf.as_bytes(), FNV_OFFSET),
+    let w = ctx.workers.max(1).min(recs.len().max(1));
+    let mut all_metas: Vec<Meta> = Vec::with_capacity(recs.len());
+    std::thread::scope(|s| {
+        let mut handles = Vec::with_capacity(w);
+        for tid in 0..w {
+            let start = tid * recs.len() / w;
+            let end = (tid + 1) * recs.len() / w;
+            let slice = &recs[start..end];
+            let hdr_ref = &hdr;
+            handles.push(s.spawn(move || {
+                let mut local = Vec::with_capacity(slice.len());
+                let mut buf = String::with_capacity(hdr_ref.len() + 256);
+                let mut disk = String::with_capacity(64);
+                for r in slice {
+                    let rel = format!("out/scenarios/sc_{:05}.csv", r.sc_num);
+                    disk.clear();
+                    if small {
+                        let _ = write!(disk, "out_small/{}", &rel[4..]);
+                    } else {
+                        disk.push_str(&rel);
+                    }
+                    buf.clear();
+                    buf.push_str(hdr_ref);
+                    let _ = writeln!(
+                        buf,
+                        "sc_{:05},{},{},{},{},{},{},{:.4},{:.4},{:.4},{:.4},{},{:.4},{:.4},{:.4},{:.2},{:.2},{:.2},{:.4},{:.4},{:.6},{:.1}",
+                        r.sc_num,
+                        QUAKES[r.qi].code,
+                        SOILS[r.gi].code,
+                        RETROFITS[r.ri].code,
+                        DEP_CONFIGS[r.di].code,
+                        CREW_POLICIES[r.ci].code,
+                        RESPONSE_CAPS[r.pi].code,
+                        r.road_fail_pct,
+                        r.power_fail_pct,
+                        r.water_fail_pct,
+                        r.fac_fail_pct,
+                        r.init_fac_active,
+                        r.init_road_access_pct,
+                        r.init_power_avail_pct,
+                        r.init_water_avail_pct,
+                        r.t50_hr,
+                        r.t90_hr,
+                        r.t100_hr,
+                        r.weighted_loss_hr,
+                        r.disparity_hr,
+                        r.jain_district,
+                        r.cost_units
+                    );
+                    fs::write(&disk, buf.as_bytes()).expect("write scenario csv");
+                    local.push(Meta {
+                        rel,
+                        bytes: buf.len(),
+                        hash: fnv1a_bytes(buf.as_bytes(), FNV_OFFSET),
+                    });
+                }
+                local
+            }));
+        }
+        for h in handles {
+            all_metas.extend(h.join().expect("scenario writer panicked"));
         }
     });
 
-    for m in metas {
+    for m in all_metas {
         let hex = format!("{:016x}", m.hash);
         ctx.record_file(m.rel, "csv", "scenario_csv", m.bytes, 1, SCENARIO_HEADERS.len(), hex, true);
     }

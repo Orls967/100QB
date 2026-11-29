@@ -1,7 +1,5 @@
 //! Discrete-time repair crew dispatch and network recovery simulation.
 
-use std::collections::VecDeque;
-
 use crate::cascade::eval_services;
 use crate::city::{CityLifeline, Layer};
 use crate::config::{
@@ -51,33 +49,22 @@ pub struct RecoveryResult {
 fn road_hop_distances(city: &CityLifeline, node_failed: &[bool], edge_failed: &[bool], start_loc: usize) -> [usize; N_ROAD_NODES] {
     let mut dist = [999usize; N_ROAD_NODES];
     dist[start_loc] = 0;
-    let mut q = VecDeque::with_capacity(N_ROAD_NODES);
-    q.push_back(start_loc);
-    while let Some(u) = q.pop_front() {
+    let mut q = [0usize; N_ROAD_NODES];
+    let (mut head, mut tail) = (0usize, 1usize);
+    q[0] = start_loc;
+    while head < tail {
+        let u = q[head];
+        head += 1;
         let d = dist[u] + 1;
         for &(v, eid) in &city.road_adj[u] {
             if !edge_failed[eid] && !node_failed[v] && d < dist[v] {
                 dist[v] = d;
-                q.push_back(v);
+                q[tail] = v;
+                tail += 1;
             }
         }
     }
     dist
-}
-
-fn nearest_road_node(city: &CityLifeline, x: f64, y: f64) -> usize {
-    let mut best = 0usize;
-    let mut best_d2 = 1e18;
-    for r in 0..N_ROAD_NODES {
-        let dx = city.nodes[r].x - x;
-        let dy = city.nodes[r].y - y;
-        let d2 = dx * dx + dy * dy;
-        if d2 < best_d2 {
-            best_d2 = d2;
-            best = r;
-        }
-    }
-    best
 }
 
 pub fn simulate_recovery(
@@ -88,8 +75,10 @@ pub fn simulate_recovery(
     resp: &ResponseCapSpec,
     record_trace: bool,
 ) -> RecoveryResult {
-    let mut node_failed = dmg.node_failed.clone();
-    let mut edge_failed = dmg.edge_failed.clone();
+    let mut node_failed = [false; 60];
+    node_failed.copy_from_slice(&dmg.node_failed);
+    let mut edge_failed = [false; 84];
+    edge_failed.copy_from_slice(&dmg.edge_failed);
 
     let init_svc = eval_services(city, &node_failed, &edge_failed, dep);
     let mut t50 = if init_svc.active_weight_frac >= 0.50 {
@@ -136,8 +125,8 @@ pub fn simulate_recovery(
         })
         .collect();
 
-    let mut node_claimed = vec![false; city.nodes.len()];
-    let mut edge_claimed = vec![false; city.edges.len()];
+    let mut node_claimed = [false; 60];
+    let mut edge_claimed = [false; 84];
     let mut repaired_cum = 0usize;
     let mut prev_failed_cnt = node_failed.iter().filter(|&&f| f).count() + edge_failed.iter().filter(|&&f| f).count();
     let mut mono_viol = 0usize;
@@ -190,12 +179,12 @@ pub fn simulate_recovery(
                             TargetKind::Node(ni) => {
                                 node_failed[ni] = false;
                                 node_claimed[ni] = false;
-                                c.road_loc = nearest_road_node(city, city.nodes[ni].x, city.nodes[ni].y);
+                                c.road_loc = city.node_road_loc[ni];
                             }
                             TargetKind::Edge(ei) => {
                                 edge_failed[ei] = false;
                                 edge_claimed[ei] = false;
-                                c.road_loc = nearest_road_node(city, city.edges[ei].mid_x, city.edges[ei].mid_y);
+                                c.road_loc = city.edge_road_loc[ei];
                             }
                         }
                         repaired_cum += 1;
@@ -224,7 +213,7 @@ pub fn simulate_recovery(
                 if !node_failed[ni] || node_claimed[ni] {
                     continue;
                 }
-                let r_node = nearest_road_node(city, n.x, n.y);
+                let r_node = city.node_road_loc[ni];
                 let travel = if hops[r_node] < 900 {
                     hops[r_node] as f64
                 } else {
@@ -255,7 +244,7 @@ pub fn simulate_recovery(
                 if !edge_failed[ei] || edge_claimed[ei] {
                     continue;
                 }
-                let r_node = nearest_road_node(city, e.mid_x, e.mid_y);
+                let r_node = city.edge_road_loc[ei];
                 let travel = if hops[r_node] < 900 { hops[r_node] as f64 } else { 6.0 };
                 let layer_bonus = if e.layer == Layer::Road { 1.35 } else { 1.1 };
                 let score = match policy_idx {

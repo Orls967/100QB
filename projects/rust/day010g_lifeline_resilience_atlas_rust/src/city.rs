@@ -64,6 +64,23 @@ pub struct CityLifeline {
     pub fac_power_node: [usize; N_FACILITIES],
     pub fac_water_node: [usize; N_FACILITIES],
     pub water_plant_power: [usize; 2], // power node index for W00 and W08
+    pub node_road_loc: Vec<usize>,
+    pub edge_road_loc: Vec<usize>,
+}
+
+fn nearest_road_for_xy(nodes: &[Node], x: f64, y: f64) -> usize {
+    let mut best = 0usize;
+    let mut best_d2 = 1e18;
+    for r in 0..N_ROAD_NODES {
+        let dx = nodes[r].x - x;
+        let dy = nodes[r].y - y;
+        let d2 = dx * dx + dy * dy;
+        if d2 < best_d2 {
+            best_d2 = d2;
+            best = r;
+        }
+    }
+    best
 }
 
 impl CityLifeline {
@@ -279,6 +296,9 @@ impl CityLifeline {
             });
         }
 
+        let node_road_loc: Vec<usize> = nodes.iter().map(|n| nearest_road_for_xy(&nodes, n.x, n.y)).collect();
+        let edge_road_loc: Vec<usize> = edges.iter().map(|e| nearest_road_for_xy(&nodes, e.mid_x, e.mid_y)).collect();
+
         let _ = CITY_SIZE_M;
         CityLifeline {
             nodes,
@@ -290,6 +310,8 @@ impl CityLifeline {
             fac_power_node,
             fac_water_node,
             water_plant_power: [5, 15],
+            node_road_loc,
+            edge_road_loc,
         }
     }
 }

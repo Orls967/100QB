@@ -5,7 +5,7 @@ use std::time::Instant;
 use crate::audit::{audit_layers, evaluate_district_retrofit_gains, rank_scenarios_by_loss, summarize_dep_crew_matrix};
 use crate::city::CityLifeline;
 use crate::config::{CREW_POLICIES, DEP_CONFIGS, EQUAL_BUDGET_CAP, N_DISTRICTS, N_STEPS, QUAKES, RESPONSE_CAPS, RETROFITS, SOILS};
-use crate::hazard::sample_damage;
+use crate::hazard::{precompute_fragility, sample_damage, sample_damage_from_table};
 use crate::io::{RunContext, SharedMetrics10g};
 use crate::recovery::simulate_recovery;
 use crate::rng::{derive_seed, parallel_map};
@@ -663,6 +663,13 @@ pub fn run_groups_eg(ctx: &mut RunContext, city: &CityLifeline, m: &mut SharedMe
     let t53 = Instant::now();
     let n_reps = if ctx.small { 32 } else { 128 };
     m.crn_reps = n_reps;
+    // Precompute FragilityTable once per (sentinel, retrofit) -> 160 tables instead of 20,480
+    let mut crn_tables = Vec::with_capacity(SENTINELS_10G.len() * 5);
+    for tup in &SENTINELS_10G {
+        for ri in 0..5 {
+            crn_tables.push(precompute_fragility(city, &QUAKES[tup[0]], &SOILS[tup[1]], &RETROFITS[ri]));
+        }
+    }
     let mut crn_tasks = Vec::with_capacity(SENTINELS_10G.len() * n_reps);
     for cid in 0..SENTINELS_10G.len() {
         for rep in 0..n_reps {
@@ -674,7 +681,7 @@ pub fn run_groups_eg(ctx: &mut RunContext, city: &CityLifeline, m: &mut SharedMe
         let seed = derive_seed(53, (cid as u64) * 10000 + (rep as u64));
         let mut losses = [0.0f64; 5];
         for ri in 0..5 {
-            let dmg = sample_damage(city, &QUAKES[tup[0]], &SOILS[tup[1]], &RETROFITS[ri], seed);
+            let dmg = sample_damage_from_table(city, &crn_tables[cid * 5 + ri], seed);
             let rec = simulate_recovery(city, &dmg, &DEP_CONFIGS[tup[3]], tup[4], &RESPONSE_CAPS[tup[5]], false);
             losses[ri] = rec.weighted_loss_hr;
         }
@@ -997,6 +1004,16 @@ pub fn run_groups_eg(ctx: &mut RunContext, city: &CityLifeline, m: &mut SharedMe
 
     let t60 = Instant::now();
     // E6 (288 SVGs): recovery heatmaps (4 soils x 4 deps x 3 crews x 6 response caps)
+    let q_ids60 = [0usize, 2, 4, 6, 7];
+    let mut dmg60 = Vec::with_capacity(4 * 5 * 5);
+    for gi in 0..4 {
+        for &qi in &q_ids60 {
+            let seed = derive_seed(60, (qi * 10 + gi) as u64);
+            for ri in 0..5 {
+                dmg60.push(sample_damage(city, &QUAKES[qi], &SOILS[gi], &RETROFITS[ri], seed));
+            }
+        }
+    }
     let mut e6_tasks = Vec::with_capacity(288);
     for gi in 0..4 {
         for di in 0..4 {
@@ -1008,13 +1025,11 @@ pub fn run_groups_eg(ctx: &mut RunContext, city: &CityLifeline, m: &mut SharedMe
         }
     }
     let e6_svgs = parallel_map(&e6_tasks, ctx.workers, |&(gi, di, ci, pi)| {
-        let q_ids = [0usize, 2, 4, 6, 7];
-        let mut grid = vec![vec![0.0f64; 5]; q_ids.len()];
-        for (row_i, &qi) in q_ids.iter().enumerate() {
-            let seed = derive_seed(60, (qi * 10 + gi) as u64);
+        let mut grid = vec![vec![0.0f64; 5]; q_ids60.len()];
+        for row_i in 0..q_ids60.len() {
             for ri in 0..5 {
-                let dmg = sample_damage(city, &QUAKES[qi], &SOILS[gi], &RETROFITS[ri], seed);
-                let r = simulate_recovery(city, &dmg, &DEP_CONFIGS[di], ci, &RESPONSE_CAPS[pi], false);
+                let dmg = &dmg60[(gi * q_ids60.len() + row_i) * 5 + ri];
+                let r = simulate_recovery(city, dmg, &DEP_CONFIGS[di], ci, &RESPONSE_CAPS[pi], false);
                 grid[row_i][ri] = r.weighted_loss_hr;
             }
         }

@@ -1,0 +1,91 @@
+{
+  "mode": "baseline",
+  "runs": [
+    {
+      "run": 1,
+      "wall_sec": 3.2447883749999997,
+      "reported_total_sec": 2.5028,
+      "s53": 0.3697,
+      "s44": 0.5226,
+      "s43": 0.1635,
+      "s60": 0.1215,
+      "det_csv_fnv1a": "738a56040617c310",
+      "worker_parity_hex": "b06d2071e2153e9f",
+      "criteria_met": 16
+    },
+    {
+      "run": 2,
+      "wall_sec": 2.4718390830000003,
+      "reported_total_sec": 2.4675,
+      "s53": 0.3957,
+      "s44": 0.5089,
+      "s43": 0.1952,
+      "s60": 0.1329,
+      "det_csv_fnv1a": "738a56040617c310",
+      "worker_parity_hex": "b06d2071e2153e9f",
+      "criteria_met": 16
+    },
+    {
+      "run": 3,
+      "wall_sec": 2.2900247500000006,
+      "reported_total_sec": 2.2861,
+      "s53": 0.3229,
+      "s44": 0.3697,
+      "s43": 0.2009,
+      "s60": 0.1334,
+      "det_csv_fnv1a": "738a56040617c310",
+      "worker_parity_hex": "b06d2071e2153e9f",
+      "criteria_met": 16
+    },
+    {
+      "run": 4,
+      "wall_sec": 2.3513984590000003,
+      "reported_total_sec": 2.3473,
+      "s53": 0.3712,
+      "s44": 0.4164,
+      "s43": 0.2041,
+      "s60": 0.112,
+      "det_csv_fnv1a": "738a56040617c310",
+      "worker_parity_hex": "b06d2071e2153e9f",
+      "criteria_met": 16
+    },
+    {
+      "run": 5,
+      "wall_sec": 2.3088464590000015,
+      "reported_total_sec": 2.305,
+      "s53": 0.3268,
+      "s44": 0.3569,
+      "s43": 0.1814,
+      "s60": 0.097,
+      "det_csv_fnv1a": "738a56040617c310",
+      "worker_parity_hex": "b06d2071e2153e9f",
+      "criteria_met": 16
+    }
+  ],
+  "medians": {
+    "wall_sec": {
+      "median": 2.3513984590000003,
+      "mad": 0.06137370899999972
+    },
+    "reported_total_sec": {
+      "median": 2.3473,
+      "mad": 0.061200000000000365
+    },
+    "s53": {
+      "median": 0.3697,
+      "mad": 0.026000000000000023
+    },
+    "s44": {
+      "median": 0.4164,
+      "mad": 0.0595
+    },
+    "s43": {
+      "median": 0.1952,
+      "mad": 0.008899999999999991
+    },
+    "s60": {
+      "median": 0.1215,
+      "mad": 0.011399999999999993
+    }
+  }
+}

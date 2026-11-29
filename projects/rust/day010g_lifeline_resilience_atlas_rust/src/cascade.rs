@@ -1,7 +1,5 @@
 //! Multi-layer dependency propagation (Road -> Power -> Water -> Critical Facilities).
 
-use std::collections::VecDeque;
-
 use crate::city::CityLifeline;
 use crate::config::{DepConfigSpec, N_FACILITIES, N_POWER_NODES, N_ROAD_NODES, N_WATER_NODES};
 
@@ -19,38 +17,49 @@ pub struct ServiceStatus {
 
 /// Evaluates cross-layer reachability and facility activation given intact/failed components.
 pub fn eval_services(city: &CityLifeline, node_failed: &[bool], edge_failed: &[bool], dep: &DepConfigSpec) -> ServiceStatus {
-    // 1. Road BFS from intact district depots (local 0, 2, 8, 10)
+    // 1. Road BFS from intact district depots (local 0, 2, 8, 10) using stack array queue
     let mut road_reach = [false; N_ROAD_NODES];
-    let mut q = VecDeque::with_capacity(N_ROAD_NODES);
+    let mut q = [0usize; N_ROAD_NODES];
+    let (mut head, mut tail) = (0usize, 0usize);
     for &depot in &[0usize, 2, 8, 10] {
         if !node_failed[depot] {
             road_reach[depot] = true;
-            q.push_back(depot);
+            q[tail] = depot;
+            tail += 1;
         }
     }
-    while let Some(u) = q.pop_front() {
+    while head < tail {
+        let u = q[head];
+        head += 1;
         for &(v, eid) in &city.road_adj[u] {
             if !edge_failed[eid] && !node_failed[v] && !road_reach[v] {
                 road_reach[v] = true;
-                q.push_back(v);
+                q[tail] = v;
+                tail += 1;
             }
         }
     }
 
     // 2. Power BFS from intact power plants (local 0 and 10; global 16 and 26)
     let mut power_ok = [false; N_POWER_NODES];
+    head = 0;
+    tail = 0;
     for &plant_loc in &[0usize, 10] {
         let g_id = N_ROAD_NODES + plant_loc;
         if !node_failed[g_id] {
             power_ok[plant_loc] = true;
-            q.push_back(plant_loc);
+            q[tail] = plant_loc;
+            tail += 1;
         }
     }
-    while let Some(u) = q.pop_front() {
+    while head < tail {
+        let u = q[head];
+        head += 1;
         for &(v, eid) in &city.power_adj[u] {
             if !edge_failed[eid] && !node_failed[N_ROAD_NODES + v] && !power_ok[v] {
                 power_ok[v] = true;
-                q.push_back(v);
+                q[tail] = v;
+                tail += 1;
             }
         }
     }
@@ -58,20 +67,26 @@ pub fn eval_services(city: &CityLifeline, node_failed: &[bool], edge_failed: &[b
     // 3. Water BFS from intact water plants (local 5 and 15), gated by power if required
     let mut water_ok = [false; N_WATER_NODES];
     let w_off = N_ROAD_NODES + N_POWER_NODES;
+    head = 0;
+    tail = 0;
     for (idx, &plant_loc) in [5usize, 15].iter().enumerate() {
         let g_id = w_off + plant_loc;
         let p_loc = city.water_plant_power[idx];
         let powered = !dep.water_needs_power || power_ok[p_loc];
         if !node_failed[g_id] && powered {
             water_ok[plant_loc] = true;
-            q.push_back(plant_loc);
+            q[tail] = plant_loc;
+            tail += 1;
         }
     }
-    while let Some(u) = q.pop_front() {
+    while head < tail {
+        let u = q[head];
+        head += 1;
         for &(v, eid) in &city.water_adj[u] {
             if !edge_failed[eid] && !node_failed[w_off + v] && !water_ok[v] {
                 water_ok[v] = true;
-                q.push_back(v);
+                q[tail] = v;
+                tail += 1;
             }
         }
     }

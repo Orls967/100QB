@@ -64,29 +64,52 @@ pub struct DamageState {
     pub fac_fail_pct: f64,
 }
 
-/// Samples deterministic CRN component failures for a given scenario/replicate seed.
-pub fn sample_damage(city: &CityLifeline, q: &QuakeSpec, g: &SoilSpec, retrofit: &RetrofitSpec, rep_seed: u64) -> DamageState {
-    let mut node_failed = vec![false; city.nodes.len()];
-    let mut edge_failed = vec![false; city.edges.len()];
+pub struct FragilityTable {
+    pub node_probs: Vec<f64>,
+    pub edge_probs: Vec<f64>,
+    pub mean_intensity: f64,
+    pub max_intensity: f64,
+}
+
+/// Precomputes static component fragility probabilities for a (Quake, Soil, Retrofit) tuple.
+pub fn precompute_fragility(city: &CityLifeline, q: &QuakeSpec, g: &SoilSpec, retrofit: &RetrofitSpec) -> FragilityTable {
+    let mut node_probs = Vec::with_capacity(city.nodes.len());
+    let mut edge_probs = Vec::with_capacity(city.edges.len());
     let mut sum_i = 0.0;
     let mut max_i = 0.0;
-
-    let mut r_fail = 0usize;
-    let mut r_tot = 0usize;
-    let mut p_fail = 0usize;
-    let mut p_tot = 0usize;
-    let mut w_fail = 0usize;
-    let mut w_tot = 0usize;
-    let mut f_fail = 0usize;
-    let mut f_tot = 0usize;
-
-    for (idx, n) in city.nodes.iter().enumerate() {
+    for n in &city.nodes {
         let inten = shaking_intensity(n.x, n.y, q, g);
         sum_i += inten;
         if inten > max_i {
             max_i = inten;
         }
-        let prob = fragility_prob(inten, n.kind, retrofit);
+        node_probs.push(fragility_prob(inten, n.kind, retrofit));
+    }
+    for e in &city.edges {
+        let inten = shaking_intensity(e.mid_x, e.mid_y, q, g);
+        sum_i += inten;
+        if inten > max_i {
+            max_i = inten;
+        }
+        edge_probs.push(fragility_prob(inten, e.kind, retrofit));
+    }
+    let n_comp = (city.nodes.len() + city.edges.len()) as f64;
+    FragilityTable {
+        node_probs,
+        edge_probs,
+        mean_intensity: sum_i / n_comp,
+        max_intensity: max_i,
+    }
+}
+
+/// Samples deterministic CRN component failures from a precomputed FragilityTable.
+pub fn sample_damage_from_table(city: &CityLifeline, ft: &FragilityTable, rep_seed: u64) -> DamageState {
+    let mut node_failed = vec![false; city.nodes.len()];
+    let mut edge_failed = vec![false; city.edges.len()];
+    let (mut r_fail, mut r_tot, mut p_fail, mut p_tot, mut w_fail, mut w_tot, mut f_fail, mut f_tot) = (0, 0, 0, 0, 0, 0, 0, 0);
+
+    for (idx, n) in city.nodes.iter().enumerate() {
+        let prob = ft.node_probs[idx];
         let u = uniform01(derive_seed(21, rep_seed ^ ((idx as u64).wrapping_mul(0x9e3779b97f4a7c15))));
         let failed = prob > 0.0 && u < prob;
         node_failed[idx] = failed;
@@ -117,14 +140,8 @@ pub fn sample_damage(city: &CityLifeline, q: &QuakeSpec, g: &SoilSpec, retrofit:
             }
         }
     }
-
     for (idx, e) in city.edges.iter().enumerate() {
-        let inten = shaking_intensity(e.mid_x, e.mid_y, q, g);
-        sum_i += inten;
-        if inten > max_i {
-            max_i = inten;
-        }
-        let prob = fragility_prob(inten, e.kind, retrofit);
+        let prob = ft.edge_probs[idx];
         let u = uniform01(derive_seed(22, rep_seed ^ (((idx + 1000) as u64).wrapping_mul(0x9e3779b97f4a7c15))));
         let failed = prob > 0.0 && u < prob;
         edge_failed[idx] = failed;
@@ -150,16 +167,20 @@ pub fn sample_damage(city: &CityLifeline, q: &QuakeSpec, g: &SoilSpec, retrofit:
             Layer::Facility => {}
         }
     }
-
-    let n_comp = (city.nodes.len() + city.edges.len()) as f64;
     DamageState {
         node_failed,
         edge_failed,
-        mean_intensity: sum_i / n_comp,
-        max_intensity: max_i,
+        mean_intensity: ft.mean_intensity,
+        max_intensity: ft.max_intensity,
         road_fail_pct: 100.0 * (r_fail as f64) / (r_tot as f64),
         power_fail_pct: 100.0 * (p_fail as f64) / (p_tot as f64),
         water_fail_pct: 100.0 * (w_fail as f64) / (w_tot as f64),
         fac_fail_pct: 100.0 * (f_fail as f64) / (f_tot as f64),
     }
+}
+
+/// Samples deterministic CRN component failures for a given scenario/replicate seed.
+pub fn sample_damage(city: &CityLifeline, q: &QuakeSpec, g: &SoilSpec, retrofit: &RetrofitSpec, rep_seed: u64) -> DamageState {
+    let ft = precompute_fragility(city, q, g, retrofit);
+    sample_damage_from_table(city, &ft, rep_seed)
 }
