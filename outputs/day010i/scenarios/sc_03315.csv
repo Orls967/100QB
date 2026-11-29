@@ -1,2 +1,0 @@
-scenario_id,dist_id,env_id,strat_id,conn_id,harv_id,init_id,total_biomass,mass_bal_err,eco_jain,mean_recovery_steps,biodiv_index,cost_units,mangrove_recruit_rate,seagrass_cover_stab,coral_live_cover,forest_canopy_bio
-SC_03315,D1_MildPulse,V2_Eutrophic,M4_Balanced,C2_Moderate,H0_Zero,I2_TopHeavy,2087.3003,0.0000,0.9918,1.0000,1.0000,120.0000,0.6844,0.2632,1.0000,529.3533

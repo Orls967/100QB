@@ -1,2 +1,0 @@
-scenario_id,vuln_class,impact,disc_policy,patch_cap,interop,lag,policy,exposure_dur,disc_time,patch_avail,patch_prod,affected,trans_vuln,fp_rate,blocked,avail,downtime,cost,max_role_load,e0_patch_step,e1_yank_step,e2_held,e3_trans_exp,e4_img_rev,e5_detect,e6_prod_exp,pairs_covered,missing_pairs,self_pairs,digest_hex
-sc_13219,V5_BUILD_TAMPER,L0_LOW,D3_STRICT_TIERED,C1_STANDARD,I0_SILOED,R3_GUARDED,P4_BuildProvenance,0.2906,14.0000,138.0000,142.0000,241,241,0.0000,93,0.8083,0.1917,4.9180,0.3619,138.0000,17.0000,60.0000,241.0000,33.0000,8.0000,0.2906,65280,0,0,6a06116f800d13ed

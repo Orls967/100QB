@@ -1,2 +1,0 @@
-scenario_id,dist_id,env_id,strat_id,conn_id,harv_id,init_id,total_biomass,mass_bal_err,eco_jain,mean_recovery_steps,biodiv_index,cost_units,mangrove_recruit_rate,seagrass_cover_stab,coral_live_cover,forest_canopy_bio
-SC_11685,D6_DoubleShock,V0_Baseline,M1_Habitat,C2_Moderate,H2_Heavy,I4_GrazingPeak,1723.6287,0.0000,0.9954,1.0000,1.0000,120.0000,0.7233,0.5041,1.0000,424.9611

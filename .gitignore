@@ -1,5 +1,6 @@
 # Aturan kerja lokal (tidak boleh ter-push)
 RULES.md
+/reference.md
 
 # Environment
 .env
@@ -52,3 +53,10 @@ projects/ruby/**/vendor/bundle/
 
 # Instruksi kerja agen (lokal)
 docs/project-explanations/PROMPT.md
+
+# Skenario per-berkas (puluhan ribu CSV kecil; dibangkitkan ulang deterministik oleh `make run`,
+# hash FNV-1a tercatat di results.json). Hanya 60 pertama (sc_00000..sc_00059) yang dilacak sebagai sampel.
+outputs/day*/scenarios/*.csv
+!outputs/day*/scenarios/sc_000[0-5][0-9].csv
+projects/*/day01*/out/scenarios/*.csv
+!projects/*/day01*/out/scenarios/sc_000[0-5][0-9].csv

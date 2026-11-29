@@ -1,2 +1,0 @@
-sc_id,dis_id,qual_id,vpr_id,rlog_id,cont_id,pol_id,expected_pairs,observed_pairs,missing_pairs,self_pairs,mat_in_kg,reused_kg,recovered_kg,rejected_kg,rule_lost_kg,stored_kg,balance_residual_kg,virgin_displaced_kg,recovery_ratio,reject_ratio,quality_loss_ratio,total_cost_k,cap_util_ratio,synth_emission_t,virgin_emission_saved_t,avg_match_steps,equity_gini,accepted_pairs,rejected_pairs,stored_pairs
-46853,7,2,0,1,1,8,295392,295392,0,0,118621976,62380,61335,118472714,25547,0,0,112393,0.001043,0.998742,0.000215,8177.498,0.165324,39107.123,72.605,174.592,0.866182,363,295029,0

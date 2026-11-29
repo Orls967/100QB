@@ -1,2 +1,0 @@
-scenario_id,quake_id,soil_id,retrofit_id,dep_id,crew_id,resp_id,road_fail_pct,power_fail_pct,water_fail_pct,fac_fail_pct,init_fac_active,init_road_access_pct,init_power_avail_pct,init_water_avail_pct,t50_hr,t90_hr,t100_hr,weighted_loss_hr,disparity_hr,jain_district,cost_units
-sc_07476,Q3,G3,R2,D3,C1,P3,12.5000,37.5000,35.0000,16.6667,8,81.2500,37.5000,25.0000,0.00,54.00,56.00,404.0000,168.0000,0.680702,120.0

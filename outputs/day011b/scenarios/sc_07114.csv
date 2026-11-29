@@ -1,2 +1,0 @@
-scenario_id,challenge,noise,funding,rev_load,data_pol,repl_bud,coord,validated,fp_rate,consensus,rev_delay,replications,repeatability,transfer,max_load,fund_eq,cost,e0_calib,e1_obscov,e2_recall,e3_repro,e4_paramerr,e5_modrepro,e6_proprepl,e7_leakdet,e8_cons,expected_pairs,observed_pairs,missing_pairs,self_pairs,digest_hex
-sc_07114,CH1_SPARSE_OBS,N4_SEVERE,FD1_COMPETITIVE,RL0_LIGHT,DP0_CLOSED,RB2_SURGE,CI2_CONSORTIUM,84,0.0000,19.0000,1.2800,91,0.9231,0.6200,0.1062,0.6800,7.2650,0.3684,0.6917,0.8167,0.8311,0.4203,0.6138,0.9154,0.5060,19.0000,112560,112560,0,0,4855cfce4c283d1e

@@ -1,2 +1,0 @@
-scenario_id,weather_id,portfolio_id,soil_id,canal_id,policy_id,quota_id,rain_eff_m3,withdrawal_m3,canal_loss_m3,irrig_deliv_m3,et_act_m3,mean_yield_idx,wp_idx_100mm,jain_yield,max_rel_residual
-sc_00070,W0,C0,S0,K1,P4,Q3,288000.000000,212187.485423,25031.646660,187155.838763,491401.026880,0.496505,0.125392,0.988207,9.587865e-16

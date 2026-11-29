@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Perapihan] — 2026-11-30 · Pelepasan pelacakan CSV skenario per-berkas
+
+### Diubah
+- `175.386` CSV di `outputs/day010i,010j,011a–011d/scenarios/` dan `81.566` CSV di `projects/*/day010b–010h/out/scenarios/` dilepas dari pelacakan git (`git update-index --force-remove`); berkas di disk TIDAK dihapus. Jumlah berkas terlacak turun dari `285.278` menjadi `28.326`.
+- Hanya `sc_00000`–`sc_00059` per sesi yang tetap dilacak sebagai sampel; sisanya masuk `.gitignore` dan dibangkitkan ulang deterministik oleh `make run` / `rake run` (hash FNV-1a tercatat di `results.json`).
+- Riwayat git TIDAK ditulis ulang (berkas lama tetap ada di riwayat; ukuran pack tidak berubah).
+
 ## [Hari 011d] — 2026-11-30 · Mottainai: Manajemen Simbiosis Industri Sirkular (Python, 88 Tahap)
 
 ### Ditambahkan (`day011d`)

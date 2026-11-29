@@ -1,2 +1,0 @@
-scenario_id,arch_id,inc_id,phase_id,layout_id,failure_id,epoch_id,mean_vis_sats,min_vis_sats,r0_svc_pct,r0_longest_gap_min,r0_handovers,r0_mean_slant_km,r0_p95_slant_km,r0_recov_min,r0_jain,r1_svc_pct,r1_handovers,r1_mean_slant_km,r2_svc_pct,r2_longest_gap_min,r2_handovers,r2_mean_slant_km
-sc_04687,A3,I2,PH2,L2,F3,E2,0.395833,0,39.305556,200.000000,49,1516.234294,1996.614656,20.000000,0.988784,39.305556,49,1516.234294,39.305556,200.000000,49,1516.244598
