@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Perapihan lanjutan] — 2026-11-30 · Item 3–9
+
+### Diubah
+- Arsip `scenarios_all.csv.gz` (13 sesi, 10b–11d) dan `svgs_all.tar.gz` (14 kumpulan SVG) dibuat deterministik dan diverifikasi bit-per-bit (`scripts/merge_scenarios.py`, `scripts/bundle_svgs.py`); SVG terlacak tinggal 8.245 berkas total.
+- `results.json` 10b–11d: blok `schema_audit` dan `run_completed_without_errors` (aditif). Kolom konstan lintas semua skenario dicatat sebagai kandidat hampa (10e, 10i, 11b, 11c, 11d).
+- Trace/large_s48 CSV besar menjadi `.csv.gz` (49,2 MB → 7,6 MB); `results.json` day004b/c/d diminify tanpa kehilangan (21,2 → 16,0 MB).
+- 6 berkas duplikat besar 8f (cpp/go/rust) dilepas dari pelacakan; duplikat kecil 8d–8h dipertahankan sebagai bukti paritas.
+- `target/` dan `build/` proyek selesai dihapus dari disk (tak terlacak, dapat dibangkitkan ulang); `projects/` 2247 MB → 920 MB.
+- Sisa audit Day 1 (F-001..F-008) di-commit; peringatan 8c: kode warmup sudah diubah tetapi `data/` dan `results.json` belum dibangkitkan ulang (`make run` lama).
+
 ## [Perapihan] — 2026-11-30 · Pelepasan pelacakan CSV skenario per-berkas
 
 ### Diubah
