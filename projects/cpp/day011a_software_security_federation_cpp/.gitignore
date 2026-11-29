@@ -1,0 +1,6 @@
+build/
+out/
+out_run2/
+*.o
+*.dSYM
+.DS_Store
