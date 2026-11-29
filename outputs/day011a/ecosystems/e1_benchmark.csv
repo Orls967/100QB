@@ -1,0 +1,9 @@
+policy_id,policy_code,ecosystem,primary_metric,metric_val,secondary_rate
+0,P0_NoMitigation,E1_REGISTRY_INDEX,yank_update_step,17.0000,1.0000
+1,P1_CoordinatedDisclosure,E1_REGISTRY_INDEX,yank_update_step,14.0000,0.5555
+2,P2_RegistryQuarantine,E1_REGISTRY_INDEX,yank_update_step,13.0000,0.2402
+3,P3_ReachabilityPatch,E1_REGISTRY_INDEX,yank_update_step,16.0000,0.4214
+4,P4_BuildProvenance,E1_REGISTRY_INDEX,yank_update_step,15.0000,0.2103
+5,P5_DependencyClamp,E1_REGISTRY_INDEX,yank_update_step,15.0000,0.3585
+6,P6_UnifiedRollout,E1_REGISTRY_INDEX,yank_update_step,14.0000,0.2389
+7,P7_BalancedRecovery,E1_REGISTRY_INDEX,yank_update_step,14.0000,0.2329

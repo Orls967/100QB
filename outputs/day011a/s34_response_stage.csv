@@ -1,0 +1,2 @@
+stage,policy,detect_step,disclosure_time,patch_avail,yank_step,prod_time,downtime,availability
+S34,P2_RegistryQuarantine,4.0000,8.0000,138.0000,9.0000,141.0000,0.6353,0.3647

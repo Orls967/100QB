@@ -1,0 +1,9 @@
+policy_id,code,count,mean_exposure,mean_downtime,mean_availability,mean_cost,mean_fp_rate,mean_blocked,efficiency_ratio,pareto_dominated
+0,P0_NoMitigation,2560,0.7470,0.0000,1.0000,4.0386,0.0000,0.0000,0.000000,false
+1,P1_CoordinatedDisclosure,2560,0.7381,0.3152,0.6848,4.3167,0.0034,70.6176,0.002066,false
+2,P2_RegistryQuarantine,2560,0.6321,0.4875,0.5125,4.2425,0.0142,90.1043,0.027092,true
+3,P3_ReachabilityPatch,2560,0.7172,0.4196,0.5804,4.3841,0.0036,86.4699,0.006792,false
+4,P4_BuildProvenance,2560,0.7169,0.5734,0.4266,4.4454,0.0057,95.4105,0.006774,true
+5,P5_DependencyClamp,2560,0.6251,0.4266,0.5734,4.1726,0.0100,85.9559,0.029215,false
+6,P6_UnifiedRollout,2560,0.7035,0.5114,0.4886,4.5277,0.0061,93.3559,0.009604,true
+7,P7_BalancedRecovery,2560,0.6741,0.5192,0.4808,4.4380,0.0038,92.9875,0.016438,true

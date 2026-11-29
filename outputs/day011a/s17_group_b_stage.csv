@@ -1,0 +1,2 @@
+stage,vuln_class,affected_entities,transitive_vuln_deps,disclosure_time,exposure_duration,total_edges,cross_eco_edges
+S17,V7_WORMABLE_BASE_IMG,251,251,6.0000,0.9050,1057,471

@@ -1,0 +1,2 @@
+stage,policy,detect_step,disclosure_time,patch_avail,yank_step,prod_time,downtime,availability
+S36,P4_BuildProvenance,4.0000,8.0000,138.0000,10.0000,141.0000,0.7468,0.2532

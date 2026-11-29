@@ -1,0 +1,2 @@
+stage,vuln_class,affected_entities,transitive_vuln_deps,disclosure_time,exposure_duration,total_edges,cross_eco_edges
+S16,V6_CRYPTO_DOWNGRADE,251,251,5.0000,0.8470,1057,471

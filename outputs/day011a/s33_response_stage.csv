@@ -1,0 +1,2 @@
+stage,policy,detect_step,disclosure_time,patch_avail,yank_step,prod_time,downtime,availability
+S33,P1_CoordinatedDisclosure,2.0000,6.0000,138.0000,9.0000,141.0000,0.3618,0.6382

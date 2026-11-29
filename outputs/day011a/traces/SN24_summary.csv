@@ -1,0 +1,2 @@
+sentinel_id,vuln_class,exposure_dur,disclosure_time,patch_avail,e2_held,e4_revoked,pairs_covered
+SN24,V4_MAINTAINER_HIJACK,0.9455,5.0000,138.0000,0.0000,0.0000,65280

@@ -1,0 +1,2 @@
+sentinel_id,vuln_class,exposure_dur,disclosure_time,patch_avail,e2_held,e4_revoked,pairs_covered
+SN08,V2_PROTO_POLLUTION,0.8470,7.0000,138.0000,0.0000,0.0000,65280

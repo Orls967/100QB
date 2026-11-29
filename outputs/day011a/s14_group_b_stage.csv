@@ -1,0 +1,2 @@
+stage,vuln_class,affected_entities,transitive_vuln_deps,disclosure_time,exposure_duration,total_edges,cross_eco_edges
+S14,V4_MAINTAINER_HIJACK,251,251,26.0000,0.9749,1057,471

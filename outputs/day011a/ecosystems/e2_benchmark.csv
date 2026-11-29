@@ -1,0 +1,9 @@
+policy_id,policy_code,ecosystem,primary_metric,metric_val,secondary_rate
+0,P0_NoMitigation,E2_BUILD_FOUNDRY,held_artifacts,0.0000,0.7500
+1,P1_CoordinatedDisclosure,E2_BUILD_FOUNDRY,held_artifacts,55.0000,0.7800
+2,P2_RegistryQuarantine,E2_BUILD_FOUNDRY,held_artifacts,74.0000,0.8400
+3,P3_ReachabilityPatch,E2_BUILD_FOUNDRY,held_artifacts,69.0000,0.8200
+4,P4_BuildProvenance,E2_BUILD_FOUNDRY,held_artifacts,74.0000,0.9900
+5,P5_DependencyClamp,E2_BUILD_FOUNDRY,held_artifacts,72.0000,0.8300
+6,P6_UnifiedRollout,E2_BUILD_FOUNDRY,held_artifacts,73.0000,0.8650
+7,P7_BalancedRecovery,E2_BUILD_FOUNDRY,held_artifacts,74.0000,0.9050

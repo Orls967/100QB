@@ -1,0 +1,9 @@
+vuln_id,code,name,severity,stealth,fanout,patch_complexity,zero_control
+0,V0_ZERO_CONTROL,"Synthetic Zero-Vuln Control",0.0000,0.0000,0.0000,0.0000,true
+1,V1_TYPOSQUAT_HOOK,"Install-Hook Typosquat",0.7200,0.4800,0.8200,0.4200,false
+2,V2_PROTO_POLLUTION,"Transitive Prototype/Config Mutation",0.6800,0.6200,1.1500,0.6500,false
+3,V3_DESERIALIZE_RCE,"Unsafe Deserialization RCE",0.9600,0.5400,0.9800,0.8400,false
+4,V4_MAINTAINER_HIJACK,"Maintainer Token Compromise",0.9200,0.7800,1.2400,0.7200,false
+5,V5_BUILD_TAMPER,"Hermetic Build Cache Poisoning",0.8800,0.8400,1.0600,0.9100,false
+6,V6_CRYPTO_DOWNGRADE,"Signature & TLS Downgrade Flaw",0.7900,0.7100,0.9200,0.7800,false
+7,V7_WORMABLE_BASE_IMG,"Wormable Base-Image Native Overflow",1.0000,0.6600,1.3200,0.9600,false

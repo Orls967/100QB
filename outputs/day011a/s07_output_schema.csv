@@ -1,0 +1,11 @@
+column,type,unit,description
+scenario_id,string,id,Stable scenario identifier sc_00000..sc_20479
+directed_pairs_covered,int,pairs,Must equal 65280
+missing_pairs,int,pairs,Must equal 0
+e0_patch_avail_step,fp4,steps,Source Forge patch availability step
+e1_yank_update_step,fp4,steps,Registry Index yank/update step
+e2_held_artifacts,fp4,count,Build Foundry held vulnerable artifacts
+e3_transitive_exposed,fp4,count,Dependency Graph transitive exposure
+e4_images_revoked,fp4,count,Image Harbor revoked container images
+e5_detect_step,fp4,steps,Disclosure Sentinel detection step
+e6_prod_exposure,fp4,ratio,Production Frontline exposure duration

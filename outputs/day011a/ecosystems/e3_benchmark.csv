@@ -1,0 +1,9 @@
+policy_id,policy_code,ecosystem,primary_metric,metric_val,secondary_rate
+0,P0_NoMitigation,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.2642
+1,P1_CoordinatedDisclosure,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.2678
+2,P2_RegistryQuarantine,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.2668
+3,P3_ReachabilityPatch,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.2802
+4,P4_BuildProvenance,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.2688
+5,P5_DependencyClamp,E3_DEPENDENCY_GRAPH,transitive_exposed,250.0000,0.2678
+6,P6_UnifiedRollout,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.3077
+7,P7_BalancedRecovery,E3_DEPENDENCY_GRAPH,transitive_exposed,251.0000,0.2881

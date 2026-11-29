@@ -1,0 +1,9 @@
+policy_id,policy_code,ecosystem,primary_metric,metric_val,secondary_rate
+0,P0_NoMitigation,E5_DISCLOSURE_SENTINEL,detect_step,8.0000,1.0000
+1,P1_CoordinatedDisclosure,E5_DISCLOSURE_SENTINEL,detect_step,5.0000,1.0000
+2,P2_RegistryQuarantine,E5_DISCLOSURE_SENTINEL,detect_step,7.0000,0.9781
+3,P3_ReachabilityPatch,E5_DISCLOSURE_SENTINEL,detect_step,7.0000,0.9927
+4,P4_BuildProvenance,E5_DISCLOSURE_SENTINEL,detect_step,7.0000,1.0000
+5,P5_DependencyClamp,E5_DISCLOSURE_SENTINEL,detect_step,7.0000,0.9781
+6,P6_UnifiedRollout,E5_DISCLOSURE_SENTINEL,detect_step,6.0000,1.0000
+7,P7_BalancedRecovery,E5_DISCLOSURE_SENTINEL,detect_step,6.0000,1.0000

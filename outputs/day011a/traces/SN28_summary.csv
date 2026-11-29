@@ -1,0 +1,2 @@
+sentinel_id,vuln_class,exposure_dur,disclosure_time,patch_avail,e2_held,e4_revoked,pairs_covered
+SN28,V1_TYPOSQUAT_HOOK,0.8838,16.0000,138.0000,0.0000,0.0000,65280

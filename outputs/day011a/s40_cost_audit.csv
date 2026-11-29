@@ -1,0 +1,9 @@
+policy_code,base_cost,fp_risk
+P0_NoMitigation,0.1000,0.0000
+P1_CoordinatedDisclosure,0.4200,0.0350
+P2_RegistryQuarantine,0.5400,0.1600
+P3_ReachabilityPatch,0.5100,0.0400
+P4_BuildProvenance,0.5800,0.0650
+P5_DependencyClamp,0.5200,0.1150
+P6_UnifiedRollout,0.6900,0.0700
+P7_BalancedRecovery,0.6400,0.0450

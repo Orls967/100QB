@@ -1,0 +1,2 @@
+sentinel_id,vuln_class,exposure_dur,disclosure_time,patch_avail,e2_held,e4_revoked,pairs_covered
+SN09,V3_DESERIALIZE_RCE,0.7939,14.0000,138.0000,0.0000,0.0000,65280

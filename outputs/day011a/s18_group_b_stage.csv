@@ -1,0 +1,2 @@
+stage,vuln_class,affected_entities,transitive_vuln_deps,disclosure_time,exposure_duration,total_edges,cross_eco_edges
+S18,V0_ZERO_CONTROL,0,0,0.0000,0.0000,1057,471

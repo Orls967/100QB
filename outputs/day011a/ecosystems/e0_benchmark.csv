@@ -1,0 +1,9 @@
+policy_id,policy_code,ecosystem,primary_metric,metric_val,secondary_rate
+0,P0_NoMitigation,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+1,P1_CoordinatedDisclosure,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+2,P2_RegistryQuarantine,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+3,P3_ReachabilityPatch,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+4,P4_BuildProvenance,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+5,P5_DependencyClamp,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+6,P6_UnifiedRollout,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000
+7,P7_BalancedRecovery,E0_SOURCE_FORGE,patch_avail_step,138.0000,0.0000

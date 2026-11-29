@@ -1,0 +1,8 @@
+ecosystem_id,code,name,entity_count,primary_metric,base_latency,base_capacity,base_coupling,benchmark_goal
+0,E0_SOURCE_FORGE,"Source Forge",37,patch_avail_step,1.2000,1.0500,0.9200,"Minimize time to verified patch availability"
+1,E1_REGISTRY_INDEX,"Registry Index",37,yank_update_step,1.0500,1.1000,1.0800,"Minimize stale cache and artifact yank propagation lag"
+2,E2_BUILD_FOUNDRY,"Build Foundry",37,held_artifacts,1.1500,1.0200,0.9600,"Maximize held vulnerable artifacts and reproducible builds"
+3,E3_DEPENDENCY_GRAPH,"Dependency Graph",37,transitive_exposed,1.3000,0.9800,1.1800,"Minimize transitive exposure and speed safe version adoption"
+4,E4_IMAGE_HARBOR,"Image Harbor",36,images_revoked,1.2500,1.0000,1.0400,"Maximize timely image revocation, rebuilds, and signature checks"
+5,E5_DISCLOSURE_SENTINEL,"Disclosure Sentinel",36,detect_step,0.9500,1.1200,0.9000,"Minimize detection and disclosure latency with high precision"
+6,E6_PRODUCTION_FRONTLINE,"Production Frontline",36,prod_exposure_steps,1.4000,0.9600,1.1200,"Minimize production exposure and downtime while keeping SLA"

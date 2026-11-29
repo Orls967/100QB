@@ -1,0 +1,2 @@
+stage,policy,detect_step,disclosure_time,patch_avail,yank_step,prod_time,downtime,availability
+S32,P0_NoMitigation,6.0000,10.0000,138.0000,13.0000,141.0000,0.0000,1.0000

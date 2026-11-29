@@ -1,0 +1,9 @@
+policy_id,policy_code,ecosystem,primary_metric,metric_val,secondary_rate
+0,P0_NoMitigation,E4_IMAGE_HARBOR,images_revoked,0.0000,0.8200
+1,P1_CoordinatedDisclosure,E4_IMAGE_HARBOR,images_revoked,27.0000,0.8480
+2,P2_RegistryQuarantine,E4_IMAGE_HARBOR,images_revoked,35.0000,0.9460
+3,P3_ReachabilityPatch,E4_IMAGE_HARBOR,images_revoked,33.0000,0.8720
+4,P4_BuildProvenance,E4_IMAGE_HARBOR,images_revoked,36.0000,0.9580
+5,P5_DependencyClamp,E4_IMAGE_HARBOR,images_revoked,35.0000,0.9000
+6,P6_UnifiedRollout,E4_IMAGE_HARBOR,images_revoked,36.0000,0.9100
+7,P7_BalancedRecovery,E4_IMAGE_HARBOR,images_revoked,35.0000,0.9400

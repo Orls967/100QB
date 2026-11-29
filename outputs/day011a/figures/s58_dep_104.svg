@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="64" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Dependency Exposure Profile #104</text>
+<text x="64" y="42" font-family="sans-serif" font-size="11" fill="#475569">Transitive Reach vs Mitigated Path</text>
+<line x1="64" y1="56" x2="64" y2="302" stroke="#334155" stroke-width="1.2"/>
+<line x1="64" y1="302" x2="616" y2="302" stroke="#334155" stroke-width="1.2"/>
+<text x="340" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">Wave</text>
+<text x="16" y="179" font-family="sans-serif" font-size="10" fill="#334155" transform="rotate(-90 16 179)">Exposure</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="64,251.319 114.182,234.29 164.364,217.261 214.545,200.232 264.727,183.203 314.909,166.174 365.091,149.145 415.273,132.116 465.455,115.087 515.636,98.0579 565.818,81.029 616,64"/>
+<rect x="64" y="322" width="10" height="6" fill="#dc2626"/>
+<text x="78" y="330" font-family="sans-serif" font-size="9" fill="#1e293b">Unmitigated</text>
+<polyline fill="none" stroke="#059669" stroke-width="2" points="64,263.989 114.182,256.083 164.364,248.176 214.545,240.27 264.727,232.364 314.909,224.457 365.091,216.551 415.273,208.645 465.455,200.739 515.636,192.832 565.818,184.926 616,177.02"/>
+<rect x="204" y="322" width="10" height="6" fill="#059669"/>
+<text x="218" y="330" font-family="sans-serif" font-size="9" fill="#1e293b">ReachabilityPatch</text>
+</svg>

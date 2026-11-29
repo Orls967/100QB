@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="64" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">Policy Cost-Effectiveness #140</text>
+<text x="64" y="42" font-family="sans-serif" font-size="11" fill="#475569">8 Security Policies</text>
+<line x1="64" y1="56" x2="64" y2="292" stroke="#334155" stroke-width="1.2"/>
+<line x1="64" y1="292" x2="616" y2="292" stroke="#334155" stroke-width="1.2"/>
+<text x="16" y="174" font-family="sans-serif" font-size="10" fill="#334155" transform="rotate(-90 16 174)">Cost Units</text>
+<rect x="76.42" y="88.6345" width="44.16" height="203.366" fill="#7c3aed" rx="2"/>
+<text x="98.5" y="84.6345" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.04</text>
+<text x="98.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P0</text>
+<rect x="145.42" y="74.6253" width="44.16" height="217.375" fill="#7c3aed" rx="2"/>
+<text x="167.5" y="70.6253" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.32</text>
+<text x="167.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P1</text>
+<rect x="214.42" y="78.3668" width="44.16" height="213.633" fill="#7c3aed" rx="2"/>
+<text x="236.5" y="74.3668" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.24</text>
+<text x="236.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P2</text>
+<rect x="283.42" y="71.2363" width="44.16" height="220.764" fill="#7c3aed" rx="2"/>
+<text x="305.5" y="67.2363" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.38</text>
+<text x="305.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P3</text>
+<rect x="352.42" y="68.1444" width="44.16" height="223.856" fill="#7c3aed" rx="2"/>
+<text x="374.5" y="64.1444" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.45</text>
+<text x="374.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P4</text>
+<rect x="421.42" y="81.8867" width="44.16" height="210.113" fill="#7c3aed" rx="2"/>
+<text x="443.5" y="77.8867" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.17</text>
+<text x="443.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P5</text>
+<rect x="490.42" y="64" width="44.16" height="228" fill="#7c3aed" rx="2"/>
+<text x="512.5" y="60" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.53</text>
+<text x="512.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P6</text>
+<rect x="559.42" y="68.517" width="44.16" height="223.483" fill="#7c3aed" rx="2"/>
+<text x="581.5" y="64.517" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1e293b">4.44</text>
+<text x="581.5" y="308" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#334155">P7</text>
+</svg>

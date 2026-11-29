@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="130" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">CRN Policy Contrasts vs P0_NoMitigation</text>
+<text x="130" y="42" font-family="sans-serif" font-size="11" fill="#475569">95% CI across 32 Sentinels</text>
+<line x1="428.464" y1="56" x2="428.464" y2="312" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1.2"/>
+<line x1="130" y1="312" x2="612" y2="312" stroke="#334155" stroke-width="1.2"/>
+<text x="371" y="348" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">Exposure Delta</text>
+<text x="122" y="77.2857" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P1_CoordinatedDisclosure</text>
+<line x1="407.452" y1="74.2857" x2="410.75" y2="74.2857" stroke="#16a34a" stroke-width="2"/>
+<circle cx="409.101" cy="74.2857" r="4" fill="#16a34a"/>
+<text x="122" y="113.857" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P2_RegistryQuarantine</text>
+<line x1="152.147" y1="110.857" x2="172.245" y2="110.857" stroke="#16a34a" stroke-width="2"/>
+<circle cx="162.196" cy="110.857" r="4" fill="#16a34a"/>
+<text x="122" y="150.429" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P3_ReachabilityPatch</text>
+<line x1="355.35" y1="147.429" x2="362.107" y2="147.429" stroke="#16a34a" stroke-width="2"/>
+<circle cx="358.729" cy="147.429" r="4" fill="#16a34a"/>
+<text x="122" y="187" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P4_BuildProvenance</text>
+<line x1="350.313" y1="184" x2="357.317" y2="184" stroke="#16a34a" stroke-width="2"/>
+<circle cx="353.815" cy="184" r="4" fill="#16a34a"/>
+<text x="122" y="223.571" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P5_DependencyClamp</text>
+<line x1="130" y1="220.571" x2="152.044" y2="220.571" stroke="#16a34a" stroke-width="2"/>
+<circle cx="141.022" cy="220.571" r="4" fill="#16a34a"/>
+<text x="122" y="260.143" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P6_UnifiedRollout</text>
+<line x1="320.413" y1="257.143" x2="329.672" y2="257.143" stroke="#16a34a" stroke-width="2"/>
+<circle cx="325.042" cy="257.143" r="4" fill="#16a34a"/>
+<text x="122" y="296.714" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">P7_BalancedRecovery</text>
+<line x1="244.679" y1="293.714" x2="259.349" y2="293.714" stroke="#16a34a" stroke-width="2"/>
+<circle cx="252.014" cy="293.714" r="4" fill="#16a34a"/>
+</svg>
