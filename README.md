@@ -157,7 +157,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 78/100 sesi (78%)** · quant: 45 · sim: 33
+**Progres: 79/100 sesi (79%)** · quant: 45 · sim: 34
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -239,6 +239,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 10e | 076 | `sim` | `go` | Atlas Konektivitas Kepulauan Sagara (Go Murni, 64 Tahap): Konstelasi LEO Melingkar, Visibilitas & Handover 5 Situs, Kegagalan Satelit/Bidang/GS, 10.240 Skenario & CRN | 2026-11-29 | [day010e_leo_coverage_atlas_go](projects/go/day010e_leo_coverage_atlas_go) |
 | 10f | 077 | `sim` | `go` | day010f_urban_noise_atlas_go | - | [day010f_urban_noise_atlas_go](projects/go/day010f_urban_noise_atlas_go) |
 | 10g | 078 | `sim` | `rust` | day010g_lifeline_resilience_atlas_rust | - | [day010g_lifeline_resilience_atlas_rust](projects/rust/day010g_lifeline_resilience_atlas_rust) |
+| 10h | 079 | `sim` | `rust` | day010h_coastal_fish_cold_chain_atlas_rust | - | [day010h_coastal_fish_cold_chain_atlas_rust](projects/rust/day010h_coastal_fish_cold_chain_atlas_rust) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

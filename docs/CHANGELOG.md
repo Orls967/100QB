@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010h] — 2026-11-29 · Atlas Rantai Dingin Hasil Laut Teluk Nirmala (`CoastalFishColdChainAtlas`, Rust Murni 64 Tahap) + Optimasi `day010g`
+
+### Ditambahkan (`day010h`)
+- Proyek Rust edition 2021 stdlib murni `projects/rust/day010h_coastal_fish_cold_chain_atlas_rust/` (kota pesisir sintetis **Teluk Nirmala**, `4` pendaratan, `3` hub dingin, `16` pasar di `4` distrik, horizon `72` jam, `0` crate eksternal, `cargo fmt --check`, `cargo test --offline` 3/3, `cargo build --release --offline` 0 warning, total **`4.152` baris Rust efektif**, **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, muatan komitmen **`9.17 MiB`** $\le 30\text{ MB}$):
+  - **Suhu Lot, FEFO & Neraca Massa (`S01`–`S38`)**: Galat *fixture* termal `0.00e0` (`c2`), mutu monoton & ideal `exp=0` (`c3`), neraca massa maks `7.28e-12 kg` (`c4`), urutan FEFO `[1, 2, 0]` (`c6`), paritas anggaran `120.0` unit (`c8`).
+  - **Grid Faktorial `15.360` Skenario & Ensemble CRN `32 × 128` (`S39`–`S64`)**: Eksekusi paralel (`15.24 s`–`15.50 s` pada `4` worker); `K4` meraih paparan terendah (`45.64 °C·h`) & mutu tertinggi (`84.28`), `K3` meraih pemenuhan tertinggi (`94.834%`) & kerusakan terendah (`4.619%`), `K2` unggul pada listrik normal `W0` (`87.14`), dan `P2` meraih disparitas distrik terendah (`2.33%`, `Jain = 0.9993`); paritas `1/2/4` worker (`623374bf91732aa3`) & 2× ulang (`0f11893dfabc5ae2`) identik, menghasilkan **`16.574` berkas** (`15.484` CSV + `1.088` SVG valid XML maks `7.212 B` + [`atlas_index.html`](../outputs/day010h/atlas_index.html) `0/2.176` tautan rusak + [`results.json`](../outputs/day010h/results.json)) dan [day010h_coastal-fish-cold-chain-atlas-rust.md](project-explanations/day010h_coastal-fish-cold-chain-atlas-rust.md).
+
+### Dioptimalkan (`day010g`)
+- Prekomputasi `node_road_loc`/`edge_road_loc` (`city.rs`), antrean BFS & state pemulihan berbasis array stack (`cascade.rs`, `recovery.rs`), `precompute_fragility` CRN di `S53` (`hazard.rs`, `stages_eg.rs`), serta buffer pakai-ulang di `S44` (`scenario.rs`, `4.588` baris efektif): median `reported_total_sec` (`WORKERS=4`, `5×` run) turun dari **`2.3473 s` (`MAD 0.0612 s`)** menjadi **`1.8338 s` (`MAD 0.0787 s`, `-21.88%`)**, `S43` `0.1952 s -> 0.1256 s` (`-35.66%`), `S60` `0.1215 s -> 0.0840 s` (`-30.86%`), `S53` `0.3697 s -> 0.2619 s` (`-29.16%`); seluruh `16.576` berkas ilmiah & SVG tetap **100% *byte-identical*** (`Det-CSV-FNV1a = 738a56040617c310`, paritas `1/2/4` = `b06d2071e2153e9f`).
+
 ## [Hari 010g] — 2026-11-29 · Atlas Ketahanan Gempa & Pemulihan Jaringan Infrastruktur Kota Wanasagara (`LifelineResilienceAtlas`, Rust Murni 64 Tahap) + Optimasi `day010f`
 
 ### Ditambahkan (`day010g`)
