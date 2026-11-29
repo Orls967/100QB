@@ -1,0 +1,17 @@
+criterion_id,status,measured,threshold
+c1,tercapai,viol=0 err=0.00e0,intensity >=0 finite, fixture <= 1e-9
+c2,tercapai,mono=true,fragility in [0,1] and monotonic
+c3,tercapai,zero_fails=0,zero shaking produces 0 failures
+c4,tercapai,fixture_ok=true,small graph fixture exact
+c5,tercapai,dep_viol=0 power_off=true,facility off when dependency off
+c6,tercapai,road_cut_ok=true,cutting road never increases reachability
+c7,tercapai,mono_viol=0,recovery never un-repairs component
+c8,tercapai,budget_eq=true (120.0),R1..R4 cost == 120.0 units
+c9,tercapai,equity_ok=true,Jain balanced=1 > skewed
+c10,tercapai,reps=128 paired_diff=-88.90 hr,CRN shared draws >= 128 reps
+c11,tercapai,h1=b06d2071e2153e9f repeat=true,workers 1/2/4 & repeat identical
+c12,tercapai,sc=15360 svgs=1088 files=16578 broken=0,>=15360 sc, >=1024 SVG, >=16500 files, 0 broken
+c13,tercapai,flags=0 bad_xml=0 max_svg=10542 B,vacuous_flags==0, 0 bad XML, SVG<=15KB
+c14,tercapai,synthetic_disclaimer=true,claims bounded to Kota Wanasagara
+c15,tercapai,rust_lines=4565,3000 <= effective Rust lines <= 5000
+c16,tercapai,selftest_ok=true,selftest passes cleanly

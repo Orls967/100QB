@@ -1,0 +1,6 @@
+retrofit_id,name,cost_units,fac_hard,road_hard,util_red
+R0,Baseline_NoRetrofit,0.000000,0.000000,0.000000,0.000000
+R1,FacilityHardening,120.000000,0.450000,0.000000,0.050000
+R2,RoadBridgeReinforce,120.000000,0.050000,0.480000,0.000000
+R3,UtilityRedundancy,120.000000,0.050000,0.000000,0.440000
+R4,BalancedPortfolio,120.000000,0.220000,0.220000,0.200000

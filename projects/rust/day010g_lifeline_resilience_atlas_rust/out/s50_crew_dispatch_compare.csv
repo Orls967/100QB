@@ -1,0 +1,4 @@
+crew_id,name,t50_hr,t90_hr,t100_hr,weighted_loss_hr
+C0,NearestFirst,60.000000,96.000000,96.000000,2703.600000
+C1,CriticalWeightFirst,96.000000,96.000000,96.000000,3820.800000
+C2,BalancedTravelService,72.000000,96.000000,96.000000,2972.400000

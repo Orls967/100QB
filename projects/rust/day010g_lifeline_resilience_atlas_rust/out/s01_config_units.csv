@@ -1,0 +1,9 @@
+param,value,unit
+city_size_m,2400.000000,m
+total_nodes,60,nodes
+total_edges,84,edges
+facilities,12,sites
+districts,4,districts
+recovery_steps,48,steps_2h
+step_hours,2.000000,hours
+equal_budget_cap,120.000000,cost_units

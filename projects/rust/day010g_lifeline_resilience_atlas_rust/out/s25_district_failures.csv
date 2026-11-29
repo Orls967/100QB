@@ -1,0 +1,5 @@
+district_id,failed_nodes,total_nodes,fail_pct
+D0_BaratDaya,7,15,46.666667
+D1_BaratLaut,8,15,53.333333
+D2_TimurLaut,5,15,33.333333
+D3_Tenggara,9,15,60.000000

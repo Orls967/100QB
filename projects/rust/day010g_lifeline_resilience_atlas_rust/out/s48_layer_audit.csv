@@ -1,0 +1,5 @@
+layer,total_comp,failed_comp,fail_pct,mean_repair_steps
+Road,40,24,60.000000,2.250000
+Power,40,25,62.500000,2.080000
+Water,40,26,65.000000,2.153846
+Facility,12,8,66.666667,3.000000

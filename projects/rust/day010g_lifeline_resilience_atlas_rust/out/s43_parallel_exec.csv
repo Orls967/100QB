@@ -1,0 +1,2 @@
+workers,scenarios,elapsed_sec,mean_loss_hr,mean_t90_hr,mono_viol
+4,15360,0.202974,1029.150078,46.292969,0
