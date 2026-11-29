@@ -60,3 +60,4 @@ outputs/day*/scenarios/*.csv
 !outputs/day*/scenarios/sc_000[0-5][0-9].csv
 projects/*/day01*/out/scenarios/*.csv
 !projects/*/day01*/out/scenarios/sc_000[0-5][0-9].csv
+!projects/*/day01*/out/scenarios/sc_00[0-5][0-9].csv
