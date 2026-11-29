@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="362" height="282" viewBox="0 0 362 282">
+  <rect x="0" y="0" width="362" height="282" fill="#fafbfc"/>
+  <rect x="1" y="1" width="360" height="280" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="181" y="24" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">Yield Index: Canal x Quota (P1, S0, W1+C0)</text>
+  <text x="181" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">Critical-phase drought stress test</text>
+  <rect x="82" y="56" width="64" height="44" fill="#eedbde" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.09</text>
+  <rect x="146" y="56" width="64" height="44" fill="#eab4b3" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.22</text>
+  <rect x="210" y="56" width="64" height="44" fill="#e6837f" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.38</text>
+  <rect x="274" y="56" width="64" height="44" fill="#e1463c" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="81" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.59</text>
+  <text x="74" y="82" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">K0</text>
+  <rect x="82" y="100" width="64" height="44" fill="#eedbde" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.09</text>
+  <rect x="146" y="100" width="64" height="44" fill="#eab4b3" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.22</text>
+  <rect x="210" y="100" width="64" height="44" fill="#e6837f" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.38</text>
+  <rect x="274" y="100" width="64" height="44" fill="#e25148" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="125" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.55</text>
+  <text x="74" y="126" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">K1</text>
+  <rect x="82" y="144" width="64" height="44" fill="#eedbde" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.09</text>
+  <rect x="146" y="144" width="64" height="44" fill="#eab4b3" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.22</text>
+  <rect x="210" y="144" width="64" height="44" fill="#e78f8b" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.34</text>
+  <rect x="274" y="144" width="64" height="44" fill="#e3635b" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="169" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.49</text>
+  <text x="74" y="170" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">K2</text>
+  <rect x="82" y="188" width="64" height="44" fill="#eedbde" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="114" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.09</text>
+  <rect x="146" y="188" width="64" height="44" fill="#eab4b3" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="178" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">0.22</text>
+  <rect x="210" y="188" width="64" height="44" fill="#e6837f" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="242" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.38</text>
+  <rect x="274" y="188" width="64" height="44" fill="#e2534a" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="306" y="213" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">0.54</text>
+  <text x="74" y="214" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">K3</text>
+  <text x="114" y="248" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">Q0</text>
+  <text x="178" y="248" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">Q1</text>
+  <text x="242" y="248" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">Q2</text>
+  <text x="306" y="248" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#334155">Q3</text>
+  <text x="210" y="270" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#0f172a">Reservoir Quota</text>
+  <text x="16" y="144" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#0f172a" transform="rotate(-90 16 144)">Canal Condition</text>
+</svg>

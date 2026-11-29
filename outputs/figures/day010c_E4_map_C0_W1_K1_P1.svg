@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="410" viewBox="0 0 560 410">
+  <rect x="0" y="0" width="560" height="410" fill="#fafbfc"/>
+  <rect x="1" y="1" width="558" height="408" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="280" y="24" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a">Lembah Sagara: W1 C0 K1 P1 (Q1 S1)</text>
+  <text x="280" y="40" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#475569">Mean Yield=0.353 | Jain=0.941 | WP=0.077 | Quota Used=100%</text>
+  <rect x="185" y="54" width="190" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+  <rect x="187" y="84" width="190.0" height="6" rx="2" fill="#0284c7"/>
+  <text x="280" y="74" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="bold" fill="#0f172a">Waduk Sagara (Quota 100%)</text>
+  <text x="85" y="114" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#dc2626">B0 cap=50% (loss 8%)</text>
+  <rect x="21" y="136" width="128" height="48" rx="5" fill="#d2883f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="27" y="174" width="59.3" height="4" fill="#0284c7"/>
+  <text x="28" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F0 (Tom)</text>
+  <text x="142" y="167" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 230mm</text>
+  <rect x="21" y="196" width="128" height="48" rx="5" fill="#d2883f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="27" y="234" width="59.3" height="4" fill="#0284c7"/>
+  <text x="28" y="212" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F1 (Tom)</text>
+  <text x="142" y="227" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 230mm</text>
+  <rect x="21" y="256" width="128" height="48" rx="5" fill="#d2883f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="27" y="294" width="59.3" height="4" fill="#0284c7"/>
+  <text x="28" y="272" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F2 (Tom)</text>
+  <text x="142" y="287" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 230mm</text>
+  <rect x="21" y="316" width="128" height="48" rx="5" fill="#d2883f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="27" y="354" width="59.3" height="4" fill="#0284c7"/>
+  <text x="28" y="332" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F3 (Tom)</text>
+  <text x="142" y="347" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 230mm</text>
+  <text x="280" y="114" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#0284c7">B1 cap=100% (loss 12%)</text>
+  <rect x="216" y="136" width="128" height="48" rx="5" fill="#d28a3f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="222" y="174" width="56.7" height="4" fill="#0284c7"/>
+  <text x="223" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F4 (Corn)</text>
+  <text x="337" y="167" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 220mm</text>
+  <rect x="216" y="196" width="128" height="48" rx="5" fill="#d28a3f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="222" y="234" width="56.7" height="4" fill="#0284c7"/>
+  <text x="223" y="212" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F5 (Corn)</text>
+  <text x="337" y="227" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 220mm</text>
+  <rect x="216" y="256" width="128" height="48" rx="5" fill="#d28a3f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="222" y="294" width="56.7" height="4" fill="#0284c7"/>
+  <text x="223" y="272" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F6 (Corn)</text>
+  <text x="337" y="287" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 220mm</text>
+  <rect x="216" y="316" width="128" height="48" rx="5" fill="#d28a3f" stroke="#475569" stroke-width="0.9"/>
+  <rect x="222" y="354" width="56.7" height="4" fill="#0284c7"/>
+  <text x="223" y="332" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#ffffff">F7 (Corn)</text>
+  <text x="337" y="347" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff">Y=0.29 | 220mm</text>
+  <text x="475" y="114" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="bold" fill="#0284c7">B2 cap=100% (loss 16%)</text>
+  <rect x="411" y="136" width="128" height="48" rx="5" fill="#ebc448" stroke="#475569" stroke-width="0.9"/>
+  <rect x="417" y="174" width="54.1" height="4" fill="#0284c7"/>
+  <text x="418" y="152" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#0f172a">F8 (Soy)</text>
+  <text x="532" y="167" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">Y=0.48 | 210mm</text>
+  <rect x="411" y="196" width="128" height="48" rx="5" fill="#ebc448" stroke="#475569" stroke-width="0.9"/>
+  <rect x="417" y="234" width="54.1" height="4" fill="#0284c7"/>
+  <text x="418" y="212" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#0f172a">F9 (Soy)</text>
+  <text x="532" y="227" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">Y=0.48 | 210mm</text>
+  <rect x="411" y="256" width="128" height="48" rx="5" fill="#ebc448" stroke="#475569" stroke-width="0.9"/>
+  <rect x="417" y="294" width="54.1" height="4" fill="#0284c7"/>
+  <text x="418" y="272" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#0f172a">F10 (Soy)</text>
+  <text x="532" y="287" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">Y=0.48 | 210mm</text>
+  <rect x="411" y="316" width="128" height="48" rx="5" fill="#ebc448" stroke="#475569" stroke-width="0.9"/>
+  <rect x="417" y="354" width="54.1" height="4" fill="#0284c7"/>
+  <text x="418" y="332" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#0f172a">F11 (Soy)</text>
+  <text x="532" y="347" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#0f172a">Y=0.48 | 210mm</text>
+  <path d="M280 92L280 122V362M280 92L475 122V362" stroke="#0284c7" stroke-width="2.2" stroke-opacity="0.55" fill="none"/>
+  <path d="M280 92L85 122V362" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" fill="none"/>
+</svg>

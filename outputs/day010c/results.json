@@ -1,0 +1,521 @@
+{
+  "session": "day010c",
+  "project_path": "projects/ruby/day010c_irrigation_atlas_ruby",
+  "scientific_scope": "synthetic_valley_lembah_sagara_yield_index_no_agronomic_claim",
+  "scale": "full",
+  "master_seed": 2026112903,
+  "workers": 4,
+  "run_completed_without_errors": true,
+  "machine": {
+    "arch": "arm64",
+    "cores": 10,
+    "ruby_version": "ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [arm64-darwin27]"
+  },
+  "code_metrics": {
+    "ruby_effective_lines": 2979,
+    "stages_completed": 64,
+    "total_output_files": 11112,
+    "csv_files": 10342,
+    "svg_files": 768,
+    "csv_total_bytes": 5653620,
+    "svg_total_bytes": 4175743,
+    "files_per_family": {
+      "stage_csv": 61,
+      "scenario_csv": 10240,
+      "large_master_csv": 1,
+      "trace_csv": 40,
+      "E1": 12,
+      "E2": 60,
+      "E3": 80,
+      "E4": 192,
+      "E5": 128,
+      "E6": 128,
+      "E7": 124,
+      "E8": 44
+    },
+    "total_elapsed_sec": 7.1131
+  },
+  "determinism": {
+    "combined_deterministic_csv_fnv1a": "8213c4fd588c6b80",
+    "workers_1_2_4_identical": true,
+    "two_runs_identical": true,
+    "worker_hash_1p": "8b518b8c4f97f139",
+    "worker_hash_2p": "8b518b8c4f97f139",
+    "worker_hash_4p": "8b518b8c4f97f139"
+  },
+  "criteria_summary": {
+    "total": 16,
+    "tercapai": 16,
+    "sebagian": 0,
+    "lainnya": 0
+  },
+  "criteria": {
+    "c1": {
+      "status": "tercapai",
+      "measured": "max_rel_res=7.59e-15 (fac=7.59e-15 mc=6.54e-15)",
+      "threshold": "rel_residual <= 1e-9"
+    },
+    "c2": {
+      "status": "tercapai",
+      "measured": "max_zero_err=6.06e-15",
+      "threshold": "rain=0 & irrig=0 -> created=0 within 1e-12"
+    },
+    "c3": {
+      "status": "tercapai",
+      "measured": "fixtures=3 max_err=5.68e-13",
+      "threshold": "3 manual fixtures err <= 1e-9"
+    },
+    "c4": {
+      "status": "tercapai",
+      "measured": "max_branch_util=1.000000 max_quota_frac=1.000000",
+      "threshold": "branch_util <= 1.0 & quota_frac <= 1.0"
+    },
+    "c5": {
+      "status": "tercapai",
+      "measured": "probe_viol=0 grid_Y=[0.000, 1.000]",
+      "threshold": "ks, yield_idx strictly in [0, 1]"
+    },
+    "c6": {
+      "status": "tercapai",
+      "measured": "mono_viol=0 min_P2_vs_P0_loss_ratio=10.00",
+      "threshold": "0 mono viol & Critical/Init penalty >= 2.0"
+    },
+    "c7": {
+      "status": "tercapai",
+      "measured": "zero_stress_err=0.00e+00 rainfed_control=exact_0",
+      "threshold": "over-irrig Y=1.0, stress_days=0; P0=0"
+    },
+    "c8": {
+      "status": "tercapai",
+      "measured": "max_budget_excess=5.82e-11 m3 pair_shape_max=0.877",
+      "threshold": "P1..P4 share exact quota Q & CRN CI95 reported"
+    },
+    "c9": {
+      "status": "tercapai",
+      "measured": "tight_crit_P3_beats_P1=true ample_best=P3 jain=[0.250,1.000]",
+      "threshold": "regime-specific winners documented & exact Jain/Gini fixtures"
+    },
+    "c10": {
+      "status": "tercapai",
+      "measured": "min_P_vs_P0_t=57.79 scarce_P3vsP1_t=88.87 P3vsP2_t=13.44",
+      "threshold": "shared CRN shocks & targeted |t| >= 3.0 SE"
+    },
+    "c11": {
+      "status": "tercapai",
+      "measured": "h1=8b518b8c4f97f139 h2=8b518b8c4f97f139 h4=8b518b8c4f97f139",
+      "threshold": "1/2/4 workers & repeat identical"
+    },
+    "c12": {
+      "status": "tercapai",
+      "measured": "sc=10240 files=11110 svgs=768 max_svg=9681 B broken=0",
+      "threshold": ">=10240 sc, >=700 SVG <=30KB, 0 broken"
+    },
+    "c13": {
+      "status": "tercapai",
+      "measured": "vacuous_flags=0",
+      "threshold": "vacuous_flags == 0"
+    },
+    "c14": {
+      "status": "tercapai",
+      "measured": "synthetic_valley_lembah_sagara_yield_index_no_agronomic_claim",
+      "threshold": "explicit synthetic bounds & non-agronomic scope"
+    },
+    "c15": {
+      "status": "tercapai",
+      "measured": "effective_lines=2979 stdlib_only=true",
+      "threshold": "2500 <= Ruby effective lines <= 4500 & stdlib only"
+    },
+    "c16": {
+      "status": "tercapai",
+      "measured": "selftest=true repeat_hash=8b518b8c4f97f139",
+      "threshold": "selftest pass & 2x deterministic hash identical"
+    }
+  },
+  "vacuous_flags": [],
+  "stages": [
+    {
+      "id": "S01",
+      "name": "units_config",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "seed_streams",
+      "elapsed_sec": 0.0022,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "field_canal_map",
+      "elapsed_sec": 0.0017,
+      "files": 1
+    },
+    {
+      "id": "S04",
+      "name": "csv_schema_spec",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "synthetic_params",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S06",
+      "name": "manual_fixtures",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S07",
+      "name": "canal_topology_audit",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S08",
+      "name": "selftest_summary",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S09",
+      "name": "weather_profiles",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S10",
+      "name": "rain_pairs",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S11",
+      "name": "reference_et0",
+      "elapsed_sec": 0.0005,
+      "files": 1
+    },
+    {
+      "id": "S12",
+      "name": "soil_classes",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S13",
+      "name": "soil_dynamics",
+      "elapsed_sec": 0.0084,
+      "files": 1
+    },
+    {
+      "id": "S14",
+      "name": "infiltration_split",
+      "elapsed_sec": 0.0078,
+      "files": 1
+    },
+    {
+      "id": "S15",
+      "name": "effective_rain",
+      "elapsed_sec": 0.0346,
+      "files": 1
+    },
+    {
+      "id": "S16",
+      "name": "zero_water_control",
+      "elapsed_sec": 0.0076,
+      "files": 1
+    },
+    {
+      "id": "S17",
+      "name": "bounds_audit",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S18",
+      "name": "seasonal_weather",
+      "elapsed_sec": 0.0008,
+      "files": 1
+    },
+    {
+      "id": "S19",
+      "name": "crop_phases",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S20",
+      "name": "crop_demand",
+      "elapsed_sec": 0.0069,
+      "files": 1
+    },
+    {
+      "id": "S21",
+      "name": "soil_depletion",
+      "elapsed_sec": 0.004,
+      "files": 1
+    },
+    {
+      "id": "S22",
+      "name": "stress_bounds",
+      "elapsed_sec": 0.0042,
+      "files": 1
+    },
+    {
+      "id": "S23",
+      "name": "et_ratios",
+      "elapsed_sec": 0.0396,
+      "files": 1
+    },
+    {
+      "id": "S24",
+      "name": "yield_monotonicity",
+      "elapsed_sec": 0.007,
+      "files": 1
+    },
+    {
+      "id": "S25",
+      "name": "manual_yield_fixtures",
+      "elapsed_sec": 0.0006,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "phase_sensitivity",
+      "elapsed_sec": 0.0035,
+      "files": 1
+    },
+    {
+      "id": "S27",
+      "name": "zero_stress_control",
+      "elapsed_sec": 0.0045,
+      "files": 1
+    },
+    {
+      "id": "S28",
+      "name": "crop_summary",
+      "elapsed_sec": 0.0019,
+      "files": 1
+    },
+    {
+      "id": "S29",
+      "name": "reservoir_quotas",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S30",
+      "name": "quota_sweep",
+      "elapsed_sec": 0.0207,
+      "files": 1
+    },
+    {
+      "id": "S31",
+      "name": "canal_branches",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "conveyance_loss",
+      "elapsed_sec": 0.0168,
+      "files": 1
+    },
+    {
+      "id": "S33",
+      "name": "canal_disruptions",
+      "elapsed_sec": 0.0125,
+      "files": 1
+    },
+    {
+      "id": "S34",
+      "name": "sharing_fixtures",
+      "elapsed_sec": 0.0042,
+      "files": 1
+    },
+    {
+      "id": "S35",
+      "name": "coupled_balance",
+      "elapsed_sec": 0.0089,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "capacity_invariants",
+      "elapsed_sec": 0.0167,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "supply_reliability",
+      "elapsed_sec": 0.0169,
+      "files": 1
+    },
+    {
+      "id": "S38",
+      "name": "network_equity_fixtures",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S39",
+      "name": "policy_definitions",
+      "elapsed_sec": 0.0054,
+      "files": 1
+    },
+    {
+      "id": "S40",
+      "name": "budget_parity",
+      "elapsed_sec": 0.0206,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "generate_jobs",
+      "elapsed_sec": 0.003,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "factorial_parallel_run",
+      "elapsed_sec": 2.7336,
+      "files": 1
+    },
+    {
+      "id": "S43",
+      "name": "write_scenario_csvs",
+      "elapsed_sec": 1.1103,
+      "files": 10241
+    },
+    {
+      "id": "S44",
+      "name": "regime_aggregates",
+      "elapsed_sec": 0.3866,
+      "files": 2
+    },
+    {
+      "id": "S45",
+      "name": "policy_ranking",
+      "elapsed_sec": 0.0374,
+      "files": 1
+    },
+    {
+      "id": "S46",
+      "name": "water_productivity",
+      "elapsed_sec": 0.007,
+      "files": 1
+    },
+    {
+      "id": "S47",
+      "name": "spatial_equity",
+      "elapsed_sec": 0.0097,
+      "files": 1
+    },
+    {
+      "id": "S48",
+      "name": "critical_phase_timing",
+      "elapsed_sec": 0.0075,
+      "files": 1
+    },
+    {
+      "id": "S49",
+      "name": "sentinels_and_traces",
+      "elapsed_sec": 0.1003,
+      "files": 41
+    },
+    {
+      "id": "S50",
+      "name": "replicate_seeds",
+      "elapsed_sec": 0.0029,
+      "files": 1
+    },
+    {
+      "id": "S51",
+      "name": "crn_ensemble",
+      "elapsed_sec": 1.4354,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "crn_ci95",
+      "elapsed_sec": 0.0029,
+      "files": 1
+    },
+    {
+      "id": "S53",
+      "name": "crn_contrasts",
+      "elapsed_sec": 0.0058,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "weather_soil_sensitivity",
+      "elapsed_sec": 0.0592,
+      "files": 1
+    },
+    {
+      "id": "S55",
+      "name": "quota_timing_sensitivity",
+      "elapsed_sec": 0.0566,
+      "files": 1
+    },
+    {
+      "id": "S56",
+      "name": "ensemble_convergence",
+      "elapsed_sec": 0.0006,
+      "files": 1
+    },
+    {
+      "id": "S57",
+      "name": "svg_weather_soil",
+      "elapsed_sec": 0.0697,
+      "files": 72
+    },
+    {
+      "id": "S58",
+      "name": "svg_crop_stress",
+      "elapsed_sec": 0.0786,
+      "files": 80
+    },
+    {
+      "id": "S59",
+      "name": "svg_valley_schematics",
+      "elapsed_sec": 0.1267,
+      "files": 192
+    },
+    {
+      "id": "S60",
+      "name": "svg_factorial_matrices",
+      "elapsed_sec": 0.2245,
+      "files": 256
+    },
+    {
+      "id": "S61",
+      "name": "svg_ensemble_and_summary",
+      "elapsed_sec": 0.17,
+      "files": 168
+    },
+    {
+      "id": "S62",
+      "name": "zlib_audit",
+      "elapsed_sec": 0.0384,
+      "files": 1
+    },
+    {
+      "id": "S63",
+      "name": "gallery_and_workers_parity",
+      "elapsed_sec": 0.1647,
+      "files": 3
+    },
+    {
+      "id": "S64",
+      "name": "criteria_and_results",
+      "elapsed_sec": 0.0005,
+      "files": 3
+    }
+  ]
+}
