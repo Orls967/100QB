@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E3_LEO_SSO,sso_maneuver_rate,2.7597,10240
+CP1_BILATERAL_CDM,E3_LEO_SSO,sso_maneuver_rate,2.7590,10240
+CP2_PRIORITY_TIERED,E3_LEO_SSO,sso_maneuver_rate,2.7588,10240
+CP3_FEDERATED_OPT,E3_LEO_SSO,sso_maneuver_rate,2.7594,10240

@@ -1,0 +1,5 @@
+column,type,unit,description
+scenario_id,string,id,sc_00000..sc_40959
+observed_pairs,int,pairs,Must equal 186192
+missing_pairs,int,pairs,Must equal 0
+self_pairs,int,pairs,Must equal 0

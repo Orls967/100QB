@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E1_LEO_EQUATORIAL,eq_encounter_load,1.6469,10240
+CP1_BILATERAL_CDM,E1_LEO_EQUATORIAL,eq_encounter_load,1.6467,10240
+CP2_PRIORITY_TIERED,E1_LEO_EQUATORIAL,eq_encounter_load,1.6472,10240
+CP3_FEDERATED_OPT,E1_LEO_EQUATORIAL,eq_encounter_load,1.6473,10240

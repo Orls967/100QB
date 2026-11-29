@@ -1,0 +1,5 @@
+coord_policy,policy_code,count,mean_fuel_used_fp,mean_post_cam_risk_fp,mean_conflicts_fp,mean_coord_time_fp,pareto_optimal
+0,CP0_UNCOORDINATED,10240,492018,499711,0,173906,false
+1,CP1_BILATERAL_CDM,10240,491966,398544,0,149406,false
+2,CP2_PRIORITY_TIERED,10240,393732,297407,0,124906,false
+3,CP3_FEDERATED_OPT,10240,364105,196307,0,100406,true

@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E5_LEO_TRANSFER,transfer_risk,0.2236,10240
+CP1_BILATERAL_CDM,E5_LEO_TRANSFER,transfer_risk,0.2236,10240
+CP2_PRIORITY_TIERED,E5_LEO_TRANSFER,transfer_risk,0.2236,10240
+CP3_FEDERATED_OPT,E5_LEO_TRANSFER,transfer_risk,0.2236,10240

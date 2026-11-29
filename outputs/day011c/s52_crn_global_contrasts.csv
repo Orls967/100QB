@@ -1,0 +1,4 @@
+coord_policy,policy_code,mean_diff_postcam,ci95_lo,ci95_hi,mean_diff_fuel,mean_diff_nav_avail
+1,CP1_BILATERAL_CDM,-11.1936,-11.3939,-10.9933,0.0000,0.0000
+2,CP2_PRIORITY_TIERED,-22.3872,-22.7878,-21.9865,-10.8729,0.0000
+3,CP3_FEDERATED_OPT,-33.5808,-34.1817,-32.9798,-14.1562,0.0016

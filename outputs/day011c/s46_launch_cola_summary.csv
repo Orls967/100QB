@@ -1,0 +1,6 @@
+weather_reg,weather_code,count,mean_transfer_risk_fp,mean_plane_cross_fp,mean_coord_time_fp,window_clear_rate_fp
+0,W0_QUIET,8192,1006,1088,137156,10000
+1,W1_MODERATE,8192,1482,1545,137156,10000
+2,W2_ACTIVE,8192,2170,2204,137156,10000
+3,W3_STORM,8192,2783,2751,137156,10000
+4,W4_SEVERE_DRAG,8192,3734,3720,137156,10000

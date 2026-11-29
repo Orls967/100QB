@@ -1,0 +1,5 @@
+coord_policy,policy_code,count,mean_disposal_comp_fp,mean_geo_slot_conflict_fp,mean_decay_penalty_fp,squall_resilience_fp
+0,CP0_UNCOORDINATED,10240,8030,2525,205,0
+1,CP1_BILATERAL_CDM,10240,8280,2219,205,0
+2,CP2_PRIORITY_TIERED,10240,8530,1913,205,0
+3,CP3_FEDERATED_OPT,10240,8780,1607,205,0

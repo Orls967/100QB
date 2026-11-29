@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E4_LEO_MID_INC,plane_cross_freq,0.2262,10240
+CP1_BILATERAL_CDM,E4_LEO_MID_INC,plane_cross_freq,0.2262,10240
+CP2_PRIORITY_TIERED,E4_LEO_MID_INC,plane_cross_freq,0.2262,10240
+CP3_FEDERATED_OPT,E4_LEO_MID_INC,plane_cross_freq,0.2262,10240

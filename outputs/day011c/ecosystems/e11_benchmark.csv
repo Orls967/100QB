@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E11_SERVICING_CORR,servicing_fuel_eff,1.0226,10240
+CP1_BILATERAL_CDM,E11_SERVICING_CORR,servicing_fuel_eff,1.0626,10240
+CP2_PRIORITY_TIERED,E11_SERVICING_CORR,servicing_fuel_eff,1.1262,10240
+CP3_FEDERATED_OPT,E11_SERVICING_CORR,servicing_fuel_eff,1.1732,10240

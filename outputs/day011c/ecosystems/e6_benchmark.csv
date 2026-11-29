@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E6_MEO_LOWER,meo_coord_cost,3.3253,10240
+CP1_BILATERAL_CDM,E6_MEO_LOWER,meo_coord_cost,3.2186,10240
+CP2_PRIORITY_TIERED,E6_MEO_LOWER,meo_coord_cost,3.1122,10240
+CP3_FEDERATED_OPT,E6_MEO_LOWER,meo_coord_cost,2.9931,10240

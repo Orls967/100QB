@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E8_GEO_OPS,geo_slot_conflict,0.2526,10240
+CP1_BILATERAL_CDM,E8_GEO_OPS,geo_slot_conflict,0.2220,10240
+CP2_PRIORITY_TIERED,E8_GEO_OPS,geo_slot_conflict,0.1913,10240
+CP3_FEDERATED_OPT,E8_GEO_OPS,geo_slot_conflict,0.1607,10240

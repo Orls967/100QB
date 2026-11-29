@@ -1,0 +1,13 @@
+ecosystem_id,code,name,entity_count,primary_metric,nom_alt_km,goal
+0,E0_VLEO_DRAG,"VLEO Drag-Sensitive",36,decay_penalty,320,"Minimize altitude decay penalty under drag"
+1,E1_LEO_EQUATORIAL,"LEO Equatorial",36,eq_encounter_load,550,"Minimize low-inclination encounter load"
+2,E2_LEO_POLAR,"LEO Polar",36,polar_cross_risk,720,"Minimize high-latitude crossing risk"
+3,E3_LEO_SSO,"LEO Sun-Synchronous",36,sso_maneuver_rate,680,"Balance local density and maneuver demand"
+4,E4_LEO_MID_INC,"LEO Mid-Inclination",36,plane_cross_freq,840,"Minimize inter-plane crossing frequency"
+5,E5_LEO_TRANSFER,"LEO Transfer Corridor",36,transfer_risk,480,"Minimize injection and transfer phase risk"
+6,E6_MEO_LOWER,"MEO Lower Band",36,meo_coord_cost,8000,"Minimize encounter coordination cost"
+7,E7_MEO_NAV,"MEO Upper/Navigation Band",36,nav_service_avail,20200,"Maximize navigation service reliability vs CAM"
+8,E8_GEO_OPS,"GEO Operational Arc",36,geo_slot_conflict,35786,"Minimize longitudinal drift and slot conflict"
+9,E9_GEO_GRAVEYARD,"GEO Disposal/Graveyard",36,disposal_compliance,36100,"Maximize disposal compliance and low interaction"
+10,E10_HEO_ECCENTRIC,"HEO/Eccentric Traffic",36,heo_repeat_enc,18000,"Minimize repeated eccentric-orbit encounters"
+11,E11_SERVICING_CORR,"Servicing Corridor",36,servicing_fuel_eff,620,"Maximize servicing coordination and fuel efficiency"

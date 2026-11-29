@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E0_VLEO_DRAG,decay_penalty,0.0205,10240
+CP1_BILATERAL_CDM,E0_VLEO_DRAG,decay_penalty,0.0205,10240
+CP2_PRIORITY_TIERED,E0_VLEO_DRAG,decay_penalty,0.0205,10240
+CP3_FEDERATED_OPT,E0_VLEO_DRAG,decay_penalty,0.0205,10240

@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E9_GEO_GRAVEYARD,disposal_compliance,0.8031,10240
+CP1_BILATERAL_CDM,E9_GEO_GRAVEYARD,disposal_compliance,0.8281,10240
+CP2_PRIORITY_TIERED,E9_GEO_GRAVEYARD,disposal_compliance,0.8531,10240
+CP3_FEDERATED_OPT,E9_GEO_GRAVEYARD,disposal_compliance,0.8781,10240

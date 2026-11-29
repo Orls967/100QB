@@ -1,0 +1,5 @@
+coord_policy,ecosystem,primary_metric,mean_val,count
+CP0_UNCOORDINATED,E2_LEO_POLAR,polar_cross_risk,0.2252,10240
+CP1_BILATERAL_CDM,E2_LEO_POLAR,polar_cross_risk,0.2252,10240
+CP2_PRIORITY_TIERED,E2_LEO_POLAR,polar_cross_risk,0.2252,10240
+CP3_FEDERATED_OPT,E2_LEO_POLAR,polar_cross_risk,0.2252,10240

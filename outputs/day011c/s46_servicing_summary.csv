@@ -1,0 +1,5 @@
+fuel_budget,fuel_code,count,mean_servicing_eff_fp,mean_fuel_used_fp,mean_denials_fp,proximity_safety_fp
+0,FB0_CONSTRAINED,10240,5324,435467,0,10198
+1,FB1_STANDARD,10240,8995,435458,0,10200
+2,FB2_ELEVATED,10240,12666,435443,0,10198
+3,FB3_SURGE,10240,16860,435453,0,10203

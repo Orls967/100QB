@@ -1,0 +1,13 @@
+ecosystem_id,code,primary_metric,mean,median,mad,p95,min,max,non_constant
+0,E0_VLEO_DRAG,decay_penalty,0.0205,0.0186,0.0080,0.0467,0.0000,0.0536,true
+1,E1_LEO_EQUATORIAL,eq_encounter_load,1.6470,1.7670,0.4990,2.8302,0.0000,3.1851,true
+2,E2_LEO_POLAR,polar_cross_risk,0.2252,0.1411,0.1243,0.6131,0.0000,0.7421,true
+3,E3_LEO_SSO,sso_maneuver_rate,2.7592,2.9444,0.7778,4.7500,0.0000,4.7500,true
+4,E4_LEO_MID_INC,plane_cross_freq,0.2262,0.1709,0.1171,0.6042,0.0000,0.7482,true
+5,E5_LEO_TRANSFER,transfer_risk,0.2236,0.1482,0.0858,0.5906,0.0000,0.7244,true
+6,E6_MEO_LOWER,meo_coord_cost,3.1623,3.3950,0.7675,5.0000,0.0000,5.0000,true
+7,E7_MEO_NAV,nav_service_avail,0.9958,0.9958,0.0016,1.0000,0.9921,1.0000,true
+8,E8_GEO_OPS,geo_slot_conflict,0.2066,0.1209,0.0925,0.5915,0.0000,0.6965,true
+9,E9_GEO_GRAVEYARD,disposal_compliance,0.8406,0.8452,0.0650,0.9648,0.6668,0.9900,true
+10,E10_HEO_ECCENTRIC,heo_repeat_enc,0.2237,0.1115,0.0975,0.6229,0.0000,0.7319,true
+11,E11_SERVICING_CORR,servicing_fuel_eff,1.0962,1.0853,0.3671,1.7576,0.3726,1.8504,true

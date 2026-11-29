@@ -1,0 +1,6 @@
+weather_reg,weather_code,count,mean_coord_time_fp,mean_track_qual_fp,degraded_track_rate_fp
+0,W0_QUIET,8192,137156,8650,5000
+1,W1_MODERATE,8192,137156,8300,5000
+2,W2_ACTIVE,8192,137156,7950,5000
+3,W3_STORM,8192,137156,7600,10000
+4,W4_SEVERE_DRAG,8192,137156,7250,10000
