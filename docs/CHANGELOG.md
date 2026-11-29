@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010e] — 2026-11-29 · Atlas Konektivitas Kepulauan Sagara (`LeoCoverageAtlas`, Go Murni 64 Tahap) + Audit/Optimasi `day010d`
+
+### Ditambahkan (`day010e`)
+- Proyek Go stdlib murni `projects/go/day010e_leo_coverage_atlas_go/` (kepulauan sintetis **Kepulauan Sagara**, `5` situs *ground station* lintas `5` tata letak, orbit melingkar & bumi bola berotasi `288` langkah 5 menit, `0` modul eksternal, `go test ./...` lulus, total **2.569 baris Go efektif**, **`15/15` kriteria `tercapai`**, `vacuous_flags = []`, muatan komitmen **`8.12 MiB`** $\le 30\text{ MB}$):
+  - **Fondasi Orbit, Visibilitas & Rekonsiliasi (`S01`–`S38`)**: Galat radius maks `3.64e-12 km` (`c1`), periode Kepler `5.62e-13 s` (`c2`), zenit `90°` `0.00e+00 deg` (`c3`), `0` pelanggaran tanpa-visibilitas/GS-padam (`c5`) & *handover* (`c7`), serta rekonsiliasi diskret `served + gap = 288 × 5` tepat (`c8`).
+  - **Grid Faktorial `10.240` Skenario & Ensemble CRN `32 × 64` (`S39`–`S64`)**: Eksekusi paralel goroutine worker pool (`27.17 s` pada `4` worker) melintasi `8 × 4 × 4 × 5 × 4 × 4 = 10.240` skenario; `A7` (`6×8 @ 750km`) meraih layanan tertinggi (`55.35%`) namun `448.6` *handover*, `A5` (`3×8 @ 1000km`) meraih `51.32%` & `Jain = 0.9298` dengan separuh satelit, `R2` (*RetentionAboveMask*) memangkas *handover* `13.8%` (`-240.8`, `t = -42.52 SE` di `SN31`), dan `F3` (*GroundStation_3h_Outage*) memperpanjang jeda terburuk `+24.9%`; paritas `1/2/4` worker (`b3127552962c0f56`) & 2× ulang (`e247e6cdce28d685`) identik, menghasilkan **`11.102` berkas** (`10.332` CSV + `768` SVG valid XML maks `9.678 B` + [`atlas_index.html`](../outputs/day010e/atlas_index.html) `0/1.536` tautan rusak + [`results.json`](../outputs/day010e/results.json)) dan [day010e_sim_leo-coverage-atlas-go.md](project-explanations/day010e_sim_leo-coverage-atlas-go.md).
+
+### Diaudit & Dioptimalkan (`day010d`)
+- Audit fisika `c11` (`12` kasus `W7 + B2 + R1 + H0` `> 80 °C`) membuktikan konsekuensi sah asumsi pasif tanpa peneduh/ventilasi malam (`max_rel_residual = 1.76e-16`), sehingga `c11` tetap `belum tercapai` disertai analisis mitigasi terpisah `out/s65_c11_mitigation_audit.csv` (`R2` peneduh `61.04 °C`, ventilasi malam `3×` `76.16 °C`).
+- Optimasi kopel jarang terurut menaik (`model.rs`), `std::fmt::Write` (`scenario.rs`), & buffer ulang `hash_worker_run` (`main.rs`): median `reported_total_sec` (`WORKERS=4`, `5×` run, mencakup `selftest` + paritas `1/2/4` + `S01`–`S64`) turun **`1.8900 s -> 1.5198 s` (`-19.59%`)**, `S51 -24.27%`, `S41 -24.68%`; seluruh `11.097` berkas ilmiah tetap **100% *byte-identical*** (`SHA256 = 1aeb88c17872f467...`).
+
 ## [Hari 010d] — 2026-11-29 · Ketahanan Termal Kampus Sekolah Kampus Arunika (`SchoolHeatAtlas`, Rust Murni 64 Tahap) + Optimasi `day010c`
 
 ### Ditambahkan (`day010d`)

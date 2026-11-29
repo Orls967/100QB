@@ -157,7 +157,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 75/100 sesi (75%)** · quant: 45 · sim: 30
+**Progres: 76/100 sesi (76%)** · quant: 45 · sim: 31
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -236,6 +236,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 10b | 073 | `sim` | `ruby` | Atlas Genangan Perkotaan Kota Arunika (Ruby Stdlib, 64 Tahap): Hujan Sintetis, Imbangan Volume, 4 Topologi DAG, 5.120 Skenario, Intervensi Hijau & Ketidakpastian | 2026-11-29 | [day010b_urban_flood_atlas_ruby](projects/ruby/day010b_urban_flood_atlas_ruby) |
 | 10c | 074 | `sim` | `ruby` | Atlas Irigasi & Stres Air Tanaman Lembah Sagara (Ruby Stdlib, 64 Tahap): Neraca Zona Akar, Fase Pertumbuhan Kritis, 3 Cabang Kanal, 10.240 Skenario & CRN | 2026-11-29 | [day010c_irrigation_atlas_ruby](projects/ruby/day010c_irrigation_atlas_ruby) |
 | 10d | 075 | `sim` | `rust` | Ketahanan Termal Kampus Sekolah Kampus Arunika (Rust Murni, 64 Tahap): Neraca Energi 12 Zona, Retrofit Beranggaran Sama, Kebijakan HVAC/Ruang Perlindungan, Gangguan Listrik, 10.240 Skenario & CRN | 2026-11-29 | [day010d_school_heat_atlas_rust](projects/rust/day010d_school_heat_atlas_rust) |
+| 10e | 076 | `sim` | `go` | Atlas Konektivitas Kepulauan Sagara (Go Murni, 64 Tahap): Konstelasi LEO Melingkar, Visibilitas & Handover 5 Situs, Kegagalan Satelit/Bidang/GS, 10.240 Skenario & CRN | 2026-11-29 | [day010e_leo_coverage_atlas_go](projects/go/day010e_leo_coverage_atlas_go) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
