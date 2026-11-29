@@ -1,0 +1,9 @@
+dist_id,start,dur,severity,total_bio,mean_recov
+D0_None,0,0,0.0000,1661.3189,0.0000
+D1_MildPulse,30,8,0.1800,1670.5372,1.0000
+D2_StormSurge,28,12,0.3500,1668.1101,1.0000
+D3_HeatBleach,40,18,0.4200,1668.8323,1.0000
+D4_TurbidRunoff,25,16,0.3600,1670.7781,1.0000
+D5_CoastalDrought,35,20,0.3800,1670.5752,1.0000
+D6_DoubleShock,22,14,0.4000,1694.3099,1.0000
+D7_SevereCyclone,45,22,0.5500,1695.4342,1.0000

@@ -1,0 +1,2 @@
+eco,target_metric,expected_fix,measured_fix,abs_err,sim_primary,pass
+SEAGRASS,cover_stability,0.9000,0.9000,0.0000,0.5682,true

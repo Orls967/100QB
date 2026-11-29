@@ -1,0 +1,17 @@
+role,audit_metric,base_contrib,m1_cyclone_contrib
+PRODUCER,autotrophy_gain,4251.3515,4264.5195
+HABITAT_BUILDER,habitat_struct,1075.3939,1085.9098
+POLLINATOR,pollination_boost,258.7113,192.5670
+SEED_DISPERSER,propagule_flux,291.8574,213.5928
+GRAZER,grazing_flux,343.0196,174.7244
+FILTER_FEEDER,filtration_flux,492.6136,339.5850
+PLANKTIVORE,plankton_transfer,18.7366,16.4553
+DETRITIVORE,detritus_intake,478.6971,329.3358
+DECOMPOSER,nutrient_mineralized,4507.4340,4566.2127
+PREY,prey_turnover,1330.7439,520.2019
+OMNIVORE,omnivory_flux,146.9752,74.0363
+MESOPREDATOR,meso_predation,39.5510,25.2055
+PREDATOR,shark_predation,24.2844,17.8136
+APEX_PREDATOR,apex_control,15.9667,13.1743
+ECOSYSTEM_ENGINEER,substrate_stability,182.0518,168.0403
+NUTRIENT_TRANSPORTER,nutrient_export,97.6032,71.1170

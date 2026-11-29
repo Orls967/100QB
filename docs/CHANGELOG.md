@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010i] — 2026-11-29 · Atlas Ekosistem Kepulauan Nawasagara (Go + C++20 Independen, 64 Tahap) + Optimasi `day010h`
+
+### Ditambahkan (`day010i`)
+- Dua implementasi independen stdlib murni untuk **Kepulauan Nawasagara** (`4` ekosistem sintetis: *Mangrove*, *Seagrass*, *Coral*, *Coastal Forest*; `16` peran kanonis dengan baseline `PREY`/`PREDATOR` dari `day008b_wator_cpp`; `128` entitas-kohort; `120` langkah; *fixed-point* `int64` `FP_SCALE = 10_000`; `15.360` skenario; `32 × 128` CRN):
+  - **Go**: `projects/go/day010i_archipelago_ecosystems_go/` (`3.181` baris efektif, `go vet` & `go test -race` lulus, median **`76.0836 s`** MAD `0.4281 s` pada `WORKERS=4`).
+  - **C++20**: `projects/cpp/day010i_archipelago_ecosystems_cpp/` (`3.003` baris efektif, `-Wall -Wextra -Werror -pedantic`, `make test` `3/3` lulus, median **`67.6572 s`** MAD `0.1762 s` pada `WORKERS=4`).
+  - **Paritas Lintas Bahasa & Keluaran Kanonis**: **100% *byte-identical*** pada `16.610/16.610` berkas non-metadata (`tree_manifest_sha256 = 9a0983001060b8d9...`, `Det-CSV-FNV1a = 815811dac17b1f16`, `Det-SVG-FNV1a = b597520d131a7a17`, paritas `1/2/4 = 3051ad98dc73d026`), `17/17` kriteria `tercapai`, `vacuous_flags = []`, tersimpan tunggal di `outputs/day010i/` (`16.611` berkas + `parity_proof.json`) dan [day010i_four-ecosystem-agent-atlas.md](project-explanations/day010i_four-ecosystem-agent-atlas.md).
+
+### Dioptimalkan (`day010h`)
+- Tabel kosinus diurnal `OnceLock` (`thermal.rs`), pra-komputasi urutan pasar `P0` & eliminasi alokasi `Vec` per langkah (`sim.rs`), serta penghapusan `selftest` ganda (`main.rs`, `4.195` baris efektif): median `total_elapsed_sec` (`WORKERS=4`, `5×` run) turun dari **`15.0076 s` (`MAD 0.0295 s`)** menjadi **`6.8583 s` (`MAD 0.0155 s`, `-54.3%`)**, tahap terlama `S52` `2.7890 s -> 1.2868 s` (`-53.9%`); seluruh `15.360` CSV skenario, `64` trace, dan `1.088` SVG tetap **100% *byte-identical*** (`Det-CSV-FNV1a = 0f11893dfabc5ae2`, paritas `1/2/4 = 623374bf91732aa3`).
+
 ## [Hari 010h] — 2026-11-29 · Atlas Rantai Dingin Hasil Laut Teluk Nirmala (`CoastalFishColdChainAtlas`, Rust Murni 64 Tahap) + Optimasi `day010g`
 
 ### Ditambahkan (`day010h`)

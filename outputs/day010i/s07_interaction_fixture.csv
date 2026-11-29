@@ -1,0 +1,17 @@
+role,allowed_targets,eats_prey,eats_producer
+PRODUCER,0,false,false
+HABITAT_BUILDER,0,false,false
+POLLINATOR,2,false,true
+SEED_DISPERSER,2,false,true
+GRAZER,1,false,true
+FILTER_FEEDER,1,false,false
+PLANKTIVORE,1,false,true
+DETRITIVORE,0,false,false
+DECOMPOSER,0,false,false
+PREY,2,false,true
+OMNIVORE,4,true,true
+MESOPREDATOR,4,true,false
+PREDATOR,4,true,false
+APEX_PREDATOR,3,false,false
+ECOSYSTEM_ENGINEER,0,false,false
+NUTRIENT_TRANSPORTER,2,false,true

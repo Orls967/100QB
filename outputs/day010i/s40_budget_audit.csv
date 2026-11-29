@@ -1,0 +1,5 @@
+strat_id,hab_cost,key_cost,corr_cost,total_cost,eq_120
+M1_Habitat,90.0000,15.0000,15.0000,120.0000,true
+M2_Keystone,15.0000,90.0000,15.0000,120.0000,true
+M3_Corridor,15.0000,15.0000,90.0000,120.0000,true
+M4_Balanced,40.0000,40.0000,40.0000,120.0000,true

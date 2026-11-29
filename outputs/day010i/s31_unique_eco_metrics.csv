@@ -1,0 +1,5 @@
+eco,target_name,primary,secondary,tertiary
+MANGROVE,recruit_rate,0.5754,1.0000,138.7965
+SEAGRASS,cover_stability,0.4876,0.8688,159.4033
+CORAL,live_coral_cover,1.0000,0.0650,0.3984
+COASTAL_FOREST,canopy_biomass,392.6422,0.2756,0.7940

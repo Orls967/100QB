@@ -1,0 +1,12 @@
+{
+  "files_compared_excluding_results_json": 16610,
+  "byte_identical": true,
+  "tree_manifest_sha256_go": "9a0983001060b8d95412977d83a67d6b1528df9f292329e07dca3b318542df2f",
+  "tree_manifest_sha256_cpp20": "9a0983001060b8d95412977d83a67d6b1528df9f292329e07dca3b318542df2f",
+  "det_csv_fnv1a_go": "815811dac17b1f16",
+  "det_csv_fnv1a_cpp20": "815811dac17b1f16",
+  "det_svg_fnv1a_go": "b597520d131a7a17",
+  "det_svg_fnv1a_cpp20": "b597520d131a7a17",
+  "worker_parity_hex_go": "3051ad98dc73d026",
+  "worker_parity_hex_cpp20": "3051ad98dc73d026"
+}

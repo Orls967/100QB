@@ -1,0 +1,2 @@
+eco,target_metric,expected_fix,measured_fix,abs_err,sim_primary,pass
+COASTAL_FOREST,canopy_biomass,0.8000,0.8000,0.0000,363.8660,true

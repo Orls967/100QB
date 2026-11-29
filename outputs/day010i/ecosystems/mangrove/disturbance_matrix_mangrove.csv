@@ -1,0 +1,9 @@
+dist_id,m0_final_bio,m4_final_bio,m4_gain,m0_recov_steps,m4_recov_steps
+D0_None,438.2168,439.4106,1.1938,0,0
+D1_MildPulse,440.1111,440.3525,0.2414,1,1
+D2_StormSurge,446.8715,446.0495,-0.8220,1,1
+D3_HeatBleach,433.2875,435.1220,1.8345,1,1
+D4_TurbidRunoff,435.4832,437.2564,1.7732,1,1
+D5_CoastalDrought,439.7864,440.5965,0.8101,1,1
+D6_DoubleShock,445.0191,444.6941,-0.3250,1,1
+D7_SevereCyclone,444.6461,444.7134,0.0673,1,1

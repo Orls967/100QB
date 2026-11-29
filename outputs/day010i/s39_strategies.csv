@@ -1,0 +1,6 @@
+strat_id,name,cost,hab_boost,keystone_prot,corridor_boost
+M0_Control,ControlNoIntervention,0.0000,0.0000,0.0000,0.0000
+M1_Habitat,HabitatRestoration,120.0000,0.3200,0.0800,0.0600
+M2_Keystone,KeystoneRoleProtection,120.0000,0.0800,0.3400,0.0600
+M3_Corridor,MigrationCorridorBoost,120.0000,0.0800,0.0800,0.3600
+M4_Balanced,BalancedPortfolio,120.0000,0.1900,0.1900,0.1900

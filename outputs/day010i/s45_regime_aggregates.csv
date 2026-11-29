@@ -1,0 +1,9 @@
+dist_id,count,mean_total_bio
+D0_None,1920,1694.6089
+D1_MildPulse,1920,1698.5174
+D2_StormSurge,1920,1698.4854
+D3_HeatBleach,1920,1697.1421
+D4_TurbidRunoff,1920,1699.6420
+D5_CoastalDrought,1920,1700.1668
+D6_DoubleShock,1920,1713.0093
+D7_SevereCyclone,1920,1713.3276

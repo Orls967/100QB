@@ -1,0 +1,6 @@
+strat_id,mean_total_bio,mean_jain,mean_recov
+M0_Control,1699.8364,0.9939,0.8906
+M1_Habitat,1701.6859,0.9940,0.8762
+M2_Keystone,1704.4355,0.9938,0.8758
+M3_Corridor,1700.8677,0.9940,0.8833
+M4_Balanced,1702.4867,0.9939,0.8762

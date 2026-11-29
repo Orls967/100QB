@@ -1,0 +1,17 @@
+env_id,conn_id,final_bio,hab_cover,primary_metric
+V0_Baseline,C0_Isolated,450.2307,1.0000,0.7214
+V0_Baseline,C1_Low,459.0932,1.0000,0.7038
+V0_Baseline,C2_Moderate,458.7131,1.0000,0.7036
+V0_Baseline,C3_High,458.2441,1.0000,0.7034
+V1_Warming,C0_Isolated,437.4814,1.0000,0.7159
+V1_Warming,C1_Low,446.3984,1.0000,0.6982
+V1_Warming,C2_Moderate,446.0495,1.0000,0.6980
+V1_Warming,C3_High,445.6141,1.0000,0.6978
+V2_Eutrophic,C0_Isolated,563.4610,1.0000,0.7640
+V2_Eutrophic,C1_Low,571.8441,1.0000,0.7473
+V2_Eutrophic,C2_Moderate,571.1970,1.0000,0.7470
+V2_Eutrophic,C3_High,570.3869,1.0000,0.7467
+V3_Oligotrophic,C0_Isolated,378.9155,1.0000,0.6863
+V3_Oligotrophic,C1_Low,387.9901,1.0000,0.6682
+V3_Oligotrophic,C2_Moderate,387.7348,1.0000,0.6680
+V3_Oligotrophic,C3_High,387.4095,1.0000,0.6678

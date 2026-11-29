@@ -1,0 +1,2 @@
+eco,target_metric,expected_fix,measured_fix,abs_err,sim_primary,pass
+CORAL,live_coral_cover,0.5000,0.5000,0.0000,1.0000,true

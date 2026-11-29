@@ -1,0 +1,13 @@
+harv_id,init_id,final_bio,min_bio,primary_metric
+H0_Zero,I0_Balanced,467.9618,232.9848,0.6107
+H0_Zero,I1_Depleted,414.1457,169.9375,0.6521
+H0_Zero,I4_GrazingPeak,489.5462,266.0335,0.5590
+H0_Zero,I7_Lush,503.5980,276.6811,0.5916
+H1_Light,I0_Balanced,452.7663,232.2945,0.6826
+H1_Light,I1_Depleted,402.8692,169.4198,0.7186
+H1_Light,I4_GrazingPeak,470.1596,263.0906,0.6238
+H1_Light,I7_Lush,486.1427,275.8937,0.6667
+H2_Heavy,I0_Balanced,447.2548,231.1429,0.7327
+H2_Heavy,I1_Depleted,398.9086,168.5565,0.7648
+H2_Heavy,I4_GrazingPeak,462.8719,258.5267,0.6714
+H2_Heavy,I7_Lush,479.9859,274.5805,0.7193

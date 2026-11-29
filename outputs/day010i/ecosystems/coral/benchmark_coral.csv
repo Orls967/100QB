@@ -1,0 +1,3 @@
+regime,final_bio,min_bio,hab_cover,recov_steps,primary_metric,second_metric,third_metric
+Control_D0_H0,364.9155,217.4683,1.0000,0,1.0000,0.0650,0.3984
+Stress_D7_H2,328.2508,208.1996,1.0000,1,1.0000,0.0008,-0.1741

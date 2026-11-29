@@ -1,0 +1,4 @@
+role_code,wator_species,semantic_preserved,extension_note
+PREY,FISH,true,Reproduksi cepat dari produsen & sumber energi predator
+PREDATOR,SHARK,true,Memangsa PREY/GRAZER; mortalitas kelaparan bila mangsa habis
+PRODUCER..NUTRIENT_TRANSPORTER,EXTENSION_14,true,Perluasan eksplisit 14 peran fungsional di luar kisi Wa-Tor

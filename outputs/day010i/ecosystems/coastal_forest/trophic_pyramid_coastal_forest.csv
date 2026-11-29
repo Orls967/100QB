@@ -1,0 +1,6 @@
+trophic_tier,init_bio,base_ref,m4_cyclone_ref
+T1_Producers_Builders,98.5000,513.0186,479.2995
+T2_Herbivores_Mutualists,40.1000,0.2756,0.3285
+T3_Prey_Omnivores,31.6500,392.6422,436.4801
+T4_Predators_Apex,9.0000,0.7940,0.7176
+T5_Decomposers_Engineers,45.5000,1.0000,1.0000
