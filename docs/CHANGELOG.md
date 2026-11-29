@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010f] — 2026-11-29 · Atlas Paparan Kebisingan Perkotaan Kota Senandika (`UrbanNoiseAtlas`, Go Murni 64 Tahap) + Optimasi `day010e`
+
+### Ditambahkan (`day010f`)
+- Proyek Go stdlib murni `projects/go/day010f_urban_noise_atlas_go/` (kota sintetis **Kota Senandika**, `24` segmen jalan, `8` sumber tetap, `64` titik penerima pada `4` distrik, `8` blok waktu × 3 jam, `0` modul eksternal, `go test ./...` & `go vet ./...` lulus, total **`3.019` baris Go efektif**, **`17/17` kriteria `tercapai`**, `vacuous_flags = []`, muatan komitmen **`8.28 MiB`** $\le 30\text{ MB}$):
+  - **Propagasi, Energi Linear & Lantai Bunyi (`S01`–`S38`)**: Galat sumber tunggal `1.78e-15 dB` (`c2`), dua sumber sama kuat `+3.0096 dB` (`c3`), lantai bunyi sumber nol `35.00 dB` (`c6`), paritas anggaran `120.0` unit (`c7`), serta galat agregasi diurnal `0.00e+00 dB` (`c8`).
+  - **Grid Faktorial `15.360` Skenario & Ensemble CRN `32 × 128` (`S39`–`S64`)**: Eksekusi paralel (`31.73 s`–`32.87 s` pada `4` worker); pada `M0`, jalan menyumbang `98.09%` energi linear; `M3` mencatat `L_day_eq` (`62.16 dB`, `-25.65%`) dan disparitas terendah (`1.54 dB`), `M1` unggul pada indeks okupansi (`61.17 dB`) dan penerima membaik (`60.19/64`), sedangkan `M2` mencatat jam `> 55 dB` terendah (`22.16 h`); paritas `1/2/4` worker (`1c17a2e53472875a`) & 2× ulang (`1b5e1e4c54e1d96b`) identik, menghasilkan **`16.578` berkas** (`15.488` CSV + `1.088` SVG valid XML maks `7.416 B` + [`atlas_index.html`](../outputs/day010f/atlas_index.html) `0/2.176` tautan rusak + [`results.json`](../outputs/day010f/results.json)) dan [day010f_sim_urban-noise-atlas-go.md](project-explanations/day010f_sim_urban-noise-atlas-go.md).
+
+### Dioptimalkan (`day010e`)
+- Cache geometri 2 tingkat (`ComputeOrbitGeom` pada `(arch, inc, phase, epoch)` & `ComputeSiteGeom` pada `(layout)` + prekomputasi `S51` + `strconv.AppendFloat` di `scenario.go`, `2.659` baris efektif): median `reported_total_sec` (`WORKERS=4`, `5×` run) turun dari **`27.0591 s` (`MAD 0.1185 s`)** menjadi **`6.5657 s` (`MAD 0.0592 s`, `-75.74%`)**, `S41` `4.1689 s -> 0.8748 s` (`-79.02%`), `S51` `0.8281 s -> 0.1339 s` (`-83.83%`); seluruh `11.099` berkas ilmiah & visual tetap **100% *byte-identical*** (`Det-CSV-FNV1a = e247e6cdce28d685`, paritas `1/2/4` = `b3127552962c0f56`).
+
 ## [Hari 010e] — 2026-11-29 · Atlas Konektivitas Kepulauan Sagara (`LeoCoverageAtlas`, Go Murni 64 Tahap) + Audit/Optimasi `day010d`
 
 ### Ditambahkan (`day010e`)

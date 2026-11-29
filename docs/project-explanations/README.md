@@ -75,6 +75,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `10c` (`day010c`) | `sesi bebas` | `sim` | `ruby` | [Atlas Irigasi & Stres Air Tanaman Lembah Sagara (Ruby Murni, 64 Tahap): Neraca Zona Akar, Fase Kritis ky, 3 Cabang Kanal, 10.240 Skenario & CRN](day010c_sim_irrigation-atlas-ruby.md) |
 | `10d` (`day010d`) | `sesi bebas` | `sim` | `rust` | [Ketahanan Termal Kampus Sekolah Kampus Arunika (Rust Murni, 64 Tahap): 12 Zona, Retrofit Setara Biaya, Ruang Perlindungan HVAC, Gangguan Listrik & 10.240 Skenario](day010d_sim_school-heat-atlas-rust.md) |
 | `10e` (`day010e`) | `sesi bebas` | `sim` | `go` | [Atlas Konektivitas Kepulauan Sagara (Go Murni, 64 Tahap): Konstelasi LEO Melingkar, Visibilitas & Handover 5 Situs, Kegagalan Satelit/Bidang/GS, 10.240 Skenario & CRN](day010e_sim_leo-coverage-atlas-go.md) |
+| `10f` (`day010f`) | `sesi bebas` | `sim` | `go` | [Atlas Paparan Kebisingan Perkotaan Kota Senandika (Go Murni, 64 Tahap): Propagasi Multi-Sumber, Energi Linear, 8 Blok Diurnal, Mitigasi Beranggaran Setara, 15.360 Skenario & CRN](day010f_sim_urban-noise-atlas-go.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
