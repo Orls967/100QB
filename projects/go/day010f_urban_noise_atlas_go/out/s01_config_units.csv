@@ -1,0 +1,9 @@
+param,value,unit
+n_roads,24,segments
+n_fixed_sources,8,points
+n_receivers,64,points
+n_districts,4,districts
+n_blocks,8,blocks_3h
+noise_floor_db,35.000000,dB
+study_threshold_db,55.000000,dB
+equal_budget_cap,120.000000,cost_units

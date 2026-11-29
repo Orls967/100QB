@@ -1,0 +1,18 @@
+criterion_id,status,measured,threshold
+c1,tercapai,invalid_dist_nan=0,all distances valid, 0 NaN/Inf
+c10,tercapai,reps=128 paired_diff=-0.589 dB,CRN shared shocks >= 128 reps
+c11,tercapai,h1=1c17a2e53472875a repeat=true,workers 1/2/4 & repeat identical
+c12,tercapai,sc=15360 svgs=1088 files=16577 broken=0,>=15360 sc, >=1024 SVG, >=16500 files, 0 broken
+c13,tercapai,bad_xml=0 max_svg=7416 B,0 invalid XML, all SVGs <= 15360 B
+c14,tercapai,vacuous_flags=0,vacuous_flags == 0
+c15,tercapai,synthetic_disclaimer=true,claims bounded to synthetic study
+c16,tercapai,go_lines=3019,3000 <= effective Go lines <= 5000
+c17,tercapai,selftest_ok=true,selftest passes cleanly
+c2,tercapai,err=1.78e-15 dB,single source err <= 1e-9 dB
+c3,tercapai,gain=+3.0096 dB,two equal sources +3.0103 +- 0.01 dB
+c4,tercapai,mono=true,adding source never lowers total
+c5,tercapai,mono=true,higher barrier never raises energy
+c6,tercapai,floor=35.00 dB,zero-source returns finite floor 35.0 dB
+c7,tercapai,budget_eq=true (120.0),all M1..M4 cost == 120.0 units
+c8,tercapai,err=0.00e+00 dB,diurnal linear energy duration weighted <= 1e-9 dB
+c9,tercapai,equity_ok=true,balanced Jain=1 > skewed

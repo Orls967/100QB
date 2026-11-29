@@ -1,0 +1,4 @@
+fixture,jain,gini
+balanced_60,1.000000,0.000000
+skewed_80_40,0.892857,0.150000
+ref_city,0.999889,0.005006

@@ -1,0 +1,6 @@
+mitig_id,cost_units,budget_cap,within_parity
+M0,0.000000,120.000000,true
+M1,120.000000,120.000000,true
+M2,120.000000,120.000000,true
+M3,120.000000,120.000000,true
+M4,120.000000,120.000000,true

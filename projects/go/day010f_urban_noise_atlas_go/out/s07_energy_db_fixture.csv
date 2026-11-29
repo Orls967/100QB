@@ -1,0 +1,5 @@
+case_id,n_sources,total_db,delta_vs_single_db
+zero_floor,0,35.000000,-35.001373
+single_70db,1,70.001373,0.000000
+two_equal_70db,2,73.010987,3.009613
+three_mixed,3,73.145859,3.144486

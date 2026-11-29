@@ -1,0 +1,4 @@
+wind_id,name,east_corr_db,west_corr_db,south_corr_db
+W0,Calm,0.000000,0.000000,0.000000
+W1,WestToEast,2.200000,-2.200000,0.000000
+W2,NorthToSouth,0.000000,0.000000,2.200000

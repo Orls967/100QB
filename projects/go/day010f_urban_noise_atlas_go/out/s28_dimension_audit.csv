@@ -1,0 +1,6 @@
+quantity,unit,status
+distance,m,verified
+sound_level,dB,verified
+linear_energy,E_ref_unit,verified
+exposure_duration,hours,verified
+mitigation_cost,synthetic_units,verified

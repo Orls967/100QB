@@ -1,0 +1,6 @@
+mitig_id,name,cost_units,speed_delta_kmh,speed_segs,surf_delta_db,surf_segs,barrier_atten_db,barrier_corridors
+M0,Baseline_NoAction,0.000000,0.000000,0,0.000000,0,0.000000,0
+M1,SpeedControl,120.000000,-15.000000,12,0.000000,0,0.000000,0
+M2,LowNoiseSurface,120.000000,0.000000,0,-3.500000,8,0.000000,0
+M3,CorridorBarrier,120.000000,0.000000,0,0.000000,0,5.500000,6
+M4,CombinedBalanced,120.000000,-12.000000,4,-3.000000,3,4.500000,2

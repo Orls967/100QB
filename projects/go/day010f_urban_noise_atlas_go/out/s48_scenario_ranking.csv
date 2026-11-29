@@ -1,0 +1,11 @@
+rank_group,scenario_id,traffic_id,mitig_id,l_day_eq_db,occ_exposure_idx
+lowest,sc_00289,T0,M3,57.676963,56.578397
+lowest,sc_00290,T0,M3,57.676963,56.500797
+lowest,sc_00291,T0,M3,57.676963,56.342752
+lowest,sc_00292,T0,M3,57.676963,56.638827
+lowest,sc_00293,T0,M3,57.676963,56.788748
+highest,sc_14496,T7,M0,66.235424,64.429521
+highest,sc_14495,T7,M0,66.235424,64.195598
+highest,sc_14494,T7,M0,66.235424,64.320457
+highest,sc_14493,T7,M0,66.235424,64.295715
+highest,sc_14492,T7,M0,66.235424,63.895190

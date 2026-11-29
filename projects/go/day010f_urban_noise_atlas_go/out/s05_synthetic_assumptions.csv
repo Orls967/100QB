@@ -1,0 +1,9 @@
+parameter,assumed_value,unit
+min_road_dist_m,12.000000,m
+min_fixed_dist_m,15.000000,m
+air_absorption,2.500000,dB/km
+max_wind_gain,2.200000,dB
+building_screening_cap,4.500000,dB
+speed_control_delta,-15.000000,km/h
+low_noise_surface_delta,-3.500000,dB
+corridor_barrier_atten,5.500000,dB
