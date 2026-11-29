@@ -1,0 +1,2 @@
+scenario_id,vuln_class,impact,disc_policy,patch_cap,interop,lag,policy,exposure_dur,disc_time,patch_avail,patch_prod,affected,trans_vuln,fp_rate,blocked,avail,downtime,cost,max_role_load,e0_patch_step,e1_yank_step,e2_held,e3_trans_exp,e4_img_rev,e5_detect,e6_prod_exp,pairs_covered,missing_pairs,self_pairs,digest_hex
+sc_02753,V1_TYPOSQUAT_HOOK,L0_LOW,D1_SHORT_EMBARGO,C2_ELEVATED,I0_SILOED,R1_FAST,P5_DependencyClamp,0.0000,6.0000,138.0000,140.0000,83,83,0.0070,35,1.0000,0.0000,2.0140,0.2897,138.0000,8.0000,35.0000,83.0000,0.0000,2.0000,0.0000,65280,0,0,665ab66c0a43e963

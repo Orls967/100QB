@@ -1,0 +1,2 @@
+scenario_id,vuln_class,impact,disc_policy,patch_cap,interop,lag,policy,exposure_dur,disc_time,patch_avail,patch_prod,affected,trans_vuln,fp_rate,blocked,avail,downtime,cost,max_role_load,e0_patch_step,e1_yank_step,e2_held,e3_trans_exp,e4_img_rev,e5_detect,e6_prod_exp,pairs_covered,missing_pairs,self_pairs,digest_hex
+sc_05537,V2_PROTO_POLLUTION,L0_LOW,D3_STRICT_TIERED,C1_STANDARD,I0_SILOED,R1_FAST,P7_BalancedRecovery,0.2657,8.0000,138.0000,139.0000,224,224,0.0000,84,0.8380,0.1620,4.6720,0.3921,138.0000,10.0000,53.0000,224.0000,31.0000,2.0000,0.2657,65280,0,0,1d9374e2ac61e0e4

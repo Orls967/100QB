@@ -1,0 +1,2 @@
+scenario_id,vuln_class,impact,disc_policy,patch_cap,interop,lag,policy,exposure_dur,disc_time,patch_avail,patch_prod,affected,trans_vuln,fp_rate,blocked,avail,downtime,cost,max_role_load,e0_patch_step,e1_yank_step,e2_held,e3_trans_exp,e4_img_rev,e5_detect,e6_prod_exp,pairs_covered,missing_pairs,self_pairs,digest_hex
+sc_01259,V0_ZERO_CONTROL,L2_HIGH,D1_SHORT_EMBARGO,C3_SURGE_READY,I1_BILATERAL,R3_GUARDED,P2_RegistryQuarantine,0.0000,0.0000,0.0000,0.0000,0,0,0.0000,0,1.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,65280,0,0,a9d9439043b9104d
