@@ -73,3 +73,11 @@ outputs/day011[a-d]/figures/*.svg
 outputs/day011d/svgs/*.svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
+
+# 8f: salinan identik bit-demi-bit antar bahasa (paritas); hanya salinan C yang dilacak
+projects/c/day008f_supply_chain_octalingual/out/cpp/kit_assembly.csv
+projects/c/day008f_supply_chain_octalingual/out/go/kit_assembly.csv
+projects/c/day008f_supply_chain_octalingual/out/rust/kit_assembly.csv
+projects/c/day008f_supply_chain_octalingual/out/cpp/transshipments.csv
+projects/c/day008f_supply_chain_octalingual/out/go/transshipments.csv
+projects/c/day008f_supply_chain_octalingual/out/rust/transshipments.csv
