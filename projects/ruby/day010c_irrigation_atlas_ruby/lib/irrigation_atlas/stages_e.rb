@@ -111,7 +111,8 @@ module IrrigationAtlas
     def s42_factorial_parallel_run(ctx)
       t0 = Time.now
       jobs = ctx.metrics[:factorial_jobs]
-      results = RNG.parallel_map(jobs, workers: ctx.workers) do |job|
+      # Group jobs by 5-policy context where possible and return compact arrays to minimize Marshal IPC overhead
+      raw_results = RNG.parallel_map(jobs, workers: ctx.workers) do |job|
         sc_num, wi, ci, si, qi, ki, pi = job
         w = Weather::PROFILES[wi]
         pf = Valley::PORTFOLIOS[ci]
@@ -119,19 +120,24 @@ module IrrigationAtlas
         q = Valley::QUOTAS[qi]
         kc = Valley::CANAL_CONDITIONS[ki]
         pol = Valley::POLICIES[pi]
-        res = Engine.simulate(rain_mm: w[:rain], et0_mm: w[:et0], portfolio_idx: ci, soil: soil,
-                              policy_idx: pi, quota_m3: q[:quota_m3], canal_idx: ki)
-        {
-          sc_num: sc_num, wi: wi, ci: ci, si: si, qi: qi, ki: ki, pi: pi,
-          csv_row: [
+        res = Engine.simulate_fast12(w[:rain], w[:et0], ci, soil, pi, q[:quota_m3], ki, 1.0, 1.0, 1.0, 1.0, nil)
+        [
+          sc_num, wi, ci, si, qi, ki, pi,
+          [
             format('sc_%05d', sc_num), w[:code], pf[:code], soil[:code], kc[:code], pol[:code], q[:code],
             res[:rain_eff_m3], res[:withdrawal_m3], res[:canal_loss_m3], res[:irrig_deliv_m3], res[:et_act_m3],
             res[:mean_yield_idx], res[:wp_idx_per_100mm], res[:jain_yield_equity], res[:max_rel_residual]
           ],
-          extra: [res[:surf_runoff_m3], res[:deep_perc_m3], res[:et_reliability], res[:mean_stress_days], res[:max_branch_util], res[:gini_yield]],
-          field_yields: res[:field_yields],
-          field_deliv_mm: res[:field_deliv_mm],
-          quota_used_frac: res[:quota_used_frac]
+          [res[:surf_runoff_m3], res[:deep_perc_m3], res[:et_reliability], res[:mean_stress_days], res[:max_branch_util], res[:gini_yield]],
+          res[:field_yields],
+          res[:field_deliv_mm],
+          res[:quota_used_frac]
+        ]
+      end
+      results = raw_results.map do |sc_num, wi, ci, si, qi, ki, pi, csv_row, extra, fy, fdm, quf|
+        {
+          sc_num: sc_num, wi: wi, ci: ci, si: si, qi: qi, ki: ki, pi: pi,
+          csv_row: csv_row, extra: extra, field_yields: fy, field_deliv_mm: fdm, quota_used_frac: quf
         }
       end
 
@@ -154,10 +160,7 @@ module IrrigationAtlas
     def s43_write_scenario_csvs(ctx)
       t0 = Time.now
       results = ctx.metrics[:factorial_results]
-      results.each do |rec|
-        rel = format('out/scenarios/sc_%05d.csv', rec[:sc_num])
-        ctx.write_csv('S43', rel, SCENARIO_HEADERS, [rec[:csv_row]], deterministic: true, skip_vacuous: true, family: 'scenario_csv')
-      end
+      ctx.write_scenario_batch('S43', results, SCENARIO_HEADERS, workers: ctx.workers)
       ctx.write_csv('S43', 'out/s43_scenarios_manifest.csv',
                     %w[first_file last_file scenarios_written],
                     [[format('out/scenarios/sc_%05d.csv', results.first[:sc_num]),

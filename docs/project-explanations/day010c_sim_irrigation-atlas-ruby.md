@@ -11,7 +11,7 @@
 - **Cek Duplikasi**: `grep` atas `docs/project-explanations/` dan `projects/` mengonfirmasi nol proyek irigasi, neraca air tanah pertanian, atau stres tanaman menurut fase pertumbuhan. Berbeda dari `day010b` (kisi genangan kota & perutean DAG limpasan hujan), `day010c` memodelkan alokasi kuota waduk lintas fase pertumbuhan tanaman, transpirasi aktual, dan nilai marginal air ketika kekurangan air terjadi pada fase kritis vs fase toleran.
 - **Bahasa**: Ruby murni (`csv`, `json`, `digest`, `set`, `zlib`, `fileutils`, `optparse`, `rexml/document`; tanpa gem eksternal maupun `bundle install`; diverifikasi di bawah `ruby 4.0.9 +PRISM [arm64-darwin27]`, kompatibel dengan idiom Ruby `3.0.2+`)
 - **Lokasi Proyek**: [`projects/ruby/day010c_irrigation_atlas_ruby`](../../projects/ruby/day010c_irrigation_atlas_ruby)
-- **Metrik Eksekusi Penuh (`WORKERS=4`)**: `2.979` baris Ruby efektif (`3.407` mentah) di `bin/` + `16` berkas `lib/irrigation_atlas/`, `64` tahap (`S01`–`S64`) tuntas dalam `7.11 s` (`7.1131 s` pada 4 proses vs `18.8556 s` pada `WORKERS=1`, percepatan `2.65x`), memancarkan `11.112` berkas keluaran (`10.342` CSV termasuk `10.240` skenario faktorial & `40` jejak 120 hari, `768` SVG tulisan tangan valid XML maks `9.681 B`, [`atlas_index.html`](../../outputs/day010c/atlas_index.html) ber-`1.544` tautan utuh, dan [`results.json`](../../outputs/day010c/results.json)), muatan komitmen `7.89 MiB` (`<= 30 MB`), **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, determinisme `8213c4fd588c6b80` & `worker_hash = 8b518b8c4f97f139` identik lintas `1/2/4` pekerja dan eksekusi ulang.
+- **Metrik Eksekusi Penuh (`WORKERS=4`)**: `3.290` baris Ruby efektif (`3.748` mentah) di `bin/` + `16` berkas `lib/irrigation_atlas/` (pasca-optimasi), `64` tahap (`S01`–`S64`) tuntas dengan median `6.2683 s` (`MAD = 0.1412 s`, `5×` benchmark vs baseline `7.9655 s`, **`-21.31%`**; `WORKERS=1` `17.89 s`), memancarkan `11.112` berkas keluaran (`10.342` CSV termasuk `10.240` skenario faktorial & `40` jejak 120 hari, `768` SVG tulisan tangan valid XML maks `9.681 B`, [`atlas_index.html`](../../outputs/day010c/atlas_index.html) ber-`1.544` tautan utuh, dan [`results.json`](../../outputs/day010c/results.json)), muatan komitmen `<= 9 MiB`, **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, determinisme `00a797dd560b6fd8` & `worker_hash = 8b518b8c4f97f139` identik lintas `1/2/4` pekerja dan eksekusi ulang.
 
 ## 2. Masalah dan Tujuan
 
@@ -124,6 +124,23 @@ Ringkasan dari [`outputs/day010c/results.json`](../../outputs/day010c/results.js
 - **Perbaikan kolom ringkasan `S47` (`max_jain` $\to$ `max_gini`)**: Pada eksekusi skala penuh pertama, detektor hampa `IOAudit` menandai `out/s47_spatial_equity.csv` dengan `constant_measured_col_max_jain=1.0`, sebab setiap potongan 512 skenario `(canal_id, policy_id)` memuat profil iklim basah tanpa stres (`W6`) yang membuat ke-12 lahan tepat mencapai `Y_idx = 1.0` (`Jain = 1.0`). Mengganti kolom `max_jain` menjadi `max_gini` (ketimpangan terburuk, rentang `0.273060..0.750000`) menghilangkan kolom konstan tanpa mengubah definisi simulasi, kuota, kebijakan, maupun ambang evaluasi (`vacuous_flags = []`).
 - **Tumpang tindih `docs/ROADMAP.md`**: Kata `"tanaman"` hanya cocok kebetulan pada item `080` (*L-system*) dan `082` (*Ekosistem kebun*), tanpa menyentuh irigasi/stres tanaman; `ROADMAP.md` tidak diubah atau dicentang.
 - **Anggaran `<= 30 MB`**: Berkas `out/large_s44_all_10240.csv` (`1.96 MB`) dikecualikan melalui `.gitignore` (`out/large_*.csv`), sehingga muatan komitmen penuh (`10.240` CSV skenario + `40` trace + `61` CSV tahap + kode Ruby + `768` SVG + HTML + JSON) berjumlah **`7.89 MiB`** (`8.269.675 B`).
+
+### 8.4 Audit & Optimasi Performa `day010c` (Tanpa Mengubah Hasil Ilmiah)
+- **Bottleneck yang Ditemukan**: `S42` (`10.240` run faktorial), `S51` (`5.120` run CRN), dan `S43` (penulisan serial `10.240` berkas CSV skenario). Pada tiap panggilan `Engine.simulate`, loop dalam `120 × 12` mengulang lookup hash simbol `sc[:daily_kc][d]` & `sc[:daily_phase][d]`, mengalokasikan `24` array fase per skenario + `[1.0, 1.0, 1.0]` / `[0.0, 0.0, 0.0]` per hari, dan `S43` memformat serta menulis `10.240` CSV secara serial.
+- **Optimasi yang Diterapkan**:
+  - Menambahkan `PORTFOLIO_FAST`, `CANAL_CAPS_CACHE`, dan solver flat [`Engine.simulate_fast12`](../../projects/ruby/day010c_irrigation_atlas_ruby/lib/irrigation_atlas/engine.rb) (array datar 48-elemen, variabel skalar cabang, cache `day_et_pot`/`day_ph`, spesialisasi `P0`, dan penjumlahan kiri-ke-kanan IEEE-754 identik).
+  - Mengembalikan tuple ringkas pada `S42` (`StagesE`) untuk memangkas *Marshal IPC* serta memparalelkan penulisan `10.240` CSV `S43` melalui `IOAudit::RunContext#write_scenario_batch` dengan penggabungan hash deterministik berurutan tetap.
+- **Benchmark `5×` Run (`WORKERS=4`, `benchmark_baseline.json` vs `benchmark_optimized.json`)**:
+
+| Metrik (`5×` Run) | Baseline Median (MAD) | Pasca-Optimasi Median (MAD) | Perubahan |
+|---|---:|---:|---:|
+| Waktu total terukur (`reported_total_sec`) | `7.9655 s` (`0.1640 s`) | `6.2683 s` (`0.1412 s`) | **`-21.31%`** |
+| *Wall-clock* proses (`wall_sec`) | `7.9791 s` (`0.2765 s`) | `6.4310 s` (`0.1577 s`) | **`-19.40%`** |
+| Tahap dominan `S42` (`10.240` faktorial) | `3.1506 s` (`0.0745 s`) | `2.5871 s` (`0.0767 s`) | **`-17.89%`** |
+| Tahap `S51` (`5.120` CRN) | `1.7332 s` (`0.0969 s`) | `1.3639 s` (`0.0373 s`) | **`-21.31%`** |
+| Tahap `S43` (`10.240` CSV skenario) | `1.2127 s` (`0.1341 s`) | `0.5119 s` (`0.0231 s`) | **`-57.79%`** |
+
+- **Verifikasi Paritas**: Seluruh `11.107` berkas ilmiah murni (`10.240` skenario CSV + `40` trace + `60` CSV tahap ilmiah + `768` SVG + `atlas_index.html`) tetap **100% *byte-identical*** (`git status` hanya mencatat perbedaan pada `s42_parallel_exec.csv` waktu, `s64_criteria_summary.csv` nilai `c15 effective_lines=2979->3290`, dan `results.json`). `WORKERS=1` & `WORKERS=4` identik `00a797dd560b6fd8`, `workers 1/2/4` identik `8b518b8c4f97f139`.
 
 ## 9. Landasan Teori
 

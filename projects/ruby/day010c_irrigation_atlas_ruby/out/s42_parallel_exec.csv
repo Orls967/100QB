@@ -1,2 +1,2 @@
 workers,scenarios_count,elapsed_sec,throughput_runs_per_s,max_rel_residual,max_branch_util
-4,10240,2.733621,3745.947225,7.586455e-15,1.000000
+4,10240,2.869261,3568.863202,7.586455e-15,1.000000

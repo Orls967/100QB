@@ -12,7 +12,7 @@
     "ruby_version": "ruby 4.0.9 (2026-10-23 revision 3e93b23afc) +PRISM [arm64-darwin27]"
   },
   "code_metrics": {
-    "ruby_effective_lines": 2979,
+    "ruby_effective_lines": 3290,
     "stages_completed": 64,
     "total_output_files": 11112,
     "csv_files": 10342,
@@ -33,10 +33,10 @@
       "E7": 124,
       "E8": 44
     },
-    "total_elapsed_sec": 7.1131
+    "total_elapsed_sec": 6.8145
   },
   "determinism": {
-    "combined_deterministic_csv_fnv1a": "8213c4fd588c6b80",
+    "combined_deterministic_csv_fnv1a": "00a797dd560b6fd8",
     "workers_1_2_4_identical": true,
     "two_runs_identical": true,
     "worker_hash_1p": "8b518b8c4f97f139",
@@ -122,7 +122,7 @@
     },
     "c15": {
       "status": "tercapai",
-      "measured": "effective_lines=2979 stdlib_only=true",
+      "measured": "effective_lines=3290 stdlib_only=true",
       "threshold": "2500 <= Ruby effective lines <= 4500 & stdlib only"
     },
     "c16": {
@@ -136,19 +136,19 @@
     {
       "id": "S01",
       "name": "units_config",
-      "elapsed_sec": 0.0002,
+      "elapsed_sec": 0.0003,
       "files": 1
     },
     {
       "id": "S02",
       "name": "seed_streams",
-      "elapsed_sec": 0.0022,
+      "elapsed_sec": 0.0024,
       "files": 1
     },
     {
       "id": "S03",
       "name": "field_canal_map",
-      "elapsed_sec": 0.0017,
+      "elapsed_sec": 0.0018,
       "files": 1
     },
     {
@@ -166,7 +166,7 @@
     {
       "id": "S06",
       "name": "manual_fixtures",
-      "elapsed_sec": 0.0002,
+      "elapsed_sec": 0.0003,
       "files": 1
     },
     {
@@ -184,7 +184,7 @@
     {
       "id": "S09",
       "name": "weather_profiles",
-      "elapsed_sec": 0.0003,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
@@ -196,109 +196,109 @@
     {
       "id": "S11",
       "name": "reference_et0",
-      "elapsed_sec": 0.0005,
+      "elapsed_sec": 0.0003,
       "files": 1
     },
     {
       "id": "S12",
       "name": "soil_classes",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0.0006,
       "files": 1
     },
     {
       "id": "S13",
       "name": "soil_dynamics",
-      "elapsed_sec": 0.0084,
+      "elapsed_sec": 0.0036,
       "files": 1
     },
     {
       "id": "S14",
       "name": "infiltration_split",
-      "elapsed_sec": 0.0078,
+      "elapsed_sec": 0.0089,
       "files": 1
     },
     {
       "id": "S15",
       "name": "effective_rain",
-      "elapsed_sec": 0.0346,
+      "elapsed_sec": 0.0389,
       "files": 1
     },
     {
       "id": "S16",
       "name": "zero_water_control",
-      "elapsed_sec": 0.0076,
+      "elapsed_sec": 0.0061,
       "files": 1
     },
     {
       "id": "S17",
       "name": "bounds_audit",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0.0002,
       "files": 1
     },
     {
       "id": "S18",
       "name": "seasonal_weather",
-      "elapsed_sec": 0.0008,
+      "elapsed_sec": 0.0007,
       "files": 1
     },
     {
       "id": "S19",
       "name": "crop_phases",
-      "elapsed_sec": 0.0004,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S20",
       "name": "crop_demand",
-      "elapsed_sec": 0.0069,
+      "elapsed_sec": 0.0074,
       "files": 1
     },
     {
       "id": "S21",
       "name": "soil_depletion",
-      "elapsed_sec": 0.004,
+      "elapsed_sec": 0.0041,
       "files": 1
     },
     {
       "id": "S22",
       "name": "stress_bounds",
-      "elapsed_sec": 0.0042,
+      "elapsed_sec": 0.0061,
       "files": 1
     },
     {
       "id": "S23",
       "name": "et_ratios",
-      "elapsed_sec": 0.0396,
+      "elapsed_sec": 0.0579,
       "files": 1
     },
     {
       "id": "S24",
       "name": "yield_monotonicity",
-      "elapsed_sec": 0.007,
+      "elapsed_sec": 0.0073,
       "files": 1
     },
     {
       "id": "S25",
       "name": "manual_yield_fixtures",
-      "elapsed_sec": 0.0006,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S26",
       "name": "phase_sensitivity",
-      "elapsed_sec": 0.0035,
+      "elapsed_sec": 0.0034,
       "files": 1
     },
     {
       "id": "S27",
       "name": "zero_stress_control",
-      "elapsed_sec": 0.0045,
+      "elapsed_sec": 0.0048,
       "files": 1
     },
     {
       "id": "S28",
       "name": "crop_summary",
-      "elapsed_sec": 0.0019,
+      "elapsed_sec": 0.0018,
       "files": 1
     },
     {
@@ -310,7 +310,7 @@
     {
       "id": "S30",
       "name": "quota_sweep",
-      "elapsed_sec": 0.0207,
+      "elapsed_sec": 0.0193,
       "files": 1
     },
     {
@@ -322,13 +322,13 @@
     {
       "id": "S32",
       "name": "conveyance_loss",
-      "elapsed_sec": 0.0168,
+      "elapsed_sec": 0.0178,
       "files": 1
     },
     {
       "id": "S33",
       "name": "canal_disruptions",
-      "elapsed_sec": 0.0125,
+      "elapsed_sec": 0.0129,
       "files": 1
     },
     {
@@ -340,19 +340,19 @@
     {
       "id": "S35",
       "name": "coupled_balance",
-      "elapsed_sec": 0.0089,
+      "elapsed_sec": 0.0092,
       "files": 1
     },
     {
       "id": "S36",
       "name": "capacity_invariants",
-      "elapsed_sec": 0.0167,
+      "elapsed_sec": 0.0177,
       "files": 1
     },
     {
       "id": "S37",
       "name": "supply_reliability",
-      "elapsed_sec": 0.0169,
+      "elapsed_sec": 0.0179,
       "files": 1
     },
     {
@@ -364,13 +364,13 @@
     {
       "id": "S39",
       "name": "policy_definitions",
-      "elapsed_sec": 0.0054,
+      "elapsed_sec": 0.0049,
       "files": 1
     },
     {
       "id": "S40",
       "name": "budget_parity",
-      "elapsed_sec": 0.0206,
+      "elapsed_sec": 0.0228,
       "files": 1
     },
     {
@@ -382,85 +382,85 @@
     {
       "id": "S42",
       "name": "factorial_parallel_run",
-      "elapsed_sec": 2.7336,
+      "elapsed_sec": 2.8693,
       "files": 1
     },
     {
       "id": "S43",
       "name": "write_scenario_csvs",
-      "elapsed_sec": 1.1103,
+      "elapsed_sec": 0.5173,
       "files": 10241
     },
     {
       "id": "S44",
       "name": "regime_aggregates",
-      "elapsed_sec": 0.3866,
+      "elapsed_sec": 0.3749,
       "files": 2
     },
     {
       "id": "S45",
       "name": "policy_ranking",
-      "elapsed_sec": 0.0374,
+      "elapsed_sec": 0.0446,
       "files": 1
     },
     {
       "id": "S46",
       "name": "water_productivity",
-      "elapsed_sec": 0.007,
+      "elapsed_sec": 0.0129,
       "files": 1
     },
     {
       "id": "S47",
       "name": "spatial_equity",
-      "elapsed_sec": 0.0097,
+      "elapsed_sec": 0.012,
       "files": 1
     },
     {
       "id": "S48",
       "name": "critical_phase_timing",
-      "elapsed_sec": 0.0075,
+      "elapsed_sec": 0.0082,
       "files": 1
     },
     {
       "id": "S49",
       "name": "sentinels_and_traces",
-      "elapsed_sec": 0.1003,
+      "elapsed_sec": 0.1056,
       "files": 41
     },
     {
       "id": "S50",
       "name": "replicate_seeds",
-      "elapsed_sec": 0.0029,
+      "elapsed_sec": 0.003,
       "files": 1
     },
     {
       "id": "S51",
       "name": "crn_ensemble",
-      "elapsed_sec": 1.4354,
+      "elapsed_sec": 1.5126,
       "files": 1
     },
     {
       "id": "S52",
       "name": "crn_ci95",
-      "elapsed_sec": 0.0029,
+      "elapsed_sec": 0.0031,
       "files": 1
     },
     {
       "id": "S53",
       "name": "crn_contrasts",
-      "elapsed_sec": 0.0058,
+      "elapsed_sec": 0.0072,
       "files": 1
     },
     {
       "id": "S54",
       "name": "weather_soil_sensitivity",
-      "elapsed_sec": 0.0592,
+      "elapsed_sec": 0.0548,
       "files": 1
     },
     {
       "id": "S55",
       "name": "quota_timing_sensitivity",
-      "elapsed_sec": 0.0566,
+      "elapsed_sec": 0.0589,
       "files": 1
     },
     {
@@ -472,43 +472,43 @@
     {
       "id": "S57",
       "name": "svg_weather_soil",
-      "elapsed_sec": 0.0697,
+      "elapsed_sec": 0.0902,
       "files": 72
     },
     {
       "id": "S58",
       "name": "svg_crop_stress",
-      "elapsed_sec": 0.0786,
+      "elapsed_sec": 0.0862,
       "files": 80
     },
     {
       "id": "S59",
       "name": "svg_valley_schematics",
-      "elapsed_sec": 0.1267,
+      "elapsed_sec": 0.1396,
       "files": 192
     },
     {
       "id": "S60",
       "name": "svg_factorial_matrices",
-      "elapsed_sec": 0.2245,
+      "elapsed_sec": 0.2322,
       "files": 256
     },
     {
       "id": "S61",
       "name": "svg_ensemble_and_summary",
-      "elapsed_sec": 0.17,
+      "elapsed_sec": 0.1512,
       "files": 168
     },
     {
       "id": "S62",
       "name": "zlib_audit",
-      "elapsed_sec": 0.0384,
+      "elapsed_sec": 0.0242,
       "files": 1
     },
     {
       "id": "S63",
       "name": "gallery_and_workers_parity",
-      "elapsed_sec": 0.1647,
+      "elapsed_sec": 0.1981,
       "files": 3
     },
     {

@@ -13,5 +13,5 @@ c11,tercapai,h1=8b518b8c4f97f139 h2=8b518b8c4f97f139 h4=8b518b8c4f97f139,1/2/4 w
 c12,tercapai,sc=10240 files=11110 svgs=768 max_svg=9681 B broken=0,">=10240 sc, >=700 SVG <=30KB, 0 broken"
 c13,tercapai,vacuous_flags=0,vacuous_flags == 0
 c14,tercapai,synthetic_valley_lembah_sagara_yield_index_no_agronomic_claim,explicit synthetic bounds & non-agronomic scope
-c15,tercapai,effective_lines=2979 stdlib_only=true,2500 <= Ruby effective lines <= 4500 & stdlib only
+c15,tercapai,effective_lines=3290 stdlib_only=true,2500 <= Ruby effective lines <= 4500 & stdlib only
 c16,tercapai,selftest=true repeat_hash=8b518b8c4f97f139,selftest pass & 2x deterministic hash identical

@@ -137,10 +137,9 @@ module IrrigationAtlas
         soil = Valley::SOILS[si]
         quota_m3 = Valley::QUOTAS[qi][:quota_m3]
         sh = sample_crn_shocks(cid, rep)
+        rm = sh[:rain_mm]; em = sh[:et0_mm]; tm = sh[:taw_mult]; im = sh[:infil_mult]; bm = sh[:b_mults]
         pol_outs = (0..4).map do |pi|
-          res = Engine.simulate(rain_mm: sh[:rain_mm], et0_mm: sh[:et0_mm], portfolio_idx: ci, soil: soil,
-                                policy_idx: pi, quota_m3: quota_m3, taw_mult: sh[:taw_mult],
-                                infil_mult: sh[:infil_mult], branch_mult_override: sh[:b_mults])
+          res = Engine.simulate_fast12(rm, em, ci, soil, pi, quota_m3, 0, tm, im, 1.0, 1.0, bm)
           [res[:mean_yield_idx], res[:wp_idx_per_100mm], res[:jain_yield_equity], res[:mean_stress_days], res[:max_rel_residual]]
         end
         [cid, rep, sh[:taw_mult], pol_outs]

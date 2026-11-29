@@ -116,6 +116,39 @@ module IrrigationAtlas
         path
       end
 
+      def write_scenario_batch(stage_id, records, headers, workers:)
+        dir = File.dirname(out_path('out/scenarios/sc_00001.csv'))
+        unless @made_dirs.key?(dir)
+          FileUtils.mkdir_p(dir)
+          @made_dirs[dir] = true
+        end
+        hdr_line = "#{headers.join(',')}\n"
+        cols_len = headers.length
+        is_small = small?
+        metas = RNG.parallel_map(records, workers: workers) do |rec|
+          rel = format('out/scenarios/sc_%05d.csv', rec[:sc_num])
+          path = is_small ? File.join('out_small', rel.sub(%r{\Aout/}, '')) : rel
+          row_s = rec[:csv_row].map do |cell|
+            if cell.is_a?(Float)
+              (cell != 0.0 && (cell.abs < 1e-4 || cell.abs >= 1e7)) ? format('%.6e', cell) : format('%.6f', cell)
+            else
+              cell.to_s
+            end
+          end.join(',')
+          content = "#{hdr_line}#{row_s}\n"
+          File.write(path, content)
+          h = Stats.fnv1a_bytes(content)
+          [rel, content.bytesize, h]
+        end
+        metas.each do |rel, bsz, h|
+          hex = format('%016x', h)
+          @files << { 'path' => rel, 'kind' => 'csv', 'family' => 'scenario_csv', 'bytes' => bsz, 'rows' => 1, 'cols' => cols_len, 'fnv1a' => hex }
+          @det_hash = Stats.fnv1a_bytes(rel, @det_hash)
+          @det_hash = Stats.fnv1a_bytes(hex, @det_hash)
+        end
+        metas.length
+      end
+
       def register_prebuilt_svg(stage_id, filename, family, title, subtitle, bytes, fnv1a_hex, valid, reason)
         add_flag(stage_id, filename, "invalid_svg_#{reason}") unless valid
         rel_repo = small? ? fig_path(filename) : "outputs/figures/#{filename}"

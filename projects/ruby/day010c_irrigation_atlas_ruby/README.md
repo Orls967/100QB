@@ -23,3 +23,4 @@ rake run WORKERS=4         # Full 64-stage run (10,240 scenarios + 40x128 CRN + 
 - `out/traces/trace_01.csv..trace_40.csv` — 40 sentinel 120-day daily water balance traces
 - `../../../outputs/figures/day010c_*.svg` — 768 REXML-validated SVGs (<= 30 KB each)
 - `../../../outputs/day010c/atlas_index.html` & `results.json` — Static gallery & criteria summary
+- `benchmark_baseline.json` & `benchmark_optimized.json` — 5-run `WORKERS=4` optimization audit (`7.9655 s` → `6.2683 s` median, `-21.31%`, all scientific CSVs/traces/SVGs 100% byte-identical)
