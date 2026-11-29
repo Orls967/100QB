@@ -5,7 +5,7 @@ c11,belum tercapai,range_viol=12,"all T, power, occ, equity in valid bounds"
 c12,tercapai,sc=10240 svgs=768 broken=0,">=10240 sc, >=700 SVG <=30KB, 0 broken"
 c13,tercapai,vacuous_flags=0,vacuous_flags == 0
 c14,tercapai,synthetic_campus_kampus_arunika_no_health_or_code_claim,explicit synthetic scope & threshold disclaimer
-c15,tercapai,effective_lines=3190 stdlib_only=true,2500 <= Rust effective lines <= 4500
+c15,tercapai,effective_lines=3235 stdlib_only=true,2500 <= Rust effective lines <= 4500
 c16,tercapai,selftest=true h1=0c20ad6ef4640673 repeat=true,selftest pass & 1/2/4/repeat hashes identical
 c2,tercapai,err_1zone=0.00e0,1-zone decay err <= 1e-9
 c3,tercapai,couple_err=2.11e-10 kJ,coupling net energy <= 1e-9 kJ
