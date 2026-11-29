@@ -18,11 +18,11 @@
       "stage_csv": 63,
       "trace_csv": 64
     },
-    "go_effective_lines": 3019,
+    "go_effective_lines": 3117,
     "stages_completed": 64,
     "svg_files": 1088,
     "svg_total_bytes": 3254858,
-    "total_elapsed_sec": 31.7324,
+    "total_elapsed_sec": 3.963,
     "total_output_files": 16578
   },
   "cpus": 10,
@@ -64,7 +64,7 @@
     },
     "c16": {
       "status": "tercapai",
-      "measured": "go_lines=3019",
+      "measured": "go_lines=3117",
       "threshold": "3000 \u003c= effective Go lines \u003c= 5000"
     },
     "c17": {
@@ -121,7 +121,7 @@
     {
       "id": "S01",
       "name": "config_units",
-      "elapsed_sec": 0.0003,
+      "elapsed_sec": 0.0002,
       "files": 1
     },
     {
@@ -145,13 +145,13 @@
     {
       "id": "S05",
       "name": "synthetic_assumptions",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0,
       "files": 1
     },
     {
       "id": "S06",
       "name": "distance_fixture",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0,
       "files": 1
     },
     {
@@ -187,7 +187,7 @@
     {
       "id": "S12",
       "name": "distance_attenuation",
-      "elapsed_sec": 0.0001,
+      "elapsed_sec": 0,
       "files": 1
     },
     {
@@ -223,7 +223,7 @@
     {
       "id": "S18",
       "name": "profile_summary",
-      "elapsed_sec": 0.005,
+      "elapsed_sec": 0.0032,
       "files": 1
     },
     {
@@ -253,7 +253,7 @@
     {
       "id": "S23",
       "name": "time_blocks",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0004,
       "files": 1
     },
     {
@@ -265,7 +265,7 @@
     {
       "id": "S25",
       "name": "exposure_metrics",
-      "elapsed_sec": 0.0025,
+      "elapsed_sec": 0.0016,
       "files": 1
     },
     {
@@ -301,115 +301,115 @@
     {
       "id": "S31",
       "name": "speed_control",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S32",
       "name": "low_noise_surface",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S33",
       "name": "corridor_barrier",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S34",
       "name": "combined_package",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S35",
       "name": "baseline_control",
-      "elapsed_sec": 0.0007,
+      "elapsed_sec": 0.0004,
       "files": 1
     },
     {
       "id": "S36",
       "name": "mitigation_direction_check",
-      "elapsed_sec": 0.0026,
+      "elapsed_sec": 0.0016,
       "files": 1
     },
     {
       "id": "S37",
       "name": "distance_sensitivity",
-      "elapsed_sec": 0,
+      "elapsed_sec": 0.0001,
       "files": 1
     },
     {
       "id": "S38",
       "name": "district_mitigation_summary",
-      "elapsed_sec": 0.0032,
+      "elapsed_sec": 0.002,
       "files": 1
     },
     {
       "id": "S39",
       "name": "job_generator",
-      "elapsed_sec": 0.0002,
+      "elapsed_sec": 0.0001,
       "files": 1
     },
     {
       "id": "S40",
       "name": "count_check",
-      "elapsed_sec": 0,
+      "elapsed_sec": 0.0001,
       "files": 1
     },
     {
       "id": "S41",
       "name": "parallel_exec",
-      "elapsed_sec": 2.8894,
+      "elapsed_sec": 0.0563,
       "files": 1
     },
     {
       "id": "S42",
       "name": "write_scenario_csvs",
-      "elapsed_sec": 0.3385,
+      "elapsed_sec": 0.4674,
       "files": 15361
     },
     {
       "id": "S43",
       "name": "regime_aggregates",
-      "elapsed_sec": 0.017,
+      "elapsed_sec": 0.0178,
       "files": 2
     },
     {
       "id": "S44",
       "name": "mitigation_comparison",
-      "elapsed_sec": 0.0048,
+      "elapsed_sec": 0.0053,
       "files": 2
     },
     {
       "id": "S45",
       "name": "traffic_mitig_heatmap",
-      "elapsed_sec": 0.0008,
+      "elapsed_sec": 0.0009,
       "files": 1
     },
     {
       "id": "S46",
       "name": "night_analysis",
-      "elapsed_sec": 0.0002,
+      "elapsed_sec": 0.0005,
       "files": 1
     },
     {
       "id": "S47",
       "name": "district_equity",
-      "elapsed_sec": 0.0092,
+      "elapsed_sec": 0.0085,
       "files": 3
     },
     {
       "id": "S48",
       "name": "factorial_manifest",
-      "elapsed_sec": 0.0016,
+      "elapsed_sec": 0.0017,
       "files": 2
     },
     {
       "id": "S49",
       "name": "sentinels_and_traces",
-      "elapsed_sec": 0.0436,
+      "elapsed_sec": 0.0312,
       "files": 65
     },
     {
@@ -421,7 +421,7 @@
     {
       "id": "S51",
       "name": "crn_ensemble",
-      "elapsed_sec": 3.4148,
+      "elapsed_sec": 2.5809,
       "files": 1
     },
     {
@@ -439,13 +439,13 @@
     {
       "id": "S54",
       "name": "traffic_sensitivity",
-      "elapsed_sec": 0.0038,
+      "elapsed_sec": 0.0024,
       "files": 1
     },
     {
       "id": "S55",
       "name": "wind_sensitivity",
-      "elapsed_sec": 0.002,
+      "elapsed_sec": 0.0012,
       "files": 1
     },
     {
@@ -457,37 +457,37 @@
     {
       "id": "S57",
       "name": "svg_city_and_propagation",
-      "elapsed_sec": 0.0525,
+      "elapsed_sec": 0.0469,
       "files": 64
     },
     {
       "id": "S58",
       "name": "svg_diurnal_and_occupancy",
-      "elapsed_sec": 0.6885,
+      "elapsed_sec": 0.0593,
       "files": 256
     },
     {
       "id": "S59",
       "name": "svg_mitigation_comparisons",
-      "elapsed_sec": 0.3343,
+      "elapsed_sec": 0.0658,
       "files": 192
     },
     {
       "id": "S60",
       "name": "svg_factorial_matrices",
-      "elapsed_sec": 4.6007,
+      "elapsed_sec": 0.076,
       "files": 288
     },
     {
       "id": "S61",
       "name": "svg_ensemble_and_audit",
-      "elapsed_sec": 0.1394,
+      "elapsed_sec": 0.0989,
       "files": 288
     },
     {
       "id": "S62",
       "name": "gallery_and_audit",
-      "elapsed_sec": 0.0059,
+      "elapsed_sec": 0.0063,
       "files": 2
     },
     {
@@ -499,7 +499,7 @@
     {
       "id": "S64",
       "name": "criteria_and_results",
-      "elapsed_sec": 0.0002,
+      "elapsed_sec": 0.0003,
       "files": 2
     }
   ],

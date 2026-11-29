@@ -6,7 +6,7 @@ c12,tercapai,sc=15360 svgs=1088 files=16577 broken=0,>=15360 sc, >=1024 SVG, >=1
 c13,tercapai,bad_xml=0 max_svg=7416 B,0 invalid XML, all SVGs <= 15360 B
 c14,tercapai,vacuous_flags=0,vacuous_flags == 0
 c15,tercapai,synthetic_disclaimer=true,claims bounded to synthetic study
-c16,tercapai,go_lines=3019,3000 <= effective Go lines <= 5000
+c16,tercapai,go_lines=3117,3000 <= effective Go lines <= 5000
 c17,tercapai,selftest_ok=true,selftest passes cleanly
 c2,tercapai,err=1.78e-15 dB,single source err <= 1e-9 dB
 c3,tercapai,gain=+3.0096 dB,two equal sources +3.0103 +- 0.01 dB

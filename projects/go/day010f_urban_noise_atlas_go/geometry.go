@@ -61,6 +61,10 @@ type CityModel struct {
 	DirY      [NReceivers][NSources]float64
 	BaseScrDB [NReceivers][NSources]float64 // synthetic building diffraction screening (>= 0)
 	CrossBar  [NReceivers][NSources][6]bool // whether LoS crosses barrier corridor 0..5
+	// Precomputed static propagation tables for zero-log10 inner loops
+	DistAtten [NReceivers][NSources]float64
+	MitigScr  [5][NReceivers][NSources]float64
+	WindBase  [3][NReceivers][NSources]float64
 }
 
 func BuildKotaSenandika() CityModel {
@@ -232,6 +236,29 @@ func BuildKotaSenandika() CityModel {
 				if SegmentsIntersect(rx, ry, fs.X, fs.Y, barLines[b].x1, barLines[b].y1, barLines[b].x2, barLines[b].y2) {
 					c.CrossBar[i][sIdx][b] = true
 				}
+			}
+		}
+	}
+
+	// Precompute static distance attenuation, mitigation screening, and base wind correction
+	for i := 0; i < NReceivers; i++ {
+		for s := 0; s < NSources; s++ {
+			c.DistAtten[i][s] = DistanceAttenDB(c.DistM[i][s], s < NRoads)
+			for mi := 0; mi < 5; mi++ {
+				mt := Mitigations[mi]
+				scr := c.BaseScrDB[i][s]
+				if mt.BarrierCount > 0 {
+					for bar := 0; bar < mt.BarrierCount; bar++ {
+						if c.CrossBar[i][s][bar] {
+							scr += mt.BarrierAttDB
+							break
+						}
+					}
+				}
+				c.MitigScr[mi][i][s] = scr
+			}
+			for wi := 0; wi < 3; wi++ {
+				c.WindBase[wi][i][s] = WindCorrectionDB(c.DirX[i][s], c.DirY[i][s], WindConditions[wi], 0.0)
 			}
 		}
 	}

@@ -61,12 +61,41 @@ type SimResult struct {
 }
 
 func RunSimulation(city *CityModel, p SimParams) SimResult {
+	res, blockDB := runSimulationCore(city, p)
+	res.OccExposureIdx = evalOccExposure(city, &blockDB, p.OccIdx, p.PopIdx, p.OccJitter)
+	return res
+}
+
+func evalOccExposure(city *CityModel, blockDB *[NReceivers][NBlocks]float64, oi, pi int, occJitter float64) float64 {
+	oc := OccupancyProfiles[oi]
+	pp := PopWeightMaps[pi]
+	occWeightedNum := 0.0
+	occWeightedDen := 0.0
+	for i := 0; i < NReceivers; i++ {
+		rc := city.Receivers[i]
+		popW := pp.DistMults[rc.District]
+		for b := 0; b < NBlocks; b++ {
+			ow := oc.Weights[b]
+			if rc.Kind == RecvSchool {
+				ow = oc.SchoolW[b]
+			} else if rc.Kind == RecvMixed {
+				ow = 0.5 * (oc.Weights[b] + oc.SchoolW[b])
+			}
+			w := popW * ow * occJitter
+			occWeightedNum += w * blockDB[i][b]
+			occWeightedDen += w
+		}
+	}
+	if occWeightedDen > 0 {
+		return occWeightedNum / occWeightedDen
+	}
+	return 0.0
+}
+
+func runSimulationCore(city *CityModel, p SimParams) (SimResult, [NReceivers][NBlocks]float64) {
 	tp := TrafficProfiles[p.TrafficIdx]
 	ns := NetworkShapes[p.NetworkIdx]
 	mt := Mitigations[p.MitigIdx]
-	oc := OccupancyProfiles[p.OccIdx]
-	wn := WindConditions[p.WindIdx]
-	pp := PopWeightMaps[p.PopIdx]
 
 	floorE := LinearEnergyFromDB(NoiseFloorDB)
 
@@ -116,6 +145,7 @@ func RunSimulation(city *CityModel, p SimParams) SimResult {
 	}
 
 	var recvDayEq [NReceivers]float64
+	var recvBlockDB [NReceivers][NBlocks]float64
 	var distSumDB [NDistricts]float64
 	var distCnt [NDistricts]int
 	var blockSumE [NBlocks]float64
@@ -127,15 +157,16 @@ func RunSimulation(city *CityModel, p SimParams) SimResult {
 
 	lMax := NoiseFloorDB
 	totalAboveHours := 0.0
-	occWeightedNum := 0.0
-	occWeightedDen := 0.0
 	totalLinearE := 0.0
 
 	for i := 0; i < NReceivers; i++ {
 		rc := city.Receivers[i]
-		popW := pp.DistMults[rc.District]
 		eDaySum := 0.0
 		eNightSum := 0.0
+		distArr := &city.DistAtten[i]
+		scrArr := &city.MitigScr[p.MitigIdx][i]
+		windArr := &city.WindBase[p.WindIdx][i]
+		wShift := p.WindShiftDB * 0.35
 
 		for b := 0; b < NBlocks; b++ {
 			eBlock := floorE
@@ -144,22 +175,11 @@ func RunSimulation(city *CityModel, p SimParams) SimResult {
 				if lw < -100.0 {
 					continue
 				}
-				isRoad := s < NRoads
-				aDist := DistanceAttenDB(city.DistM[i][s], isRoad)
-				aScr := city.BaseScrDB[i][s]
-				if mt.BarrierCount > 0 {
-					for bar := 0; bar < mt.BarrierCount; bar++ {
-						if city.CrossBar[i][s][bar] {
-							aScr += mt.BarrierAttDB
-							break
-						}
-					}
-				}
-				wCorr := WindCorrectionDB(city.DirX[i][s], city.DirY[i][s], wn, p.WindShiftDB)
-				lp := lw - aDist - aScr + wCorr
+				lp := lw - distArr[s] - scrArr[s] + (windArr[s] + wShift)
 				eBlock += LinearEnergyFromDB(lp)
 			}
 			db := 10.0 * math.Log10(eBlock)
+			recvBlockDB[i][b] = db
 			if db > lMax {
 				lMax = db
 			}
@@ -175,16 +195,6 @@ func RunSimulation(city *CityModel, p SimParams) SimResult {
 			if IsNightBlock[b] {
 				eNightSum += BlockHours * eBlock
 			}
-
-			ow := oc.Weights[b]
-			if rc.Kind == RecvSchool {
-				ow = oc.SchoolW[b]
-			} else if rc.Kind == RecvMixed {
-				ow = 0.5 * (oc.Weights[b] + oc.SchoolW[b])
-			}
-			w := popW * ow * p.OccJitter
-			occWeightedNum += w * db
-			occWeightedDen += w
 		}
 
 		eDayMean := eDaySum / TotalHours
@@ -229,17 +239,11 @@ func RunSimulation(city *CityModel, p SimParams) SimResult {
 			dMax = dMeans[d]
 		}
 	}
-	occIdx := 0.0
-	if occWeightedDen > 0 {
-		occIdx = occWeightedNum / occWeightedDen
-	}
-
 	return SimResult{
 		LDayEqDB:          lDayEq,
 		LNightDB:          lNight,
 		LMaxDB:            lMax,
 		MeanHoursAbove55:  totalAboveHours / float64(NReceivers),
-		OccExposureIdx:    occIdx,
 		DistrictMeanDB:    dMeans,
 		DistrictDisparity: dMax - dMin,
 		JainDistrict:      JainEquity(dMeans[:]),
@@ -248,7 +252,7 @@ func RunSimulation(city *CityModel, p SimParams) SimResult {
 		ReceiverDayEq:     recvDayEq,
 		CostUnits:         mt.CostUnits,
 		Trace:             trace,
-	}
+	}, recvBlockDB
 }
 
 type FactorialJob struct {
@@ -318,59 +322,105 @@ func BuildFactorialJobs(small bool) []FactorialJob {
 }
 
 func RunFactorial(city *CityModel, jobs []FactorialJob, workers int) []ScenarioRecord {
-	// First run baseline M0 for every (ti, ni, oi, wi, pi) key to compute receiver improvement & linear energy delta
-	type baseKey struct{ ti, ni, oi, wi, pi int }
-	baseMap := make(map[baseKey]int)
-	var baseJobs []FactorialJob
-	for _, j := range jobs {
-		bk := baseKey{j.Ti, j.Ni, j.Oi, j.Wi, j.Pi}
-		if _, ok := baseMap[bk]; !ok {
-			baseMap[bk] = len(baseJobs)
-			baseJobs = append(baseJobs, FactorialJob{0, j.Ti, j.Ni, 0, j.Oi, j.Wi, j.Pi})
+	// Acoustic fields depend only on (ti, ni, mi, wi) -> 480 unique fields instead of 15,360.
+	type fieldKey struct{ ti, ni, mi, wi int }
+	type jobEntry struct {
+		outIdx int
+		job    FactorialJob
+	}
+	fieldMap := make(map[fieldKey]int, 512)
+	var fieldKeys []fieldKey
+	var groups [][]jobEntry
+	for i, j := range jobs {
+		fk := fieldKey{j.Ti, j.Ni, j.Mi, j.Wi}
+		gi, ok := fieldMap[fk]
+		if !ok {
+			gi = len(fieldKeys)
+			fieldMap[fk] = gi
+			fieldKeys = append(fieldKeys, fk)
+			groups = append(groups, nil)
+		}
+		groups[gi] = append(groups[gi], jobEntry{outIdx: i, job: j})
+		// Ensure M0 baseline field key exists too
+		bk := fieldKey{j.Ti, j.Ni, 0, j.Wi}
+		if _, okB := fieldMap[bk]; !okB {
+			fieldMap[bk] = len(fieldKeys)
+			fieldKeys = append(fieldKeys, bk)
+			groups = append(groups, nil)
 		}
 	}
-	baseRes := ParallelMap(baseJobs, workers, func(bj FactorialJob) SimResult {
-		return RunSimulation(city, DefaultSimParams(bj.Ti, bj.Ni, 0, bj.Oi, bj.Wi, bj.Pi))
+
+	type fieldResult struct {
+		res     SimResult
+		blockDB [NReceivers][NBlocks]float64
+	}
+	fields := ParallelMap(fieldKeys, workers, func(fk fieldKey) fieldResult {
+		r, bdb := runSimulationCore(city, DefaultSimParams(fk.ti, fk.ni, fk.mi, 0, fk.wi, 0))
+		return fieldResult{res: r, blockDB: bdb}
 	})
 
-	return ParallelMap(jobs, workers, func(j FactorialJob) ScenarioRecord {
-		res := RunSimulation(city, DefaultSimParams(j.Ti, j.Ni, j.Mi, j.Oi, j.Wi, j.Pi))
-		bIdx := baseMap[baseKey{j.Ti, j.Ni, j.Oi, j.Wi, j.Pi}]
-		br := baseRes[bIdx]
+	type outPair struct {
+		outIdx int
+		rec    ScenarioRecord
+	}
+	groupResults := ParallelMap(groups, workers, func(g []jobEntry) []outPair {
+		if len(g) == 0 {
+			return nil
+		}
+		first := g[0].job
+		fr := &fields[fieldMap[fieldKey{first.Ti, first.Ni, first.Mi, first.Wi}]]
+		br := &fields[fieldMap[fieldKey{first.Ti, first.Ni, 0, first.Wi}]].res
 		imp := 0
-		if j.Mi != 0 {
+		if first.Mi != 0 {
 			for r := 0; r < NReceivers; r++ {
-				if res.ReceiverDayEq[r] < br.ReceiverDayEq[r]-0.25 {
+				if fr.res.ReceiverDayEq[r] < br.ReceiverDayEq[r]-0.25 {
 					imp++
 				}
 			}
 		}
 		eDelta := 0.0
 		if br.TotalLinearE > 0 {
-			eDelta = 100.0 * (res.TotalLinearE - br.TotalLinearE) / br.TotalLinearE
+			eDelta = 100.0 * (fr.res.TotalLinearE - br.TotalLinearE) / br.TotalLinearE
 		}
-		return ScenarioRecord{
-			ScNum:             j.ScNum,
-			Ti:                j.Ti,
-			Ni:                j.Ni,
-			Mi:                j.Mi,
-			Oi:                j.Oi,
-			Wi:                j.Wi,
-			Pi:                j.Pi,
-			LDayEqDB:          res.LDayEqDB,
-			LNightDB:          res.LNightDB,
-			LMaxDB:            res.LMaxDB,
-			MeanHoursAbove55:  res.MeanHoursAbove55,
-			OccExposureIdx:    res.OccExposureIdx,
-			DistrictDisparity: res.DistrictDisparity,
-			JainDistrict:      res.JainDistrict,
-			ImprovedCount:     imp,
-			EnergyDeltaPct:    eDelta,
-			CostUnits:         res.CostUnits,
-			TotalLinearE:      res.TotalLinearE,
-			DistrictMeanDB:    res.DistrictMeanDB,
+		out := make([]outPair, len(g))
+		for idx, item := range g {
+			j := item.job
+			occIdx := evalOccExposure(city, &fr.blockDB, j.Oi, j.Pi, 1.0)
+			out[idx] = outPair{
+				outIdx: item.outIdx,
+				rec: ScenarioRecord{
+					ScNum:             j.ScNum,
+					Ti:                j.Ti,
+					Ni:                j.Ni,
+					Mi:                j.Mi,
+					Oi:                j.Oi,
+					Wi:                j.Wi,
+					Pi:                j.Pi,
+					LDayEqDB:          fr.res.LDayEqDB,
+					LNightDB:          fr.res.LNightDB,
+					LMaxDB:            fr.res.LMaxDB,
+					MeanHoursAbove55:  fr.res.MeanHoursAbove55,
+					OccExposureIdx:    occIdx,
+					DistrictDisparity: fr.res.DistrictDisparity,
+					JainDistrict:      fr.res.JainDistrict,
+					ImprovedCount:     imp,
+					EnergyDeltaPct:    eDelta,
+					CostUnits:         fr.res.CostUnits,
+					TotalLinearE:      fr.res.TotalLinearE,
+					DistrictMeanDB:    fr.res.DistrictMeanDB,
+				},
+			}
 		}
+		return out
 	})
+
+	recs := make([]ScenarioRecord, len(jobs))
+	for _, gOut := range groupResults {
+		for _, p := range gOut {
+			recs[p.outIdx] = p.rec
+		}
+	}
+	return recs
 }
 
 func WriteScenarioBatch(ctx *RunContext, recs []ScenarioRecord) {

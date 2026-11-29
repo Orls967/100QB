@@ -454,36 +454,52 @@ func RunGroupsEG(ctx *RunContext, city *CityModel, m *SharedMetrics10f, workerHa
 
 	t58 := time.Now()
 	svgCnt58 := 0
+	type svgSpec struct{ fam, file, title, body string }
 	// E3 (96 SVGs): diurnal block curves (8 traffic x 4 network x 3 wind)
+	type e3Task struct{ ti, ni, wi int }
+	e3Tasks := make([]e3Task, 0, 96)
 	for ti := range TrafficProfiles {
 		for ni := range NetworkShapes {
 			for wi := range WindConditions {
-				var sers [][NBlocks]float64
-				var names []string
-				for _, mi := range []int{0, 3, 4} {
-					p := DefaultSimParams(ti, ni, mi, 0, wi, 0)
-					p.RecordTrace = true
-					res := RunSimulation(city, p)
-					sers = append(sers, res.Trace.BlockDB)
-					names = append(names, Mitigations[mi].Code)
-				}
-				title := fmt.Sprintf("E3 Diurnal %s %s %s", TrafficProfiles[ti].Code, NetworkShapes[ni].Code, WindConditions[wi].Code)
-				sub := "8x3h blocks vs 55 dB study threshold"
-				ctx.WriteSVG("E3", fmt.Sprintf("day010f_E3_diurnal_%s_%s_%s.svg", TrafficProfiles[ti].Code, NetworkShapes[ni].Code, WindConditions[wi].Code), title, RenderDiurnalSVG(title, sub, sers, names))
-				svgCnt58++
+				e3Tasks = append(e3Tasks, e3Task{ti, ni, wi})
 			}
 		}
 	}
+	e3SVGs := ParallelMap(e3Tasks, ctx.Workers, func(t e3Task) svgSpec {
+		var sers [][NBlocks]float64
+		var names []string
+		for _, mi := range []int{0, 3, 4} {
+			p := DefaultSimParams(t.ti, t.ni, mi, 0, t.wi, 0)
+			p.RecordTrace = true
+			res := RunSimulation(city, p)
+			sers = append(sers, res.Trace.BlockDB)
+			names = append(names, Mitigations[mi].Code)
+		}
+		title := fmt.Sprintf("E3 Diurnal %s %s %s", TrafficProfiles[t.ti].Code, NetworkShapes[t.ni].Code, WindConditions[t.wi].Code)
+		sub := "8x3h blocks vs 55 dB study threshold"
+		return svgSpec{"E3", fmt.Sprintf("day010f_E3_diurnal_%s_%s_%s.svg", TrafficProfiles[t.ti].Code, NetworkShapes[t.ni].Code, WindConditions[t.wi].Code), title, RenderDiurnalSVG(title, sub, sers, names)}
+	})
+	for _, s := range e3SVGs {
+		ctx.WriteSVG(s.fam, s.file, s.title, s.body)
+		svgCnt58++
+	}
 	// E4 (160 SVGs): occupancy & pop exposure bars (5 mitig x 4 occ x 8 pop)
+	// Precompute (mi, ti) blockDB fields once (25 fields instead of 800 simulations)
+	var e4Fields [5][5][NReceivers][NBlocks]float64
+	e4T := []int{0, 2, 4, 6, 7}
+	for mi := range Mitigations {
+		for ri, ti := range e4T {
+			_, e4Fields[mi][ri] = runSimulationCore(city, DefaultSimParams(ti, 2, mi, 0, 0, 0))
+		}
+	}
 	for mi := range Mitigations {
 		for oi := range OccupancyProfiles {
 			for pi := range PopWeightMaps {
-				var vals []float64
-				var lbls []string
-				for _, ti := range []int{0, 2, 4, 6, 7} {
-					r := RunSimulation(city, DefaultSimParams(ti, 2, mi, oi, 0, pi))
-					vals = append(vals, r.OccExposureIdx)
-					lbls = append(lbls, TrafficProfiles[ti].Code)
+				vals := make([]float64, 5)
+				lbls := make([]string, 5)
+				for ri, ti := range e4T {
+					vals[ri] = evalOccExposure(city, &e4Fields[mi][ri], oi, pi, 1.0)
+					lbls[ri] = TrafficProfiles[ti].Code
 				}
 				title := fmt.Sprintf("E4 OccExp %s %s %s", Mitigations[mi].Code, OccupancyProfiles[oi].Code, PopWeightMaps[pi].Code)
 				sub := "Occupancy-weighted exposure index (dB)"
@@ -497,45 +513,58 @@ func RunGroupsEG(ctx *RunContext, city *CityModel, m *SharedMetrics10f, workerHa
 	t59 := time.Now()
 	svgCnt59 := 0
 	// E5 (192 SVGs): mitigation package comparison (8 traffic x 4 network x 3 wind x 2 metrics: dayEq & disparity)
-	for ti := range TrafficProfiles {
-		for ni := range NetworkShapes {
-			for wi := range WindConditions {
-				lbls := []string{"M0", "M1", "M2", "M3", "M4"}
-				vDay := make([]float64, 5)
-				vDsp := make([]float64, 5)
-				for mi := 0; mi < 5; mi++ {
-					r := RunSimulation(city, DefaultSimParams(ti, ni, mi, 0, wi, 0))
-					vDay[mi] = r.LDayEqDB
-					vDsp[mi] = r.DistrictDisparity
-				}
-				t1 := fmt.Sprintf("E5 Mitig DayEq %s %s %s", TrafficProfiles[ti].Code, NetworkShapes[ni].Code, WindConditions[wi].Code)
-				ctx.WriteSVG("E5", fmt.Sprintf("day010f_E5_day_%s_%s_%s.svg", TrafficProfiles[ti].Code, NetworkShapes[ni].Code, WindConditions[wi].Code), t1, RenderBarChartSVG(t1, "Equal-budget M1..M4 vs M0 (dB)", lbls, vDay, ""))
-				t2 := fmt.Sprintf("E5 Mitig Disparity %s %s %s", TrafficProfiles[ti].Code, NetworkShapes[ni].Code, WindConditions[wi].Code)
-				ctx.WriteSVG("E5", fmt.Sprintf("day010f_E5_disp_%s_%s_%s.svg", TrafficProfiles[ti].Code, NetworkShapes[ni].Code, WindConditions[wi].Code), t2, RenderBarChartSVG(t2, "District max-min disparity (dB)", lbls, vDsp, ""))
-				svgCnt59 += 2
-			}
+	e5SVGs := ParallelMap(e3Tasks, ctx.Workers, func(t e3Task) [2]svgSpec {
+		lbls := []string{"M0", "M1", "M2", "M3", "M4"}
+		vDay := make([]float64, 5)
+		vDsp := make([]float64, 5)
+		for mi := 0; mi < 5; mi++ {
+			r := RunSimulation(city, DefaultSimParams(t.ti, t.ni, mi, 0, t.wi, 0))
+			vDay[mi] = r.LDayEqDB
+			vDsp[mi] = r.DistrictDisparity
 		}
+		t1 := fmt.Sprintf("E5 Mitig DayEq %s %s %s", TrafficProfiles[t.ti].Code, NetworkShapes[t.ni].Code, WindConditions[t.wi].Code)
+		s1 := svgSpec{"E5", fmt.Sprintf("day010f_E5_day_%s_%s_%s.svg", TrafficProfiles[t.ti].Code, NetworkShapes[t.ni].Code, WindConditions[t.wi].Code), t1, RenderBarChartSVG(t1, "Equal-budget M1..M4 vs M0 (dB)", lbls, vDay, "")}
+		t2 := fmt.Sprintf("E5 Mitig Disparity %s %s %s", TrafficProfiles[t.ti].Code, NetworkShapes[t.ni].Code, WindConditions[t.wi].Code)
+		s2 := svgSpec{"E5", fmt.Sprintf("day010f_E5_disp_%s_%s_%s.svg", TrafficProfiles[t.ti].Code, NetworkShapes[t.ni].Code, WindConditions[t.wi].Code), t2, RenderBarChartSVG(t2, "District max-min disparity (dB)", lbls, vDsp, "")}
+		return [2]svgSpec{s1, s2}
+	})
+	for _, pair := range e5SVGs {
+		ctx.WriteSVG(pair[0].fam, pair[0].file, pair[0].title, pair[0].body)
+		ctx.WriteSVG(pair[1].fam, pair[1].file, pair[1].title, pair[1].body)
+		svgCnt59 += 2
 	}
 	ctx.RecordStage("S59", "svg_mitigation_comparisons", time.Since(t59).Seconds(), svgCnt59)
 
 	t60 := time.Now()
 	svgCnt60 := 0
 	// E6 (288 SVGs): factorial heatmaps (4 network x 4 occ x 3 wind x 6 pop subsets)
+	// LDayEqDB depends only on (ni, wi, ti, mi) -> compute 12 grids in parallel instead of 7,200 sims.
+	type nwKey struct{ ni, wi int }
+	nwTasks := make([]nwKey, 0, len(NetworkShapes)*len(WindConditions))
+	for ni := range NetworkShapes {
+		for wi := range WindConditions {
+			nwTasks = append(nwTasks, nwKey{ni, wi})
+		}
+	}
+	tIDs := []int{0, 2, 4, 6, 7}
+	nwGrids := ParallelMap(nwTasks, ctx.Workers, func(k nwKey) [][]float64 {
+		grid := make([][]float64, len(tIDs))
+		for ri, ti := range tIDs {
+			grid[ri] = make([]float64, 5)
+			for mi := 0; mi < 5; mi++ {
+				r := RunSimulation(city, DefaultSimParams(ti, k.ni, mi, 0, k.wi, 0))
+				grid[ri][mi] = r.LDayEqDB
+			}
+		}
+		return grid
+	})
+	rowL := []string{"T0", "T2", "T4", "T6", "T7"}
+	colL := []string{"M0", "M1", "M2", "M3", "M4"}
 	for ni := range NetworkShapes {
 		for oi := range OccupancyProfiles {
 			for wi := range WindConditions {
+				grid := nwGrids[ni*len(WindConditions)+wi]
 				for pi := 0; pi < 6; pi++ {
-					rowL := []string{"T0", "T2", "T4", "T6", "T7"}
-					colL := []string{"M0", "M1", "M2", "M3", "M4"}
-					tIDs := []int{0, 2, 4, 6, 7}
-					grid := make([][]float64, len(tIDs))
-					for ri, ti := range tIDs {
-						grid[ri] = make([]float64, 5)
-						for mi := 0; mi < 5; mi++ {
-							r := RunSimulation(city, DefaultSimParams(ti, ni, mi, oi, wi, pi))
-							grid[ri][mi] = r.LDayEqDB
-						}
-					}
 					title := fmt.Sprintf("E6 Matrix %s %s %s %s", NetworkShapes[ni].Code, OccupancyProfiles[oi].Code, WindConditions[wi].Code, PopWeightMaps[pi].Code)
 					ctx.WriteSVG("E6", fmt.Sprintf("day010f_E6_mat_%s_%s_%s_%s.svg", NetworkShapes[ni].Code, OccupancyProfiles[oi].Code, WindConditions[wi].Code, PopWeightMaps[pi].Code), title, RenderHeatmapSVG(title, "L_day_eq (dB) across Traffic x Mitigation", rowL, colL, grid, 50.0, 75.0))
 					svgCnt60++
