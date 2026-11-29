@@ -356,11 +356,7 @@ fn main() {
                 ejw = jw_e0(n);
                 err[1] = err[1].max((e0 - ejw).abs());
             }
-            let _ = writeln!(
-                csv[0],
-                "{n},{},{del:.1},{e0:.12},{ej:.12},{ejw:.12},{it}",
-                st.len()
-            );
+            let _ = writeln!(csv[0], "{n},{},{del:.1},{e0:.12},{ej:.12},{ejw:.12},{it}", st.len());
             if del == 1.0 {
                 let (s2, nn, sr) = s2_corr(&st, n, &bn, &psi);
                 (err[2], err[3], err[5]) = (
