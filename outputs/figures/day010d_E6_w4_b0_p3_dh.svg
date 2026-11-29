@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">E6 Factorial W4 B0 P3 (dh)</text>
+<text x="20" y="38" font-family="sans-serif" font-size="10.5" fill="#475569">Retrofit (rows) x HVAC (cols)</text>
+<text x="86.0" y="91.7" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">R0</text>
+<rect x="92.0" y="54.0" width="112.8" height="68.5" fill="rgb(196,92,58)" stroke="#ffffff"/>
+<text x="148.4" y="91.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#ffffff">305643.9</text>
+<rect x="204.8" y="54.0" width="112.8" height="68.5" fill="rgb(112,137,85)" stroke="#ffffff"/>
+<text x="261.2" y="91.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">163830.8</text>
+<rect x="317.6" y="54.0" width="112.8" height="68.5" fill="rgb(61,165,101)" stroke="#ffffff"/>
+<text x="374.0" y="91.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">79156.5</text>
+<rect x="430.4" y="54.0" width="112.8" height="68.5" fill="rgb(61,165,101)" stroke="#ffffff"/>
+<text x="486.8" y="91.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">79146.1</text>
+<rect x="543.2" y="54.0" width="112.8" height="68.5" fill="rgb(63,164,100)" stroke="#ffffff"/>
+<text x="599.6" y="91.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">81910.7</text>
+<text x="86.0" y="160.2" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">R1</text>
+<rect x="92.0" y="122.5" width="112.8" height="68.5" fill="rgb(239,70,45)" stroke="#ffffff"/>
+<text x="148.4" y="160.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#ffffff">376904.1</text>
+<rect x="204.8" y="122.5" width="112.8" height="68.5" fill="rgb(121,133,82)" stroke="#ffffff"/>
+<text x="261.2" y="160.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">178939.1</text>
+<rect x="317.6" y="122.5" width="112.8" height="68.5" fill="rgb(53,169,103)" stroke="#ffffff"/>
+<text x="374.0" y="160.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">65401.9</text>
+<rect x="430.4" y="122.5" width="112.8" height="68.5" fill="rgb(53,169,103)" stroke="#ffffff"/>
+<text x="486.8" y="160.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">65256.1</text>
+<rect x="543.2" y="122.5" width="112.8" height="68.5" fill="rgb(66,162,99)" stroke="#ffffff"/>
+<text x="599.6" y="160.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">87378.5</text>
+<text x="86.0" y="228.7" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">R2</text>
+<rect x="92.0" y="191.0" width="112.8" height="68.5" fill="rgb(155,114,71)" stroke="#ffffff"/>
+<text x="148.4" y="228.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#ffffff">236008.9</text>
+<rect x="204.8" y="191.0" width="112.8" height="68.5" fill="rgb(72,159,97)" stroke="#ffffff"/>
+<text x="261.2" y="228.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">97467.9</text>
+<rect x="317.6" y="191.0" width="112.8" height="68.5" fill="rgb(34,179,109)" stroke="#ffffff"/>
+<text x="374.0" y="228.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">32666.8</text>
+<rect x="430.4" y="191.0" width="112.8" height="68.5" fill="rgb(34,180,110)" stroke="#ffffff"/>
+<text x="486.8" y="228.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">32222.0</text>
+<rect x="543.2" y="191.0" width="112.8" height="68.5" fill="rgb(46,173,106)" stroke="#ffffff"/>
+<text x="599.6" y="228.7" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">52590.2</text>
+<text x="86.0" y="297.2" text-anchor="end" font-family="sans-serif" font-size="10" fill="#1e293b">R3</text>
+<rect x="92.0" y="259.5" width="112.8" height="68.5" fill="rgb(179,102,64)" stroke="#ffffff"/>
+<text x="148.4" y="297.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#ffffff">276115.6</text>
+<rect x="204.8" y="259.5" width="112.8" height="68.5" fill="rgb(87,151,92)" stroke="#ffffff"/>
+<text x="261.2" y="297.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">122786.7</text>
+<rect x="317.6" y="259.5" width="112.8" height="68.5" fill="rgb(36,178,109)" stroke="#ffffff"/>
+<text x="374.0" y="297.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">37016.9</text>
+<rect x="430.4" y="259.5" width="112.8" height="68.5" fill="rgb(36,178,109)" stroke="#ffffff"/>
+<text x="486.8" y="297.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">36818.5</text>
+<rect x="543.2" y="259.5" width="112.8" height="68.5" fill="rgb(49,171,104)" stroke="#ffffff"/>
+<text x="599.6" y="297.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">59117.2</text>
+<text x="148.4" y="346.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1e293b">H0</text>
+<text x="261.2" y="346.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1e293b">H1</text>
+<text x="374.0" y="346.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1e293b">H2</text>
+<text x="486.8" y="346.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1e293b">H3</text>
+<text x="599.6" y="346.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1e293b">H4</text>
+</svg>

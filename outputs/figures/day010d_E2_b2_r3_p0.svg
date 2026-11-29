@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="62" y="22" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">E2 B2 R3 P0: Occ DH</text>
+<text x="62" y="38" font-family="sans-serif" font-size="10.5" fill="#475569">Mean occupancy degree-hours across HVAC policies</text>
+<rect x="62.0" y="52.0" width="598.0" height="250.0" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="84.7" y="78.8" width="74.2" height="223.2" fill="#64748b" rx="2"/>
+<text x="121.8" y="74.8" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">283303.1</text>
+<text x="121.8" y="318.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">H0</text>
+<rect x="204.3" y="273.9" width="74.2" height="28.1" fill="#64748b" rx="2"/>
+<text x="241.4" y="269.9" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">35662.6</text>
+<text x="241.4" y="318.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">H1</text>
+<rect x="323.9" y="294.4" width="74.2" height="7.6" fill="#64748b" rx="2"/>
+<text x="361.0" y="290.4" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">9619.5</text>
+<text x="361.0" y="318.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">H2</text>
+<rect x="443.5" y="294.8" width="74.2" height="7.2" fill="#64748b" rx="2"/>
+<text x="480.6" y="290.8" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">9176.5</text>
+<text x="480.6" y="318.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">H3</text>
+<rect x="563.1" y="285.2" width="74.2" height="16.8" fill="#0284c7" rx="2"/>
+<text x="600.2" y="281.2" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#0f172a">21260.1</text>
+<text x="600.2" y="318.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">H4</text>
+<text x="16" y="177.0" transform="rotate(-90 16 177.0)" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#334155">Occ DH (&gt;28C)</text>
+</svg>

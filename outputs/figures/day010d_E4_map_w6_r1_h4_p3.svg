@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="380" viewBox="0 0 740 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="24" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">E4 Campus Map: W6 R1 H4 P3</text>
+<text x="20" y="40" font-family="sans-serif" font-size="10.5" fill="#475569">12-zone Kampus Arunika (shelter hubs Z00, Z04, Z08 outlined blue)</text>
+<path d="M 135 128 L 370 128 L 605 128" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+<rect x="24.0" y="58.0" width="216.0" height="295.0" fill="#f1f5f9" stroke="#94a3b8" rx="8"/>
+<text x="132.0" y="76.0" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">B0 NorthWing</text>
+<rect x="38.0" y="88.0" width="188.0" height="54.0" fill="rgb(47,183,119)" stroke="#0284c7" stroke-width="2.4" rx="5"/>
+<text x="46.0" y="108.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">Z00 [SHELTER]</text>
+<text x="46.0" y="126.0" font-family="sans-serif" font-size="9.5" fill="#0f172a">Max 31.5C | DH 42.6</text>
+<rect x="38.0" y="152.0" width="188.0" height="54.0" fill="rgb(214,85,59)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="46.0" y="172.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z01</text>
+<text x="46.0" y="190.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 56.6C | DH 3054.2</text>
+<rect x="38.0" y="216.0" width="188.0" height="54.0" fill="rgb(231,74,52)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="46.0" y="236.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z02</text>
+<text x="46.0" y="254.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 59.9C | DH 3374.6</text>
+<rect x="38.0" y="280.0" width="188.0" height="54.0" fill="rgb(237,71,50)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="46.0" y="300.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z03</text>
+<text x="46.0" y="318.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 61.8C | DH 3473.5</text>
+<rect x="262.0" y="58.0" width="216.0" height="295.0" fill="#f1f5f9" stroke="#94a3b8" rx="8"/>
+<text x="370.0" y="76.0" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">B1 CentralLab</text>
+<rect x="276.0" y="88.0" width="188.0" height="54.0" fill="rgb(46,184,119)" stroke="#0284c7" stroke-width="2.4" rx="5"/>
+<text x="284.0" y="108.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">Z04 [SHELTER]</text>
+<text x="284.0" y="126.0" font-family="sans-serif" font-size="9.5" fill="#0f172a">Max 30.6C | DH 23.2</text>
+<rect x="276.0" y="152.0" width="188.0" height="54.0" fill="rgb(206,89,61)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="284.0" y="172.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z05</text>
+<text x="284.0" y="190.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 54.9C | DH 2919.2</text>
+<rect x="276.0" y="216.0" width="188.0" height="54.0" fill="rgb(225,78,55)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="284.0" y="236.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z06</text>
+<text x="284.0" y="254.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 58.5C | DH 3263.3</text>
+<rect x="276.0" y="280.0" width="188.0" height="54.0" fill="rgb(233,73,52)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="284.0" y="300.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z07</text>
+<text x="284.0" y="318.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 60.7C | DH 3409.4</text>
+<rect x="500.0" y="58.0" width="216.0" height="295.0" fill="#f1f5f9" stroke="#94a3b8" rx="8"/>
+<text x="608.0" y="76.0" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e293b">B2 SouthHall</text>
+<rect x="514.0" y="88.0" width="188.0" height="54.0" fill="rgb(46,184,119)" stroke="#0284c7" stroke-width="2.4" rx="5"/>
+<text x="522.0" y="108.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#0f172a">Z08 [SHELTER]</text>
+<text x="522.0" y="126.0" font-family="sans-serif" font-size="9.5" fill="#0f172a">Max 30.9C | DH 28.7</text>
+<rect x="514.0" y="152.0" width="188.0" height="54.0" fill="rgb(210,87,60)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="522.0" y="172.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z09</text>
+<text x="522.0" y="190.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 55.8C | DH 2996.0</text>
+<rect x="514.0" y="216.0" width="188.0" height="54.0" fill="rgb(233,73,52)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="522.0" y="236.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z10</text>
+<text x="522.0" y="254.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 60.2C | DH 3397.2</text>
+<rect x="514.0" y="280.0" width="188.0" height="54.0" fill="rgb(240,70,50)" stroke="#475569" stroke-width="1" rx="5"/>
+<text x="522.0" y="300.0" font-family="sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff">Z11</text>
+<text x="522.0" y="318.0" font-family="sans-serif" font-size="9.5" fill="#ffffff">Max 62.8C | DH 3519.4</text>
+</svg>
