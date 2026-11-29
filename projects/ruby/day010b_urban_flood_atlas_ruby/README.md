@@ -25,6 +25,8 @@ ruby -w -Ilib bin/urban_flood_atlas workers 2
 ruby -w -Ilib bin/urban_flood_atlas workers 4
 ```
 
-## Ruang Lingkup Ilmiah
+## Ruang Lingkup Ilmiah & Catatan Performa
 
 Kota Arunika adalah kota sintetis buatan (`N = 16` sub-DAS × 25 ha) tanpa klaim atau kalibrasi terhadap data kota nyata mana pun. Dokumentasi lengkap dan evaluasi a-priori tersedia di [`docs/project-explanations/day010b_sim_urban-flood-atlas-ruby.md`](../../../docs/project-explanations/day010b_sim_urban-flood-atlas-ruby.md).
+
+Pasca-optimasi solver jaringan (`simulate_fast16`), indeks faktorial $O(1)$, dan generasi SVG paralel via `Process.fork`, median waktu eksekusi penuh (`WORKERS=4`, `5x` run benchmark) turun dari `14.46 s` menjadi `8.08 s` (`-44.15%`) dengan seluruh `5.983` keluaran deterministik tetap 100% *byte-identical* (`SHA256 = 6c2438eb...`) serta temuan `c17 = belum tercapai` tidak berubah.

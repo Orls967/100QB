@@ -164,7 +164,8 @@ module UrbanFloodAtlas
             res[:zone_hours], res[:recession_hours], res[:jain_equity], res[:district_gini],
             res[:rel_residual], res[:max_edge_util]
           ],
-          dist_depths: res[:district_peak_depths]
+          dist_depths: res[:district_peak_depths],
+          node_depths: res[:node_peak_depths]
         }
       end
 

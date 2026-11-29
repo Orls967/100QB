@@ -11,7 +11,7 @@
 - **Cek Duplikasi**: Pemeriksaan `grep` terhadap `docs/project-explanations/` dan `projects/` memastikan tidak ada proyek hidrologi atau pemodelan limpasan/genangan perkotaan pada `day001`–`day010a`. Pendekatan di sini berbeda dari sesi bertetangga seperti perkolasi kisi (`day006c`), antrean bandara (`day008h`), atau automata seluler (`day010a`): fokusnya adalah model imbangan volume distrik pada graf DAG drainase berkapasitas dan interaksi penempatan infrastruktur hijau beranggaran setara terhadap penyumbatan saluran.
 - **Bahasa**: Ruby murni (`csv`, `json`, `digest`, `set`, `zlib`, `fileutils`, `optparse`, `rexml/document`; tanpa gem eksternal maupun `bundle install`; lolos bersih `ruby -w` di bawah `ruby 4.0.9 +PRISM [arm64-darwin27]`, kompatibel dengan idiom Ruby 3.0.2+)
 - **Lokasi Proyek**: [`projects/ruby/day010b_urban_flood_atlas_ruby`](../../projects/ruby/day010b_urban_flood_atlas_ruby)
-- **Metrik Eksekusi Penuh (`WORKERS=4`)**: `3.113` baris Ruby efektif di `bin/` + `16` modul `lib/urban_flood_atlas/`, `64` tahap (`S01`–`S64`) tuntas dalam `14.00 s` (`13.9953 s`), memancarkan `5.985` berkas (`5.215` CSV termasuk `5.120` skenario faktorial & `32` jejak temporal 288 langkah, `768` SVG tulisan tangan valid XML maks `11.691 B`, `1` [`atlas_index.html`](../../outputs/day010b/atlas_index.html), `1` [`results.json`](../../outputs/day010b/results.json)), ukuran komitmen bersih `7.88 MB` (`<= 30 MB`), `17/18` kriteria `tercapai`, `1` `belum tercapai` (`c17`), `vacuous_flags = []`.
+- **Metrik Eksekusi Penuh (`WORKERS=4`)**: `3.345` baris Ruby efektif di `bin/` + `16` modul `lib/urban_flood_atlas/` (pasca-optimasi), `64` tahap (`S01`–`S64`) tuntas dengan median `8.0762 s` (`MAD = 0.0612 s`, `5x` run benchmark; `8.4913 s` pada run manifes [`results.json`](../../outputs/day010b/results.json) terbaru) vs baseline pra-optimasi `14.4594 s` (`-44.15%`), memancarkan `5.985` berkas *byte-identical* (`5.215` CSV termasuk `5.120` skenario faktorial & `32` jejak temporal 288 langkah, `768` SVG tulisan tangan valid XML maks `11.691 B`, `1` [`atlas_index.html`](../../outputs/day010b/atlas_index.html), `1` [`results.json`](../../outputs/day010b/results.json)), `17/18` kriteria `tercapai`, `1` `belum tercapai` (`c17`), `vacuous_flags = []`.
 
 ## 2. Masalah dan Tujuan
 
@@ -36,11 +36,11 @@
 | [`lib/urban_flood_atlas/stats.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/stats.rb) | 92 | `mean`, `sd`, `se_iid`, `ci95`, `quantile`, `median_iqr`, `jain_equity`, `district_gini`, `fnv1a_bytes`, `zlib_roundtrip_check` |
 | [`lib/urban_flood_atlas/city.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/city.rb) | 104 | Konstanta kisi 16 sub-DAS (`250.000 m^2`), `4` tutupan lahan `L0..L3`, `8` gangguan `D0..D7`, `5` kebijakan hijau `G0..G4` |
 | [`lib/urban_flood_atlas/rain.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/rain.rb) | 52 | `normalize_wet` & `8` profil hujan `R0..R7` dalam 4 pasangan setara total (`144, 180, 216, 288 mm`) |
-| [`lib/urban_flood_atlas/network.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/network.rb) | 245 | `topological_order` (Kahn's sort), `4` topologi DAG `T0..T3`, solver langkah-waktu terkonservasi `Network.simulate` |
-| [`lib/urban_flood_atlas/svg.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/svg.rb) | 232 | Peta $4\times 4$ `write_city_map`, skema DAG, `write_xy`, `write_bars`, `write_heatmap` (<path> ringkas), validator REXML |
-| [`lib/urban_flood_atlas/io.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/io.rb) | 258 | `RunContext`, penulis CSV & FNV-1a kumulatif, `audit_csv` (`vacuous_flags`), `write_gallery_html`, `results.json` |
+| [`lib/urban_flood_atlas/network.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/network.rb) | 483 | `topological_order` (Kahn's sort), `4` topologi DAG `T0..T3`, `precompute_routing` + `simulate_fast16` & `Network.simulate` |
+| [`lib/urban_flood_atlas/svg.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/svg.rb) | 247 | Peta $4\times 4$ `write_city_map`/`render_city_map`, skema DAG, XY/bars/heatmap `<path>` ringkas, validator REXML |
+| [`lib/urban_flood_atlas/io.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/io.rb) | 282 | `RunContext`, cache direktori `@made_dirs`, jalur cepat CSV polos, FNV-1a, `audit_csv`, galeri HTML, `results.json` |
 | [`lib/urban_flood_atlas/selftest.rb`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/selftest.rb) | 83 | Suite tunggal `rake selftest` (5 kelompok uji terintegrasi) |
-| `lib/urban_flood_atlas/stages_a.rb` .. `stages_g.rb` | 1.908 | Implementasi 64 tahap (`S01`–`S64`) lintas kelompok `A`–`G` + pelaporan kriteria |
+| `lib/urban_flood_atlas/stages_a.rb` .. `stages_g.rb` | 1.863 | Implementasi 64 tahap (`S01`–`S64`), indeks faktorial $O(1)$ (`S57`–`S61`), SVG paralel via `Process.fork`, serta audit kriteria |
 
 ## 5. Metode dan Alur Kerja
 
@@ -123,7 +123,31 @@ Ringkasan dari [`outputs/day010b/results.json`](../../outputs/day010b/results.js
 
 ### 8.3 Deviasi Arsitektur & Tumpang Tindih ROADMAP
 - **Tumpang tindih `docs/ROADMAP.md`**: Item `096` (*Hujan & genangan / cellular water flow*) berdekatan secara tematik dan belum dicentang; dokumen ini mencatat tumpang tindih tersebut tanpa mengubah maupun mencentang `docs/ROADMAP.md`.
-- **Kepatuhan batas git `<= 30 MB`**: Berkas `out/large_s46_all_5120.csv` (`882 KB`) masuk `.gitignore` via pola `out/large_*.csv`; seluruh kode Ruby (`165.2 KB`), `5.120` CSV skenario + `32` trace + `61` CSV ringkasan tahap (`2.59 MB`), `768` SVG (`4.92 MB`), [`atlas_index.html`](../../outputs/day010b/atlas_index.html), dan [`results.json`](../../outputs/day010b/results.json) hanya memakan **`7.88 MB`**.
+- **Kepatuhan batas git `<= 30 MB`**: Berkas `out/large_s46_all_5120.csv` (`882 KB`) masuk `.gitignore` via pola `out/large_*.csv`; seluruh proyek + `5.120` CSV skenario + `32` trace + `62` CSV ringkasan tahap + `768` SVG + [`atlas_index.html`](../../outputs/day010b/atlas_index.html) + [`results.json`](../../outputs/day010b/results.json) berada di bawah `9 MB`.
+
+### 8.4 Audit & Optimasi Performa (Tanpa Mengubah Makna Ilmiah)
+- **Bottleneck yang Ditemukan**:
+  1. `S51` (ensemble CRN `8.192` run) dan `S44` (grid faktorial `5.120` run) mengulang pembangunan tabel hash `[u, v]` per langkah, membuat lambda *closure* di loop dalam, serta memanggil `Array.new(16, 0.0)` berkali-kali pada 288 langkah; padahal jaringan Kota Arunika berukuran tetap 16 simpul berderajat keluar $\le 2$ dan memiliki *dry tail* kosong di akhir hari.
+  2. Tahap SVG `S57`–`S61` menjalankan ~3.000 kali pencarian linear `O(5.120)` pada array faktorial, mengulang `224+` panggilan `Network.simulate` yang sebenarnya sudah dihitung di `S44`, serta merakit + memvalidasi `768` SVG secara serial di satu proses.
+- **Optimasi yang Diterapkan**:
+  - Menambahkan `precompute_routing`, `STATIC_ROUTING_CACHE`, dan solver flat [`Network.simulate_fast16`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/network.rb) yang menjaga pengelompokan operasi titik-mengambang IEEE-754 identik, menghindari alokasi per langkah, melewati aritmetika hijau pada `G0`, dan berhenti dini setelah *storage* kering di ekor musim.
+  - Berbagi struktur `precomp` per `(cid, rep)` di `S51` lintas `G0..G3`, mempertahankan `node_depths` dari `S44`, membangun indeks hash $O(1)$ pada `StagesG`, memparalelkan perakitan + validasi REXML `768` SVG via `RNG.parallel_map` (`Process.fork`), serta menambah cache `@made_dirs` dan penulis CSV polos cepat di [`IOAudit`](../../projects/ruby/day010b_urban_flood_atlas_ruby/lib/urban_flood_atlas/io.rb).
+- **Benchmark `5x` Run (`WORKERS=4`, `ruby 4.0.9 +PRISM [arm64-darwin27]`)**:
+
+| Metrik (`5x` Run) | Baseline Median (MAD) | Pasca-Optimasi Median (MAD) | Perubahan |
+|---|---:|---:|---:|
+| Waktu total terukur (`reported_total_sec`) | `14.4594 s` (`0.0645 s`) | `8.0762 s` (`0.0612 s`) | **`-44.15%`** |
+| *Wall-clock* proses (`wall_sec`) | `14.6087 s` (`0.0365 s`) | `8.2755 s` (`0.0801 s`) | **`-43.35%`** |
+| Tahap dominan `S51` (Ensemble CRN `8.192` run) | `5.6694 s` (`0.0120 s`) | `3.6001 s` (`0.0233 s`) | **`-36.50%`** |
+| Tahap `S44` (Grid faktorial `5.120` run) | `3.4063 s` (`0.0227 s`) | `2.0051 s` (`0.0131 s`) | **`-41.14%`** |
+| Pembuatan SVG `S57`–`S61` (`768` SVG) | `2.9161 s` (`0.0392 s`) | `0.6188 s` (`0.0314 s`) | **`-78.78%`** |
+| Tahap `S45` (Penulisan `5.120` CSV skenario) | `0.6643 s` (`0.0226 s`) | `0.5772 s` (`0.0237 s`) | **`-13.11%`** |
+| Tahap `S63` (Paritas pekerja `1/2/4` & galeri) | `0.3475 s` (`0.0071 s`) | `0.2415 s` (`0.0039 s`) | **`-30.50%`** |
+
+- **Verifikasi Kebenaran & Kejujuran Ilmiah Pasca-Optimasi**:
+  - **100% *Byte-Identical***: SHA256 gabungan atas semua `5.983` berkas keluaran deterministik (`5.214` CSV ilmiah non-waktu + `768` SVG + `atlas_index.html`) tetap tepat `6c2438eb2a8548bfe01f4b20c3ebb41155db3a99b1c9b58068467ba78d37ca16` di kelima eksekusi.
+  - **Determinisme & Paritas**: `Det-CSV-FNV1a = 906a3717ce6c655f` dan `worker_hash_1p/2p/4p = f873534898690334` tidak berubah; `rake selftest` lulus `5/5` dengan `0` peringatan `ruby -w`.
+  - **Temuan `c17` Dipertahankan Utuh**: Status `c17 = belum tercapai` tidak berubah sama sekali (`shock_G3vsG1 = -0.75%`, `D6_G3vsG1_t = +21.74 SE`, `diff = +9.217,6 m^3`).
 
 ## 9. Landasan Teori
 
@@ -144,7 +168,7 @@ Ringkasan dari [`outputs/day010b/results.json`](../../outputs/day010b/results.js
 
 ## 10. Kesimpulan dan Batasan
 
-- Implementasi Ruby stdlib murni [`projects/ruby/day010b_urban_flood_atlas_ruby`](../../projects/ruby/day010b_urban_flood_atlas_ruby) (`3.113` baris efektif, nol peringatan `ruby -w`) menuntaskan `64` tahap (`14.00 s` pada 4 proses), menghasilkan `5.985` berkas (`5.215` CSV termasuk `5.120` skenario faktorial + `32` trace 288 langkah, `768` SVG XML valid $\le 11.69\text{ KB}$, galeri [`atlas_index.html`](../../outputs/day010b/atlas_index.html) dengan `1.544` tautan utuh, serta [`results.json`](../../outputs/day010b/results.json)) dalam `7.88 MB` komitmen bersih, `vacuous_flags = []`, dan determinisme bit-identik lintas `workers = 1, 2, 4` (`906a3717ce6c655f`).
+- Implementasi Ruby stdlib murni [`projects/ruby/day010b_urban_flood_atlas_ruby`](../../projects/ruby/day010b_urban_flood_atlas_ruby) (`3.345` baris efektif pasca-optimasi, nol peringatan `ruby -w`) menuntaskan `64` tahap dengan median `8.08 s` pada 4 proses (`5x` run, turun `44.15%` dari baseline `14.46 s`), menghasilkan `5.985` berkas *byte-identical* (`5.215` CSV termasuk `5.120` skenario faktorial + `32` trace 288 langkah, `768` SVG XML valid $\le 11.69\text{ KB}$, galeri [`atlas_index.html`](../../outputs/day010b/atlas_index.html) dengan `1.544` tautan utuh, serta [`results.json`](../../outputs/day010b/results.json)), `vacuous_flags = []`, dan determinisme bit-identik lintas `workers = 1, 2, 4` (`906a3717ce6c655f`).
 - Sebanyak **17 dari 18** kriteria tercapai, dan **`c17` berstatus `belum tercapai`** secara jujur: penempatan hijau bertarget hilir `G3` ternyata tertinggal dari kebijakan seragam `G1` saat outlet Timur tertutup (`D6`: `+9.217,6 m^3`, `t = +21.74 SE`), membuktikan keunggulan penangkapan hulu `G2` secara rata-rata (`-34.28%` vs `G0`) dan ketangguhan sebaran merata `G1` (`53.1%` *win rate*) terhadap penutupan outlet yang tak terduga.
 - **Batasan Model**: Kisi sintetis Kota Arunika menggunakan geometri seragam 16 sel, langkah waktu diskret `5 menit` tanpa persamaan momentum St. Venant atau arus balik hilir (*backwater*), profil hujan seragam secara spasial per langkah di ke-16 sub-DAS, serta kebijakan intervensi hijau statis yang belum mengoptimalkan asimetri gangguan tertentu.
 

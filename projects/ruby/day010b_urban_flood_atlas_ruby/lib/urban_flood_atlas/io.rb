@@ -86,11 +86,26 @@ module UrbanFloodAtlas
 
       def write_csv(stage_id, rel_path, headers, rows, deterministic: true, skip_vacuous: false, family: 'stage_csv')
         path = out_path(rel_path)
-        FileUtils.mkdir_p(File.dirname(path))
-        content = CSV.generate do |csv|
-          csv << headers
-          rows.each { |r| csv << r.map { |c| fmt_cell(c) } }
+        dir = File.dirname(path)
+        @made_dirs ||= {}
+        unless @made_dirs.key?(dir)
+          FileUtils.mkdir_p(dir)
+          @made_dirs[dir] = true
         end
+        # Fast plain-CSV path guarantees byte-identical formatting for numeric / unquoted identifiers
+        simple = rows.all? { |r| r.all? { |c| !c.is_a?(String) || !c.match?(/[,"\n\r]/) } }
+        content = if simple
+                    lines = ["#{headers.join(',')}\n"]
+                    rows.each do |r|
+                      lines << "#{r.map { |c| fmt_cell(c) }.join(',')}\n"
+                    end
+                    lines.join
+                  else
+                    CSV.generate do |csv|
+                      csv << headers
+                      rows.each { |r| csv << r.map { |c| fmt_cell(c) } }
+                    end
+                  end
         File.write(path, content)
         h = Stats.fnv1a_bytes(content)
         audit_csv(stage_id, rel_path, headers, rows) unless skip_vacuous
@@ -104,6 +119,17 @@ module UrbanFloodAtlas
           @det_hash = Stats.fnv1a_bytes(format('%016x', h), @det_hash)
         end
         path
+      end
+
+      def register_prebuilt_svg(stage_id, filename, family, title, subtitle, bytes, fnv1a_hex, valid, reason)
+        add_flag(stage_id, filename, "invalid_svg_#{reason}") unless valid
+        rel_repo = small? ? fig_path(filename) : "outputs/figures/#{filename}"
+        @files << {
+          'path' => rel_repo, 'kind' => 'svg', 'family' => family,
+          'bytes' => bytes, 'rows' => 0, 'cols' => 0, 'fnv1a' => fnv1a_hex
+        }
+        @svg_catalog << { filename: filename, family: family, title: title, subtitle: subtitle, bytes: bytes }
+        valid
       end
 
       def register_svg(stage_id, filename, family: 'Analysis', title: '', subtitle: '')

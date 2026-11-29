@@ -141,14 +141,12 @@ module UrbanFloodAtlas
           base_o = City.outlet_multiplier(did, oid)
           o_mults[oid] = base_o <= 0.0 ? 0.0 : base_o * clamp(Math.exp(0.10 * RNG.rand_normal(rng)), 0.70, 1.35)
         end
-        e_hash = {}; tp[:edges].each_with_index { |(u, v, _), idx| e_hash[[u, v]] = e_mults[idx] }
-        e_ovr = ->(u, v) { e_hash[[u, v]] || 1.0 }
-        o_ovr = ->(oid) { o_mults[oid] || 1.0 }
+        precomp = Network.precompute_routing(topology: tp, drainage_idx: did, edge_vec: e_mults, outlet_map: o_mults)
 
         pol_outs = SENTINEL_POLICIES.map do |gid|
           res = Network.simulate(topology: tp, rain_mm_hr: pert_rain, imp_frac: lc[:imp_frac],
                                  infil_mm_hr: lc[:infil_mm_hr], green_alloc: City::GREEN_POLICIES[gid][:alloc],
-                                 drainage_idx: did, infil_mult: infil_mult, edge_override: e_ovr, outlet_override: o_ovr)
+                                 drainage_idx: did, infil_mult: infil_mult, precomp: precomp)
           [res[:peak_ponding_m3], res[:max_depth_mm], res[:jain_equity], res[:recession_hours], res[:rel_residual]]
         end
         [cid, rep, pol_outs]

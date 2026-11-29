@@ -45,13 +45,10 @@ module UrbanFloodAtlas
       end
     end
 
-    # Compact 4x4 Kota Arunika schematic ponding depth map + green bars + DAG flow <path>.
-    def write_city_map(path, depths_mm, green_alloc, topology, drainage_idx, title:, subtitle: '')
-      FileUtils.mkdir_p(File.dirname(path))
+    def render_city_map(depths_mm, green_alloc, topology, drainage_idx, title:, subtitle: '')
       w = 460; h = 440; ml = 40; mt = 56; cell = 90
       out = header(w, h, title, subtitle)
 
-      # Draw 16 sub-catchment rectangles and green strips
       16.times do |i|
         r = i / 4; c = i % 4
         x = ml + c * cell; y = mt + r * cell
@@ -65,11 +62,9 @@ module UrbanFloodAtlas
         out << format('  <text x="%d" y="%d" text-anchor="middle" font-family="%s" font-size="11" fill="%s">%.1f mm</text>', x + cell / 2, y + 48, FONT, txt_col, d)
       end
 
-      # District separator cross <path>
       mid_x = ml + 2 * cell; mid_y = mt + 2 * cell
       out << %(  <path d="M#{mid_x} #{mt}V#{mt + 4 * cell}M#{ml} #{mid_y}H#{ml + 4 * cell}" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="5,3" fill="none"/>)
 
-      # DAG edges grouped by status (normal vs partial vs blocked) into <= 3 <path> tags
       norm_p = []; part_p = []; blk_p = []
       topology[:edges].each do |u, v, _cap|
         mult = City.edge_multiplier(drainage_idx, u, v)
@@ -85,7 +80,6 @@ module UrbanFloodAtlas
       out << %(  <path d="#{part_p.join}" stroke="#d97706" stroke-width="2.0" stroke-dasharray="4,2" fill="none"/>) unless part_p.empty?
       out << %(  <path d="#{blk_p.join}" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="3,2" fill="none"/>) unless blk_p.empty?
 
-      # Outlets at bottom row
       [12, 13, 14, 15].each do |oid|
         ox = ml + (oid % 4) * cell + cell / 2
         oy = mt + 4 * cell
@@ -96,17 +90,24 @@ module UrbanFloodAtlas
       end
 
       out << '</svg>'
-      File.write(path, "#{out.join("\n")}\n")
+      "#{out.join("\n")}\n"
+    end
+
+    def write_city_map(path, depths_mm, green_alloc, topology, drainage_idx, title:, subtitle: '')
+      FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, render_city_map(depths_mm, green_alloc, topology, drainage_idx, title: title, subtitle: subtitle))
+    end
+
+    def render_dag_schematic(topology, drainage_idx, title:, subtitle: '')
+      render_city_map(Array.new(16, 0.0), Array.new(16, 0.0), topology, drainage_idx, title: title, subtitle: subtitle)
     end
 
     def write_dag_schematic(path, topology, drainage_idx, title:, subtitle: '')
       write_city_map(path, Array.new(16, 0.0), Array.new(16, 0.0), topology, drainage_idx, title: title, subtitle: subtitle)
     end
 
-    # Multi-series XY plot using compact <path> polylines (<= 30 KB even for 288-step curves).
-    def write_xy(path, title:, subtitle: '', xlabel:, ylabel:, series:,
-                 width: 720, height: 420, ref_y: nil, ref_label: nil)
-      FileUtils.mkdir_p(File.dirname(path))
+    def render_xy(title:, subtitle: '', xlabel:, ylabel:, series:,
+                  width: 720, height: 420, ref_y: nil, ref_label: nil)
       ml = 72; mr = 24; mt = 56; mb = 52
       pw = width - ml - mr; ph = height - mt - mb
 
@@ -192,11 +193,15 @@ module UrbanFloodAtlas
       out << %(  <text x="#{ml + pw / 2}" y="#{height - 12}" text-anchor="middle" font-family="#{FONT}" font-size="11" fill="#0f172a">#{esc(xlabel)}</text>)
       out << %(  <text x="16" y="#{mt + ph / 2}" text-anchor="middle" font-family="#{FONT}" font-size="11" fill="#0f172a" transform="rotate(-90 16 #{mt + ph / 2})">#{esc(ylabel)}</text>)
       out << '</svg>'
-      File.write(path, "#{out.join("\n")}\n")
+      "#{out.join("\n")}\n"
     end
 
-    def write_bars(path, title:, subtitle: '', ylabel:, labels:, vals:, errs: nil, colors: nil)
+    def write_xy(path, **kwargs)
       FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, render_xy(**kwargs))
+    end
+
+    def render_bars(title:, subtitle: '', ylabel:, labels:, vals:, errs: nil, colors: nil)
       w = 700; h = 400; ml = 74; mr = 24; mt = 56; mb = 64
       pw = w - ml - mr; ph = h - mt - mb
       highs = vals.each_with_index.map { |v, i| v + (errs ? errs[i].to_f.abs : 0.0) }
@@ -230,11 +235,15 @@ module UrbanFloodAtlas
       end
       out << %(  <text x="16" y="#{mt + ph / 2}" text-anchor="middle" font-family="#{FONT}" font-size="11" fill="#0f172a" transform="rotate(-90 16 #{mt + ph / 2})">#{esc(ylabel)}</text>)
       out << '</svg>'
-      File.write(path, "#{out.join("\n")}\n")
+      "#{out.join("\n")}\n"
     end
 
-    def write_heatmap(path, matrix, row_labels:, col_labels:, title:, subtitle: '', xlabel:, ylabel:)
+    def write_bars(path, **kwargs)
       FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, render_bars(**kwargs))
+    end
+
+    def render_heatmap(matrix, row_labels:, col_labels:, title:, subtitle: '', xlabel:, ylabel:)
       nr = matrix.length; nc = matrix[0].length
       ml = 82; mr = 24; mt = 56; mb = 50; cw = 64; ch = 44
       w = ml + nc * cw + mr; h = mt + nr * ch + mb
@@ -256,7 +265,12 @@ module UrbanFloodAtlas
       out << %(  <text x="#{ml + (nc * cw) / 2}" y="#{h - 12}" text-anchor="middle" font-family="#{FONT}" font-size="11" fill="#0f172a">#{esc(xlabel)}</text>)
       out << %(  <text x="16" y="#{mt + (nr * ch) / 2}" text-anchor="middle" font-family="#{FONT}" font-size="11" fill="#0f172a" transform="rotate(-90 16 #{mt + (nr * ch) / 2})">#{esc(ylabel)}</text>)
       out << '</svg>'
-      File.write(path, "#{out.join("\n")}\n")
+      "#{out.join("\n")}\n"
+    end
+
+    def write_heatmap(path, matrix, **kwargs)
+      FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, render_heatmap(matrix, **kwargs))
     end
 
     def validate_svg_xml(content, max_bytes: 30_720)
