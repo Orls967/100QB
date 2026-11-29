@@ -1,0 +1,2 @@
+scenario_id,dist_id,env_id,strat_id,conn_id,harv_id,init_id,total_biomass,mass_bal_err,eco_jain,mean_recovery_steps,biodiv_index,cost_units,mangrove_recruit_rate,seagrass_cover_stab,coral_live_cover,forest_canopy_bio
+SC_04370,D2_StormSurge,V1_Warming,M0_Control,C2_Moderate,H0_Zero,I1_Depleted,1495.2355,0.0000,0.9926,1.0000,1.0000,0.0000,0.6834,0.3528,1.0000,350.7794

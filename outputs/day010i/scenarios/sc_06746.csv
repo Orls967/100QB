@@ -1,0 +1,2 @@
+scenario_id,dist_id,env_id,strat_id,conn_id,harv_id,init_id,total_biomass,mass_bal_err,eco_jain,mean_recovery_steps,biodiv_index,cost_units,mangrove_recruit_rate,seagrass_cover_stab,coral_live_cover,forest_canopy_bio
+SC_06746,D3_HeatBleach,V2_Eutrophic,M0_Control,C1_Low,H0_Zero,I1_Depleted,1931.4916,0.0000,0.9931,1.0000,1.0000,0.0000,0.6904,0.1672,1.0000,481.1022
