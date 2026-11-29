@@ -157,7 +157,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 84/100 sesi (84%)** · quant: 45 · sim: 39
+**Progres: 85/100 sesi (85%)** · quant: 45 · sim: 40
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -245,6 +245,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 10j | 082 | `sim` | `rust` | Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust) | 2026-11-29 | [day010j_invasion_biosecurity_atlas_rust](projects/rust/day010j_invasion_biosecurity_atlas_rust) |
 | 11a | 083 | `sim` | `cpp` | Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20) | 2026-11-30 | [day011a_software_security_federation_cpp](projects/cpp/day011a_software_security_federation_cpp) |
 | 11b | 084 | `sim` | `go` | Atlas Konsorsium Sains Terbuka Nawasagara (Go) | 2026-11-30 | [day011b_open_science_consortium_go](projects/go/day011b_open_science_consortium_go) |
+| 11c | 085 | `sim` | `go` | Atlas Manajemen Lalu Lintas Orbit Sintetis (Go) | 2026-11-30 | [day011c_orbital_conjunction_atlas_go](projects/go/day011c_orbital_conjunction_atlas_go) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

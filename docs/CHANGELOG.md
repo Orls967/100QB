@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 011c] — 2026-11-30 · Atlas Manajemen Lalu Lintas Orbit Sintetis (Go, 64 Tahap)
+
+### Ditambahkan (`day011c`)
+- Proyek Go stdlib murni `projects/go/day011c_orbital_conjunction_atlas_go/` (`5.538` baris Go efektif, `go vet`, `go test -count=1 ./...` `1.544 s`, `go test -race ./...` `24.912 s`, dan `selftest` lulus):
+  - **Upscale > +25% dari `day011b`**: `432` entitas (`ENT_000`–`ENT_431`, `36` per ekosistem), `136` peran kanonis (`RL000`–`RL135` dalam `17` keluarga × `8` peran), `12` ekosistem orbit sintetis (`E0_VLEO_DRAG` s.d. `E11_SERVICING_CORR`), `256` langkah waktu, `186.192` interaksi berarah per skenario (`432 × 431`, `all_pairs_failures = 0`), dan `40.960` skenario faktorial (`8 × 5 × 4 × 4 × 4 × 16`).
+  - **Benchmark & Keluaran Kanonis (`outputs/day011c/`)**: `3×` kernel `40.960` skenario mencatat median **`18,0261 s`** (`MAD 0,5003 s`) pada `WORKERS=4`; `2×` full run (`162,5919 s` & `153,8592 s`) menghasilkan **`43.779`** berkas identik (`41.088` CSV, `2.689` SVG valid XML maks `7.340 B`, `traces/ref_all_pairs_186192.csv` `186.193` baris, `atlas_index.html` 0 tautan rusak, `results.json`), `12/12` kriteria `tercapai`, `vacuous_flags = []`, paritas `workers 1/2/4/8` (`8509107f7ed1b7bc`), `det_csv_fnv1a = 83fa8f1f027265af`, `det_svg_fnv1a = c286b706a7874efd`, serta [day011c_orbital-conjunction-atlas-go.md](project-explanations/day011c_orbital-conjunction-atlas-go.md).
+
 ## [Hari 011b] — 2026-11-30 · Atlas Konsorsium Sains Terbuka Nawasagara (Go, 64 Tahap)
 
 ### Ditambahkan (`day011b`)
