@@ -3,6 +3,14 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 011a] — 2026-11-30 · Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20, 64 Tahap)
+
+### Ditambahkan (`day011a`)
+- Proyek C++20 stdlib murni `projects/cpp/day011a_software_security_federation_cpp/` (`4.506` baris C++20 efektif, `-Wall -Wextra -Wpedantic -Werror`, `make test` & `selftest` lulus):
+  - **256 Entitas, 78 Peran (13 × 6), 7 Ekosistem Sintetis**: `E0_SOURCE_FORGE` (37), `E1_REGISTRY_INDEX` (37), `E2_BUILD_FOUNDRY` (37), `E3_DEPENDENCY_GRAPH` (37), `E4_IMAGE_HARBOR` (36), `E5_DISCLOSURE_SENTINEL` (36), `E6_PRODUCTION_FRONTLINE` (36), dengan setiap peran dipakai minimal 3 entitas.
+  - **Interaksi All-Pairs Berarah**: Tepat `65.280` pasangan berarah (`256 × 255`, `missing_pairs = 0`, `self_pairs = 0`) diproses di dalam loop `144` langkah waktu pada setiap skenario (`all_pairs_failures = 0`).
+  - **Grid Faktorial `20.480` Skenario & CRN `32 × 128 × 8`**: `22.130` berkas keluaran kanonis di `outputs/day011a/` (`20.480` CSV skenario, `1.537` SVG valid XML maks `5.071 B`, `33` trace, `atlas_index.html` 0 tautan rusak, `results.json`), `vacuous_flags = []`, `7/7` kriteria `tercapai`, deterministik lintas `workers 1/2/4` (`67f8cecee8851dd5`) dan 2× full run (`det_csv_fnv1a = 7dc41afc71fbae19`, `det_svg_fnv1a = 97dc763301b3da6e`), serta [day011a_software-security-federation-cpp.md](project-explanations/day011a_software-security-federation-cpp.md).
+
 ## [Hari 010j] — 2026-11-29 · Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust + Python Independen, 64 Tahap) + Audit/Optimasi `day010i`
 
 ### Ditambahkan (`day010j`)

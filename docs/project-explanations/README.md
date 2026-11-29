@@ -80,6 +80,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `10h` (`day010h`) | `sesi bebas` | `sim` | `rust` | [Atlas Rantai Dingin Hasil Laut Teluk Nirmala (Rust Murni, 64 Tahap): Suhu Lot & Paparan Termal, FEFO, Neraca Massa, 5 Paket Beranggaran Setara, 15.360 Skenario & CRN](day010h_coastal-fish-cold-chain-atlas-rust.md) |
 | `10i` (`day010i`) | `sesi bebas` | `sim` | `go+cpp` | [Atlas Ekosistem Kepulauan Nawasagara (Go + C++20 Independen, 64 Tahap): 4 Ekosistem Terhubung, 16 Peran (Wa-Tor Baseline), 128 Entitas, 15.360 Skenario, CRN & Paritas Byte-Identik](day010i_four-ecosystem-agent-atlas.md) |
 | `10j` (`day010j`) | `sesi bebas` | `sim` | `rust+python` | [Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust + Python Independen, 64 Tahap): 4 Ekosistem, 16 Peran + 192 Entitas, 8 Strategi, 16.384 Skenario, CRN & Paritas Byte-Identik](day010j_four-ecosystem-invasion-biosecurity-atlas.md) |
+| `11a` (`day011a`) | `sesi bebas` | `sim` | `cpp` | [Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20, 64 Tahap): 7 Ekosistem, 78 Peran, 256 Entitas, 65.280 Pasangan Berarah/Skenario, 20.480 Skenario & CRN](day011a_software-security-federation-cpp.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
