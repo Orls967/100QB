@@ -1,0 +1,2 @@
+scenario_id,dist_id,env_id,strat_id,conn_id,harv_id,init_id,total_biomass,mass_bal_err,eco_jain,mean_recovery_steps,biodiv_index,cost_units,mangrove_recruit_rate,seagrass_cover_stab,coral_live_cover,forest_canopy_bio
+SC_14980,D7_SevereCyclone,V3_Oligotrophic,M1_Habitat,C0_Isolated,H0_Zero,I3_BottomHeavy,1652.2909,0.0000,0.9962,1.0000,1.0000,120.0000,0.6949,0.6033,1.0000,402.6518
