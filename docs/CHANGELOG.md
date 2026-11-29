@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010g] — 2026-11-29 · Atlas Ketahanan Gempa & Pemulihan Jaringan Infrastruktur Kota Wanasagara (`LifelineResilienceAtlas`, Rust Murni 64 Tahap) + Optimasi `day010f`
+
+### Ditambahkan (`day010g`)
+- Proyek Rust edition 2021 stdlib murni `projects/rust/day010g_lifeline_resilience_atlas_rust/` (kota sintetis **Kota Wanasagara**, `60` simpul & `84` sisi lintas jaringan jalan, listrik, air, dan `12` fasilitas kritis di `4` distrik, `0` crate eksternal, `cargo fmt --check`, `cargo test --offline` 5/5, `cargo build --release --offline` 0 warning, total **`4.565` baris Rust efektif**, **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, muatan komitmen **`9.91 MiB`** $\le 30\text{ MB}$):
+  - **Guncangan, Kerentanan & Kaskade (`S01`–`S38`)**: Galat intensitas pusat `0.00e0` (`c1`), fragilitas monoton `[0,1]` (`c2`), kontrol guncangan nol `0` gagal (`c3`), fasilitas utuh `12/12` & listrik padam `0/12` (`c4`–`c5`), paritas anggaran `120.0` unit (`c8`).
+  - **Grid Faktorial `15.360` Skenario & Ensemble CRN `32 × 128` (`S39`–`S64`)**: Eksekusi paralel `std::thread::scope` (`2.24 s`–`2.72 s` pada `4` worker); kopling penuh `D0` (`1335.43 hr`) `2.59×` dari `D3` (`515.18 hr`); `R3` meraih kerugian terendah (`735.50 hr`, `-43.4%`) namun `Jain = 0.7098`, `R2` meraih gagal jalan terendah (`12.58%`) & ekuitas tertinggi (`Jain = 0.7808`), `C0` unggul pada kerugian total (`952.60 hr`) & `C2` tercepat pada `t90` (`45.18 hr`); paritas `1/2/4` worker (`b06d2071e2153e9f`) & ulang (`738a56040617c310`) identik, menghasilkan **`16.579` berkas** (`15.489` CSV + `1.088` SVG valid XML maks `10.542 B` + [`atlas_index.html`](../outputs/day010g/atlas_index.html) `0/2.176` tautan rusak + [`results.json`](../outputs/day010g/results.json)) dan [day010g_lifeline-resilience-atlas-rust.md](project-explanations/day010g_lifeline-resilience-atlas-rust.md).
+
+### Dioptimalkan (`day010f`)
+- Prekomputasi tabel propagasi (`DistAtten`, `MitigScr`, `WindBase` di `geometry.go`), berbagi medan `(Ti, Ni, Mi, Wi)` lintas `(Oi, Pi)` di `RunFactorial` (`scenario.go`), serta paralelisasi SVG `E3..E6` (`stages_eg.go`, `3.103` baris efektif): median `reported_total_sec` (`WORKERS=4`, `5×` run) turun dari **`34.1440 s` (`MAD 0.4120 s`)** menjadi **`3.9571 s` (`MAD 0.0552 s`, `-88.41%`)**, `S60` `4.8761 s -> 0.0763 s` (`-98.44%`), `S51` `4.0827 s -> 2.5335 s` (`-37.95%`), `S41` `3.4668 s -> 0.0675 s` (`-98.05%`); seluruh `16.575` berkas ilmiah & SVG tetap **100% *byte-identical*** (`Det-CSV-FNV1a = 1b5e1e4c54e1d96b`, paritas `1/2/4` = `1c17a2e53472875a`).
+
 ## [Hari 010f] — 2026-11-29 · Atlas Paparan Kebisingan Perkotaan Kota Senandika (`UrbanNoiseAtlas`, Go Murni 64 Tahap) + Optimasi `day010e`
 
 ### Ditambahkan (`day010f`)
