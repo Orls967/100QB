@@ -10,22 +10,86 @@
   "worker_parity_hex": "623374bf91732aa3",
   "vacuous_flags": [],
   "criteria": {
-    "c1": {"status": "tercapai", "measured": "range_viol=0", "threshold": "temp/exposure/quality/time finite & valid"},
-    "c2": {"status": "tercapai", "measured": "err=0.00e0", "threshold": "hand-calc thermal/quality fixture <= 1e-9"},
-    "c3": {"status": "tercapai", "measured": "mono=true", "threshold": "quality non-increasing in exposure; ideal adds 0"},
-    "c4": {"status": "tercapai", "measured": "max_err=1.31e-10 kg", "threshold": "catch == delivered + stock + spoiled <= 1e-6 kg"},
-    "c5": {"status": "tercapai", "measured": "cap_ok=true", "threshold": "deliveries <= demand, stock, fleet, hub, link cap"},
-    "c6": {"status": "tercapai", "measured": "fefo_ok=true", "threshold": "FEFO serves lowest quality margin first"},
-    "c7": {"status": "tercapai", "measured": "route_cut_ok=true", "threshold": "disconnected market gets 0; cutting link monotonic"},
-    "c8": {"status": "tercapai", "measured": "budget_eq=true (120.0)", "threshold": "K1..K4 cost == 120.0 units"},
-    "c9": {"status": "tercapai", "measured": "equity_ok=true", "threshold": "Jain balanced=1 > skewed"},
-    "c10": {"status": "tercapai", "measured": "reps=128 paired_diff=3.54 pct", "threshold": "CRN shared shocks >= 128 reps"},
-    "c11": {"status": "tercapai", "measured": "h1=623374bf91732aa3 repeat=true", "threshold": "workers 1/2/4 & repeat identical"},
-    "c12": {"status": "tercapai", "measured": "sc=15360 svgs=1088 files=16574 broken=0", "threshold": ">=15360 sc, >=1024 SVG, >=16500 files, 0 broken"},
-    "c13": {"status": "tercapai", "measured": "flags=0 bad_xml=0 max_svg=7212 B", "threshold": "vacuous_flags==0, 0 bad XML, SVG<=15KB"},
-    "c14": {"status": "tercapai", "measured": "synthetic_disclaimer=true", "threshold": "claims bounded to Teluk Nirmala"},
-    "c15": {"status": "tercapai", "measured": "rust_lines=4195", "threshold": "3000 <= effective Rust lines <= 5000"},
-    "c16": {"status": "tercapai", "measured": "selftest_ok=true", "threshold": "selftest passes cleanly"}
+    "c1": {
+      "status": "tercapai",
+      "measured": "range_viol=0",
+      "threshold": "temp/exposure/quality/time finite & valid"
+    },
+    "c2": {
+      "status": "tercapai",
+      "measured": "err=0.00e0",
+      "threshold": "hand-calc thermal/quality fixture <= 1e-9"
+    },
+    "c3": {
+      "status": "tercapai",
+      "measured": "mono=true",
+      "threshold": "quality non-increasing in exposure; ideal adds 0"
+    },
+    "c4": {
+      "status": "tercapai",
+      "measured": "max_err=1.31e-10 kg",
+      "threshold": "catch == delivered + stock + spoiled <= 1e-6 kg"
+    },
+    "c5": {
+      "status": "tercapai",
+      "measured": "cap_ok=true",
+      "threshold": "deliveries <= demand, stock, fleet, hub, link cap"
+    },
+    "c6": {
+      "status": "tercapai",
+      "measured": "fefo_ok=true",
+      "threshold": "FEFO serves lowest quality margin first"
+    },
+    "c7": {
+      "status": "tercapai",
+      "measured": "route_cut_ok=true",
+      "threshold": "disconnected market gets 0; cutting link monotonic"
+    },
+    "c8": {
+      "status": "tercapai",
+      "measured": "budget_eq=true (120.0)",
+      "threshold": "K1..K4 cost == 120.0 units"
+    },
+    "c9": {
+      "status": "tercapai",
+      "measured": "equity_ok=true",
+      "threshold": "Jain balanced=1 > skewed"
+    },
+    "c10": {
+      "status": "tercapai",
+      "measured": "reps=128 paired_diff=3.54 pct",
+      "threshold": "CRN shared shocks >= 128 reps"
+    },
+    "c11": {
+      "status": "tercapai",
+      "measured": "h1=623374bf91732aa3 repeat=true",
+      "threshold": "workers 1/2/4 & repeat identical"
+    },
+    "c12": {
+      "status": "tercapai",
+      "measured": "sc=15360 svgs=1088 files=16574 broken=0",
+      "threshold": ">=15360 sc, >=1024 SVG, >=16500 files, 0 broken"
+    },
+    "c13": {
+      "status": "tercapai",
+      "measured": "flags=0 bad_xml=0 max_svg=7212 B",
+      "threshold": "vacuous_flags==0, 0 bad XML, SVG<=15KB"
+    },
+    "c14": {
+      "status": "tercapai",
+      "measured": "synthetic_disclaimer=true",
+      "threshold": "claims bounded to Teluk Nirmala"
+    },
+    "c15": {
+      "status": "tercapai",
+      "measured": "rust_lines=4195",
+      "threshold": "3000 <= effective Rust lines <= 5000"
+    },
+    "c16": {
+      "status": "tercapai",
+      "measured": "selftest_ok=true",
+      "threshold": "selftest passes cleanly"
+    }
   },
   "code_metrics": {
     "rust_effective_lines": 4195,
@@ -36,72 +100,418 @@
     "svg_total_bytes": 3144270,
     "total_output_files": 16574,
     "total_elapsed_sec": 7.0134,
-    "files_per_family": {"E1": 16, "E2": 48, "E3": 96, "E4": 160, "E5": 192, "E6": 288, "E7": 128, "E8": 160, "large_master_csv": 1, "scenario_csv": 15360, "stage_csv": 59, "trace_csv": 64}
+    "files_per_family": {
+      "E1": 16,
+      "E2": 48,
+      "E3": 96,
+      "E4": 160,
+      "E5": 192,
+      "E6": 288,
+      "E7": 128,
+      "E8": 160,
+      "large_master_csv": 1,
+      "scenario_csv": 15360,
+      "stage_csv": 59,
+      "trace_csv": 64
+    }
   },
   "stages": [
-    {"id": "S01", "name": "config_units", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S02", "name": "seed_registry", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S03", "name": "network_links", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S04", "name": "markets_districts", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S05", "name": "output_schema", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S06", "name": "route_fixture", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S07", "name": "mass_balance_fixture", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S08", "name": "selftest_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S09", "name": "catch_patterns", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S10", "name": "demand_patterns", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S11", "name": "ambient_temps", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S12", "name": "power_disruptions", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S13", "name": "network_capacities", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S14", "name": "normal_fixture", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S15", "name": "disrupted_fixture", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S16", "name": "zero_catch_control", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S17", "name": "supply_range_check", "elapsed_sec": 0.0006, "files": 1},
-    {"id": "S18", "name": "weather_summary", "elapsed_sec": 0.0003, "files": 1},
-    {"id": "S19", "name": "thermal_params", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S20", "name": "cooling_dynamics", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S21", "name": "exposure_quality_curve", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S22", "name": "age_degradation", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S23", "name": "fefo_fixture", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S24", "name": "ideal_temp_control", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S25", "name": "thermal_hand_fixture", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S26", "name": "bounds_check", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S27", "name": "pkg_thermal_response", "elapsed_sec": 0.0004, "files": 1},
-    {"id": "S28", "name": "thermal_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S29", "name": "hub_inventory", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S30", "name": "market_allocation", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S31", "name": "route_graph", "elapsed_sec": 0.0004, "files": 1},
-    {"id": "S32", "name": "dispatch_compare", "elapsed_sec": 0.0004, "files": 1},
-    {"id": "S33", "name": "vehicle_hub_caps", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S34", "name": "route_cut_control", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S35", "name": "mass_balance_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S36", "name": "equity_fixture", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S37", "name": "district_fill_ref", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S38", "name": "routing_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S39", "name": "cold_packages", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S40", "name": "budget_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S41", "name": "job_generator", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S42", "name": "job_count_check", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S43", "name": "parallel_exec", "elapsed_sec": 0.7138, "files": 1},
-    {"id": "S44", "name": "write_scenario_csvs", "elapsed_sec": 0.2853, "files": 15361},
-    {"id": "S45", "name": "regime_aggregates", "elapsed_sec": 0.0021, "files": 1},
-    {"id": "S46", "name": "package_comparison", "elapsed_sec": 0.0007, "files": 1},
-    {"id": "S47", "name": "district_tradeoffs", "elapsed_sec": 0.0003, "files": 1},
-    {"id": "S48", "name": "factorial_manifest", "elapsed_sec": 0.0067, "files": 2},
-    {"id": "S49", "name": "sentinels_and_traces", "elapsed_sec": 0.0652, "files": 65},
-    {"id": "S50", "name": "dispatch_detail", "elapsed_sec": 0.0004, "files": 1},
-    {"id": "S51", "name": "temp_exposure_sweep", "elapsed_sec": 0.0004, "files": 1},
-    {"id": "S52", "name": "crn_ensemble", "elapsed_sec": 1.2730, "files": 1},
-    {"id": "S53", "name": "crn_ci95", "elapsed_sec": 0.0003, "files": 1},
-    {"id": "S54", "name": "crn_contrasts", "elapsed_sec": 0.0002, "files": 1},
-    {"id": "S55", "name": "capacity_temp_sensitivity", "elapsed_sec": 0.0005, "files": 1},
-    {"id": "S56", "name": "convergence", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S57", "name": "svg_network_and_supply", "elapsed_sec": 0.0085, "files": 64},
-    {"id": "S58", "name": "svg_thermal_and_quality", "elapsed_sec": 0.0382, "files": 256},
-    {"id": "S59", "name": "svg_dispatch_and_packages", "elapsed_sec": 0.0314, "files": 192},
-    {"id": "S60", "name": "svg_package_matrices", "elapsed_sec": 0.3407, "files": 288},
-    {"id": "S61", "name": "svg_ensemble_and_audit", "elapsed_sec": 0.0318, "files": 288},
-    {"id": "S62", "name": "gallery_and_audit", "elapsed_sec": 0.0025, "files": 2},
-    {"id": "S63", "name": "workers_parity", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S64", "name": "criteria_and_results", "elapsed_sec": 0.0001, "files": 2}
-  ]
+    {
+      "id": "S01",
+      "name": "config_units",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "seed_registry",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "network_links",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S04",
+      "name": "markets_districts",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "output_schema",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S06",
+      "name": "route_fixture",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S07",
+      "name": "mass_balance_fixture",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S08",
+      "name": "selftest_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S09",
+      "name": "catch_patterns",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S10",
+      "name": "demand_patterns",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S11",
+      "name": "ambient_temps",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S12",
+      "name": "power_disruptions",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S13",
+      "name": "network_capacities",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S14",
+      "name": "normal_fixture",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S15",
+      "name": "disrupted_fixture",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S16",
+      "name": "zero_catch_control",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S17",
+      "name": "supply_range_check",
+      "elapsed_sec": 0.0006,
+      "files": 1
+    },
+    {
+      "id": "S18",
+      "name": "weather_summary",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S19",
+      "name": "thermal_params",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S20",
+      "name": "cooling_dynamics",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S21",
+      "name": "exposure_quality_curve",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S22",
+      "name": "age_degradation",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S23",
+      "name": "fefo_fixture",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S24",
+      "name": "ideal_temp_control",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S25",
+      "name": "thermal_hand_fixture",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "bounds_check",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S27",
+      "name": "pkg_thermal_response",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S28",
+      "name": "thermal_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S29",
+      "name": "hub_inventory",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S30",
+      "name": "market_allocation",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S31",
+      "name": "route_graph",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "dispatch_compare",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S33",
+      "name": "vehicle_hub_caps",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S34",
+      "name": "route_cut_control",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S35",
+      "name": "mass_balance_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "equity_fixture",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "district_fill_ref",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S38",
+      "name": "routing_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S39",
+      "name": "cold_packages",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S40",
+      "name": "budget_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "job_generator",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "job_count_check",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S43",
+      "name": "parallel_exec",
+      "elapsed_sec": 0.7138,
+      "files": 1
+    },
+    {
+      "id": "S44",
+      "name": "write_scenario_csvs",
+      "elapsed_sec": 0.2853,
+      "files": 15361
+    },
+    {
+      "id": "S45",
+      "name": "regime_aggregates",
+      "elapsed_sec": 0.0021,
+      "files": 1
+    },
+    {
+      "id": "S46",
+      "name": "package_comparison",
+      "elapsed_sec": 0.0007,
+      "files": 1
+    },
+    {
+      "id": "S47",
+      "name": "district_tradeoffs",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S48",
+      "name": "factorial_manifest",
+      "elapsed_sec": 0.0067,
+      "files": 2
+    },
+    {
+      "id": "S49",
+      "name": "sentinels_and_traces",
+      "elapsed_sec": 0.0652,
+      "files": 65
+    },
+    {
+      "id": "S50",
+      "name": "dispatch_detail",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S51",
+      "name": "temp_exposure_sweep",
+      "elapsed_sec": 0.0004,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "crn_ensemble",
+      "elapsed_sec": 1.273,
+      "files": 1
+    },
+    {
+      "id": "S53",
+      "name": "crn_ci95",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "crn_contrasts",
+      "elapsed_sec": 0.0002,
+      "files": 1
+    },
+    {
+      "id": "S55",
+      "name": "capacity_temp_sensitivity",
+      "elapsed_sec": 0.0005,
+      "files": 1
+    },
+    {
+      "id": "S56",
+      "name": "convergence",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S57",
+      "name": "svg_network_and_supply",
+      "elapsed_sec": 0.0085,
+      "files": 64
+    },
+    {
+      "id": "S58",
+      "name": "svg_thermal_and_quality",
+      "elapsed_sec": 0.0382,
+      "files": 256
+    },
+    {
+      "id": "S59",
+      "name": "svg_dispatch_and_packages",
+      "elapsed_sec": 0.0314,
+      "files": 192
+    },
+    {
+      "id": "S60",
+      "name": "svg_package_matrices",
+      "elapsed_sec": 0.3407,
+      "files": 288
+    },
+    {
+      "id": "S61",
+      "name": "svg_ensemble_and_audit",
+      "elapsed_sec": 0.0318,
+      "files": 288
+    },
+    {
+      "id": "S62",
+      "name": "gallery_and_audit",
+      "elapsed_sec": 0.0025,
+      "files": 2
+    },
+    {
+      "id": "S63",
+      "name": "workers_parity",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S64",
+      "name": "criteria_and_results",
+      "elapsed_sec": 0.0001,
+      "files": 2
+    }
+  ],
+  "run_completed_without_errors": true,
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "criteria_total": 16,
+    "criteria_with_measured": 16,
+    "criteria_with_threshold": 16,
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenarios_archive": "outputs/day010h/scenarios_all.csv.gz",
+    "scenario_rows": 15360,
+    "constant_columns_all_scenarios": {},
+    "constant_columns_needing_review": {},
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah)."
+  }
 }

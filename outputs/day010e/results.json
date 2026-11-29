@@ -25,78 +25,78 @@
   },
   "criteria": {
     "c1": {
-      "status": "tercapai",
       "measured": "max_rad_err=3.64e-12 km",
-      "threshold": "circular radius err \u003c= 1e-9 km"
+      "status": "tercapai",
+      "threshold": "circular radius err <= 1e-9 km"
     },
     "c10": {
-      "status": "tercapai",
       "measured": "h1=b3127552962c0f56 repeat=true",
-      "threshold": "1/2/4 workers \u0026 repeat identical"
+      "status": "tercapai",
+      "threshold": "1/2/4 workers & repeat identical"
     },
     "c11": {
-      "status": "tercapai",
       "measured": "sc=10240 svgs=768 broken=0",
-      "threshold": "\u003e=10240 sc, \u003e=700 SVG \u003c=30KB, 0 broken"
+      "status": "tercapai",
+      "threshold": ">=10240 sc, >=700 SVG <=30KB, 0 broken"
     },
     "c12": {
-      "status": "tercapai",
       "measured": "vacuous_flags=0",
+      "status": "tercapai",
       "threshold": "vacuous_flags == 0"
     },
     "c13": {
-      "status": "tercapai",
       "measured": "synthetic_archipelago_kepulauan_sagara_no_real_sla_claim",
-      "threshold": "explicit synthetic scope \u0026 no real SLA claims"
+      "status": "tercapai",
+      "threshold": "explicit synthetic scope & no real SLA claims"
     },
     "c14": {
-      "status": "tercapai",
       "measured": "effective_lines=2841 stdlib_only=true",
-      "threshold": "2500 \u003c= Go effective lines \u003c= 4500"
+      "status": "tercapai",
+      "threshold": "2500 <= Go effective lines <= 4500"
     },
     "c15": {
-      "status": "tercapai",
       "measured": "selftest=true",
+      "status": "tercapai",
       "threshold": "selftest pass"
     },
     "c2": {
-      "status": "tercapai",
       "measured": "kepler_err=5.62e-13 s",
-      "threshold": "Kepler period err \u003c= 1e-9 s"
+      "status": "tercapai",
+      "threshold": "Kepler period err <= 1e-9 s"
     },
     "c3": {
-      "status": "tercapai",
       "measured": "zenith_err=0.00e+00 deg",
-      "threshold": "zenith/horizon fixture \u003c= 1e-9 deg"
+      "status": "tercapai",
+      "threshold": "zenith/horizon fixture <= 1e-9 deg"
     },
     "c4": {
-      "status": "tercapai",
       "measured": "range_viol=0",
-      "threshold": "slant \u0026 elevation in valid geometric range"
+      "status": "tercapai",
+      "threshold": "slant & elevation in valid geometric range"
     },
     "c5": {
-      "status": "tercapai",
       "measured": "no_vis_svc_viol=0",
+      "status": "tercapai",
       "threshold": "no service when 0 sats visible or GS down"
     },
     "c6": {
-      "status": "tercapai",
       "measured": "outage_inc_viol=0",
+      "status": "tercapai",
       "threshold": "removing sat/plane never increases service"
     },
     "c7": {
-      "status": "tercapai",
       "measured": "handover_viol=0",
+      "status": "tercapai",
       "threshold": "handover never serves without visible sat"
     },
     "c8": {
-      "status": "tercapai",
       "measured": "reconcile_viol=0",
+      "status": "tercapai",
       "threshold": "served + gap == 288 * 5 exact"
     },
     "c9": {
-      "status": "tercapai",
       "measured": "sentinels=32 crn_shared=true",
+      "status": "tercapai",
       "threshold": "shared CRN outage shocks across R0..R2"
     }
   },
@@ -123,392 +123,408 @@
   "project_path": "projects/go/day010e_leo_coverage_atlas_go",
   "run_completed_without_errors": true,
   "scale": "full",
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "constant_columns_all_scenarios": {
+      "min_vis_sats": "0"
+    },
+    "constant_columns_needing_review": {
+      "min_vis_sats": "0"
+    },
+    "criteria_total": 15,
+    "criteria_with_measured": 15,
+    "criteria_with_threshold": 15,
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah).",
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenario_rows": 10240,
+    "scenarios_archive": "outputs/day010e/scenarios_all.csv.gz"
+  },
   "scientific_scope": "synthetic_archipelago_kepulauan_sagara_no_real_sla_claim",
   "session": "day010e",
   "stages": [
     {
+      "elapsed_sec": 0.0002,
+      "files": 1,
       "id": "S01",
-      "name": "units_config",
-      "elapsed_sec": 0.0002,
-      "files": 1
+      "name": "units_config"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S02",
-      "name": "seed_streams",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "seed_streams"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S03",
-      "name": "ground_sites_map",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "ground_sites_map"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S04",
-      "name": "constellations_spec",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "constellations_spec"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S05",
-      "name": "csv_schema",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "csv_schema"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S06",
-      "name": "manual_fixtures",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "manual_fixtures"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S07",
-      "name": "geometry_check",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "geometry_check"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S08",
-      "name": "selftest_summary",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "selftest_summary"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S09",
-      "name": "architectures",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "architectures"
     },
     {
-      "id": "S10",
-      "name": "inclinations",
       "elapsed_sec": 0.003,
-      "files": 1
+      "files": 1,
+      "id": "S10",
+      "name": "inclinations"
     },
     {
-      "id": "S11",
-      "name": "phasing",
       "elapsed_sec": 0.0021,
-      "files": 1
+      "files": 1,
+      "id": "S11",
+      "name": "phasing"
     },
     {
-      "id": "S12",
-      "name": "orbit_coords",
       "elapsed_sec": 0.0027,
-      "files": 1
+      "files": 1,
+      "id": "S12",
+      "name": "orbit_coords"
     },
     {
-      "id": "S13",
-      "name": "orbital_periods",
       "elapsed_sec": 0.0026,
-      "files": 1
+      "files": 1,
+      "id": "S13",
+      "name": "orbital_periods"
     },
     {
+      "elapsed_sec": 0.0024,
+      "files": 1,
       "id": "S14",
-      "name": "earth_rotation",
-      "elapsed_sec": 0.0024,
-      "files": 1
+      "name": "earth_rotation"
     },
     {
+      "elapsed_sec": 0.0025,
+      "files": 1,
       "id": "S15",
-      "name": "coord_transforms",
-      "elapsed_sec": 0.0025,
-      "files": 1
+      "name": "coord_transforms"
     },
     {
+      "elapsed_sec": 0.0024,
+      "files": 1,
       "id": "S16",
-      "name": "radius_validation",
-      "elapsed_sec": 0.0024,
-      "files": 1
+      "name": "radius_validation"
     },
     {
+      "elapsed_sec": 0.0023,
+      "files": 1,
       "id": "S17",
-      "name": "equatorial_fixture",
-      "elapsed_sec": 0.0023,
-      "files": 1
+      "name": "equatorial_fixture"
     },
     {
+      "elapsed_sec": 0.0023,
+      "files": 1,
       "id": "S18",
-      "name": "range_audit",
-      "elapsed_sec": 0.0023,
-      "files": 1
+      "name": "range_audit"
     },
     {
-      "id": "S19",
-      "name": "elevation_mask_sweep",
       "elapsed_sec": 0.0058,
-      "files": 1
+      "files": 1,
+      "id": "S19",
+      "name": "elevation_mask_sweep"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S20",
-      "name": "slant_distances",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "slant_distances"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S21",
-      "name": "mask_thresholds",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "mask_thresholds"
     },
     {
+      "elapsed_sec": 0.0007,
+      "files": 1,
       "id": "S22",
-      "name": "visible_status",
-      "elapsed_sec": 0.0007,
-      "files": 1
+      "name": "visible_status"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S23",
-      "name": "three_selection_rules",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "three_selection_rules"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S24",
-      "name": "handovers",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "handovers"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S25",
-      "name": "gaps_summary",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "gaps_summary"
     },
     {
-      "id": "S26",
-      "name": "horizon_relations",
       "elapsed_sec": 0.0007,
-      "files": 1
+      "files": 1,
+      "id": "S26",
+      "name": "horizon_relations"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S27",
-      "name": "zenith_horizon_fixtures",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "zenith_horizon_fixtures"
     },
     {
+      "elapsed_sec": 0.0006,
+      "files": 1,
       "id": "S28",
-      "name": "site_summary",
-      "elapsed_sec": 0.0006,
-      "files": 1
+      "name": "site_summary"
     },
     {
+      "elapsed_sec": 0.0023,
+      "files": 1,
       "id": "S29",
-      "name": "failure_profiles",
-      "elapsed_sec": 0.0023,
-      "files": 1
+      "name": "failure_profiles"
     },
     {
+      "elapsed_sec": 0.0023,
+      "files": 1,
       "id": "S30",
-      "name": "sat_failure",
-      "elapsed_sec": 0.0023,
-      "files": 1
+      "name": "sat_failure"
     },
     {
+      "elapsed_sec": 0.0024,
+      "files": 1,
       "id": "S31",
-      "name": "plane_failure",
-      "elapsed_sec": 0.0024,
-      "files": 1
+      "name": "plane_failure"
     },
     {
+      "elapsed_sec": 0.0023,
+      "files": 1,
       "id": "S32",
-      "name": "gs_failure",
-      "elapsed_sec": 0.0023,
-      "files": 1
+      "name": "gs_failure"
     },
     {
-      "id": "S33",
-      "name": "continuity",
       "elapsed_sec": 0.0022,
-      "files": 1
+      "files": 1,
+      "id": "S33",
+      "name": "continuity"
     },
     {
+      "elapsed_sec": 0.0025,
+      "files": 1,
       "id": "S34",
-      "name": "recovery",
-      "elapsed_sec": 0.0025,
-      "files": 1
+      "name": "recovery"
     },
     {
-      "id": "S35",
-      "name": "outage_windows",
       "elapsed_sec": 0.0024,
-      "files": 1
+      "files": 1,
+      "id": "S35",
+      "name": "outage_windows"
     },
     {
-      "id": "S36",
-      "name": "baseline_control",
       "elapsed_sec": 0.0023,
-      "files": 1
+      "files": 1,
+      "id": "S36",
+      "name": "baseline_control"
     },
     {
-      "id": "S37",
-      "name": "bounds_audit",
       "elapsed_sec": 0.013,
-      "files": 1
+      "files": 1,
+      "id": "S37",
+      "name": "bounds_audit"
     },
     {
-      "id": "S38",
-      "name": "reliability_summary",
       "elapsed_sec": 0.0126,
-      "files": 1
+      "files": 1,
+      "id": "S38",
+      "name": "reliability_summary"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S39",
-      "name": "job_generator",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "job_generator"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S40",
-      "name": "count_check",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "count_check"
     },
     {
-      "id": "S41",
-      "name": "parallel_exec",
       "elapsed_sec": 0.8699,
-      "files": 1
+      "files": 1,
+      "id": "S41",
+      "name": "parallel_exec"
     },
     {
-      "id": "S42",
-      "name": "write_scenario_csvs",
       "elapsed_sec": 0.2628,
-      "files": 10241
+      "files": 10241,
+      "id": "S42",
+      "name": "write_scenario_csvs"
     },
     {
-      "id": "S43",
-      "name": "regime_aggregates",
       "elapsed_sec": 0.0115,
-      "files": 2
+      "files": 2,
+      "id": "S43",
+      "name": "regime_aggregates"
     },
     {
-      "id": "S44",
-      "name": "arch_ranking",
       "elapsed_sec": 0.0008,
-      "files": 1
+      "files": 1,
+      "id": "S44",
+      "name": "arch_ranking"
     },
     {
-      "id": "S45",
-      "name": "handover_comparison",
       "elapsed_sec": 0.0003,
-      "files": 1
+      "files": 1,
+      "id": "S45",
+      "name": "handover_comparison"
     },
     {
+      "elapsed_sec": 0.0002,
+      "files": 1,
       "id": "S46",
-      "name": "site_equity",
-      "elapsed_sec": 0.0002,
-      "files": 1
+      "name": "site_equity"
     },
     {
-      "id": "S47",
-      "name": "mask_sensitivity",
       "elapsed_sec": 0.0062,
-      "files": 1
+      "files": 1,
+      "id": "S47",
+      "name": "mask_sensitivity"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S48",
-      "name": "manifest",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "manifest"
     },
     {
-      "id": "S49",
-      "name": "sentinels_and_traces",
       "elapsed_sec": 0.0335,
-      "files": 33
+      "files": 33,
+      "id": "S49",
+      "name": "sentinels_and_traces"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S50",
-      "name": "replicate_seeds",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "replicate_seeds"
     },
     {
-      "id": "S51",
-      "name": "crn_ensemble",
       "elapsed_sec": 0.141,
-      "files": 1
+      "files": 1,
+      "id": "S51",
+      "name": "crn_ensemble"
     },
     {
-      "id": "S52",
-      "name": "crn_ci95",
       "elapsed_sec": 0.0002,
-      "files": 1
+      "files": 1,
+      "id": "S52",
+      "name": "crn_ci95"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S53",
-      "name": "crn_contrasts",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "crn_contrasts"
     },
     {
-      "id": "S54",
-      "name": "failure_timing_sweep",
       "elapsed_sec": 0.0025,
-      "files": 1
+      "files": 1,
+      "id": "S54",
+      "name": "failure_timing_sweep"
     },
     {
-      "id": "S55",
-      "name": "epoch_sensitivity",
       "elapsed_sec": 0.0036,
-      "files": 1
+      "files": 1,
+      "id": "S55",
+      "name": "epoch_sensitivity"
     },
     {
-      "id": "S56",
-      "name": "convergence",
       "elapsed_sec": 0.0001,
-      "files": 1
+      "files": 1,
+      "id": "S56",
+      "name": "convergence"
     },
     {
-      "id": "S57",
-      "name": "svg_orbit_visibility",
       "elapsed_sec": 0.0122,
-      "files": 60
+      "files": 60,
+      "id": "S57",
+      "name": "svg_orbit_visibility"
     },
     {
-      "id": "S58",
-      "name": "svg_handovers",
       "elapsed_sec": 0.024,
-      "files": 80
+      "files": 80,
+      "id": "S58",
+      "name": "svg_handovers"
     },
     {
-      "id": "S59",
-      "name": "svg_failures_service",
       "elapsed_sec": 0.0273,
-      "files": 192
+      "files": 192,
+      "id": "S59",
+      "name": "svg_failures_service"
     },
     {
-      "id": "S60",
-      "name": "svg_factorial_matrices",
       "elapsed_sec": 0.0813,
-      "files": 256
+      "files": 256,
+      "id": "S60",
+      "name": "svg_factorial_matrices"
     },
     {
-      "id": "S61",
-      "name": "svg_ensemble_summary",
       "elapsed_sec": 0.0735,
-      "files": 180
+      "files": 180,
+      "id": "S61",
+      "name": "svg_ensemble_summary"
     },
     {
-      "id": "S62",
-      "name": "gallery_and_rle",
       "elapsed_sec": 0.0033,
-      "files": 2
+      "files": 2,
+      "id": "S62",
+      "name": "gallery_and_rle"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S63",
-      "name": "workers_parity",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "workers_parity"
     },
     {
-      "id": "S64",
-      "name": "criteria_and_results",
       "elapsed_sec": 0,
-      "files": 2
+      "files": 2,
+      "id": "S64",
+      "name": "criteria_and_results"
     }
   ],
   "vacuous_flags": [],

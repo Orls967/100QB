@@ -18,18 +18,42 @@
   "worker_parity_hex": "8509107f7ed1b7bc",
   "vacuous_flags": [],
   "criteria": {
-    "c1_entities_432_roles_136_ecos_12_steps_256": {"status": "tercapai"},
-    "c2_all_roles_used_unique_jobdesk": {"status": "tercapai"},
-    "c3_all_pairs_186192_per_scenario": {"status": "tercapai"},
-    "c4_reference_trace_186192_unique": {"status": "tercapai"},
-    "c5_orbit_fixtures_match_manual": {"status": "tercapai"},
-    "c6_bounded_finite_metrics": {"status": "tercapai"},
-    "c7_maneuvers_respect_fuel_and_policy": {"status": "tercapai"},
-    "c8_twelve_ecosystems_distinct": {"status": "tercapai"},
-    "c9_deterministic_workers_1_2_4_8": {"status": "tercapai"},
-    "c10_outputs_40960_csv_2688_svg_43000_files": {"status": "tercapai"},
-    "c11_vacuous_flags_empty": {"status": "tercapai"},
-    "c12_synthetic_scope_only": {"status": "tercapai"}
+    "c1_entities_432_roles_136_ecos_12_steps_256": {
+      "status": "tercapai"
+    },
+    "c2_all_roles_used_unique_jobdesk": {
+      "status": "tercapai"
+    },
+    "c3_all_pairs_186192_per_scenario": {
+      "status": "tercapai"
+    },
+    "c4_reference_trace_186192_unique": {
+      "status": "tercapai"
+    },
+    "c5_orbit_fixtures_match_manual": {
+      "status": "tercapai"
+    },
+    "c6_bounded_finite_metrics": {
+      "status": "tercapai"
+    },
+    "c7_maneuvers_respect_fuel_and_policy": {
+      "status": "tercapai"
+    },
+    "c8_twelve_ecosystems_distinct": {
+      "status": "tercapai"
+    },
+    "c9_deterministic_workers_1_2_4_8": {
+      "status": "tercapai"
+    },
+    "c10_outputs_40960_csv_2688_svg_43000_files": {
+      "status": "tercapai"
+    },
+    "c11_vacuous_flags_empty": {
+      "status": "tercapai"
+    },
+    "c12_synthetic_scope_only": {
+      "status": "tercapai"
+    }
   },
   "code_metrics": {
     "effective_lines": 5538,
@@ -43,69 +67,412 @@
     "total_elapsed_sec": 162.5919
   },
   "stages": [
-    {"id": "S01", "name": "config_and_units", "elapsed_sec": 0.000099, "files": 1},
-    {"id": "S02", "name": "seed_vector", "elapsed_sec": 0.000059, "files": 1},
-    {"id": "S03", "name": "role_catalog_136", "elapsed_sec": 0.000230, "files": 2},
-    {"id": "S04", "name": "entities_432", "elapsed_sec": 0.000334, "files": 1},
-    {"id": "S05", "name": "ecosystems_map_12", "elapsed_sec": 0.000066, "files": 1},
-    {"id": "S06", "name": "output_schema", "elapsed_sec": 0.000055, "files": 1},
-    {"id": "S07", "name": "orbit_fixtures", "elapsed_sec": 0.000058, "files": 1},
-    {"id": "S08", "name": "selftest_summary", "elapsed_sec": 0.000059, "files": 1},
-    {"id": "S09", "name": "ecosystem_fixtures_12", "elapsed_sec": 0.019249, "files": 2},
-    {"id": "S10", "name": "orbit_weather_S10", "elapsed_sec": 0.001321, "files": 1},
-    {"id": "S11", "name": "orbit_weather_S11", "elapsed_sec": 0.001772, "files": 1},
-    {"id": "S12", "name": "orbit_weather_S12", "elapsed_sec": 0.001759, "files": 1},
-    {"id": "S13", "name": "orbit_weather_S13", "elapsed_sec": 0.001753, "files": 1},
-    {"id": "S14", "name": "orbit_weather_S14", "elapsed_sec": 0.001792, "files": 1},
-    {"id": "S15", "name": "orbit_weather_S15", "elapsed_sec": 0.001773, "files": 1},
-    {"id": "S16", "name": "orbit_weather_S16", "elapsed_sec": 0.001788, "files": 1},
-    {"id": "S17", "name": "orbit_weather_S17", "elapsed_sec": 0.001782, "files": 1},
-    {"id": "S18", "name": "orbit_weather_S18", "elapsed_sec": 0.001346, "files": 1},
-    {"id": "S19", "name": "cam_fuel_S19", "elapsed_sec": 0.001753, "files": 1},
-    {"id": "S20", "name": "cam_fuel_S20", "elapsed_sec": 0.001798, "files": 1},
-    {"id": "S21", "name": "cam_fuel_S21", "elapsed_sec": 0.001752, "files": 1},
-    {"id": "S22", "name": "cam_fuel_S22", "elapsed_sec": 0.001780, "files": 1},
-    {"id": "S23", "name": "cam_fuel_S23", "elapsed_sec": 0.001768, "files": 1},
-    {"id": "S24", "name": "cam_fuel_S24", "elapsed_sec": 0.001750, "files": 1},
-    {"id": "S25", "name": "cam_fuel_S25", "elapsed_sec": 0.001780, "files": 1},
-    {"id": "S26", "name": "cam_fuel_S26", "elapsed_sec": 0.001733, "files": 1},
-    {"id": "S27", "name": "cam_fuel_S27", "elapsed_sec": 0.001757, "files": 1},
-    {"id": "S28", "name": "cam_fuel_S28", "elapsed_sec": 0.001769, "files": 1},
-    {"id": "S29", "name": "all_pairs_S29", "elapsed_sec": 0.001752, "files": 1},
-    {"id": "S30", "name": "all_pairs_S30", "elapsed_sec": 0.001742, "files": 1},
-    {"id": "S31", "name": "all_pairs_S31", "elapsed_sec": 0.001738, "files": 1},
-    {"id": "S32", "name": "all_pairs_S32", "elapsed_sec": 0.001745, "files": 1},
-    {"id": "S33", "name": "all_pairs_S33", "elapsed_sec": 0.001747, "files": 1},
-    {"id": "S34", "name": "all_pairs_S34", "elapsed_sec": 0.001743, "files": 1},
-    {"id": "S35", "name": "all_pairs_S35", "elapsed_sec": 0.001750, "files": 1},
-    {"id": "S36", "name": "all_pairs_S36", "elapsed_sec": 0.001782, "files": 1},
-    {"id": "S37", "name": "all_pairs_S37", "elapsed_sec": 0.001743, "files": 1},
-    {"id": "S38", "name": "reference_all_pairs_trace", "elapsed_sec": 0.076299, "files": 1},
-    {"id": "S39", "name": "coord_policies", "elapsed_sec": 0.000130, "files": 1},
-    {"id": "S40", "name": "fuel_audit", "elapsed_sec": 0.000068, "files": 1},
-    {"id": "S41", "name": "job_generator", "elapsed_sec": 0.001944, "files": 1},
-    {"id": "S42", "name": "job_count_check", "elapsed_sec": 0.000061, "files": 1},
-    {"id": "S43", "name": "parallel_exec", "elapsed_sec": 19.896234, "files": 1},
-    {"id": "S44", "name": "write_scenario_csvs", "elapsed_sec": 4.333946, "files": 40960},
-    {"id": "S45", "name": "policy_aggregates", "elapsed_sec": 0.000894, "files": 1},
-    {"id": "S46", "name": "ecosystem_benchmarks_12", "elapsed_sec": 0.037943, "files": 14},
-    {"id": "S47", "name": "weather_sensitivity", "elapsed_sec": 0.000267, "files": 1},
-    {"id": "S48", "name": "factorial_manifest", "elapsed_sec": 0.019110, "files": 2},
-    {"id": "S49", "name": "sentinels_and_traces", "elapsed_sec": 0.060043, "files": 33},
-    {"id": "S50", "name": "crn_ensemble", "elapsed_sec": 4.122566, "files": 1},
-    {"id": "S51", "name": "crn_ci95", "elapsed_sec": 0.000258, "files": 1},
-    {"id": "S52", "name": "crn_paired_contrasts", "elapsed_sec": 0.000444, "files": 2},
-    {"id": "S53", "name": "sensitivity_S53", "elapsed_sec": 0.000773, "files": 1},
-    {"id": "S54", "name": "sensitivity_S54", "elapsed_sec": 0.000303, "files": 1},
-    {"id": "S55", "name": "sensitivity_S55", "elapsed_sec": 0.000315, "files": 1},
-    {"id": "S56", "name": "sensitivity_S56", "elapsed_sec": 0.000868, "files": 1},
-    {"id": "S57", "name": "svg_ecosystems_12", "elapsed_sec": 0.037741, "files": 576},
-    {"id": "S58", "name": "svg_role_network", "elapsed_sec": 0.049627, "files": 528},
-    {"id": "S59", "name": "svg_risk_curves", "elapsed_sec": 0.034071, "files": 528},
-    {"id": "S60", "name": "svg_encounter_bench", "elapsed_sec": 0.036438, "files": 528},
-    {"id": "S61", "name": "svg_policy_cmp", "elapsed_sec": 0.047621, "files": 528},
-    {"id": "S62", "name": "gallery_and_audit", "elapsed_sec": 0.000516, "files": 2},
-    {"id": "S63", "name": "workers_parity", "elapsed_sec": 0.000054, "files": 1},
-    {"id": "S64", "name": "criteria_and_vacuous", "elapsed_sec": 0.130166, "files": 3}
-  ]
+    {
+      "id": "S01",
+      "name": "config_and_units",
+      "elapsed_sec": 9.9e-05,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "seed_vector",
+      "elapsed_sec": 5.9e-05,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "role_catalog_136",
+      "elapsed_sec": 0.00023,
+      "files": 2
+    },
+    {
+      "id": "S04",
+      "name": "entities_432",
+      "elapsed_sec": 0.000334,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "ecosystems_map_12",
+      "elapsed_sec": 6.6e-05,
+      "files": 1
+    },
+    {
+      "id": "S06",
+      "name": "output_schema",
+      "elapsed_sec": 5.5e-05,
+      "files": 1
+    },
+    {
+      "id": "S07",
+      "name": "orbit_fixtures",
+      "elapsed_sec": 5.8e-05,
+      "files": 1
+    },
+    {
+      "id": "S08",
+      "name": "selftest_summary",
+      "elapsed_sec": 5.9e-05,
+      "files": 1
+    },
+    {
+      "id": "S09",
+      "name": "ecosystem_fixtures_12",
+      "elapsed_sec": 0.019249,
+      "files": 2
+    },
+    {
+      "id": "S10",
+      "name": "orbit_weather_S10",
+      "elapsed_sec": 0.001321,
+      "files": 1
+    },
+    {
+      "id": "S11",
+      "name": "orbit_weather_S11",
+      "elapsed_sec": 0.001772,
+      "files": 1
+    },
+    {
+      "id": "S12",
+      "name": "orbit_weather_S12",
+      "elapsed_sec": 0.001759,
+      "files": 1
+    },
+    {
+      "id": "S13",
+      "name": "orbit_weather_S13",
+      "elapsed_sec": 0.001753,
+      "files": 1
+    },
+    {
+      "id": "S14",
+      "name": "orbit_weather_S14",
+      "elapsed_sec": 0.001792,
+      "files": 1
+    },
+    {
+      "id": "S15",
+      "name": "orbit_weather_S15",
+      "elapsed_sec": 0.001773,
+      "files": 1
+    },
+    {
+      "id": "S16",
+      "name": "orbit_weather_S16",
+      "elapsed_sec": 0.001788,
+      "files": 1
+    },
+    {
+      "id": "S17",
+      "name": "orbit_weather_S17",
+      "elapsed_sec": 0.001782,
+      "files": 1
+    },
+    {
+      "id": "S18",
+      "name": "orbit_weather_S18",
+      "elapsed_sec": 0.001346,
+      "files": 1
+    },
+    {
+      "id": "S19",
+      "name": "cam_fuel_S19",
+      "elapsed_sec": 0.001753,
+      "files": 1
+    },
+    {
+      "id": "S20",
+      "name": "cam_fuel_S20",
+      "elapsed_sec": 0.001798,
+      "files": 1
+    },
+    {
+      "id": "S21",
+      "name": "cam_fuel_S21",
+      "elapsed_sec": 0.001752,
+      "files": 1
+    },
+    {
+      "id": "S22",
+      "name": "cam_fuel_S22",
+      "elapsed_sec": 0.00178,
+      "files": 1
+    },
+    {
+      "id": "S23",
+      "name": "cam_fuel_S23",
+      "elapsed_sec": 0.001768,
+      "files": 1
+    },
+    {
+      "id": "S24",
+      "name": "cam_fuel_S24",
+      "elapsed_sec": 0.00175,
+      "files": 1
+    },
+    {
+      "id": "S25",
+      "name": "cam_fuel_S25",
+      "elapsed_sec": 0.00178,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "cam_fuel_S26",
+      "elapsed_sec": 0.001733,
+      "files": 1
+    },
+    {
+      "id": "S27",
+      "name": "cam_fuel_S27",
+      "elapsed_sec": 0.001757,
+      "files": 1
+    },
+    {
+      "id": "S28",
+      "name": "cam_fuel_S28",
+      "elapsed_sec": 0.001769,
+      "files": 1
+    },
+    {
+      "id": "S29",
+      "name": "all_pairs_S29",
+      "elapsed_sec": 0.001752,
+      "files": 1
+    },
+    {
+      "id": "S30",
+      "name": "all_pairs_S30",
+      "elapsed_sec": 0.001742,
+      "files": 1
+    },
+    {
+      "id": "S31",
+      "name": "all_pairs_S31",
+      "elapsed_sec": 0.001738,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "all_pairs_S32",
+      "elapsed_sec": 0.001745,
+      "files": 1
+    },
+    {
+      "id": "S33",
+      "name": "all_pairs_S33",
+      "elapsed_sec": 0.001747,
+      "files": 1
+    },
+    {
+      "id": "S34",
+      "name": "all_pairs_S34",
+      "elapsed_sec": 0.001743,
+      "files": 1
+    },
+    {
+      "id": "S35",
+      "name": "all_pairs_S35",
+      "elapsed_sec": 0.00175,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "all_pairs_S36",
+      "elapsed_sec": 0.001782,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "all_pairs_S37",
+      "elapsed_sec": 0.001743,
+      "files": 1
+    },
+    {
+      "id": "S38",
+      "name": "reference_all_pairs_trace",
+      "elapsed_sec": 0.076299,
+      "files": 1
+    },
+    {
+      "id": "S39",
+      "name": "coord_policies",
+      "elapsed_sec": 0.00013,
+      "files": 1
+    },
+    {
+      "id": "S40",
+      "name": "fuel_audit",
+      "elapsed_sec": 6.8e-05,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "job_generator",
+      "elapsed_sec": 0.001944,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "job_count_check",
+      "elapsed_sec": 6.1e-05,
+      "files": 1
+    },
+    {
+      "id": "S43",
+      "name": "parallel_exec",
+      "elapsed_sec": 19.896234,
+      "files": 1
+    },
+    {
+      "id": "S44",
+      "name": "write_scenario_csvs",
+      "elapsed_sec": 4.333946,
+      "files": 40960
+    },
+    {
+      "id": "S45",
+      "name": "policy_aggregates",
+      "elapsed_sec": 0.000894,
+      "files": 1
+    },
+    {
+      "id": "S46",
+      "name": "ecosystem_benchmarks_12",
+      "elapsed_sec": 0.037943,
+      "files": 14
+    },
+    {
+      "id": "S47",
+      "name": "weather_sensitivity",
+      "elapsed_sec": 0.000267,
+      "files": 1
+    },
+    {
+      "id": "S48",
+      "name": "factorial_manifest",
+      "elapsed_sec": 0.01911,
+      "files": 2
+    },
+    {
+      "id": "S49",
+      "name": "sentinels_and_traces",
+      "elapsed_sec": 0.060043,
+      "files": 33
+    },
+    {
+      "id": "S50",
+      "name": "crn_ensemble",
+      "elapsed_sec": 4.122566,
+      "files": 1
+    },
+    {
+      "id": "S51",
+      "name": "crn_ci95",
+      "elapsed_sec": 0.000258,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "crn_paired_contrasts",
+      "elapsed_sec": 0.000444,
+      "files": 2
+    },
+    {
+      "id": "S53",
+      "name": "sensitivity_S53",
+      "elapsed_sec": 0.000773,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "sensitivity_S54",
+      "elapsed_sec": 0.000303,
+      "files": 1
+    },
+    {
+      "id": "S55",
+      "name": "sensitivity_S55",
+      "elapsed_sec": 0.000315,
+      "files": 1
+    },
+    {
+      "id": "S56",
+      "name": "sensitivity_S56",
+      "elapsed_sec": 0.000868,
+      "files": 1
+    },
+    {
+      "id": "S57",
+      "name": "svg_ecosystems_12",
+      "elapsed_sec": 0.037741,
+      "files": 576
+    },
+    {
+      "id": "S58",
+      "name": "svg_role_network",
+      "elapsed_sec": 0.049627,
+      "files": 528
+    },
+    {
+      "id": "S59",
+      "name": "svg_risk_curves",
+      "elapsed_sec": 0.034071,
+      "files": 528
+    },
+    {
+      "id": "S60",
+      "name": "svg_encounter_bench",
+      "elapsed_sec": 0.036438,
+      "files": 528
+    },
+    {
+      "id": "S61",
+      "name": "svg_policy_cmp",
+      "elapsed_sec": 0.047621,
+      "files": 528
+    },
+    {
+      "id": "S62",
+      "name": "gallery_and_audit",
+      "elapsed_sec": 0.000516,
+      "files": 2
+    },
+    {
+      "id": "S63",
+      "name": "workers_parity",
+      "elapsed_sec": 5.4e-05,
+      "files": 1
+    },
+    {
+      "id": "S64",
+      "name": "criteria_and_vacuous",
+      "elapsed_sec": 0.130166,
+      "files": 3
+    }
+  ],
+  "run_completed_without_errors": true,
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "criteria_total": 12,
+    "criteria_with_measured": 0,
+    "criteria_with_threshold": 0,
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenarios_archive": "outputs/day011c/scenarios_all.csv.gz",
+    "scenario_rows": 40960,
+    "constant_columns_all_scenarios": {
+      "man_denied": "0",
+      "svc_conf": "0",
+      "expected_pairs": "186192",
+      "observed_pairs": "186192",
+      "missing_pairs": "0",
+      "self_pairs": "0"
+    },
+    "constant_columns_needing_review": {
+      "man_denied": "0",
+      "svc_conf": "0"
+    },
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah)."
+  }
 }

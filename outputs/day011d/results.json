@@ -217,5 +217,29 @@
         }
       ]
     }
+  },
+  "run_completed_without_errors": true,
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "criteria_total": 12,
+    "criteria_with_measured": 0,
+    "criteria_with_threshold": 0,
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenarios_archive": "outputs/day011d/scenarios_all.csv.gz",
+    "scenario_rows": 51840,
+    "constant_columns_all_scenarios": {
+      "expected_pairs": "295392",
+      "observed_pairs": "295392",
+      "missing_pairs": "0",
+      "self_pairs": "0",
+      "stored_kg": "0",
+      "balance_residual_kg": "0",
+      "stored_pairs": "0"
+    },
+    "constant_columns_needing_review": {
+      "stored_kg": "0",
+      "stored_pairs": "0"
+    },
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah)."
   }
 }

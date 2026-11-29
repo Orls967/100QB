@@ -18,13 +18,27 @@
   "worker_parity_hex": "67f8cecee8851dd5",
   "vacuous_flags": [],
   "criteria": {
-    "c1_entities_256_roles_78_ecos_7": {"status": "tercapai"},
-    "c2_all_pairs_65280_per_scenario": {"status": "tercapai"},
-    "c3_factorial_20480_scenarios": {"status": "tercapai"},
-    "c4_crn_ensemble_32x128": {"status": "tercapai"},
-    "c5_worker_parity_1_2_4": {"status": "tercapai"},
-    "c6_svg_valid_and_count": {"status": "tercapai"},
-    "c7_ecosystem_benchmarks_distinct": {"status": "tercapai"}
+    "c1_entities_256_roles_78_ecos_7": {
+      "status": "tercapai"
+    },
+    "c2_all_pairs_65280_per_scenario": {
+      "status": "tercapai"
+    },
+    "c3_factorial_20480_scenarios": {
+      "status": "tercapai"
+    },
+    "c4_crn_ensemble_32x128": {
+      "status": "tercapai"
+    },
+    "c5_worker_parity_1_2_4": {
+      "status": "tercapai"
+    },
+    "c6_svg_valid_and_count": {
+      "status": "tercapai"
+    },
+    "c7_ecosystem_benchmarks_distinct": {
+      "status": "tercapai"
+    }
   },
   "code_metrics": {
     "effective_lines": 4506,
@@ -38,69 +52,406 @@
     "total_elapsed_sec": 77.0283
   },
   "stages": [
-    {"id": "S01", "name": "config_and_units", "elapsed_sec": 0.000241166, "files": 1},
-    {"id": "S02", "name": "role_registry_78", "elapsed_sec": 0.00355796, "files": 1},
-    {"id": "S03", "name": "entities_256", "elapsed_sec": 0.0119168, "files": 1},
-    {"id": "S04", "name": "ecosystems_map_7", "elapsed_sec": 0.0015315, "files": 1},
-    {"id": "S05", "name": "rng_fixture", "elapsed_sec": 0.0010275, "files": 1},
-    {"id": "S06", "name": "id_role_fixture", "elapsed_sec": 0.00679342, "files": 2},
-    {"id": "S07", "name": "output_schema", "elapsed_sec": 0.000270959, "files": 1},
-    {"id": "S08", "name": "selftest_summary", "elapsed_sec": 0.000379583, "files": 1},
-    {"id": "S09", "name": "dep_graph_256", "elapsed_sec": 0.000874166, "files": 1},
-    {"id": "S10", "name": "vuln_classes_8", "elapsed_sec": 0.000226292, "files": 1},
-    {"id": "S11", "name": "dep_vuln_S11", "elapsed_sec": 0.003554, "files": 1},
-    {"id": "S12", "name": "dep_vuln_S12", "elapsed_sec": 0.00345996, "files": 1},
-    {"id": "S13", "name": "dep_vuln_S13", "elapsed_sec": 0.00376717, "files": 1},
-    {"id": "S14", "name": "dep_vuln_S14", "elapsed_sec": 0.0126777, "files": 1},
-    {"id": "S15", "name": "dep_vuln_S15", "elapsed_sec": 0.000669625, "files": 1},
-    {"id": "S16", "name": "dep_vuln_S16", "elapsed_sec": 0.00155696, "files": 1},
-    {"id": "S17", "name": "dep_vuln_S17", "elapsed_sec": 0.0106176, "files": 1},
-    {"id": "S18", "name": "dep_vuln_S18", "elapsed_sec": 0.000662583, "files": 1},
-    {"id": "S19", "name": "all_pairs_S19", "elapsed_sec": 0.00151171, "files": 1},
-    {"id": "S20", "name": "all_pairs_S20", "elapsed_sec": 0.0497439, "files": 1},
-    {"id": "S21", "name": "all_pairs_S21", "elapsed_sec": 0.00225262, "files": 1},
-    {"id": "S22", "name": "all_pairs_S22", "elapsed_sec": 0.00151196, "files": 1},
-    {"id": "S23", "name": "all_pairs_S23", "elapsed_sec": 0.00153779, "files": 1},
-    {"id": "S24", "name": "all_pairs_S24", "elapsed_sec": 0.00373858, "files": 1},
-    {"id": "S25", "name": "all_pairs_S25", "elapsed_sec": 0.00341688, "files": 1},
-    {"id": "S26", "name": "all_pairs_S26", "elapsed_sec": 0.00116054, "files": 1},
-    {"id": "S27", "name": "all_pairs_S27", "elapsed_sec": 0.00182483, "files": 1},
-    {"id": "S28", "name": "all_pairs_S28", "elapsed_sec": 0.00660854, "files": 1},
-    {"id": "S29", "name": "response_S29", "elapsed_sec": 0.00434375, "files": 1},
-    {"id": "S30", "name": "response_S30", "elapsed_sec": 0.00264587, "files": 1},
-    {"id": "S31", "name": "response_S31", "elapsed_sec": 0.00366404, "files": 1},
-    {"id": "S32", "name": "response_S32", "elapsed_sec": 0.0123015, "files": 1},
-    {"id": "S33", "name": "response_S33", "elapsed_sec": 0.0158855, "files": 1},
-    {"id": "S34", "name": "response_S34", "elapsed_sec": 0.00208621, "files": 1},
-    {"id": "S35", "name": "response_S35", "elapsed_sec": 0.00348558, "files": 1},
-    {"id": "S36", "name": "response_S36", "elapsed_sec": 0.0034535, "files": 1},
-    {"id": "S37", "name": "response_S37", "elapsed_sec": 0.00972554, "files": 1},
-    {"id": "S38", "name": "ecosystem_benchmarks_7", "elapsed_sec": 0.603365, "files": 8},
-    {"id": "S39", "name": "policies_8", "elapsed_sec": 0.000111042, "files": 1},
-    {"id": "S40", "name": "cost_audit", "elapsed_sec": 6.8209e-05, "files": 1},
-    {"id": "S41", "name": "job_generator", "elapsed_sec": 0.000913458, "files": 1},
-    {"id": "S42", "name": "job_count_check", "elapsed_sec": 0.000708084, "files": 1},
-    {"id": "S43", "name": "parallel_exec", "elapsed_sec": 8.81056, "files": 1},
-    {"id": "S44", "name": "write_scenario_csvs", "elapsed_sec": 1.28834, "files": 20480},
-    {"id": "S45", "name": "vuln_aggregates", "elapsed_sec": 0.000712125, "files": 2},
-    {"id": "S46", "name": "policy_comparison", "elapsed_sec": 0.000720208, "files": 2},
-    {"id": "S47", "name": "ecosystem_tradeoffs", "elapsed_sec": 0.000763625, "files": 4},
-    {"id": "S48", "name": "factorial_manifest", "elapsed_sec": 0.0106459, "files": 4},
-    {"id": "S49", "name": "sentinels_and_traces", "elapsed_sec": 0.117667, "files": 35},
-    {"id": "S50", "name": "crn_ensemble", "elapsed_sec": 12.6906, "files": 1},
-    {"id": "S51", "name": "crn_ci95", "elapsed_sec": 0.00137213, "files": 1},
-    {"id": "S52", "name": "crn_paired_contrasts", "elapsed_sec": 0.00330987, "files": 3},
-    {"id": "S53", "name": "sensitivity_S53", "elapsed_sec": 0.000357208, "files": 1},
-    {"id": "S54", "name": "sensitivity_S54", "elapsed_sec": 0.000168333, "files": 1},
-    {"id": "S55", "name": "sensitivity_S55", "elapsed_sec": 0.000192916, "files": 1},
-    {"id": "S56", "name": "sensitivity_S56", "elapsed_sec": 0.000656583, "files": 3},
-    {"id": "S57", "name": "svg_ecosystems", "elapsed_sec": 0.0193623, "files": 280},
-    {"id": "S58", "name": "svg_dep_exposure", "elapsed_sec": 0.0172526, "files": 256},
-    {"id": "S59", "name": "svg_patch_prop", "elapsed_sec": 0.0183217, "files": 256},
-    {"id": "S60", "name": "svg_role_matrix", "elapsed_sec": 0.0361241, "files": 320},
-    {"id": "S61", "name": "svg_policy_crn", "elapsed_sec": 0.0300745, "files": 424},
-    {"id": "S62", "name": "gallery_and_audit", "elapsed_sec": 0.000168791, "files": 2},
-    {"id": "S63", "name": "workers_parity", "elapsed_sec": 4.8833e-05, "files": 1},
-    {"id": "S64", "name": "criteria_and_vacuous", "elapsed_sec": 0.917229, "files": 2}
-  ]
+    {
+      "id": "S01",
+      "name": "config_and_units",
+      "elapsed_sec": 0.000241166,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "role_registry_78",
+      "elapsed_sec": 0.00355796,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "entities_256",
+      "elapsed_sec": 0.0119168,
+      "files": 1
+    },
+    {
+      "id": "S04",
+      "name": "ecosystems_map_7",
+      "elapsed_sec": 0.0015315,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "rng_fixture",
+      "elapsed_sec": 0.0010275,
+      "files": 1
+    },
+    {
+      "id": "S06",
+      "name": "id_role_fixture",
+      "elapsed_sec": 0.00679342,
+      "files": 2
+    },
+    {
+      "id": "S07",
+      "name": "output_schema",
+      "elapsed_sec": 0.000270959,
+      "files": 1
+    },
+    {
+      "id": "S08",
+      "name": "selftest_summary",
+      "elapsed_sec": 0.000379583,
+      "files": 1
+    },
+    {
+      "id": "S09",
+      "name": "dep_graph_256",
+      "elapsed_sec": 0.000874166,
+      "files": 1
+    },
+    {
+      "id": "S10",
+      "name": "vuln_classes_8",
+      "elapsed_sec": 0.000226292,
+      "files": 1
+    },
+    {
+      "id": "S11",
+      "name": "dep_vuln_S11",
+      "elapsed_sec": 0.003554,
+      "files": 1
+    },
+    {
+      "id": "S12",
+      "name": "dep_vuln_S12",
+      "elapsed_sec": 0.00345996,
+      "files": 1
+    },
+    {
+      "id": "S13",
+      "name": "dep_vuln_S13",
+      "elapsed_sec": 0.00376717,
+      "files": 1
+    },
+    {
+      "id": "S14",
+      "name": "dep_vuln_S14",
+      "elapsed_sec": 0.0126777,
+      "files": 1
+    },
+    {
+      "id": "S15",
+      "name": "dep_vuln_S15",
+      "elapsed_sec": 0.000669625,
+      "files": 1
+    },
+    {
+      "id": "S16",
+      "name": "dep_vuln_S16",
+      "elapsed_sec": 0.00155696,
+      "files": 1
+    },
+    {
+      "id": "S17",
+      "name": "dep_vuln_S17",
+      "elapsed_sec": 0.0106176,
+      "files": 1
+    },
+    {
+      "id": "S18",
+      "name": "dep_vuln_S18",
+      "elapsed_sec": 0.000662583,
+      "files": 1
+    },
+    {
+      "id": "S19",
+      "name": "all_pairs_S19",
+      "elapsed_sec": 0.00151171,
+      "files": 1
+    },
+    {
+      "id": "S20",
+      "name": "all_pairs_S20",
+      "elapsed_sec": 0.0497439,
+      "files": 1
+    },
+    {
+      "id": "S21",
+      "name": "all_pairs_S21",
+      "elapsed_sec": 0.00225262,
+      "files": 1
+    },
+    {
+      "id": "S22",
+      "name": "all_pairs_S22",
+      "elapsed_sec": 0.00151196,
+      "files": 1
+    },
+    {
+      "id": "S23",
+      "name": "all_pairs_S23",
+      "elapsed_sec": 0.00153779,
+      "files": 1
+    },
+    {
+      "id": "S24",
+      "name": "all_pairs_S24",
+      "elapsed_sec": 0.00373858,
+      "files": 1
+    },
+    {
+      "id": "S25",
+      "name": "all_pairs_S25",
+      "elapsed_sec": 0.00341688,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "all_pairs_S26",
+      "elapsed_sec": 0.00116054,
+      "files": 1
+    },
+    {
+      "id": "S27",
+      "name": "all_pairs_S27",
+      "elapsed_sec": 0.00182483,
+      "files": 1
+    },
+    {
+      "id": "S28",
+      "name": "all_pairs_S28",
+      "elapsed_sec": 0.00660854,
+      "files": 1
+    },
+    {
+      "id": "S29",
+      "name": "response_S29",
+      "elapsed_sec": 0.00434375,
+      "files": 1
+    },
+    {
+      "id": "S30",
+      "name": "response_S30",
+      "elapsed_sec": 0.00264587,
+      "files": 1
+    },
+    {
+      "id": "S31",
+      "name": "response_S31",
+      "elapsed_sec": 0.00366404,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "response_S32",
+      "elapsed_sec": 0.0123015,
+      "files": 1
+    },
+    {
+      "id": "S33",
+      "name": "response_S33",
+      "elapsed_sec": 0.0158855,
+      "files": 1
+    },
+    {
+      "id": "S34",
+      "name": "response_S34",
+      "elapsed_sec": 0.00208621,
+      "files": 1
+    },
+    {
+      "id": "S35",
+      "name": "response_S35",
+      "elapsed_sec": 0.00348558,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "response_S36",
+      "elapsed_sec": 0.0034535,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "response_S37",
+      "elapsed_sec": 0.00972554,
+      "files": 1
+    },
+    {
+      "id": "S38",
+      "name": "ecosystem_benchmarks_7",
+      "elapsed_sec": 0.603365,
+      "files": 8
+    },
+    {
+      "id": "S39",
+      "name": "policies_8",
+      "elapsed_sec": 0.000111042,
+      "files": 1
+    },
+    {
+      "id": "S40",
+      "name": "cost_audit",
+      "elapsed_sec": 6.8209e-05,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "job_generator",
+      "elapsed_sec": 0.000913458,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "job_count_check",
+      "elapsed_sec": 0.000708084,
+      "files": 1
+    },
+    {
+      "id": "S43",
+      "name": "parallel_exec",
+      "elapsed_sec": 8.81056,
+      "files": 1
+    },
+    {
+      "id": "S44",
+      "name": "write_scenario_csvs",
+      "elapsed_sec": 1.28834,
+      "files": 20480
+    },
+    {
+      "id": "S45",
+      "name": "vuln_aggregates",
+      "elapsed_sec": 0.000712125,
+      "files": 2
+    },
+    {
+      "id": "S46",
+      "name": "policy_comparison",
+      "elapsed_sec": 0.000720208,
+      "files": 2
+    },
+    {
+      "id": "S47",
+      "name": "ecosystem_tradeoffs",
+      "elapsed_sec": 0.000763625,
+      "files": 4
+    },
+    {
+      "id": "S48",
+      "name": "factorial_manifest",
+      "elapsed_sec": 0.0106459,
+      "files": 4
+    },
+    {
+      "id": "S49",
+      "name": "sentinels_and_traces",
+      "elapsed_sec": 0.117667,
+      "files": 35
+    },
+    {
+      "id": "S50",
+      "name": "crn_ensemble",
+      "elapsed_sec": 12.6906,
+      "files": 1
+    },
+    {
+      "id": "S51",
+      "name": "crn_ci95",
+      "elapsed_sec": 0.00137213,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "crn_paired_contrasts",
+      "elapsed_sec": 0.00330987,
+      "files": 3
+    },
+    {
+      "id": "S53",
+      "name": "sensitivity_S53",
+      "elapsed_sec": 0.000357208,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "sensitivity_S54",
+      "elapsed_sec": 0.000168333,
+      "files": 1
+    },
+    {
+      "id": "S55",
+      "name": "sensitivity_S55",
+      "elapsed_sec": 0.000192916,
+      "files": 1
+    },
+    {
+      "id": "S56",
+      "name": "sensitivity_S56",
+      "elapsed_sec": 0.000656583,
+      "files": 3
+    },
+    {
+      "id": "S57",
+      "name": "svg_ecosystems",
+      "elapsed_sec": 0.0193623,
+      "files": 280
+    },
+    {
+      "id": "S58",
+      "name": "svg_dep_exposure",
+      "elapsed_sec": 0.0172526,
+      "files": 256
+    },
+    {
+      "id": "S59",
+      "name": "svg_patch_prop",
+      "elapsed_sec": 0.0183217,
+      "files": 256
+    },
+    {
+      "id": "S60",
+      "name": "svg_role_matrix",
+      "elapsed_sec": 0.0361241,
+      "files": 320
+    },
+    {
+      "id": "S61",
+      "name": "svg_policy_crn",
+      "elapsed_sec": 0.0300745,
+      "files": 424
+    },
+    {
+      "id": "S62",
+      "name": "gallery_and_audit",
+      "elapsed_sec": 0.000168791,
+      "files": 2
+    },
+    {
+      "id": "S63",
+      "name": "workers_parity",
+      "elapsed_sec": 4.8833e-05,
+      "files": 1
+    },
+    {
+      "id": "S64",
+      "name": "criteria_and_vacuous",
+      "elapsed_sec": 0.917229,
+      "files": 2
+    }
+  ],
+  "run_completed_without_errors": true,
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "criteria_total": 7,
+    "criteria_with_measured": 0,
+    "criteria_with_threshold": 0,
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenarios_archive": "outputs/day011a/scenarios_all.csv.gz",
+    "scenario_rows": 20480,
+    "constant_columns_all_scenarios": {
+      "pairs_covered": "65280",
+      "missing_pairs": "0",
+      "self_pairs": "0"
+    },
+    "constant_columns_needing_review": {},
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah)."
+  }
 }

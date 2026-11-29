@@ -527,5 +527,17 @@
       "elapsed_sec": 0.0004,
       "files": 3
     }
-  ]
+  ],
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "criteria_total": 18,
+    "criteria_with_measured": 18,
+    "criteria_with_threshold": 18,
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenarios_archive": "outputs/day010b/scenarios_all.csv.gz",
+    "scenario_rows": 5120,
+    "constant_columns_all_scenarios": {},
+    "constant_columns_needing_review": {},
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah)."
+  }
 }

@@ -11,23 +11,57 @@
   "worker_parity_hex": "3051ad98dc73d026",
   "vacuous_flags": [],
   "criteria": {
-    "c1": {"status": "tercapai"},
-    "c2": {"status": "tercapai"},
-    "c3": {"status": "tercapai"},
-    "c4": {"status": "tercapai"},
-    "c5": {"status": "tercapai"},
-    "c6": {"status": "tercapai"},
-    "c7": {"status": "tercapai"},
-    "c8": {"status": "tercapai"},
-    "c9": {"status": "tercapai"},
-    "c10": {"status": "tercapai"},
-    "c11": {"status": "tercapai"},
-    "c12": {"status": "tercapai"},
-    "c13": {"status": "tercapai"},
-    "c14": {"status": "tercapai"},
-    "c15": {"status": "tercapai"},
-    "c16": {"status": "tercapai"},
-    "c17": {"status": "tercapai"}
+    "c1": {
+      "status": "tercapai"
+    },
+    "c2": {
+      "status": "tercapai"
+    },
+    "c3": {
+      "status": "tercapai"
+    },
+    "c4": {
+      "status": "tercapai"
+    },
+    "c5": {
+      "status": "tercapai"
+    },
+    "c6": {
+      "status": "tercapai"
+    },
+    "c7": {
+      "status": "tercapai"
+    },
+    "c8": {
+      "status": "tercapai"
+    },
+    "c9": {
+      "status": "tercapai"
+    },
+    "c10": {
+      "status": "tercapai"
+    },
+    "c11": {
+      "status": "tercapai"
+    },
+    "c12": {
+      "status": "tercapai"
+    },
+    "c13": {
+      "status": "tercapai"
+    },
+    "c14": {
+      "status": "tercapai"
+    },
+    "c15": {
+      "status": "tercapai"
+    },
+    "c16": {
+      "status": "tercapai"
+    },
+    "c17": {
+      "status": "tercapai"
+    }
   },
   "code_metrics": {
     "effective_lines": 3012,
@@ -37,72 +71,412 @@
     "svg_files": 1088,
     "svg_total_bytes": 2793929,
     "total_output_files": 16611,
-    "total_elapsed_sec": 37.2000
+    "total_elapsed_sec": 37.2
   },
   "stages": [
-    {"id": "S01", "name": "config_units", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S02", "name": "role_registry", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S03", "name": "wator_baseline_map", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S04", "name": "entities_128", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S05", "name": "ecosystems_map", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S06", "name": "output_schema", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S07", "name": "interaction_fixture", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S08", "name": "selftest_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S09", "name": "eco_baseline", "elapsed_sec": 0.0010, "files": 1},
-    {"id": "S10", "name": "habitat_capacities", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S11", "name": "disturbance_profiles", "elapsed_sec": 0.0077, "files": 1},
-    {"id": "S12", "name": "env_regimes", "elapsed_sec": 0.0039, "files": 1},
-    {"id": "S13", "name": "connectivity_levels", "elapsed_sec": 0.0038, "files": 1},
-    {"id": "S14", "name": "init_regimes", "elapsed_sec": 0.0077, "files": 1},
-    {"id": "S15", "name": "habitat_fixture", "elapsed_sec": 0.0020, "files": 1},
-    {"id": "S16", "name": "zero_disturbance_ctrl", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S17", "name": "range_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S18", "name": "env_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S19", "name": "producer_dynamics", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S20", "name": "consumer_dynamics", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S21", "name": "wator_prey_predator", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S22", "name": "nutrient_flow", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S23", "name": "detritus_decomp", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S24", "name": "habitat_builder_eng", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S25", "name": "repro_mort_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S26", "name": "migration_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S27", "name": "role_audit_all16", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S28", "name": "role_dynamics_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S29", "name": "eco_fixtures", "elapsed_sec": 0.0041, "files": 4},
-    {"id": "S30", "name": "eco_benchmarks", "elapsed_sec": 0.0079, "files": 12},
-    {"id": "S31", "name": "unique_eco_metrics", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S32", "name": "zero_harvest_ctrl", "elapsed_sec": 0.0020, "files": 1},
-    {"id": "S33", "name": "zero_conn_ctrl", "elapsed_sec": 0.0019, "files": 1},
-    {"id": "S34", "name": "mass_balance_audit", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S35", "name": "population_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S36", "name": "single_factor_sens", "elapsed_sec": 0.0029, "files": 1},
-    {"id": "S37", "name": "equity_fixture", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S38", "name": "cross_eco_summary", "elapsed_sec": 0.0001, "files": 21},
-    {"id": "S39", "name": "strategies_5", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S40", "name": "budget_audit", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S41", "name": "job_generator", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S42", "name": "job_count_check", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S43", "name": "parallel_exec", "elapsed_sec": 3.8252, "files": 1},
-    {"id": "S44", "name": "write_scenario_csvs", "elapsed_sec": 0.2729, "files": 15360},
-    {"id": "S45", "name": "regime_aggregates", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S46", "name": "strategy_comparison", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S47", "name": "ecosystem_comparison", "elapsed_sec": 0.0002, "files": 5},
-    {"id": "S48", "name": "factorial_manifest", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S49", "name": "sentinels_and_traces", "elapsed_sec": 0.0651, "files": 65},
-    {"id": "S50", "name": "temporal_summary", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S51", "name": "crn_ensemble", "elapsed_sec": 5.2088, "files": 1},
-    {"id": "S52", "name": "crn_ci95", "elapsed_sec": 0.0003, "files": 1},
-    {"id": "S53", "name": "crn_paired_contrasts", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S54", "name": "disturbance_sens", "elapsed_sec": 0.0154, "files": 1},
-    {"id": "S55", "name": "entity_count_sens", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S56", "name": "convergence", "elapsed_sec": 0.0001, "files": 1},
-    {"id": "S57", "name": "svg_eco_and_roles", "elapsed_sec": 0.0398, "files": 80},
-    {"id": "S58", "name": "svg_trophic_flows", "elapsed_sec": 0.0283, "files": 96},
-    {"id": "S59", "name": "svg_eco_and_strategies", "elapsed_sec": 0.1768, "files": 352},
-    {"id": "S60", "name": "svg_factorial_matrices", "elapsed_sec": 1.3459, "files": 256},
-    {"id": "S61", "name": "svg_ensemble_and_metrics", "elapsed_sec": 0.0578, "files": 304},
-    {"id": "S62", "name": "gallery_and_audit", "elapsed_sec": 0.0026, "files": 2},
-    {"id": "S63", "name": "workers_parity", "elapsed_sec": 0.0000, "files": 1},
-    {"id": "S64", "name": "criteria_and_vacuous", "elapsed_sec": 0.0028, "files": 2}
-  ]
+    {
+      "id": "S01",
+      "name": "config_units",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S02",
+      "name": "role_registry",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S03",
+      "name": "wator_baseline_map",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S04",
+      "name": "entities_128",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S05",
+      "name": "ecosystems_map",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S06",
+      "name": "output_schema",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S07",
+      "name": "interaction_fixture",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S08",
+      "name": "selftest_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S09",
+      "name": "eco_baseline",
+      "elapsed_sec": 0.001,
+      "files": 1
+    },
+    {
+      "id": "S10",
+      "name": "habitat_capacities",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S11",
+      "name": "disturbance_profiles",
+      "elapsed_sec": 0.0077,
+      "files": 1
+    },
+    {
+      "id": "S12",
+      "name": "env_regimes",
+      "elapsed_sec": 0.0039,
+      "files": 1
+    },
+    {
+      "id": "S13",
+      "name": "connectivity_levels",
+      "elapsed_sec": 0.0038,
+      "files": 1
+    },
+    {
+      "id": "S14",
+      "name": "init_regimes",
+      "elapsed_sec": 0.0077,
+      "files": 1
+    },
+    {
+      "id": "S15",
+      "name": "habitat_fixture",
+      "elapsed_sec": 0.002,
+      "files": 1
+    },
+    {
+      "id": "S16",
+      "name": "zero_disturbance_ctrl",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S17",
+      "name": "range_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S18",
+      "name": "env_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S19",
+      "name": "producer_dynamics",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S20",
+      "name": "consumer_dynamics",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S21",
+      "name": "wator_prey_predator",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S22",
+      "name": "nutrient_flow",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S23",
+      "name": "detritus_decomp",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S24",
+      "name": "habitat_builder_eng",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S25",
+      "name": "repro_mort_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S26",
+      "name": "migration_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S27",
+      "name": "role_audit_all16",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S28",
+      "name": "role_dynamics_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S29",
+      "name": "eco_fixtures",
+      "elapsed_sec": 0.0041,
+      "files": 4
+    },
+    {
+      "id": "S30",
+      "name": "eco_benchmarks",
+      "elapsed_sec": 0.0079,
+      "files": 12
+    },
+    {
+      "id": "S31",
+      "name": "unique_eco_metrics",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S32",
+      "name": "zero_harvest_ctrl",
+      "elapsed_sec": 0.002,
+      "files": 1
+    },
+    {
+      "id": "S33",
+      "name": "zero_conn_ctrl",
+      "elapsed_sec": 0.0019,
+      "files": 1
+    },
+    {
+      "id": "S34",
+      "name": "mass_balance_audit",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S35",
+      "name": "population_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S36",
+      "name": "single_factor_sens",
+      "elapsed_sec": 0.0029,
+      "files": 1
+    },
+    {
+      "id": "S37",
+      "name": "equity_fixture",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S38",
+      "name": "cross_eco_summary",
+      "elapsed_sec": 0.0001,
+      "files": 21
+    },
+    {
+      "id": "S39",
+      "name": "strategies_5",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S40",
+      "name": "budget_audit",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S41",
+      "name": "job_generator",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S42",
+      "name": "job_count_check",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S43",
+      "name": "parallel_exec",
+      "elapsed_sec": 3.8252,
+      "files": 1
+    },
+    {
+      "id": "S44",
+      "name": "write_scenario_csvs",
+      "elapsed_sec": 0.2729,
+      "files": 15360
+    },
+    {
+      "id": "S45",
+      "name": "regime_aggregates",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S46",
+      "name": "strategy_comparison",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S47",
+      "name": "ecosystem_comparison",
+      "elapsed_sec": 0.0002,
+      "files": 5
+    },
+    {
+      "id": "S48",
+      "name": "factorial_manifest",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S49",
+      "name": "sentinels_and_traces",
+      "elapsed_sec": 0.0651,
+      "files": 65
+    },
+    {
+      "id": "S50",
+      "name": "temporal_summary",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S51",
+      "name": "crn_ensemble",
+      "elapsed_sec": 5.2088,
+      "files": 1
+    },
+    {
+      "id": "S52",
+      "name": "crn_ci95",
+      "elapsed_sec": 0.0003,
+      "files": 1
+    },
+    {
+      "id": "S53",
+      "name": "crn_paired_contrasts",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S54",
+      "name": "disturbance_sens",
+      "elapsed_sec": 0.0154,
+      "files": 1
+    },
+    {
+      "id": "S55",
+      "name": "entity_count_sens",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S56",
+      "name": "convergence",
+      "elapsed_sec": 0.0001,
+      "files": 1
+    },
+    {
+      "id": "S57",
+      "name": "svg_eco_and_roles",
+      "elapsed_sec": 0.0398,
+      "files": 80
+    },
+    {
+      "id": "S58",
+      "name": "svg_trophic_flows",
+      "elapsed_sec": 0.0283,
+      "files": 96
+    },
+    {
+      "id": "S59",
+      "name": "svg_eco_and_strategies",
+      "elapsed_sec": 0.1768,
+      "files": 352
+    },
+    {
+      "id": "S60",
+      "name": "svg_factorial_matrices",
+      "elapsed_sec": 1.3459,
+      "files": 256
+    },
+    {
+      "id": "S61",
+      "name": "svg_ensemble_and_metrics",
+      "elapsed_sec": 0.0578,
+      "files": 304
+    },
+    {
+      "id": "S62",
+      "name": "gallery_and_audit",
+      "elapsed_sec": 0.0026,
+      "files": 2
+    },
+    {
+      "id": "S63",
+      "name": "workers_parity",
+      "elapsed_sec": 0.0,
+      "files": 1
+    },
+    {
+      "id": "S64",
+      "name": "criteria_and_vacuous",
+      "elapsed_sec": 0.0028,
+      "files": 2
+    }
+  ],
+  "run_completed_without_errors": true,
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "criteria_total": 17,
+    "criteria_with_measured": 0,
+    "criteria_with_threshold": 0,
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenarios_archive": "outputs/day010i/scenarios_all.csv.gz",
+    "scenario_rows": 15360,
+    "constant_columns_all_scenarios": {
+      "mass_bal_err": "0.0000",
+      "biodiv_index": "1.0000",
+      "coral_live_cover": "1.0000"
+    },
+    "constant_columns_needing_review": {
+      "biodiv_index": "1.0000",
+      "coral_live_cover": "1.0000"
+    },
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah)."
+  }
 }

@@ -28,479 +28,492 @@
   "cpus": 10,
   "criteria": {
     "c1": {
-      "status": "tercapai",
       "measured": "invalid_dist_nan=0",
+      "status": "tercapai",
       "threshold": "all distances valid, 0 NaN/Inf"
     },
     "c10": {
-      "status": "tercapai",
       "measured": "reps=128 paired_diff=-0.589 dB",
-      "threshold": "CRN shared shocks \u003e= 128 reps"
+      "status": "tercapai",
+      "threshold": "CRN shared shocks >= 128 reps"
     },
     "c11": {
-      "status": "tercapai",
       "measured": "h1=1c17a2e53472875a repeat=true",
-      "threshold": "workers 1/2/4 \u0026 repeat identical"
+      "status": "tercapai",
+      "threshold": "workers 1/2/4 & repeat identical"
     },
     "c12": {
-      "status": "tercapai",
       "measured": "sc=15360 svgs=1088 files=16578 broken=0",
-      "threshold": "\u003e=15360 sc, \u003e=1024 SVG, \u003e=16500 files, 0 broken"
+      "status": "tercapai",
+      "threshold": ">=15360 sc, >=1024 SVG, >=16500 files, 0 broken"
     },
     "c13": {
-      "status": "tercapai",
       "measured": "bad_xml=0 max_svg=7416 B",
-      "threshold": "0 invalid XML, all SVGs \u003c= 15360 B"
+      "status": "tercapai",
+      "threshold": "0 invalid XML, all SVGs <= 15360 B"
     },
     "c14": {
-      "status": "tercapai",
       "measured": "vacuous_flags=0",
+      "status": "tercapai",
       "threshold": "vacuous_flags == 0"
     },
     "c15": {
-      "status": "tercapai",
       "measured": "synthetic_disclaimer=true",
+      "status": "tercapai",
       "threshold": "claims bounded to synthetic study"
     },
     "c16": {
-      "status": "tercapai",
       "measured": "go_lines=3117",
-      "threshold": "3000 \u003c= effective Go lines \u003c= 5000"
+      "status": "tercapai",
+      "threshold": "3000 <= effective Go lines <= 5000"
     },
     "c17": {
-      "status": "tercapai",
       "measured": "selftest_ok=true",
+      "status": "tercapai",
       "threshold": "selftest passes cleanly"
     },
     "c2": {
-      "status": "tercapai",
       "measured": "err=1.78e-15 dB",
-      "threshold": "single source err \u003c= 1e-9 dB"
+      "status": "tercapai",
+      "threshold": "single source err <= 1e-9 dB"
     },
     "c3": {
-      "status": "tercapai",
       "measured": "gain=+3.0096 dB",
+      "status": "tercapai",
       "threshold": "two equal sources +3.0103 +- 0.01 dB"
     },
     "c4": {
-      "status": "tercapai",
       "measured": "mono=true",
+      "status": "tercapai",
       "threshold": "adding source never lowers total"
     },
     "c5": {
-      "status": "tercapai",
       "measured": "mono=true",
+      "status": "tercapai",
       "threshold": "higher barrier never raises energy"
     },
     "c6": {
-      "status": "tercapai",
       "measured": "floor=35.00 dB",
+      "status": "tercapai",
       "threshold": "zero-source returns finite floor 35.0 dB"
     },
     "c7": {
-      "status": "tercapai",
       "measured": "budget_eq=true (120.0)",
+      "status": "tercapai",
       "threshold": "all M1..M4 cost == 120.0 units"
     },
     "c8": {
-      "status": "tercapai",
       "measured": "err=0.00e+00 dB",
-      "threshold": "diurnal linear energy duration weighted \u003c= 1e-9 dB"
+      "status": "tercapai",
+      "threshold": "diurnal linear energy duration weighted <= 1e-9 dB"
     },
     "c9": {
-      "status": "tercapai",
       "measured": "equity_ok=true",
-      "threshold": "balanced Jain=1 \u003e skewed"
+      "status": "tercapai",
+      "threshold": "balanced Jain=1 > skewed"
     }
   },
   "det_csv_fnv1a": "1b5e1e4c54e1d96b",
   "go_version": "go1.27.4",
   "project": "day010f_urban_noise_atlas_go",
+  "run_completed_without_errors": true,
   "scale": "full",
+  "schema_audit": {
+    "audited_on": "2026-11-30",
+    "constant_columns_all_scenarios": {},
+    "constant_columns_needing_review": {},
+    "criteria_total": 17,
+    "criteria_with_measured": 17,
+    "criteria_with_threshold": 17,
+    "note": "Ditambahkan oleh perapihan 2026-11-30 secara aditif; nilai criteria tidak diubah. Kolom konstan yang butuh tinjauan adalah kandidat metrik yang tidak bergerak (belum tentu salah).",
+    "run_completed_basis": "stages_completed == jumlah tahap tercatat",
+    "scenario_rows": 15360,
+    "scenarios_archive": "outputs/day010f/scenarios_all.csv.gz"
+  },
   "stages": [
     {
+      "elapsed_sec": 0.0002,
+      "files": 1,
       "id": "S01",
-      "name": "config_units",
-      "elapsed_sec": 0.0002,
-      "files": 1
+      "name": "config_units"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S02",
-      "name": "seed_registry",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "seed_registry"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S03",
-      "name": "city_map",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "city_map"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S04",
-      "name": "output_schema",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "output_schema"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S05",
-      "name": "synthetic_assumptions",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "synthetic_assumptions"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S06",
-      "name": "distance_fixture",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "distance_fixture"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S07",
-      "name": "energy_db_fixture",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "energy_db_fixture"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S08",
-      "name": "selftest_summary",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "selftest_summary"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S09",
-      "name": "traffic_profiles",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "traffic_profiles"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S10",
-      "name": "fixed_sources",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "fixed_sources"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S11",
-      "name": "receiver_distances",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "receiver_distances"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S12",
-      "name": "distance_attenuation",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "distance_attenuation"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S13",
-      "name": "screening_factors",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "screening_factors"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S14",
-      "name": "wind_factors",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "wind_factors"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S15",
-      "name": "receiver_map",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "receiver_map"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S16",
-      "name": "zero_source_control",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "zero_source_control"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S17",
-      "name": "propagation_range_check",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "propagation_range_check"
     },
     {
-      "id": "S18",
-      "name": "profile_summary",
       "elapsed_sec": 0.0032,
-      "files": 1
+      "files": 1,
+      "id": "S18",
+      "name": "profile_summary"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S19",
-      "name": "road_source_power",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "road_source_power"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S20",
-      "name": "linear_energy_table",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "linear_energy_table"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S21",
-      "name": "db_summation_scaling",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "db_summation_scaling"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S22",
-      "name": "noise_floor_check",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "noise_floor_check"
     },
     {
+      "elapsed_sec": 0.0004,
+      "files": 1,
       "id": "S23",
-      "name": "time_blocks",
-      "elapsed_sec": 0.0004,
-      "files": 1
+      "name": "time_blocks"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S24",
-      "name": "occupancy_maps",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "occupancy_maps"
     },
     {
+      "elapsed_sec": 0.0016,
+      "files": 1,
       "id": "S25",
-      "name": "exposure_metrics",
-      "elapsed_sec": 0.0016,
-      "files": 1
+      "name": "exposure_metrics"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S26",
-      "name": "diurnal_agg_fixture",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "diurnal_agg_fixture"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S27",
-      "name": "district_equity_fixture",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "district_equity_fixture"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S28",
-      "name": "dimension_audit",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "dimension_audit"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S29",
-      "name": "mitigation_packages",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "mitigation_packages"
     },
     {
+      "elapsed_sec": 0,
+      "files": 1,
       "id": "S30",
-      "name": "budget_parity",
-      "elapsed_sec": 0,
-      "files": 1
+      "name": "budget_parity"
     },
     {
+      "elapsed_sec": 0.0005,
+      "files": 1,
       "id": "S31",
-      "name": "speed_control",
-      "elapsed_sec": 0.0005,
-      "files": 1
+      "name": "speed_control"
     },
     {
+      "elapsed_sec": 0.0005,
+      "files": 1,
       "id": "S32",
-      "name": "low_noise_surface",
-      "elapsed_sec": 0.0005,
-      "files": 1
+      "name": "low_noise_surface"
     },
     {
+      "elapsed_sec": 0.0005,
+      "files": 1,
       "id": "S33",
-      "name": "corridor_barrier",
-      "elapsed_sec": 0.0005,
-      "files": 1
+      "name": "corridor_barrier"
     },
     {
+      "elapsed_sec": 0.0005,
+      "files": 1,
       "id": "S34",
-      "name": "combined_package",
-      "elapsed_sec": 0.0005,
-      "files": 1
+      "name": "combined_package"
     },
     {
-      "id": "S35",
-      "name": "baseline_control",
       "elapsed_sec": 0.0004,
-      "files": 1
+      "files": 1,
+      "id": "S35",
+      "name": "baseline_control"
     },
     {
-      "id": "S36",
-      "name": "mitigation_direction_check",
       "elapsed_sec": 0.0016,
-      "files": 1
+      "files": 1,
+      "id": "S36",
+      "name": "mitigation_direction_check"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S37",
-      "name": "distance_sensitivity",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "distance_sensitivity"
     },
     {
-      "id": "S38",
-      "name": "district_mitigation_summary",
       "elapsed_sec": 0.002,
-      "files": 1
+      "files": 1,
+      "id": "S38",
+      "name": "district_mitigation_summary"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S39",
-      "name": "job_generator",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "job_generator"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S40",
-      "name": "count_check",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "count_check"
     },
     {
-      "id": "S41",
-      "name": "parallel_exec",
       "elapsed_sec": 0.0563,
-      "files": 1
+      "files": 1,
+      "id": "S41",
+      "name": "parallel_exec"
     },
     {
-      "id": "S42",
-      "name": "write_scenario_csvs",
       "elapsed_sec": 0.4674,
-      "files": 15361
+      "files": 15361,
+      "id": "S42",
+      "name": "write_scenario_csvs"
     },
     {
-      "id": "S43",
-      "name": "regime_aggregates",
       "elapsed_sec": 0.0178,
-      "files": 2
+      "files": 2,
+      "id": "S43",
+      "name": "regime_aggregates"
     },
     {
-      "id": "S44",
-      "name": "mitigation_comparison",
       "elapsed_sec": 0.0053,
-      "files": 2
+      "files": 2,
+      "id": "S44",
+      "name": "mitigation_comparison"
     },
     {
-      "id": "S45",
-      "name": "traffic_mitig_heatmap",
       "elapsed_sec": 0.0009,
-      "files": 1
+      "files": 1,
+      "id": "S45",
+      "name": "traffic_mitig_heatmap"
     },
     {
-      "id": "S46",
-      "name": "night_analysis",
       "elapsed_sec": 0.0005,
-      "files": 1
+      "files": 1,
+      "id": "S46",
+      "name": "night_analysis"
     },
     {
-      "id": "S47",
-      "name": "district_equity",
       "elapsed_sec": 0.0085,
-      "files": 3
+      "files": 3,
+      "id": "S47",
+      "name": "district_equity"
     },
     {
-      "id": "S48",
-      "name": "factorial_manifest",
       "elapsed_sec": 0.0017,
-      "files": 2
+      "files": 2,
+      "id": "S48",
+      "name": "factorial_manifest"
     },
     {
-      "id": "S49",
-      "name": "sentinels_and_traces",
       "elapsed_sec": 0.0312,
-      "files": 65
+      "files": 65,
+      "id": "S49",
+      "name": "sentinels_and_traces"
     },
     {
+      "elapsed_sec": 0.0001,
+      "files": 1,
       "id": "S50",
-      "name": "replicate_seeds",
-      "elapsed_sec": 0.0001,
-      "files": 1
+      "name": "replicate_seeds"
     },
     {
-      "id": "S51",
-      "name": "crn_ensemble",
       "elapsed_sec": 2.5809,
-      "files": 1
+      "files": 1,
+      "id": "S51",
+      "name": "crn_ensemble"
     },
     {
+      "elapsed_sec": 0.0003,
+      "files": 1,
       "id": "S52",
-      "name": "crn_ci95",
-      "elapsed_sec": 0.0003,
-      "files": 1
+      "name": "crn_ci95"
     },
     {
-      "id": "S53",
-      "name": "crn_contrasts",
       "elapsed_sec": 0.0002,
-      "files": 1
+      "files": 1,
+      "id": "S53",
+      "name": "crn_contrasts"
     },
     {
-      "id": "S54",
-      "name": "traffic_sensitivity",
       "elapsed_sec": 0.0024,
-      "files": 1
+      "files": 1,
+      "id": "S54",
+      "name": "traffic_sensitivity"
     },
     {
-      "id": "S55",
-      "name": "wind_sensitivity",
       "elapsed_sec": 0.0012,
-      "files": 1
+      "files": 1,
+      "id": "S55",
+      "name": "wind_sensitivity"
     },
     {
-      "id": "S56",
-      "name": "convergence",
       "elapsed_sec": 0.0001,
-      "files": 1
+      "files": 1,
+      "id": "S56",
+      "name": "convergence"
     },
     {
-      "id": "S57",
-      "name": "svg_city_and_propagation",
       "elapsed_sec": 0.0469,
-      "files": 64
+      "files": 64,
+      "id": "S57",
+      "name": "svg_city_and_propagation"
     },
     {
-      "id": "S58",
-      "name": "svg_diurnal_and_occupancy",
       "elapsed_sec": 0.0593,
-      "files": 256
+      "files": 256,
+      "id": "S58",
+      "name": "svg_diurnal_and_occupancy"
     },
     {
-      "id": "S59",
-      "name": "svg_mitigation_comparisons",
       "elapsed_sec": 0.0658,
-      "files": 192
+      "files": 192,
+      "id": "S59",
+      "name": "svg_mitigation_comparisons"
     },
     {
-      "id": "S60",
-      "name": "svg_factorial_matrices",
       "elapsed_sec": 0.076,
-      "files": 288
+      "files": 288,
+      "id": "S60",
+      "name": "svg_factorial_matrices"
     },
     {
-      "id": "S61",
-      "name": "svg_ensemble_and_audit",
       "elapsed_sec": 0.0989,
-      "files": 288
+      "files": 288,
+      "id": "S61",
+      "name": "svg_ensemble_and_audit"
     },
     {
-      "id": "S62",
-      "name": "gallery_and_audit",
       "elapsed_sec": 0.0063,
-      "files": 2
+      "files": 2,
+      "id": "S62",
+      "name": "gallery_and_audit"
     },
     {
-      "id": "S63",
-      "name": "workers_parity",
       "elapsed_sec": 0,
-      "files": 1
+      "files": 1,
+      "id": "S63",
+      "name": "workers_parity"
     },
     {
-      "id": "S64",
-      "name": "criteria_and_results",
       "elapsed_sec": 0.0003,
-      "files": 2
+      "files": 2,
+      "id": "S64",
+      "name": "criteria_and_results"
     }
   ],
   "vacuous_flags": null,
