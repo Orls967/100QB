@@ -1,0 +1,9 @@
+intro_id,count,mean_est_prob
+P0_ZeroIntro,2048,0.0000
+P1_SingleEstuary,2048,0.7706
+P2_SeagrassCompetitor,2048,0.7668
+P3_CoralGrazerWave,2048,0.7698
+P4_ForestPestPulse,2048,0.7562
+P5_DualMarineHub,2048,0.7761
+P6_ArchipelagoPulse,2048,1.0000
+P7_ChronicBallast,2048,1.0000

@@ -157,7 +157,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 81/100 sesi (81%)** · quant: 45 · sim: 36
+**Progres: 82/100 sesi (82%)** · quant: 45 · sim: 37
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -242,6 +242,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 10h | 079 | `sim` | `rust` | day010h_coastal_fish_cold_chain_atlas_rust | - | [day010h_coastal_fish_cold_chain_atlas_rust](projects/rust/day010h_coastal_fish_cold_chain_atlas_rust) |
 | 10i | 080 | `sim` | `cpp` | Atlas Ekosistem Kepulauan Nawasagara (C++20) | 2026-11-29 | [day010i_archipelago_ecosystems_cpp](projects/cpp/day010i_archipelago_ecosystems_cpp) |
 | 10i | 081 | `sim` | `go` | Atlas Ekosistem Kepulauan Nawasagara (Go) | 2026-11-29 | [day010i_archipelago_ecosystems_go](projects/go/day010i_archipelago_ecosystems_go) |
+| 10j | 082 | `sim` | `rust` | Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust) | 2026-11-29 | [day010j_invasion_biosecurity_atlas_rust](projects/rust/day010j_invasion_biosecurity_atlas_rust) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

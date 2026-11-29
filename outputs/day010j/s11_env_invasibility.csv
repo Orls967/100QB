@@ -1,0 +1,5 @@
+env_id,invasibility_mul,native_stress,total_inv
+V0_Baseline,1.0000,0.0000,437.1906
+V1_WarmPulse,1.2500,0.0300,437.1902
+V2_Eutrophic,1.3500,0.0400,437.1897
+V3_CoolClear,0.8200,0.0100,437.1900

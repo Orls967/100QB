@@ -1,0 +1,5 @@
+eco,target_metric,mean_native_final,mean_inv_peak
+MANGROVE,invasion_spread,363.3897,44.7087
+SEAGRASS,surviving_seagrass_cover,323.5064,48.9559
+CORAL,invader_establishment,343.6426,47.1912
+COASTAL_FOREST,invaded_node_area,402.7546,51.1068

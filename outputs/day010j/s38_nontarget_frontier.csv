@@ -1,0 +1,9 @@
+strat_id,invader_suppressed,nontarget_collateral,suppression_per_collateral,action_cost
+B0_NoAction,0.0000,0.0000,0.0000,32.5778
+B1_PathwayInspect,19.9883,0.0000,19.9883,179.6299
+B2_SourceQuarant,26.7015,0.0000,26.7015,189.2920
+B3_EarlyRemoval,394.4774,14.7190,25.0955,147.0059
+B4_CorridorClamp,22.1232,0.0000,22.1232,185.3005
+B5_HabitatResist,20.2259,0.0000,20.2259,174.7946
+B6_JointSurv,71.5067,0.0000,71.5067,236.9053
+B7_Integrated,125.3715,0.0000,125.3715,187.8957

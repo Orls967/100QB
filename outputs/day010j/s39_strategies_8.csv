@@ -1,0 +1,9 @@
+strat_id,name,budget,pathway_block,quarantine,removal,corridor_clamp,habitat_resist,surv_boost,nontarget_risk
+B0_NoAction,NoActionControl,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B1_PathwayInspect,PathwayInspection,120.0000,0.5200,0.1200,0.0800,0.0800,0.0400,0.1200,0.0060
+B2_SourceQuarant,SourceQuarantine,120.0000,0.2800,0.5600,0.1200,0.2200,0.0300,0.0800,0.0140
+B3_EarlyRemoval,EarlyDetectionRemoval,120.0000,0.1000,0.1000,0.6200,0.0600,0.0400,0.3500,0.0260
+B4_CorridorClamp,CorridorRestriction,120.0000,0.1800,0.2400,0.1000,0.6400,0.0500,0.0600,0.0090
+B5_HabitatResist,HabitatResilienceBoost,120.0000,0.0800,0.0600,0.0900,0.0700,0.5200,0.0600,0.0030
+B6_JointSurv,JointCrossEcoSurveillance,120.0000,0.2000,0.1600,0.3200,0.1800,0.0800,0.5500,0.0110
+B7_Integrated,IntegratedResponsePortfolio,120.0000,0.3200,0.2800,0.4200,0.3400,0.2200,0.3400,0.0120

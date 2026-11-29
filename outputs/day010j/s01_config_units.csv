@@ -1,0 +1,9 @@
+param,value,unit
+fp_scale,10000,basis_10000
+n_steps,128,steps
+n_ecosystems,4,ecosystems
+n_roles,16,roles
+n_baseline_entities,128,from_10i
+n_extra_entities,64,added_10j
+n_entities_total,192,entity_cohorts
+master_seed,2026112902,u64

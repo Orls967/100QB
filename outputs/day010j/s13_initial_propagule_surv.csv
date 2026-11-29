@@ -1,0 +1,5 @@
+surv_id,coverage,mean_detect_step,total_inv
+U0_None,0.0000,18.5000,19.4821
+U1_Low,0.2500,15.2500,9.1824
+U2_Moderate,0.6000,13.0000,4.4421
+U3_High,0.9200,13.0000,4.0840

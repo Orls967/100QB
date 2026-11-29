@@ -1,0 +1,9 @@
+intro_id,b0_inv_peak,b7_inv_peak,b0_primary,b7_primary
+P0_ZeroIntro,0.0000,0.0000,0.0000,0.0000
+P1_SingleEstuary,111.0074,47.8785,1.0000,1.0000
+P2_SeagrassCompetitor,76.8695,1.1215,1.0000,0.0311
+P3_CoralGrazerWave,89.6548,4.3602,1.0000,0.1211
+P4_ForestPestPulse,90.5485,11.2447,1.0000,0.3123
+P5_DualMarineHub,83.6275,1.6749,1.0000,0.0465
+P6_ArchipelagoPulse,111.8365,81.2892,1.0000,1.0000
+P7_ChronicBallast,112.4125,89.3326,1.0000,1.0000

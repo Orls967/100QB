@@ -1,0 +1,2 @@
+eco,target_metric,expected_fix,measured_fix,abs_err,sim_primary,pass
+COASTAL_FOREST,invaded_node_area,0.1800,0.1800,0.0000,1.0000,true

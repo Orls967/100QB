@@ -1,0 +1,129 @@
+entity_id,role_id,role_code,home_eco,status,jobdesk
+ENT_000_Rhizophora_Apiculata_Stand,R00,PRODUCER,MANGROVE,native,Rhizophora_Apiculata_Stand (PRODUCER) di MANGROVE: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_001_Avicennia_Marina_Fringe,R00,PRODUCER,MANGROVE,native,Avicennia_Marina_Fringe (PRODUCER) di MANGROVE: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_002_Bruguiera_Gymnorrhiza_Zone,R00,PRODUCER,MANGROVE,native,Bruguiera_Gymnorrhiza_Zone (PRODUCER) di MANGROVE: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_003_Sonneratia_Alba_Pioneer,R00,PRODUCER,MANGROVE,native,Sonneratia_Alba_Pioneer (PRODUCER) di MANGROVE: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_004_Prop_Root_Matrix_West,R01,HABITAT_BUILDER,MANGROVE,native,Prop_Root_Matrix_West (HABITAT_BUILDER) di MANGROVE: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_005_Prop_Root_Matrix_East,R01,HABITAT_BUILDER,MANGROVE,native,Prop_Root_Matrix_East (HABITAT_BUILDER) di MANGROVE: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_006_Pneumatophore_Belt_South,R01,HABITAT_BUILDER,MANGROVE,native,Pneumatophore_Belt_South (HABITAT_BUILDER) di MANGROVE: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_007_Mangrove_Sunbird_Pollinator,R02,POLLINATOR,MANGROVE,native,Mangrove_Sunbird_Pollinator (POLLINATOR) di MANGROVE: Memindahkan serbuk sari untuk mendukung laju reproduksi produsen pesisir
+ENT_008_Nectar_Bat_Pollinator,R02,POLLINATOR,MANGROVE,native,Nectar_Bat_Pollinator (POLLINATOR) di MANGROVE: Memindahkan serbuk sari untuk mendukung laju reproduksi produsen pesisir
+ENT_009_Tidal_Propagule_Drifter_A,R03,SEED_DISPERSER,MANGROVE,native,Tidal_Propagule_Drifter_A (SEED_DISPERSER) di MANGROVE: Memindahkan benih atau propagul antarlokasi untuk pemulihan kanopi dan muara
+ENT_010_Tidal_Propagule_Drifter_B,R03,SEED_DISPERSER,MANGROVE,native,Tidal_Propagule_Drifter_B (SEED_DISPERSER) di MANGROVE: Memindahkan benih atau propagul antarlokasi untuk pemulihan kanopi dan muara
+ENT_011_Estuary_Fruit_Bat_Disperser,R03,SEED_DISPERSER,MANGROVE,native,Estuary_Fruit_Bat_Disperser (SEED_DISPERSER) di MANGROVE: Memindahkan benih atau propagul antarlokasi untuk pemulihan kanopi dan muara
+ENT_012_Sesarmid_Leaf_Grazer,R04,GRAZER,MANGROVE,native,Sesarmid_Leaf_Grazer (GRAZER) di MANGROVE: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_013_Mud_Whelk_Algal_Grazer,R04,GRAZER,MANGROVE,native,Mud_Whelk_Algal_Grazer (GRAZER) di MANGROVE: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_014_Mangrove_Oyster_Bed,R05,FILTER_FEEDER,MANGROVE,native,Mangrove_Oyster_Bed (FILTER_FEEDER) di MANGROVE: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_015_Barnacle_Root_Filter,R05,FILTER_FEEDER,MANGROVE,native,Barnacle_Root_Filter (FILTER_FEEDER) di MANGROVE: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_016_Fiddler_Crab_Detritivore,R07,DETRITIVORE,MANGROVE,native,Fiddler_Crab_Detritivore (DETRITIVORE) di MANGROVE: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_017_Telescopium_Snail,R07,DETRITIVORE,MANGROVE,native,Telescopium_Snail (DETRITIVORE) di MANGROVE: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_018_Polychaete_Mud_Detritivore,R07,DETRITIVORE,MANGROVE,native,Polychaete_Mud_Detritivore (DETRITIVORE) di MANGROVE: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_019_Estuarine_Fungi_Decomposer,R08,DECOMPOSER,MANGROVE,native,Estuarine_Fungi_Decomposer (DECOMPOSER) di MANGROVE: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_020_Sulfate_Bacteria_Guild,R08,DECOMPOSER,MANGROVE,native,Sulfate_Bacteria_Guild (DECOMPOSER) di MANGROVE: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_021_Cellulose_Microbe_Guild,R08,DECOMPOSER,MANGROVE,native,Cellulose_Microbe_Guild (DECOMPOSER) di MANGROVE: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_022_Juvenile_Mullet_Prey,R09,PREY,MANGROVE,native,Juvenile_Mullet_Prey (PREY) di MANGROVE: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_023_Glassfish_Shoal_Prey,R09,PREY,MANGROVE,native,Glassfish_Shoal_Prey (PREY) di MANGROVE: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_024_Mudskipper_WaTor_Prey,R09,PREY,MANGROVE,native,Mudskipper_WaTor_Prey (PREY) di MANGROVE: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_025_Archerfish_Omnivore,R10,OMNIVORE,MANGROVE,native,Archerfish_Omnivore (OMNIVORE) di MANGROVE: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_026_Mud_Crab_Scylla_Omnivore,R10,OMNIVORE,MANGROVE,native,Mud_Crab_Scylla_Omnivore (OMNIVORE) di MANGROVE: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_027_Mangrove_Snapper_Meso,R11,MESOPREDATOR,MANGROVE,native,Mangrove_Snapper_Meso (MESOPREDATOR) di MANGROVE: Memangsa kelompok mangsa menengah dan dikendalikan oleh predator puncak
+ENT_028_Estuarine_Shark_WaTor_Pred,R12,PREDATOR,MANGROVE,native,Estuarine_Shark_WaTor_Pred (PREDATOR) di MANGROVE: Baseline hiu Wa-Tor: memangsa ikan/mangsa untuk kendali populasi dan mati bila energi habis
+ENT_029_Saltwater_Crocodile_Apex,R13,APEX_PREDATOR,MANGROVE,native,Saltwater_Crocodile_Apex (APEX_PREDATOR) di MANGROVE: Memberi kendali top-down pada mesopredator dan predator di seluruh jaringan trofik
+ENT_030_Burrowing_Thalassina_Eng,R14,ECOSYSTEM_ENGINEER,MANGROVE,native,Burrowing_Thalassina_Eng (ECOSYSTEM_ENGINEER) di MANGROVE: Mengubah sedimen dan stabilitas fisik substrat tanpa membangun struktur karang/kanopi utama
+ENT_031_Tidal_Prawn_Nutrient_Trans,R15,NUTRIENT_TRANSPORTER,MANGROVE,native,Tidal_Prawn_Nutrient_Trans (NUTRIENT_TRANSPORTER) di MANGROVE: Memindahkan nutrien antarekosistem melalui migrasi lintas koridor
+ENT_032_Thalassia_Hemprichii_Bed,R00,PRODUCER,SEAGRASS,native,Thalassia_Hemprichii_Bed (PRODUCER) di SEAGRASS: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_033_Enhalus_Acoroides_Meadow,R00,PRODUCER,SEAGRASS,native,Enhalus_Acoroides_Meadow (PRODUCER) di SEAGRASS: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_034_Cymodocea_Rotundata_Patch,R00,PRODUCER,SEAGRASS,native,Cymodocea_Rotundata_Patch (PRODUCER) di SEAGRASS: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_035_Halodule_Uninervis_Edge,R00,PRODUCER,SEAGRASS,native,Halodule_Uninervis_Edge (PRODUCER) di SEAGRASS: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_036_Epiphytic_Microalgae_Pool,R00,PRODUCER,SEAGRASS,native,Epiphytic_Microalgae_Pool (PRODUCER) di SEAGRASS: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_037_Seagrass_Rhizome_Mat_North,R01,HABITAT_BUILDER,SEAGRASS,native,Seagrass_Rhizome_Mat_North (HABITAT_BUILDER) di SEAGRASS: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_038_Seagrass_Rhizome_Mat_South,R01,HABITAT_BUILDER,SEAGRASS,native,Seagrass_Rhizome_Mat_South (HABITAT_BUILDER) di SEAGRASS: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_039_Green_Turtle_Grazer,R04,GRAZER,SEAGRASS,native,Green_Turtle_Grazer (GRAZER) di SEAGRASS: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_040_Dugong_Meadow_Grazer,R04,GRAZER,SEAGRASS,native,Dugong_Meadow_Grazer (GRAZER) di SEAGRASS: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_041_Rabbitfish_Siganus_Grazer,R04,GRAZER,SEAGRASS,native,Rabbitfish_Siganus_Grazer (GRAZER) di SEAGRASS: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_042_Sea_Urchin_Tripneustes,R04,GRAZER,SEAGRASS,native,Sea_Urchin_Tripneustes (GRAZER) di SEAGRASS: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_043_Pinna_Pen_Shell_Filter,R05,FILTER_FEEDER,SEAGRASS,native,Pinna_Pen_Shell_Filter (FILTER_FEEDER) di SEAGRASS: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_044_Ascidian_Tunicata_Filter,R05,FILTER_FEEDER,SEAGRASS,native,Ascidian_Tunicata_Filter (FILTER_FEEDER) di SEAGRASS: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_045_Sponge_Meadow_Filter,R05,FILTER_FEEDER,SEAGRASS,native,Sponge_Meadow_Filter (FILTER_FEEDER) di SEAGRASS: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_046_Silverside_Planktivore,R06,PLANKTIVORE,SEAGRASS,native,Silverside_Planktivore (PLANKTIVORE) di SEAGRASS: Memindahkan biomassa plankton dan nutrien mikro ke tingkat trofik menengah
+ENT_047_Anchovy_Meadow_Planktivore,R06,PLANKTIVORE,SEAGRASS,native,Anchovy_Meadow_Planktivore (PLANKTIVORE) di SEAGRASS: Memindahkan biomassa plankton dan nutrien mikro ke tingkat trofik menengah
+ENT_048_Sea_Cucumber_Holothuria,R07,DETRITIVORE,SEAGRASS,native,Sea_Cucumber_Holothuria (DETRITIVORE) di SEAGRASS: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_049_Amphipod_Leaf_Detritivore,R07,DETRITIVORE,SEAGRASS,native,Amphipod_Leaf_Detritivore (DETRITIVORE) di SEAGRASS: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_050_Rhizosphere_Decomposer,R08,DECOMPOSER,SEAGRASS,native,Rhizosphere_Decomposer (DECOMPOSER) di SEAGRASS: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_051_Marine_Bacillus_Decomposer,R08,DECOMPOSER,SEAGRASS,native,Marine_Bacillus_Decomposer (DECOMPOSER) di SEAGRASS: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_052_Benthic_Anaerobe_Decomposer,R08,DECOMPOSER,SEAGRASS,native,Benthic_Anaerobe_Decomposer (DECOMPOSER) di SEAGRASS: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_053_Cardinalfish_WaTor_Prey,R09,PREY,SEAGRASS,native,Cardinalfish_WaTor_Prey (PREY) di SEAGRASS: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_054_Pipefish_Canopy_Prey,R09,PREY,SEAGRASS,native,Pipefish_Canopy_Prey (PREY) di SEAGRASS: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_055_Seahorse_Shoal_Prey,R09,PREY,SEAGRASS,native,Seahorse_Shoal_Prey (PREY) di SEAGRASS: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_056_Juvenile_Emperor_Prey,R09,PREY,SEAGRASS,native,Juvenile_Emperor_Prey (PREY) di SEAGRASS: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_057_Blue_Swimmer_Crab_Omnivore,R10,OMNIVORE,SEAGRASS,native,Blue_Swimmer_Crab_Omnivore (OMNIVORE) di SEAGRASS: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_058_Pufferfish_Meadow_Omnivore,R10,OMNIVORE,SEAGRASS,native,Pufferfish_Meadow_Omnivore (OMNIVORE) di SEAGRASS: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_059_Barracuda_Juvenile_Meso,R11,MESOPREDATOR,SEAGRASS,native,Barracuda_Juvenile_Meso (MESOPREDATOR) di SEAGRASS: Memangsa kelompok mangsa menengah dan dikendalikan oleh predator puncak
+ENT_060_Blacktip_Shark_WaTor_Pred,R12,PREDATOR,SEAGRASS,native,Blacktip_Shark_WaTor_Pred (PREDATOR) di SEAGRASS: Baseline hiu Wa-Tor: memangsa ikan/mangsa untuk kendali populasi dan mati bila energi habis
+ENT_061_Tiger_Grouper_Predator,R12,PREDATOR,SEAGRASS,native,Tiger_Grouper_Predator (PREDATOR) di SEAGRASS: Baseline hiu Wa-Tor: memangsa ikan/mangsa untuk kendali populasi dan mati bila energi habis
+ENT_062_Callianassa_Ghost_Shrimp_Eng,R14,ECOSYSTEM_ENGINEER,SEAGRASS,native,Callianassa_Ghost_Shrimp_Eng (ECOSYSTEM_ENGINEER) di SEAGRASS: Mengubah sedimen dan stabilitas fisik substrat tanpa membangun struktur karang/kanopi utama
+ENT_063_Migratory_Mullet_Nutrient_Trans,R15,NUTRIENT_TRANSPORTER,SEAGRASS,native,Migratory_Mullet_Nutrient_Trans (NUTRIENT_TRANSPORTER) di SEAGRASS: Memindahkan nutrien antarekosistem melalui migrasi lintas koridor
+ENT_064_Turf_Algae_Guild,R00,PRODUCER,CORAL,native,Turf_Algae_Guild (PRODUCER) di CORAL: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_065_Crustose_Coralline_Algae,R00,PRODUCER,CORAL,native,Crustose_Coralline_Algae (PRODUCER) di CORAL: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_066_Zooxanthellae_Symbiont_Pool,R00,PRODUCER,CORAL,native,Zooxanthellae_Symbiont_Pool (PRODUCER) di CORAL: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_067_Acropora_Table_Builder,R01,HABITAT_BUILDER,CORAL,native,Acropora_Table_Builder (HABITAT_BUILDER) di CORAL: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_068_Porites_Massive_Builder,R01,HABITAT_BUILDER,CORAL,native,Porites_Massive_Builder (HABITAT_BUILDER) di CORAL: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_069_Montipora_Plate_Builder,R01,HABITAT_BUILDER,CORAL,native,Montipora_Plate_Builder (HABITAT_BUILDER) di CORAL: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_070_Pocillopora_Branch_Builder,R01,HABITAT_BUILDER,CORAL,native,Pocillopora_Branch_Builder (HABITAT_BUILDER) di CORAL: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_071_Parrotfish_Scarus_Grazer,R04,GRAZER,CORAL,native,Parrotfish_Scarus_Grazer (GRAZER) di CORAL: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_072_Surgeonfish_Acanthurus,R04,GRAZER,CORAL,native,Surgeonfish_Acanthurus (GRAZER) di CORAL: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_073_Diadema_Urchin_Grazer,R04,GRAZER,CORAL,native,Diadema_Urchin_Grazer (GRAZER) di CORAL: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_074_Tridacna_Giant_Clam,R05,FILTER_FEEDER,CORAL,native,Tridacna_Giant_Clam (FILTER_FEEDER) di CORAL: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_075_Xestospongia_Barrel_Sponge,R05,FILTER_FEEDER,CORAL,native,Xestospongia_Barrel_Sponge (FILTER_FEEDER) di CORAL: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_076_Crinoid_Feather_Filter,R05,FILTER_FEEDER,CORAL,native,Crinoid_Feather_Filter (FILTER_FEEDER) di CORAL: Menyaring partikel tersuspensi dan detritus halus dari kolom perairan
+ENT_077_Chromis_Reef_Planktivore,R06,PLANKTIVORE,CORAL,native,Chromis_Reef_Planktivore (PLANKTIVORE) di CORAL: Memindahkan biomassa plankton dan nutrien mikro ke tingkat trofik menengah
+ENT_078_Anthias_Wall_Planktivore,R06,PLANKTIVORE,CORAL,native,Anthias_Wall_Planktivore (PLANKTIVORE) di CORAL: Memindahkan biomassa plankton dan nutrien mikro ke tingkat trofik menengah
+ENT_079_Fusilier_School_Planktivore,R06,PLANKTIVORE,CORAL,native,Fusilier_School_Planktivore (PLANKTIVORE) di CORAL: Memindahkan biomassa plankton dan nutrien mikro ke tingkat trofik menengah
+ENT_080_Bristleworm_Reef_Detritivore,R07,DETRITIVORE,CORAL,native,Bristleworm_Reef_Detritivore (DETRITIVORE) di CORAL: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_081_Hermit_Crab_Detritivore,R07,DETRITIVORE,CORAL,native,Hermit_Crab_Detritivore (DETRITIVORE) di CORAL: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_082_Reef_Microbial_Decomposer,R08,DECOMPOSER,CORAL,native,Reef_Microbial_Decomposer (DECOMPOSER) di CORAL: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_083_Biofilm_Mineralizer,R08,DECOMPOSER,CORAL,native,Biofilm_Mineralizer (DECOMPOSER) di CORAL: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_084_Damselfish_WaTor_Prey,R09,PREY,CORAL,native,Damselfish_WaTor_Prey (PREY) di CORAL: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_085_Wrasse_Small_Prey,R09,PREY,CORAL,native,Wrasse_Small_Prey (PREY) di CORAL: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_086_Blenny_Crevice_Prey,R09,PREY,CORAL,native,Blenny_Crevice_Prey (PREY) di CORAL: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_087_Goby_Symbiont_Prey,R09,PREY,CORAL,native,Goby_Symbiont_Prey (PREY) di CORAL: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_088_Butterflyfish_Omnivore,R10,OMNIVORE,CORAL,native,Butterflyfish_Omnivore (OMNIVORE) di CORAL: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_089_Triggerfish_Reef_Omnivore,R10,OMNIVORE,CORAL,native,Triggerfish_Reef_Omnivore (OMNIVORE) di CORAL: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_090_Coral_Trout_Mesopredator,R11,MESOPREDATOR,CORAL,native,Coral_Trout_Mesopredator (MESOPREDATOR) di CORAL: Memangsa kelompok mangsa menengah dan dikendalikan oleh predator puncak
+ENT_091_Moray_Eel_Mesopredator,R11,MESOPREDATOR,CORAL,native,Moray_Eel_Mesopredator (MESOPREDATOR) di CORAL: Memangsa kelompok mangsa menengah dan dikendalikan oleh predator puncak
+ENT_092_Reef_Shark_WaTor_Pred,R12,PREDATOR,CORAL,native,Reef_Shark_WaTor_Pred (PREDATOR) di CORAL: Baseline hiu Wa-Tor: memangsa ikan/mangsa untuk kendali populasi dan mati bila energi habis
+ENT_093_Grey_Reef_Apex_Predator,R13,APEX_PREDATOR,CORAL,native,Grey_Reef_Apex_Predator (APEX_PREDATOR) di CORAL: Memberi kendali top-down pada mesopredator dan predator di seluruh jaringan trofik
+ENT_094_Bioeroding_Cliona_Eng,R14,ECOSYSTEM_ENGINEER,CORAL,native,Bioeroding_Cliona_Eng (ECOSYSTEM_ENGINEER) di CORAL: Mengubah sedimen dan stabilitas fisik substrat tanpa membangun struktur karang/kanopi utama
+ENT_095_Snapper_Spawning_Nutrient_Trans,R15,NUTRIENT_TRANSPORTER,CORAL,native,Snapper_Spawning_Nutrient_Trans (NUTRIENT_TRANSPORTER) di CORAL: Memindahkan nutrien antarekosistem melalui migrasi lintas koridor
+ENT_096_Casuarina_Coastal_Canopy,R00,PRODUCER,COASTAL_FOREST,native,Casuarina_Coastal_Canopy (PRODUCER) di COASTAL_FOREST: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_097_Terminalia_Catappa_Stand,R00,PRODUCER,COASTAL_FOREST,native,Terminalia_Catappa_Stand (PRODUCER) di COASTAL_FOREST: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_098_Pandanus_Tectorius_Belt,R00,PRODUCER,COASTAL_FOREST,native,Pandanus_Tectorius_Belt (PRODUCER) di COASTAL_FOREST: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_099_Hibiscus_Tiliaceus_Thicket,R00,PRODUCER,COASTAL_FOREST,native,Hibiscus_Tiliaceus_Thicket (PRODUCER) di COASTAL_FOREST: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_100_Understory_Fern_Guild,R00,PRODUCER,COASTAL_FOREST,native,Understory_Fern_Guild (PRODUCER) di COASTAL_FOREST: Menghasilkan biomassa autotrof sintetis dari nutrien tersedia
+ENT_101_Dipterocarp_Ridge_Builder,R01,HABITAT_BUILDER,COASTAL_FOREST,native,Dipterocarp_Ridge_Builder (HABITAT_BUILDER) di COASTAL_FOREST: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_102_Banyan_Ficus_Structure,R01,HABITAT_BUILDER,COASTAL_FOREST,native,Banyan_Ficus_Structure (HABITAT_BUILDER) di COASTAL_FOREST: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_103_Barringtonia_Barrier_Stand,R01,HABITAT_BUILDER,COASTAL_FOREST,native,Barringtonia_Barrier_Stand (HABITAT_BUILDER) di COASTAL_FOREST: Membentuk struktur habitat persisten yang menaikkan daya dukung lokal
+ENT_104_Carpenter_Bee_Pollinator,R02,POLLINATOR,COASTAL_FOREST,native,Carpenter_Bee_Pollinator (POLLINATOR) di COASTAL_FOREST: Memindahkan serbuk sari untuk mendukung laju reproduksi produsen pesisir
+ENT_105_Hawkmoth_Nocturnal_Poll,R02,POLLINATOR,COASTAL_FOREST,native,Hawkmoth_Nocturnal_Poll (POLLINATOR) di COASTAL_FOREST: Memindahkan serbuk sari untuk mendukung laju reproduksi produsen pesisir
+ENT_106_Flying_Fox_Pteropus_Poll,R02,POLLINATOR,COASTAL_FOREST,native,Flying_Fox_Pteropus_Poll (POLLINATOR) di COASTAL_FOREST: Memindahkan serbuk sari untuk mendukung laju reproduksi produsen pesisir
+ENT_107_Hornbill_Seed_Disperser,R03,SEED_DISPERSER,COASTAL_FOREST,native,Hornbill_Seed_Disperser (SEED_DISPERSER) di COASTAL_FOREST: Memindahkan benih atau propagul antarlokasi untuk pemulihan kanopi dan muara
+ENT_108_Imperial_Pigeon_Disperser,R03,SEED_DISPERSER,COASTAL_FOREST,native,Imperial_Pigeon_Disperser (SEED_DISPERSER) di COASTAL_FOREST: Memindahkan benih atau propagul antarlokasi untuk pemulihan kanopi dan muara
+ENT_109_Civet_Coastal_Disperser,R03,SEED_DISPERSER,COASTAL_FOREST,native,Civet_Coastal_Disperser (SEED_DISPERSER) di COASTAL_FOREST: Memindahkan benih atau propagul antarlokasi untuk pemulihan kanopi dan muara
+ENT_110_Leaf_Beetle_Grazer,R04,GRAZER,COASTAL_FOREST,native,Leaf_Beetle_Grazer (GRAZER) di COASTAL_FOREST: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_111_Coastal_Deer_Browser,R04,GRAZER,COASTAL_FOREST,native,Coastal_Deer_Browser (GRAZER) di COASTAL_FOREST: Mengonsumsi produsen dan mengendalikan dominasi alga atau biomassa berlebih
+ENT_112_Millipede_Litter_Detritivore,R07,DETRITIVORE,COASTAL_FOREST,native,Millipede_Litter_Detritivore (DETRITIVORE) di COASTAL_FOREST: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_113_Termite_Wood_Detritivore,R07,DETRITIVORE,COASTAL_FOREST,native,Termite_Wood_Detritivore (DETRITIVORE) di COASTAL_FOREST: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_114_Isopod_Humus_Detritivore,R07,DETRITIVORE,COASTAL_FOREST,native,Isopod_Humus_Detritivore (DETRITIVORE) di COASTAL_FOREST: Memakan detritus organik dan mempercepat penguraian mekanis
+ENT_115_Basidiomycete_Fungi_Dec,R08,DECOMPOSER,COASTAL_FOREST,native,Basidiomycete_Fungi_Dec (DECOMPOSER) di COASTAL_FOREST: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_116_Actinomycete_Soil_Dec,R08,DECOMPOSER,COASTAL_FOREST,native,Actinomycete_Soil_Dec (DECOMPOSER) di COASTAL_FOREST: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_117_Nitrogen_Fixing_Rhizobia,R08,DECOMPOSER,COASTAL_FOREST,native,Nitrogen_Fixing_Rhizobia (DECOMPOSER) di COASTAL_FOREST: Mengembalikan detritus organik menjadi nutrien tersedia bagi produsen
+ENT_118_Skink_Understory_Prey,R09,PREY,COASTAL_FOREST,native,Skink_Understory_Prey (PREY) di COASTAL_FOREST: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_119_Forest_Frog_WaTor_Prey,R09,PREY,COASTAL_FOREST,native,Forest_Frog_WaTor_Prey (PREY) di COASTAL_FOREST: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_120_Sunbird_Insect_Prey,R09,PREY,COASTAL_FOREST,native,Sunbird_Insect_Prey (PREY) di COASTAL_FOREST: Baseline ikan Wa-Tor: bereproduksi cepat dari produsen dan menjadi sumber energi pemangsa
+ENT_121_Macaque_Coastal_Omnivore,R10,OMNIVORE,COASTAL_FOREST,native,Macaque_Coastal_Omnivore (OMNIVORE) di COASTAL_FOREST: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_122_Wild_Boar_Omnivore,R10,OMNIVORE,COASTAL_FOREST,native,Wild_Boar_Omnivore (OMNIVORE) di COASTAL_FOREST: Mengonsumsi produsen dan mangsa kecil sesuai aturan interaksi trofik
+ENT_123_Monitor_Lizard_Meso,R11,MESOPREDATOR,COASTAL_FOREST,native,Monitor_Lizard_Meso (MESOPREDATOR) di COASTAL_FOREST: Memangsa kelompok mangsa menengah dan dikendalikan oleh predator puncak
+ENT_124_Sea_Eagle_WaTor_Pred,R12,PREDATOR,COASTAL_FOREST,native,Sea_Eagle_WaTor_Pred (PREDATOR) di COASTAL_FOREST: Baseline hiu Wa-Tor: memangsa ikan/mangsa untuk kendali populasi dan mati bila energi habis
+ENT_125_Clouded_Leopard_Apex,R13,APEX_PREDATOR,COASTAL_FOREST,native,Clouded_Leopard_Apex (APEX_PREDATOR) di COASTAL_FOREST: Memberi kendali top-down pada mesopredator dan predator di seluruh jaringan trofik
+ENT_126_Land_Crab_Burrow_Eng,R14,ECOSYSTEM_ENGINEER,COASTAL_FOREST,native,Land_Crab_Burrow_Eng (ECOSYSTEM_ENGINEER) di COASTAL_FOREST: Mengubah sedimen dan stabilitas fisik substrat tanpa membangun struktur karang/kanopi utama
+ENT_127_Swallow_Guano_Nutrient_Trans,R15,NUTRIENT_TRANSPORTER,COASTAL_FOREST,native,Swallow_Guano_Nutrient_Trans (NUTRIENT_TRANSPORTER) di COASTAL_FOREST: Memindahkan nutrien antarekosistem melalui migrasi lintas koridor

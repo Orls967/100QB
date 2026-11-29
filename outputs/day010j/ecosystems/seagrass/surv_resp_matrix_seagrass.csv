@@ -1,0 +1,17 @@
+surv_id,resp_id,detect_step,inv_peak,primary_metric
+U0_None,L0_Immediate,17,72.6153,0.8793
+U0_None,L1_Fast,17,75.1437,0.8750
+U0_None,L2_Delayed,17,76.0227,0.8706
+U0_None,L3_Slow,17,88.0962,0.8838
+U1_Low,L0_Immediate,15,29.1003,0.8952
+U1_Low,L1_Fast,15,38.5749,0.8887
+U1_Low,L2_Delayed,15,72.0303,0.8713
+U1_Low,L3_Slow,15,74.7524,0.8795
+U2_Moderate,L0_Immediate,13,9.5517,0.9073
+U2_Moderate,L1_Fast,13,12.2089,0.9042
+U2_Moderate,L2_Delayed,13,22.0341,0.8938
+U2_Moderate,L3_Slow,13,71.5351,0.8673
+U3_High,L0_Immediate,13,8.3563,0.9072
+U3_High,L1_Fast,13,10.6304,0.9043
+U3_High,L2_Delayed,13,19.1053,0.8945
+U3_High,L3_Slow,13,62.5197,0.8655

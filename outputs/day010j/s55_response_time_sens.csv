@@ -1,0 +1,5 @@
+resp_id,lag_steps,total_inv
+L0_Immediate,1,33.5837
+L1_Fast,4,42.7128
+L2_Delayed,10,76.5183
+L3_Slow,20,232.8077

@@ -1,0 +1,5 @@
+eco_code,name,base_cap,biotic_resist,pathway_risk,target_metric,benchmark_target
+MANGROVE,Muara Mangrove,360.0000,0.5800,0.7200,invasion_spread,0.2500
+SEAGRASS,Padang Lamun,320.0000,0.5200,0.6800,surviving_seagrass_cover,0.7800
+CORAL,Terumbu Karang,340.0000,0.4900,0.7500,invader_establishment,0.3000
+COASTAL_FOREST,Hutan Pesisir,400.0000,0.6200,0.6000,invaded_node_area,0.2200

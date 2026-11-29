@@ -1,0 +1,8 @@
+strat_id,budget,eq_120
+B1_PathwayInspect,120.0000,true
+B2_SourceQuarant,120.0000,true
+B3_EarlyRemoval,120.0000,true
+B4_CorridorClamp,120.0000,true
+B5_HabitatResist,120.0000,true
+B6_JointSurv,120.0000,true
+B7_Integrated,120.0000,true

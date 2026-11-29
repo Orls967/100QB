@@ -3,6 +3,18 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010j] — 2026-11-29 · Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust + Python Independen, 64 Tahap) + Audit/Optimasi `day010i`
+
+### Ditambahkan (`day010j`)
+- Dua implementasi independen stdlib murni untuk **Atlas Biosekuriti Invasi Kepulauan Nawasagara** (mempertahankan `16` peran kanonis dan `128` entitas baseline `day010i` + `64` entitas baru = `192` entitas unik pada `4` ekosistem sintetis; `128` langkah; `8` strategi biosekuriti `B0`–`B7`; `16.384` skenario faktorial; `32 × 128 × 8 = 32.768` evaluasi CRN; `1.184` SVG valid XML):
+  - **Rust**: `projects/rust/day010j_invasion_biosecurity_atlas_rust/` (`4.652` baris efektif, `cargo test --offline` 3/3 lulus, median **`10,1880 s`** `MAD 0,0110 s` pada `WORKERS=4`).
+  - **Python**: `projects/python/day010j_invasion_biosecurity_atlas_python/` (`3.025` baris efektif, `unittest` 3/3 lulus, median **`300,0628 s`** `MAD 0,0413 s` pada `WORKERS=4`).
+- Paritas lintas bahasa **100% byte demi byte** di seluruh **`17.717`** berkas non-metadata (`det_csv_fnv1a = 7f0d76720821ef65`, `det_svg_fnv1a = 987709ef2c7b66e2`, `worker_parity_hex = 234f0ecefd9b6689`, `vacuous_flags = []`, `17/17` kriteria `tercapai`, bukti di `outputs/day010j/parity_proof.json`).
+
+### Diperbaiki & Dioptimalkan (`day010i`)
+- Audit `day010i` Go + C++20 memperbaiki kriteria `c8` (`zero_conn_ctrl`) agar membandingkan kontribusi `RoleNutrientTransport` pada `C3_Open` (`97,8385`) vs `C0_Isolated` (`85,5633`) sehingga `16/16` kriteria `tercapai`.
+- Optimasi bucket indeks entitas per ekosistem (`ecoIDs`/`ecoCnt`) dan jalur cepat `FpMulDiv`/`fp_mul_div` memangkas median waktu penuh Go **-59,8%** (`76,7853 s` → `30,8325 s`, `S51 -59,0%`) dan C++20 **-45,5%** (`68,1972 s` → `37,2000 s`, `S51 -44,8%`) sambil mempertahankan paritas byte `16.610` berkas (`3051ad98dc73d026`).
+
 ## [Hari 010i] — 2026-11-29 · Atlas Ekosistem Kepulauan Nawasagara (Go + C++20 Independen, 64 Tahap) + Optimasi `day010h`
 
 ### Ditambahkan (`day010i`)

@@ -1,0 +1,12 @@
+{
+  "files_compared_excluding_results_json": 17717,
+  "byte_identical": true,
+  "tree_manifest_sha256_rust": "8c973aefc19ae416aaa89f453a8dc6134b91aebdf0b6adc7c193a17cdec62274",
+  "tree_manifest_sha256_python": "8c973aefc19ae416aaa89f453a8dc6134b91aebdf0b6adc7c193a17cdec62274",
+  "det_csv_fnv1a_rust": "7f0d76720821ef65",
+  "det_csv_fnv1a_python": "7f0d76720821ef65",
+  "det_svg_fnv1a_rust": "987709ef2c7b66e2",
+  "det_svg_fnv1a_python": "987709ef2c7b66e2",
+  "worker_parity_hex_rust": "234f0ecefd9b6689",
+  "worker_parity_hex_python": "234f0ecefd9b6689"
+}

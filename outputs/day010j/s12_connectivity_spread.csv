@@ -1,0 +1,5 @@
+conn_id,spread_param,measured_spread,ecos_affected
+C0_Isolated,0.0000,0.2164,1
+C1_Low,0.0450,0.5575,4
+C2_Moderate,0.1100,0.7023,4
+C3_High,0.2100,0.9618,4
