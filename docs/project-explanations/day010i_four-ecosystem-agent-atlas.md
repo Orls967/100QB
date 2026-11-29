@@ -74,8 +74,9 @@ Ringkasan dari [`outputs/day010i/results.json`](../../outputs/day010i/results.js
 ## 8. Pemisahan Fakta, Asumsi, Hasil, dan Batas Model
 
 - **FAKTA**:
-  - Go (`3.181` baris efektif, `go vet ./...`, `go test -race ./...` lulus) selesai dengan median **`76.0836 s`** (`MAD 0.4281 s`, 3× `WORKERS=4`).
-  - C++20 (`3.003` baris efektif, `-Wall -Wextra -Werror -pedantic`, `make test` 3/3 lulus) selesai dengan median **`67.6572 s`** (`MAD 0.1762 s`, 3× `WORKERS=4`).
+  - Go (`3.184` baris efektif, `go vet ./...`, `go test -race ./...` lulus): baseline 5× `WORKERS=4` median **`76.7853 s`** (`MAD 0.4636 s`, `S51 = 10.6466 s`), pasca-optimasi median **`30.8325 s`** (`MAD 0.1390 s`, **-59.8%**, `S51 = 4.3599 s` **-59.0%**).
+  - C++20 (`3.008` baris efektif, `-Wall -Wextra -Werror -pedantic`, `make test` 3/3 lulus): baseline 5× `WORKERS=4` median **`68.1972 s`** (`MAD 0.1296 s`, `S51 = 9.5355 s`), pasca-optimasi median **`37.2000 s`** (`MAD 0.0835 s`, **-45.5%**, `S51 = 5.2604 s` **-44.8%**).
+  - Audit `c8` menemukan `S33` (`zero_conn_ctrl`) sebelumnya memeriksa `roleContrib[RoleNutrientTransport] == 0` padahal peran tersebut juga mencatat konsumsi trofik lokal (`85.5633` di `C0_Isolated` vs `97.8385` di `C3_High`); diperbaiki menjadi perbandingan monoton `C3_High > C0_Isolated` sehingga `17/17` kriteria `tercapai`.
   - Perbandingan SHA-256 penuh membuktikan **0 perbedaan** pada seluruh `16.610` berkas non-metadata (`Det-CSV-FNV1a = 815811dac17b1f16`, `Det-SVG-FNV1a = b597520d131a7a17`, `worker_parity_hex = 3051ad98dc73d026`).
 - **ASUMSI**: Parameter daya dukung dasar (`2.8M`–`3.6M` fp), laju pertumbuhan/mortalitas peran, efisiensi trofik (`0.32`–`0.75`), intensitas gangguan, dan anggaran intervensi (`120.0` unit) seluruhnya bersifat **asumsi sintetis**.
 - **HASIL**:

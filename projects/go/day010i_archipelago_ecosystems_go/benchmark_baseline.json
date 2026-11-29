@@ -1,0 +1,84 @@
+{
+  "mode": "baseline_5x",
+  "language": "go",
+  "workers": 4,
+  "runs": [
+    {
+      "run": 1,
+      "total_elapsed_sec": 75.0206,
+      "s43_parallel_exec": 7.8689,
+      "s44_write_scenario_csvs": 0.4275,
+      "s51_crn_ensemble": 10.5586,
+      "s60_svg_factorial_matrices": 2.6623,
+      "det_csv_fnv1a": "815811dac17b1f16",
+      "det_svg_fnv1a": "b597520d131a7a17",
+      "worker_parity_hex": "3051ad98dc73d026"
+    },
+    {
+      "run": 2,
+      "total_elapsed_sec": 77.0612,
+      "s43_parallel_exec": 7.9262,
+      "s44_write_scenario_csvs": 0.3413,
+      "s51_crn_ensemble": 10.7448,
+      "s60_svg_factorial_matrices": 2.6722,
+      "det_csv_fnv1a": "815811dac17b1f16",
+      "det_svg_fnv1a": "b597520d131a7a17",
+      "worker_parity_hex": "3051ad98dc73d026"
+    },
+    {
+      "run": 3,
+      "total_elapsed_sec": 77.6473,
+      "s43_parallel_exec": 7.9313,
+      "s44_write_scenario_csvs": 0.394,
+      "s51_crn_ensemble": 10.7593,
+      "s60_svg_factorial_matrices": 2.9131,
+      "det_csv_fnv1a": "815811dac17b1f16",
+      "det_svg_fnv1a": "b597520d131a7a17",
+      "worker_parity_hex": "3051ad98dc73d026"
+    },
+    {
+      "run": 4,
+      "total_elapsed_sec": 76.3217,
+      "s43_parallel_exec": 7.8223,
+      "s44_write_scenario_csvs": 0.3495,
+      "s51_crn_ensemble": 10.5719,
+      "s60_svg_factorial_matrices": 2.6324,
+      "det_csv_fnv1a": "815811dac17b1f16",
+      "det_svg_fnv1a": "b597520d131a7a17",
+      "worker_parity_hex": "3051ad98dc73d026"
+    },
+    {
+      "run": 5,
+      "total_elapsed_sec": 76.7853,
+      "s43_parallel_exec": 7.8515,
+      "s44_write_scenario_csvs": 0.34,
+      "s51_crn_ensemble": 10.6466,
+      "s60_svg_factorial_matrices": 2.7001,
+      "det_csv_fnv1a": "815811dac17b1f16",
+      "det_svg_fnv1a": "b597520d131a7a17",
+      "worker_parity_hex": "3051ad98dc73d026"
+    }
+  ],
+  "medians": {
+    "total_elapsed_sec": {
+      "median": 76.7853,
+      "mad": 0.46359999999999957
+    },
+    "s43_parallel_exec": {
+      "median": 7.8689,
+      "mad": 0.04659999999999975
+    },
+    "s44_write_scenario_csvs": {
+      "median": 0.3495,
+      "mad": 0.009499999999999953
+    },
+    "s51_crn_ensemble": {
+      "median": 10.6466,
+      "mad": 0.08799999999999919
+    },
+    "s60_svg_factorial_matrices": {
+      "median": 2.6722,
+      "mad": 0.027899999999999814
+    }
+  }
+}

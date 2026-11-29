@@ -19,6 +19,9 @@ int64_t max64(int64_t a, int64_t b) { return a > b ? a : b; }
 
 int64_t fp_mul_div(int64_t a, int64_t b, int64_t denom) {
     if (denom == 0 || a == 0 || b == 0) return 0;
+    if (a > -1000000000LL && a < 1000000000LL && b > -1000000000LL && b < 1000000000LL) {
+        return (a * b) / denom;
+    }
     bool neg = ((a < 0) != (b < 0)) != (denom < 0);
     uint64_t ua = static_cast<uint64_t>(abs64(a));
     uint64_t ub = static_cast<uint64_t>(abs64(b));

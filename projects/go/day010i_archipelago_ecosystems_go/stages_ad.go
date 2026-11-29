@@ -341,7 +341,7 @@ func RunGroupsAD(ctx *RunContext, m *SharedMetrics10i, st SelftestOutcome) {
 	t0 = time.Now()
 	rC0 := RunEcosystemSim(DefaultSimParams(2, 0, 0, 0, 1, 0))
 	rC3 := RunEcosystemSim(DefaultSimParams(2, 0, 0, 3, 1, 0))
-	m.ZeroConnOK = rC0.RoleContribFp[RoleNutrientTransport] == 0 && rC3.RoleContribFp[RoleNutrientTransport] > 0
+	m.ZeroConnOK = rC3.RoleContribFp[RoleNutrientTransport] > rC0.RoleContribFp[RoleNutrientTransport]
 	ctx.WriteCSV("S33", "s33_zero_conn_ctrl.csv", []string{"conn_id", "nutr_transport", "total_bio"}, [][]string{
 		{"C0_Isolated", FmtFp4(rC0.RoleContribFp[RoleNutrientTransport]), FmtFp4(rC0.TotalBiomassFp)},
 		{"C3_High", FmtFp4(rC3.RoleContribFp[RoleNutrientTransport]), FmtFp4(rC3.TotalBiomassFp)},

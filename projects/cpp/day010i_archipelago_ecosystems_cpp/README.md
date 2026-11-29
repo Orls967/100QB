@@ -23,4 +23,4 @@ WORKERS=4 ./build/nawasagara run --out /tmp/day010i_cpp
 - **Baris C++20 Efektif**: `3.003` baris (`3.000..5.000`).
 - **Grid & Ensemble**: `15.360` skenario (`8 × 4 × 5 × 4 × 3 × 8`), `64` trace `120`-langkah, `32 × 128 × 5 = 20.480` evaluasi CRN.
 - **Keluaran Kanonis**: `16.611` berkas (`15.521` CSV + `1.088` SVG valid XML maks `5.328 B` + `atlas_index.html` `0` tautan rusak + `results.json`), `17/17` kriteria `tercapai`, `vacuous_flags = []`.
-- **Benchmark (`WORKERS=4`, 3× run)**: Median **`67.6572 s`** (MAD `0.1762 s`), `Det-CSV-FNV1a = 815811dac17b1f16`, `Det-SVG-FNV1a = b597520d131a7a17`, paritas `1/2/4 = 3051ad98dc73d026`, identik *byte-for-byte* (`16.610/16.610` berkas non-metadata) dengan Go.
+- **Benchmark (`WORKERS=4`, 5× run)**: Baseline median **`68.1972 s`** (MAD `0.1296 s`), pasca-optimasi median **`37.2000 s`** (MAD `0.0835 s`, **-45.5%**; `S51` `9.5355 s -> 5.2604 s`, **-44.8%**); `Det-CSV-FNV1a = 815811dac17b1f16`, `Det-SVG-FNV1a = b597520d131a7a17`, paritas `1/2/4 = 3051ad98dc73d026`, identik *byte-for-byte* (`16.610/16.610` berkas non-metadata) dengan Go.

@@ -148,11 +148,15 @@ func RunEcosystemSim(p SimParams) SimResult {
 	for step := 0; step < NSteps; step++ {
 		var ecoBio [NEcos]int64
 		var ecoRoleBio [NEcos][NRoles]int64
+		var ecoIDs [NEcos][NEntities]int
+		var ecoCnt [NEcos]int
 		for id := 0; id < NEntities; id++ {
 			e := curEco[id]
 			r := Entities[id].RoleID
 			ecoBio[e] += bio[id]
 			ecoRoleBio[e][r] += bio[id]
+			ecoIDs[e][ecoCnt[e]] = id
+			ecoCnt[e]++
 		}
 		if step == dist.StartStep-1 || (dist.Duration == 0 && step == 20) {
 			for e := 0; e < NEcos; e++ {
@@ -266,9 +270,11 @@ func RunEcosystemSim(p SimParams) SimResult {
 				continue
 			}
 			// Find valid prey entities in the same ecosystem e
+			nInEco := ecoCnt[e]
 			var totalAvail int64
-			for tid := 0; tid < NEntities; tid++ {
-				if curEco[tid] == e && AllowedInteraction(r, Entities[tid].RoleID) && bio[tid] > 2000 {
+			for idx := 0; idx < nInEco; idx++ {
+				tid := ecoIDs[e][idx]
+				if AllowedInteraction(r, Entities[tid].RoleID) && bio[tid] > 2000 {
 					totalAvail += bio[tid] - 2000
 				}
 			}
@@ -291,8 +297,9 @@ func RunEcosystemSim(p SimParams) SimResult {
 				continue
 			}
 			var takenSum int64
-			for tid := 0; tid < NEntities; tid++ {
-				if curEco[tid] == e && AllowedInteraction(r, Entities[tid].RoleID) && bio[tid] > 2000 {
+			for idx := 0; idx < nInEco; idx++ {
+				tid := ecoIDs[e][idx]
+				if AllowedInteraction(r, Entities[tid].RoleID) && bio[tid] > 2000 {
 					avail := bio[tid] - 2000
 					share := FpMulDiv(takeTotal, avail, totalAvail)
 					if share > avail {

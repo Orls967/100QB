@@ -25,4 +25,4 @@ WORKERS=4 ./nawasagara_go run --out /tmp/day010i_go
 - **Baris Go Efektif**: `3.181` baris (`3.000..5.000`).
 - **Grid & Ensemble**: `15.360` skenario (`8 × 4 × 5 × 4 × 3 × 8`), `64` trace `120`-langkah, `32 × 128 × 5 = 20.480` evaluasi CRN.
 - **Keluaran Kanonis**: `16.611` berkas (`15.521` CSV + `1.088` SVG valid XML maks `5.328 B` + `atlas_index.html` `0` tautan rusak + `results.json`), `17/17` kriteria `tercapai`, `vacuous_flags = []`.
-- **Benchmark (`WORKERS=4`, 3× run)**: Median **`76.0836 s`** (MAD `0.4281 s`), `Det-CSV-FNV1a = 815811dac17b1f16`, `Det-SVG-FNV1a = b597520d131a7a17`, paritas `1/2/4 = 3051ad98dc73d026`.
+- **Benchmark (`WORKERS=4`, 5× run)**: Baseline median **`76.7853 s`** (MAD `0.4636 s`), pasca-optimasi median **`30.8325 s`** (MAD `0.1390 s`, **-59.8%**; `S51` `10.6466 s -> 4.3599 s`, **-59.0%**); `Det-CSV-FNV1a = 815811dac17b1f16`, `Det-SVG-FNV1a = b597520d131a7a17`, paritas `1/2/4 = 3051ad98dc73d026`.

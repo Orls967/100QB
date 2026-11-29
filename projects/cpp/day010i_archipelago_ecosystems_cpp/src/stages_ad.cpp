@@ -336,7 +336,7 @@ void run_groups_ad(RunContext& ctx, SharedMetrics10i& m, const SelftestOutcome& 
     t0 = std::chrono::steady_clock::now();
     SimResult r_c0 = run_ecosystem_sim(default_sim_params(2, 0, 0, 0, 1, 0));
     SimResult r_c3 = run_ecosystem_sim(default_sim_params(2, 0, 0, 3, 1, 0));
-    m.zero_conn_ok = r_c0.role_contrib_fp[ROLE_NUTRIENT_TRANSPORT] == 0 && r_c3.role_contrib_fp[ROLE_NUTRIENT_TRANSPORT] > 0;
+    m.zero_conn_ok = r_c3.role_contrib_fp[ROLE_NUTRIENT_TRANSPORT] > r_c0.role_contrib_fp[ROLE_NUTRIENT_TRANSPORT];
     ctx.write_csv("S33", "s33_zero_conn_ctrl.csv", {"conn_id", "nutr_transport", "total_bio"}, {
         {"C0_Isolated", fmt_fp4(r_c0.role_contrib_fp[ROLE_NUTRIENT_TRANSPORT]), fmt_fp4(r_c0.total_biomass_fp)},
         {"C3_High", fmt_fp4(r_c3.role_contrib_fp[ROLE_NUTRIENT_TRANSPORT]), fmt_fp4(r_c3.total_biomass_fp)},

@@ -43,6 +43,9 @@ func FpMulDiv(a, b, denom int64) int64 {
 	if denom == 0 || a == 0 || b == 0 {
 		return 0
 	}
+	if a > -1000000000 && a < 1000000000 && b > -1000000000 && b < 1000000000 {
+		return (a * b) / denom
+	}
 	neg := (a < 0) != (b < 0) != (denom < 0)
 	ua := uint64(Abs64(a))
 	ub := uint64(Abs64(b))

@@ -80,11 +80,14 @@ SimResult run_ecosystem_sim(const SimParams& p) {
     for (int step = 0; step < N_STEPS; ++step) {
         std::array<int64_t, N_ECOS> eco_bio{};
         std::array<std::array<int64_t, N_ROLES>, N_ECOS> eco_role_bio{};
+        std::array<std::array<int, N_ENTITIES>, N_ECOS> eco_ids{};
+        std::array<int, N_ECOS> eco_cnt{};
         for (int id = 0; id < N_ENTITIES; ++id) {
             int e = cur_eco[static_cast<size_t>(id)];
             int r = ents[static_cast<size_t>(id)].role_id;
             eco_bio[static_cast<size_t>(e)] += bio[static_cast<size_t>(id)];
             eco_role_bio[static_cast<size_t>(e)][static_cast<size_t>(r)] += bio[static_cast<size_t>(id)];
+            eco_ids[static_cast<size_t>(e)][static_cast<size_t>(eco_cnt[static_cast<size_t>(e)]++)] = id;
         }
         if (step == dist.start_step - 1 || (dist.duration == 0 && step == 20)) {
             for (int e = 0; e < N_ECOS; ++e) eco_pre_dist_bio[static_cast<size_t>(e)] = eco_bio[static_cast<size_t>(e)];
@@ -184,10 +187,12 @@ SimResult run_ecosystem_sim(const SimParams& p) {
             size_t ue = static_cast<size_t>(e);
             int64_t demand = fp_mul(bio[uid], rls[static_cast<size_t>(r)].growth_fp);
             if (demand <= 0) continue;
+            int n_in_eco = eco_cnt[ue];
             int64_t total_avail = 0;
-            for (int tid = 0; tid < N_ENTITIES; ++tid) {
+            for (int idx = 0; idx < n_in_eco; ++idx) {
+                int tid = eco_ids[ue][static_cast<size_t>(idx)];
                 size_t utid = static_cast<size_t>(tid);
-                if (cur_eco[utid] == e && allowed_interaction(r, ents[utid].role_id) && bio[utid] > 2000) {
+                if (allowed_interaction(r, ents[utid].role_id) && bio[utid] > 2000) {
                     total_avail += bio[utid] - 2000;
                 }
             }
@@ -205,9 +210,10 @@ SimResult run_ecosystem_sim(const SimParams& p) {
             int64_t take_total = min64(demand, total_avail / 6);
             if (take_total <= 0) continue;
             int64_t taken_sum = 0;
-            for (int tid = 0; tid < N_ENTITIES; ++tid) {
+            for (int idx = 0; idx < n_in_eco; ++idx) {
+                int tid = eco_ids[ue][static_cast<size_t>(idx)];
                 size_t utid = static_cast<size_t>(tid);
-                if (cur_eco[utid] == e && allowed_interaction(r, ents[utid].role_id) && bio[utid] > 2000) {
+                if (allowed_interaction(r, ents[utid].role_id) && bio[utid] > 2000) {
                     int64_t avail = bio[utid] - 2000;
                     int64_t share = fp_mul_div(take_total, avail, total_avail);
                     if (share > avail) share = avail;
