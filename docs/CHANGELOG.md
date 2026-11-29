@@ -3,6 +3,19 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010d] — 2026-11-29 · Ketahanan Termal Kampus Sekolah Kampus Arunika (`SchoolHeatAtlas`, Rust Murni 64 Tahap) + Optimasi `day010c`
+
+### Ditambahkan (`day010d`)
+- Proyek Rust edition 2021 stdlib murni `projects/rust/day010d_school_heat_atlas_rust/` (kampus sintetis **Kampus Arunika**, `12` ruang pada `3` bangunan selama `672` langkah 15 menit, `0` crate eksternal, `0` peringatan kompiler, total **3.190 baris Rust efektif** di `src/`, **`15/16` kriteria `tercapai`** dengan **`c11` jujur `belum tercapai`** (`12` skenario pasif ekstrem `> 80 °C`), `vacuous_flags = []`, muatan komitmen **`9.30 MiB`** $\le 30\text{ MB}$):
+  - **Fondasi Neraca Energi, *Fixture* & Kontrol (`S01`–`S38`)**: Residu neraca energi maks `3.26e-14` (`c1`), peluruhan 1-zona cocok `0.00e0` (`c2`), peniadaan kopel simetris antar-zona `2.11e-10 kJ` (`c3`), kontrol nol gain & suhu seragam `0.00e0` (`c4`), daya HVAC saat listrik padam `0.00e0 W` (`c6`), biaya sintetis `R1..R3` setara `100.0` (`c8`), serta *fixture* Jain/Gini exact (`c9`).
+  - **Grid Faktorial `10.240` Skenario & *Trade-off* Kebijakan/Retrofit (`S39`–`S48`)**: Eksekusi paralel `std::thread::scope` (`2.03–2.20 s` pada `4` thread vs `4.12 s` pada `1` thread); **`R2` (*SolarShade_CoolRoof*) menurunkan `occ_dh_over` `33.97%–40.68%`**, sedangkan `R1` tanpa peneduh menaikkan `8.58%–11.41%`; **`H3`/`H2` unggul saat listrik normal (`8.663,8` occ-DH)**, sementara **`H4` (*ShelterRelief_Hubs*) memenangkan `DAY_OUTAGE_P1` (`69.337,8` vs `79.385,7`)** dan pembatasan daya berat `25%` (`70.923,2` vs `130.103,9`).
+  - **Ensemble CRN `32 × 64`, `768` SVG & Paritas (`S49`–`S64`)**: `32` trace 672-langkah + `10.240` run CRN berpasangan SplitMix64 (`SN03`/`SN07` `H4 - H2 t = -22.90 / -35.63 SE`), paritas `1/2/4` thread (`0c20ad6ef4640673`) & 2× eksekusi identik (`2d8ed0d50f6cf2e3`), total **`11.102` berkas** (`10.332` CSV + `768` SVG valid XML maks `11.635 B` + [`atlas_index.html`](../outputs/day010d/atlas_index.html) `0/1.536` tautan rusak + [`results.json`](../outputs/day010d/results.json)) dan [day010d_sim_school-heat-atlas-rust.md](project-explanations/day010d_sim_school-heat-atlas-rust.md).
+
+### Dioptimalkan (`day010c`)
+- Audit dan percepatan `projects/ruby/day010c_irrigation_atlas_ruby/` (`2.979 -> 3.290` baris efektif, `ruby -w` bersih, `rake selftest 5/5`) tanpa mengubah hasil ilmiah:
+  - Menambahkan `PORTFOLIO_FAST`, `CANAL_CAPS_CACHE`, dan solver flat `Engine.simulate_fast12`, tuple ringkas `S42` (`StagesE`), serta penulisan `10.240` CSV paralel `S43` (`IOAudit::RunContext#write_scenario_batch`).
+  - **Benchmark `5×` Run (`WORKERS=4`)**: median `reported_total_sec` turun dari **`7.9655 s` (`MAD 0.1640 s`)** menjadi **`6.2683 s` (`MAD 0.1412 s`, `-21.31%`)**, `S42` `3.1506 s -> 2.5871 s` (`-17.89%`), `S51` `1.7332 s -> 1.3639 s` (`-21.31%`), `S43` `1.2127 s -> 0.5119 s` (`-57.79%`); seluruh `11.107` berkas ilmiah murni (CSV skenario, trace, tahap ilmiah, SVG, HTML) tetap **100% *byte-identical***.
+
 ## [Hari 010c] — 2026-11-29 · Atlas Irigasi & Stres Air Tanaman Lembah Sagara (`IrrigationAtlas`, Ruby Murni 64 Tahap) + Optimasi `day010b`
 
 ### Ditambahkan (`day010c`)

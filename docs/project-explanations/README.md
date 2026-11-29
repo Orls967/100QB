@@ -73,6 +73,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `10a` (`day010a`) | `sesi bebas` | `sim` | `ruby` | [Atlas Automata Seluler (Ruby Murni, 85 Tahap): 256 ECA, Totalistik 2/3 Warna, Kurva λ, Life-Like Bit-Sliced, Semut Langton, Reversibel, Graf de Bruijn & Simetri Burnside](day010a_sim_ca-atlas-ruby.md) |
 | `10b` (`day010b`) | `sesi bebas` | `sim` | `ruby` | [Atlas Genangan Perkotaan Kota Arunika (Ruby Murni, 64 Tahap): Hujan Setara-Total, 4 DAG, 5.120 Skenario, Intervensi Hijau Beranggaran Sama & CRN](day010b_sim_urban-flood-atlas-ruby.md) |
 | `10c` (`day010c`) | `sesi bebas` | `sim` | `ruby` | [Atlas Irigasi & Stres Air Tanaman Lembah Sagara (Ruby Murni, 64 Tahap): Neraca Zona Akar, Fase Kritis ky, 3 Cabang Kanal, 10.240 Skenario & CRN](day010c_sim_irrigation-atlas-ruby.md) |
+| `10d` (`day010d`) | `sesi bebas` | `sim` | `rust` | [Ketahanan Termal Kampus Sekolah Kampus Arunika (Rust Murni, 64 Tahap): 12 Zona, Retrofit Setara Biaya, Ruang Perlindungan HVAC, Gangguan Listrik & 10.240 Skenario](day010d_sim_school-heat-atlas-rust.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
