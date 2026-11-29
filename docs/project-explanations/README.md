@@ -83,6 +83,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `11a` (`day011a`) | `sesi bebas` | `sim` | `cpp` | [Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20, 64 Tahap): 7 Ekosistem, 78 Peran, 256 Entitas, 65.280 Pasangan Berarah/Skenario, 20.480 Skenario & CRN](day011a_software-security-federation-cpp.md) |
 | `11b` (`day011b`) | `sesi bebas` | `sim` | `go` | [Atlas Konsorsium Sains Terbuka Nawasagara (Go, 64 Tahap): 9 Ekosistem, 104 Peran, 336 Entitas, 112.560 Pasangan Berarah/Skenario, 30.720 Skenario & CRN](day011b_open-science-consortium-go.md) |
 | `11c` (`day011c`) | `sesi bebas` | `sim` | `go` | [Atlas Manajemen Lalu Lintas Orbit Sintetis (Go, 64 Tahap): 12 Ekosistem, 136 Peran, 432 Entitas, 256 Langkah, 186.192 Pasangan Berarah/Skenario, 40.960 Skenario & CRN](day011c_orbital-conjunction-atlas-go.md) |
+| `11d` (`day011d`) | `sesi bebas` | `sim` | `python` | [Mottainai: Manajemen Simbiosis Industri Sirkular (Python, 88 Tahap): 16 Ekosistem, 176 Peran, 544 Entitas, 336 Langkah, 295.392 Pasangan Berarah/Skenario, 51.840 Skenario & CRN](day011d_sim_mottainai-circular-industry-python.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
