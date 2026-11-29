@@ -1,0 +1,4 @@
+family,cols,pattern
+scenario_csv,23,out/scenarios/sc_00001..10240.csv
+trace_csv,6,out/traces/trace_01..32.csv
+svg,0,outputs/figures/day010e_*.svg

@@ -1,0 +1,4 @@
+fixture,ref_val,sim_val,abs_err
+F1_Kepler600km_s,5792.334110,5792.334110,5.621959e-13
+F2_ZenithElev_deg,90.000000,90.000000,0.000000
+F3_ZenithSlant_km,600.000000,600.000000,0.000000

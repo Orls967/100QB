@@ -1,0 +1,7 @@
+param,value,unit
+earth_radius_km,6371.000000,km
+mu_earth_km3_s2,398600.441800,km3/s2
+omega_earth_rad_s,7.292116e-05,rad/s
+dt_sec,300.000000,s (5 min)
+n_steps,288,24h horizon
+nominal_mask_deg,15.000000,deg

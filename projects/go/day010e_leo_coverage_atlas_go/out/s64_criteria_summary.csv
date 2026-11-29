@@ -1,0 +1,16 @@
+criterion,status,measured,threshold
+c1,tercapai,max_rad_err=3.64e-12 km,circular radius err <= 1e-9 km
+c2,tercapai,kepler_err=5.62e-13 s,Kepler period err <= 1e-9 s
+c3,tercapai,zenith_err=0.00e+00 deg,zenith/horizon fixture <= 1e-9 deg
+c4,tercapai,range_viol=0,slant & elevation in valid geometric range
+c5,tercapai,no_vis_svc_viol=0,no service when 0 sats visible or GS down
+c6,tercapai,outage_inc_viol=0,removing sat/plane never increases service
+c7,tercapai,handover_viol=0,handover never serves without visible sat
+c8,tercapai,reconcile_viol=0,served + gap == 288 * 5 exact
+c9,tercapai,sentinels=32 crn_shared=true,shared CRN outage shocks across R0..R2
+c10,tercapai,h1=b3127552962c0f56 repeat=true,1/2/4 workers & repeat identical
+c11,tercapai,sc=10240 svgs=768 broken=0,">=10240 sc, >=700 SVG <=30KB, 0 broken"
+c12,tercapai,vacuous_flags=0,vacuous_flags == 0
+c13,tercapai,synthetic_archipelago_kepulauan_sagara_no_real_sla_claim,explicit synthetic scope & no real SLA claims
+c14,tercapai,effective_lines=2569 stdlib_only=true,2500 <= Go effective lines <= 4500
+c15,tercapai,selftest=true,selftest pass

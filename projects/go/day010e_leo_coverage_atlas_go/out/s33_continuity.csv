@@ -1,0 +1,5 @@
+failure_id,name,r0_svc_pct,r0_longest_gap_min,r0_recov_min,r0_jain
+F0,Baseline_NoFailure,24.861111,240.000000,0.000000,0.999096
+F1,SingleSat_6h_Outage,24.861111,240.000000,240.000000,0.999096
+F2,OrbitPlane_4h_Outage,24.861111,240.000000,240.000000,0.999096
+F3,GroundStation_3h_Outage,23.611111,360.000000,240.000000,0.993127

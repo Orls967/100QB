@@ -1,0 +1,5 @@
+leo_coverage_atlas
+out_small/
+tmp/
+out/large_*.csv
+.DS_Store
