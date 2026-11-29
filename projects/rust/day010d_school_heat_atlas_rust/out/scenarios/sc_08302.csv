@@ -1,0 +1,2 @@
+scenario_id,weather_id,building_id,retrofit_id,hvac_id,occ_id,power_id,max_temp_c,occ_weighted_mean_c,zone_hours_over,degree_hours_over,occ_degree_hours_over,hvac_thermal_kwh,elec_kwh,outage_hours,occ_affected_person_hours,peak_zone,jain_dh,max_rel_residual
+sc_08302,W6,B1,R3,H3,O3,P1,50.181002,32.999595,1354.500000,11430.881570,100485.961725,6504.675668,2202.589016,42.000000,13796.625625,Z11,0.610008,3.832847e-16
