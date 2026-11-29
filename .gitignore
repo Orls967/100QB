@@ -61,3 +61,8 @@ outputs/day*/scenarios/*.csv
 projects/*/day01*/out/scenarios/*.csv
 !projects/*/day01*/out/scenarios/sc_000[0-5][0-9].csv
 !projects/*/day01*/out/scenarios/sc_00[0-5][0-9].csv
+
+# Berkas CSV besar: salinan terlacak berupa .csv.gz (tetap ada di disk, dibangkitkan ulang oleh generator)
+outputs/day011*/traces/reference_trace_sc*.csv
+outputs/day011*/traces/ref_all_pairs_*.csv
+outputs/day01[01]?/large_s48_all_*.csv
