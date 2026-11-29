@@ -6,7 +6,7 @@ use crate::config::{
 };
 use crate::network::TelukNetwork;
 use crate::stats::{gini_coeff, jain_equity};
-use crate::thermal::{ambient_temp_c, eval_transit_arrival, fefo_order, quality_from_exposure, step_lot_thermal, Lot};
+use crate::thermal::{ambient_temp_c, eval_transit_arrival, fefo_order_into, quality_from_exposure, step_lot_thermal, Lot};
 
 #[derive(Clone, Copy)]
 pub struct SimParams10h {
@@ -75,16 +75,30 @@ pub struct RoutingCache {
     pub hub_dist: [[f64; N_NODES]; N_HUBS],
     pub hub_cap: [[f64; N_NODES]; N_HUBS],
     pub landing_best_hub: [Option<(usize, f64, f64)>; N_LANDINGS],
+    pub hub_market_dist_order: [[usize; N_MARKETS]; N_HUBS],
+    pub market_districts: [usize; N_MARKETS],
 }
 
 impl RoutingCache {
     pub fn build(net: &TelukNetwork, blocked_edge: Option<usize>) -> Self {
         let mut hub_dist = [[f64::INFINITY; N_NODES]; N_HUBS];
         let mut hub_cap = [[0.0f64; N_NODES]; N_HUBS];
+        let m_off = N_LANDINGS + N_HUBS;
+        let mut hub_market_dist_order = [[0usize; N_MARKETS]; N_HUBS];
         for h in 0..N_HUBS {
             let (d, c) = net.shortest_paths(N_LANDINGS + h, blocked_edge);
             hub_dist[h] = d;
             hub_cap[h] = c;
+            let mut ord = [0usize; N_MARKETS];
+            for (i, slot) in ord.iter_mut().enumerate() {
+                *slot = i;
+            }
+            ord.sort_by(|&a, &b| d[m_off + a].partial_cmp(&d[m_off + b]).unwrap_or(std::cmp::Ordering::Equal));
+            hub_market_dist_order[h] = ord;
+        }
+        let mut market_districts = [0usize; N_MARKETS];
+        for mi in 0..N_MARKETS {
+            market_districts[mi] = net.nodes[m_off + mi].district;
         }
         let mut landing_best_hub = [None; N_LANDINGS];
         for l in 0..N_LANDINGS {
@@ -104,6 +118,8 @@ impl RoutingCache {
             hub_dist,
             hub_cap,
             landing_best_hub,
+            hub_market_dist_order,
+            market_districts,
         }
     }
 }
@@ -116,6 +132,7 @@ pub fn run_cold_chain_sim(net: &TelukNetwork, rcache: &RoutingCache, p: SimParam
     let cap = &CAP_DISRUPTS[p.cap_idx];
 
     let mut lots: Vec<Lot> = Vec::with_capacity(256);
+    let mut order: Vec<usize> = Vec::with_capacity(256);
     let mut catch_in_kg = 0.0;
     let mut delivered_kg = 0.0;
     let mut spoiled_kg = 0.0;
@@ -243,10 +260,16 @@ pub fn run_cold_chain_sim(net: &TelukNetwork, rcache: &RoutingCache, p: SimParam
         }
 
         let mut fleet_rem = cap.fleet_cap_kg_hr;
-        let order = fefo_order(&lots);
+        fefo_order_into(&lots, &mut order);
 
         // Market ordering depends on dispatch policy P0..P2
-        let mut m_order: Vec<usize> = (0..N_MARKETS).collect();
+        let mut m_order = [0usize; N_MARKETS];
+        for (i, slot) in m_order.iter_mut().enumerate() {
+            *slot = i;
+        }
+        let mut m_rem_dirty = true;
+        let mut last_h: Option<usize> = None;
+        let mut dist_dirty = true;
         let mut step_q_sum = 0.0;
         let mut step_q_kg = 0.0;
 
@@ -258,33 +281,36 @@ pub fn run_cold_chain_sim(net: &TelukNetwork, rcache: &RoutingCache, p: SimParam
                 continue;
             }
             let h = lots[lot_idx].hub_idx;
-            m_order.sort_by(|&a, &b| {
-                let da = rcache.hub_dist[h][m_off + a];
-                let db = rcache.hub_dist[h][m_off + b];
-                match p.disp_idx {
-                    0 => da.partial_cmp(&db).unwrap_or(std::cmp::Ordering::Equal),
-                    1 => m_rem[b].partial_cmp(&m_rem[a]).unwrap_or(std::cmp::Ordering::Equal),
-                    _ => {
-                        let dist_a = net.nodes[m_off + a].district;
-                        let dist_b = net.nodes[m_off + b].district;
-                        let fill_a = if dist_dem_kg[dist_a] > 0.0 {
-                            dist_del_kg[dist_a] / dist_dem_kg[dist_a]
-                        } else {
-                            1.0
-                        };
-                        let fill_b = if dist_dem_kg[dist_b] > 0.0 {
-                            dist_del_kg[dist_b] / dist_dem_kg[dist_b]
-                        } else {
-                            1.0
-                        };
-                        let sc_a = da + 3.0 * fill_a;
-                        let sc_b = db + 3.0 * fill_b;
-                        sc_a.partial_cmp(&sc_b).unwrap_or(std::cmp::Ordering::Equal)
+            let active_order: &[usize; N_MARKETS] = match p.disp_idx {
+                0 => &rcache.hub_market_dist_order[h],
+                1 => {
+                    if m_rem_dirty {
+                        m_order.sort_by(|&a, &b| m_rem[b].partial_cmp(&m_rem[a]).unwrap_or(std::cmp::Ordering::Equal));
+                        m_rem_dirty = false;
                     }
+                    &m_order
                 }
-            });
+                _ => {
+                    if dist_dirty || last_h != Some(h) {
+                        let mut dist_fill = [1.0f64; N_DISTRICTS];
+                        for d in 0..N_DISTRICTS {
+                            if dist_dem_kg[d] > 0.0 {
+                                dist_fill[d] = dist_del_kg[d] / dist_dem_kg[d];
+                            }
+                        }
+                        m_order.sort_by(|&a, &b| {
+                            let sc_a = rcache.hub_dist[h][m_off + a] + 3.0 * dist_fill[rcache.market_districts[a]];
+                            let sc_b = rcache.hub_dist[h][m_off + b] + 3.0 * dist_fill[rcache.market_districts[b]];
+                            sc_a.partial_cmp(&sc_b).unwrap_or(std::cmp::Ordering::Equal)
+                        });
+                        last_h = Some(h);
+                        dist_dirty = false;
+                    }
+                    &m_order
+                }
+            };
 
-            for &mi in &m_order {
+            for &mi in active_order {
                 if lots[lot_idx].qty_kg <= 1e-9 || fleet_rem <= 1e-6 {
                     break;
                 }
@@ -304,12 +330,14 @@ pub fn run_cold_chain_sim(net: &TelukNetwork, rcache: &RoutingCache, p: SimParam
                 lots[lot_idx].qty_kg -= send;
                 m_rem[mi] -= send;
                 fleet_rem -= send;
+                m_rem_dirty = true;
 
                 if q_arr < Q_SPOIL_MIN {
                     spoiled_kg += send;
                 } else {
                     delivered_kg += send;
-                    dist_del_kg[net.nodes[m_off + mi].district] += send;
+                    dist_del_kg[rcache.market_districts[mi]] += send;
+                    dist_dirty = true;
                     exp_weighted += send * exp_arr;
                     qual_weighted += send * q_arr;
                     travel_weighted += send * trav;

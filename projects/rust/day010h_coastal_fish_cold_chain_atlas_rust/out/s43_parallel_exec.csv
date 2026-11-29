@@ -1,2 +1,2 @@
 workers,scenarios,elapsed_sec,mean_fill_pct,mean_spoil_pct,max_mass_err_kg
-4,15360,1.768369,94.152725,5.103467,1.31e-10
+4,15360,0.713776,94.152725,5.103467,1.31e-10

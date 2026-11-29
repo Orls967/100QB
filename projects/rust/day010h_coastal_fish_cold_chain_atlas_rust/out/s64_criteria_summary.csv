@@ -13,5 +13,5 @@ c11,tercapai,h1=623374bf91732aa3 repeat=true,workers 1/2/4 & repeat identical
 c12,tercapai,sc=15360 svgs=1088 files=16573 broken=0,>=15360 sc, >=1024 SVG, >=16500 files, 0 broken
 c13,tercapai,flags=0 bad_xml=0 max_svg=7212 B,vacuous_flags==0, 0 bad XML, SVG<=15KB
 c14,tercapai,synthetic_disclaimer=true,claims bounded to Teluk Nirmala
-c15,tercapai,rust_lines=4152,3000 <= effective Rust lines <= 5000
+c15,tercapai,rust_lines=4195,3000 <= effective Rust lines <= 5000
 c16,tercapai,selftest_ok=true,selftest passes cleanly

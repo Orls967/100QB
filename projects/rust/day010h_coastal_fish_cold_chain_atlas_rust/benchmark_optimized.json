@@ -1,0 +1,78 @@
+{
+  "mode": "optimized",
+  "workers": 4,
+  "runs": [
+    {
+      "run": 1,
+      "total_elapsed_sec": 6.7266,
+      "s43_parallel_exec": 0.7131,
+      "s44_write_scenario_csvs": 0.2909,
+      "s52_crn_ensemble": 1.2939,
+      "s60_svg_package_matrices": 0.3499,
+      "det_csv_fnv1a": "0f11893dfabc5ae2",
+      "worker_parity_hex": "623374bf91732aa3"
+    },
+    {
+      "run": 2,
+      "total_elapsed_sec": 6.8583,
+      "s43_parallel_exec": 0.7128,
+      "s44_write_scenario_csvs": 0.2914,
+      "s52_crn_ensemble": 1.2769,
+      "s60_svg_package_matrices": 0.3611,
+      "det_csv_fnv1a": "0f11893dfabc5ae2",
+      "worker_parity_hex": "623374bf91732aa3"
+    },
+    {
+      "run": 3,
+      "total_elapsed_sec": 6.8738,
+      "s43_parallel_exec": 0.718,
+      "s44_write_scenario_csvs": 0.2959,
+      "s52_crn_ensemble": 1.3116,
+      "s60_svg_package_matrices": 0.3268,
+      "det_csv_fnv1a": "0f11893dfabc5ae2",
+      "worker_parity_hex": "623374bf91732aa3"
+    },
+    {
+      "run": 4,
+      "total_elapsed_sec": 6.8553,
+      "s43_parallel_exec": 0.7092,
+      "s44_write_scenario_csvs": 0.2906,
+      "s52_crn_ensemble": 1.2868,
+      "s60_svg_package_matrices": 0.3613,
+      "det_csv_fnv1a": "0f11893dfabc5ae2",
+      "worker_parity_hex": "623374bf91732aa3"
+    },
+    {
+      "run": 5,
+      "total_elapsed_sec": 7.0134,
+      "s43_parallel_exec": 0.7138,
+      "s44_write_scenario_csvs": 0.2853,
+      "s52_crn_ensemble": 1.273,
+      "s60_svg_package_matrices": 0.3407,
+      "det_csv_fnv1a": "0f11893dfabc5ae2",
+      "worker_parity_hex": "623374bf91732aa3"
+    }
+  ],
+  "medians": {
+    "total_elapsed_sec": {
+      "median": 6.8583,
+      "mad": 0.015500000000000291
+    },
+    "s43_parallel_exec": {
+      "median": 0.7131,
+      "mad": 0.0007000000000000339
+    },
+    "s44_write_scenario_csvs": {
+      "median": 0.2909,
+      "mad": 0.0005000000000000004
+    },
+    "s52_crn_ensemble": {
+      "median": 1.2868,
+      "mad": 0.00990000000000002
+    },
+    "s60_svg_package_matrices": {
+      "median": 0.3499,
+      "mad": 0.011199999999999988
+    }
+  }
+}

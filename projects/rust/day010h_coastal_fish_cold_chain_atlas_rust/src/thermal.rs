@@ -1,5 +1,7 @@
 //! Explicit lot temperature, cumulative thermal exposure, quality degradation, and FEFO sorting.
 
+use std::sync::OnceLock;
+
 use crate::config::{AmbientSpec, ALPHA_AGE, ALPHA_EXPOSURE, T_REF_C};
 
 #[derive(Clone)]
@@ -12,11 +14,21 @@ pub struct Lot {
     pub quality: f64,
 }
 
+fn diurnal_cos_table() -> &'static [f64; 24] {
+    static TABLE: OnceLock<[f64; 24]> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        let mut arr = [0.0f64; 24];
+        for (h, slot) in arr.iter_mut().enumerate() {
+            let phase = 2.0 * std::f64::consts::PI * (((h as f64) - 14.0) / 24.0);
+            *slot = phase.cos();
+        }
+        arr
+    })
+}
+
 /// Synthetic diurnal ambient temperature at hour `step` (0..71).
 pub fn ambient_temp_c(amb: &AmbientSpec, step: usize, temp_shift_c: f64) -> f64 {
-    let hr = (step % 24) as f64;
-    let phase = 2.0 * std::f64::consts::PI * ((hr - 14.0) / 24.0);
-    amb.t_mean_c + amb.t_amp_c * phase.cos() + temp_shift_c
+    amb.t_mean_c + amb.t_amp_c * diurnal_cos_table()[step % 24] + temp_shift_c
 }
 
 /// Updates a lot's temperature toward `t_target` at rate `k`, accumulates thermal exposure > T_ref, and updates quality.
@@ -34,9 +46,10 @@ pub fn quality_from_exposure(exposure_ch: f64, age_hr: f64) -> f64 {
     (100.0 - ALPHA_EXPOSURE * exposure_ch.max(0.0) - ALPHA_AGE * age_hr.max(0.0)).clamp(0.0, 100.0)
 }
 
-/// Returns lot indices sorted by FEFO (lowest quality / tightest margin served first; tie-break oldest age).
-pub fn fefo_order(lots: &[Lot]) -> Vec<usize> {
-    let mut idxs: Vec<usize> = (0..lots.len()).collect();
+/// Populates `idxs` with lot indices sorted by FEFO (lowest quality / tightest margin served first; tie-break oldest age).
+pub fn fefo_order_into(lots: &[Lot], idxs: &mut Vec<usize>) {
+    idxs.clear();
+    idxs.extend(0..lots.len());
     idxs.sort_by(|&a, &b| {
         lots[a]
             .quality
@@ -44,6 +57,12 @@ pub fn fefo_order(lots: &[Lot]) -> Vec<usize> {
             .unwrap()
             .then_with(|| lots[b].age_hr.cmp(&lots[a].age_hr))
     });
+}
+
+/// Returns lot indices sorted by FEFO (lowest quality / tightest margin served first; tie-break oldest age).
+pub fn fefo_order(lots: &[Lot]) -> Vec<usize> {
+    let mut idxs = Vec::with_capacity(lots.len());
+    fefo_order_into(lots, &mut idxs);
     idxs
 }
 

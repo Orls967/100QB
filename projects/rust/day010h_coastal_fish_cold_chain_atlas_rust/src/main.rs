@@ -122,7 +122,7 @@ fn main() {
             ctx.selftest_ok = true;
 
             let mut m = SharedMetrics10h {
-                selftest_out: st_out,
+                selftest_out: st_out.clone(),
                 range_viol: 0,
                 max_mass_bal_err: 0.0,
                 total_scenarios: 0,
@@ -138,8 +138,7 @@ fn main() {
                 crn_paired_diff: 0.0,
             };
 
-            let st_out2 = run_selftest().unwrap();
-            run_groups_ad(&mut ctx, &net, &mut m, st_out2);
+            run_groups_ad(&mut ctx, &net, &mut m, st_out);
             run_groups_eg(&mut ctx, &net, &mut m, worker_hashes, true);
 
             ctx.total_elapsed_sec = t0.elapsed().as_secs_f64();

@@ -11,7 +11,7 @@
 - **Cek Duplikasi**: `grep` atas `docs/project-explanations/`, `projects/`, dan `docs/ROADMAP.md` mengonfirmasi nol proyek rantai dingin atau distribusi hasil laut mudah rusak.
 - **Bahasa**: Rust murni (`rustc 1.93.1`, `edition = "2021"`, `stdlib` saja, build offline tanpa crate eksternal).
 - **Lokasi Proyek**: [`projects/rust/day010h_coastal_fish_cold_chain_atlas_rust`](../../projects/rust/day010h_coastal_fish_cold_chain_atlas_rust)
-- **Metrik Eksekusi Penuh (`WORKERS=4`)**: `4.152` baris Rust efektif, `64` tahap (`S01`–`S64`) + `selftest` + paritas `1/2/4` tuntas dalam `15.24 s` (`15.50 s` pada run pertama), memancarkan `16.574` berkas keluaran (`15.484` CSV termasuk `15.360` skenario faktorial & `64` trace `72`-jam, `1.088` SVG tulisan tangan valid XML maks `7.212 B <= 15.360 B`, [`atlas_index.html`](../../outputs/day010h/atlas_index.html) ber-`2.176` tautan utuh, dan [`results.json`](../../outputs/day010h/results.json)), muatan komitmen `9.17 MiB` (`<= 30 MB`), **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, determinisme `0f11893dfabc5ae2` & `worker_hash = 623374bf91732aa3` identik lintas `1/2/4` worker dan eksekusi ulang.
+- **Metrik Eksekusi Penuh (`WORKERS=4`)**: `4.195` baris Rust efektif (pasca-optimasi dari `4.152`), `64` tahap (`S01`–`S64`) + `selftest` + paritas `1/2/4` tuntas dalam median **`6.86 s`** (MAD `0.02 s`, turun **54.3%** dari baseline `15.01 s` MAD `0.03 s`; tahap terlama `S52` turun **53.9%** dari `2.79 s` ke `1.29 s`), memancarkan `16.574` berkas keluaran (`15.484` CSV termasuk `15.360` skenario faktorial & `64` trace `72`-jam, `1.088` SVG tulisan tangan valid XML maks `7.212 B <= 15.360 B`, [`atlas_index.html`](../../outputs/day010h/atlas_index.html) ber-`2.176` tautan utuh, dan [`results.json`](../../outputs/day010h/results.json)), muatan komitmen `9.17 MiB` (`<= 30 MB`), **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, determinisme `0f11893dfabc5ae2` & `worker_hash = 623374bf91732aa3` identik lintas `1/2/4` worker dan *byte-for-byte* dengan baseline.
 
 ## 2. Masalah dan Tujuan
 
@@ -71,11 +71,11 @@ Ringkasan dari [`outputs/day010h/results.json`](../../outputs/day010h/results.js
 | `c7`–`c9` | `tercapai` | potong ruas monoton, anggaran `120.0` setara, Jain `1.000 > 0.836` |
 | `c10`–`c11` | `tercapai` | `reps=128`, paritas `1/2/4` worker `623374bf91732aa3`, `repeat=true` |
 | `c12`–`c14` | `tercapai` | `15360` CSV, `1088` SVG (`max=7212 B`), `16574` berkas, `broken=0`, `flags=0`, sintetis |
-| `c15`–`c16` | `tercapai` | `rust_lines=4152` (`3000..5000`), `selftest_ok=true`, `cargo test --offline` 3/3 |
+| `c15`–`c16` | `tercapai` | `rust_lines=4195` (`3000..5000`), `selftest_ok=true`, `cargo test --offline` 3/3 |
 
 ## 8. Pemisahan Fakta, Asumsi, Hasil, dan Batas Model
 
-- **FAKTA**: Seluruh kode Rust berada di [`projects/rust/day010h_coastal_fish_cold_chain_atlas_rust`](../../projects/rust/day010h_coastal_fish_cold_chain_atlas_rust) (`4.152` baris efektif, `cargo fmt --check`, `cargo test --offline` 3/3, `cargo build --release --offline` 0 warning) dan `vacuous_flags = []`.
+- **FAKTA**: Seluruh kode Rust berada di [`projects/rust/day010h_coastal_fish_cold_chain_atlas_rust`](../../projects/rust/day010h_coastal_fish_cold_chain_atlas_rust) (`4.195` baris efektif, `cargo fmt --check`, `cargo test --offline` 3/3, `cargo build --release --offline` 0 warning) dan `vacuous_flags = []`. Optimasi (`thermal.rs` tabel kosinus diurnal `OnceLock`, `sim.rs` pra-komputasi urutan pasar `P0` & eliminasi alokasi `Vec` per langkah, `main.rs` hapus `selftest` ganda) menurunkan median waktu penuh `54.3%` (`15.01 s -> 6.86 s`) dengan paritas SHA-256 penuh pada seluruh 15.360 CSV skenario, 64 trace, dan 1.088 SVG (`benchmark_baseline.json` vs `benchmark_optimized.json`).
 - **ASUMSI**: Topologi `23` simpul/`35` ruas, kurva suhu diurnal, laju `ALPHA_EXPOSURE = 0.22`, `ALPHA_AGE = 0.55`, batas rusak `Q_SPOIL_MIN = 40.0`, umur maks `48 h`, dan biaya paket `120.0` unit seluruhnya bersifat **asumsi sintetis**.
 - **HASIL**:
   - **Keseluruhan (`15.360` skenario, [`s45_regime_aggregates.csv`](../../projects/rust/day010h_coastal_fish_cold_chain_atlas_rust/out/s45_regime_aggregates.csv))**: Rata-rata `fill_rate = 94.15%` (median `100.0%`, IQR `4.84%`), `spoil = 5.10%`, `arrival_q = 83.05`, `exposure = 51.81 °C·h`, `travel = 0.984 h`, disparitas `5.56%`.

@@ -6,6 +6,7 @@ use crate::sim::{run_cold_chain_sim, RoutingCache, SimParams10h};
 use crate::stats::jain_equity;
 use crate::thermal::{fefo_order, quality_from_exposure, step_lot_thermal, Lot};
 
+#[derive(Clone)]
 pub struct SelftestOutcome {
     pub thermal_fixture_err: f64,
     pub quality_mono_ok: bool,
