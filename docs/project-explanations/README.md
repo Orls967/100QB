@@ -72,6 +72,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `9c` (`day009c`) | `sesi bebas` | `sim` | `cpp` | [Metode Lattice Boltzmann (D2Q9/D3Q19) di C++20 Murni: Kolisi BGK/TRT/MRT/Regularized, Batas Bouzidi, Skema AA-Pattern & Tangga Optimasi](day009c_sim_lattice-boltzmann-cpp.md) |
 | `10a` (`day010a`) | `sesi bebas` | `sim` | `ruby` | [Atlas Automata Seluler (Ruby Murni, 85 Tahap): 256 ECA, Totalistik 2/3 Warna, Kurva λ, Life-Like Bit-Sliced, Semut Langton, Reversibel, Graf de Bruijn & Simetri Burnside](day010a_sim_ca-atlas-ruby.md) |
 | `10b` (`day010b`) | `sesi bebas` | `sim` | `ruby` | [Atlas Genangan Perkotaan Kota Arunika (Ruby Murni, 64 Tahap): Hujan Setara-Total, 4 DAG, 5.120 Skenario, Intervensi Hijau Beranggaran Sama & CRN](day010b_sim_urban-flood-atlas-ruby.md) |
+| `10c` (`day010c`) | `sesi bebas` | `sim` | `ruby` | [Atlas Irigasi & Stres Air Tanaman Lembah Sagara (Ruby Murni, 64 Tahap): Neraca Zona Akar, Fase Kritis ky, 3 Cabang Kanal, 10.240 Skenario & CRN](day010c_sim_irrigation-atlas-ruby.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

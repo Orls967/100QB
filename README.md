@@ -157,7 +157,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 73/100 sesi (73%)** · quant: 45 · sim: 28
+**Progres: 74/100 sesi (74%)** · quant: 45 · sim: 29
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -234,6 +234,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 9c | 071 | `sim` | `cpp` | Metode Lattice Boltzmann (D2Q9/D3Q19) di C++20 Murni: Operator Kolisi, Batas Lengkung, Benchmark Fluida, Skema In-Place AA-Pattern & Tangga Optimasi Roofline | 2026-11-27 | [day009c_lbm_cpp](projects/cpp/day009c_lbm_cpp) |
 | 10a | 072 | `sim` | `ruby` | Atlas Automata Seluler (Ruby Stdlib, 85 Tahap): ECA 256 Aturan, Totalistik 2/3 Warna, Life-Like Bit-Sliced, Semut Langton, CA Reversibel, Graf de Bruijn & Simetri Burnside | 2026-11-29 | [day010a_ca_atlas_ruby](projects/ruby/day010a_ca_atlas_ruby) |
 | 10b | 073 | `sim` | `ruby` | Atlas Genangan Perkotaan Kota Arunika (Ruby Stdlib, 64 Tahap): Hujan Sintetis, Imbangan Volume, 4 Topologi DAG, 5.120 Skenario, Intervensi Hijau & Ketidakpastian | 2026-11-29 | [day010b_urban_flood_atlas_ruby](projects/ruby/day010b_urban_flood_atlas_ruby) |
+| 10c | 074 | `sim` | `ruby` | Atlas Irigasi & Stres Air Tanaman Lembah Sagara (Ruby Stdlib, 64 Tahap): Neraca Zona Akar, Fase Pertumbuhan Kritis, 3 Cabang Kanal, 10.240 Skenario & CRN | 2026-11-29 | [day010c_irrigation_atlas_ruby](projects/ruby/day010c_irrigation_atlas_ruby) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

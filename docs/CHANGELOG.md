@@ -3,6 +3,20 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 010c] — 2026-11-29 · Atlas Irigasi & Stres Air Tanaman Lembah Sagara (`IrrigationAtlas`, Ruby Murni 64 Tahap) + Optimasi `day010b`
+
+### Ditambahkan (`day010c`)
+- Proyek Ruby stdlib murni `projects/ruby/day010c_irrigation_atlas_ruby/` (lembah sintetis **Lembah Sagara**, `12 × 10 ha` lahan pada `3` cabang kanal dan `1` waduk selama `120` hari, lolos bersih `ruby -w` di bawah `ruby 4.0.9`, total **2.979 baris Ruby efektif** di `bin/irrigation_atlas` + `16` berkas `lib/irrigation_atlas/*.rb`, **`16/16` kriteria `tercapai`**, `vacuous_flags = []`, muatan komitmen **`7.89 MiB`** $\le 30\text{ MB}$):
+  - **Fondasi Neraca Air, Cuaca Setara-Total & 3 *Fixture* Manual (`S01`–`S38`)**: Residu neraca ganda maks `7.59e-15` (`c1`), kontrol nol air `6.06e-15` (`c2`), `3` *fixture* hitung tangan tepat hingga `5.68e-13` (`c3`), utilizasi kanal & kuota `<= 1.000000` (`c4`), kemonotonan kuota & penalti fase kritis `P2/P0 >= 10.00x` (`c6`), kontrol basah stres nol tepat `Y_idx = 1.0` (`c7`), serta *fixture* Jain `[0.250, 1.000]` dan Gini exact (`c9`).
+  - **Grid Faktorial `10.240` Skenario & Pemetaan Rezim (`S39`–`S48`)**: Eksekusi paralel `Process.fork` (`7.11 s` dengan `4` pekerja vs `18.86 s` pada `1` pekerja) melintasi `8 × 4 × 4 × 5 × 4 × 4 = 10.240` skenario dengan `0` kelebihan anggaran kuota `<= 5.82e-11 m^3` (`c8`); rata-rata keseluruhan `P3` (`0.807293`) sedikit di atas `P2` (`0.806329`), sedangkan `P2` memimpin produktivitas air (`0.1531`) dan unggul di `W1` kuota ketat `120k–300k m^3`, `P4` tertinggi pada `Jain` (`0.9658`) & `et0 = 1.3x`, serta efek bentuk hujan identik-total mencapai `-0.8768` pada `PairD` (`600 mm`).
+  - **Ensemble CRN `40 × 128` & Artefak Visual (`S49`–`S64`)**: `40` jejak temporal 120 hari + `5.120` simulasi CRN berpasangan SplitMix64 (`P1..P4` vs `P0` `min |t| = 57.79 SE`, `POOLED_SCARCE_CRIT` `P3 vs P1 t = +88.87 SE`, `P3 vs P2 t = +13.44 SE`, `c10`); `2×` `WORKERS=4` & `WORKERS=1` identik bit demi bit (`8213c4fd588c6b80`) dan probe `1/2/4` pekerja identik `8b518b8c4f97f139` (`c11`, `c16`); total **`11.112` berkas** (`10.342` CSV + `768` SVG valid XML maks `9.681 B` + [`atlas_index.html`](../outputs/day010c/atlas_index.html) `0/1.544` tautan rusak + [`results.json`](../outputs/day010c/results.json)) serta [day010c_sim_irrigation-atlas-ruby.md](project-explanations/day010c_sim_irrigation-atlas-ruby.md).
+
+### Dioptimalkan (`day010b`)
+- Audit dan percepatan `projects/ruby/day010b_urban_flood_atlas_ruby/` (`3.113 -> 3.345` baris efektif, `ruby -w` bersih, `rake selftest 5/5`) tanpa mengubah makna ilmiah maupun hasil:
+  - Menambahkan `precompute_routing`, `STATIC_ROUTING_CACHE`, dan solver flat `Network.simulate_fast16` (pengelompokan IEEE-754 identik, berbagi struktur per `(cid, rep)` di `S51`, keluar dini pada *dry tail*), indeks faktorial $O(1)$ pada `StagesG`, generasi + validasi REXML `768` SVG paralel via `Process.fork`, serta cache `@made_dirs` dan jalur CSV polos di `IOAudit`.
+  - **Benchmark `5x` Run (`WORKERS=4`)**: median `reported_total_sec` turun dari **`14.4594 s` (`MAD 0.0645 s`)** menjadi **`8.0762 s` (`MAD 0.0612 s`, `-44.15%`)**, *wall-clock* `14.6087 s -> 8.2755 s` (`-43.35%`), tahap dominan `S51` `5.6694 s -> 3.6001 s` (`-36.50%`), `S44` `3.4063 s -> 2.0051 s` (`-41.14%`), SVG `S57`–`S61` `2.9161 s -> 0.6188 s` (`-78.78%`).
+  - Seluruh `5.983` berkas keluaran deterministik tetap **100% *byte-identical*** (`SHA256 = 6c2438eb2a8548bfe01f4b20c3ebb41155db3a99b1c9b58068467ba78d37ca16`, `Det-CSV-FNV1a = 906a3717ce6c655f`, `worker_hash = f873534898690334`), dan **`c17` tetap berstatus `belum tercapai`** secara jujur (`shock_G3vsG1 = -0.75%`, `D6_G3vsG1_t = +21.74 SE`, `diff = +9.217,6 m^3`).
+
 ## [Hari 010b] — 2026-11-29 · Atlas Genangan Perkotaan Kota Arunika (`UrbanFloodAtlas`, Ruby Murni 64 Tahap)
 
 ### Ditambahkan (`day010b`)
