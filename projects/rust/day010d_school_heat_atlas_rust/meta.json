@@ -1,0 +1,10 @@
+{
+  "day": 10,
+  "session": "d",
+  "topic_no": null,
+  "type": "sim",
+  "language": "rust",
+  "topic": "Ketahanan Termal Kampus Sekolah Kampus Arunika (Rust Murni, 64 Tahap): Neraca Energi 12 Zona, Retrofit Beranggaran Sama, Kebijakan HVAC/Ruang Perlindungan, Gangguan Listrik, 10.240 Skenario & CRN",
+  "date": "2026-11-29",
+  "link": "projects/rust/day010d_school_heat_atlas_rust"
+}

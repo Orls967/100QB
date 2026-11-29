@@ -1,0 +1,5 @@
+retrofit_id,name,synthetic_cost,ua_mult,sol_mult,mass_mult
+R0,NoRetrofit_Control,0.000000,1.000000,1.000000,1.000000
+R1,EnvelopeInsulation_UA,100.000000,0.620000,0.950000,1.020000
+R2,SolarShade_CoolRoof,100.000000,0.940000,0.520000,1.000000
+R3,Balanced_Mass_Shade,100.000000,0.780000,0.720000,1.240000

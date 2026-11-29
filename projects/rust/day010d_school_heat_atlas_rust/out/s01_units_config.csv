@@ -1,0 +1,7 @@
+param,value,unit_note
+campus,Kampus Arunika (synthetic),12 zones / 3 buildings
+dt_sec,900.000000,seconds (15 min)
+n_steps,672,7 days * 96 steps
+t_thresh_c,28.000000,degC study parameter
+q_occ_w,100.000000,W per occupant
+grid_max_w,72000.000000,W campus electrical cap

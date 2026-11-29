@@ -1,0 +1,2 @@
+checks_passed,pass,rust_version
+5,1,rustc 1.93.1 (edition 2021 std)

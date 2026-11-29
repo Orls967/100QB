@@ -1,0 +1,13 @@
+kind,id,name,ua_mult,mass_mult,sol_mult
+building_type,B0,LightweightLowMass,1.250000,0.780000,1.100000
+building_type,B1,StandardMasonry,1.000000,1.000000,1.000000
+building_type,B2,GlazedHighSolar,1.150000,0.900000,1.380000
+building_type,B3,HeavyHighMass,0.850000,1.350000,0.880000
+retrofit,R0,NoRetrofit_Control,1.000000,1.000000,1.000000
+retrofit,R1,EnvelopeInsulation_UA,0.620000,1.020000,0.950000
+retrofit,R2,SolarShade_CoolRoof,0.940000,1.000000,0.520000
+retrofit,R3,Balanced_Mass_Shade,0.780000,1.240000,0.720000
+occupancy,O0,StandardDay_07_15,0.850000,1.000000,1.000000
+occupancy,O1,DoubleShift_07_19,0.820000,1.000000,1.000000
+occupancy,O2,LowDensity_Split,0.550000,1.000000,1.000000
+occupancy,O3,MiddayPeak_Exam,1.000000,1.000000,1.000000
