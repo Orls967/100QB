@@ -1,0 +1,2 @@
+scenario_id,intro_id,env_id,conn_id,surv_id,resp_id,strat_id,est_prob,mean_detect_step,ecos_affected,spread_rate,native_impact,nontarget_impact,reinvasion_count,action_cost,mean_recovery_steps,mangrove_invasion_spread,seagrass_surviving_cover,coral_invader_est,forest_invaded_area
+SC_02724,P1_SingleEstuary,V1_WarmPulse,C1_Low,U1_Low,L0_Immediate,B3_EarlyRemoval,1.0000,73.0000,4,0.0560,246.9528,6.9165,16,128.6978,128.0000,0.3507,0.9121,1.0000,0.0682
