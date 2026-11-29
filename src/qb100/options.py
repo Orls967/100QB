@@ -170,7 +170,10 @@ def price_asian_control_variate(
     y_exact = geometric_asian_call(S0, K, r, sigma, T, n_steps)
 
     y_centered = y - y.mean()
-    beta = float(np.dot(x - x.mean(), y_centered) / np.dot(y_centered, y_centered))
+    denominator = float(np.dot(y_centered, y_centered))
+    if not denominator > 0.0:
+        raise ValueError("varians control variate bernilai nol")
+    beta = float(np.dot(x - x.mean(), y_centered) / denominator)
     z = x - beta * (y - y_exact)
 
     res = _summarize_estimator(z)

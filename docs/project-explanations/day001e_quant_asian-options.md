@@ -13,7 +13,7 @@ Opsi Asia aritmetik tidak memiliki solusi tertutup sehingga bergantung pada simu
 Runner di [projects/go/day001e_asian_options](../../projects/go/day001e_asian_options) mengeksekusi simulasi $N=200.000$ jalur GBM 252-langkah secara deterministik menggunakan Goroutine worker pool (`sync.WaitGroup`) dengan chunk tetap & seed per chunk di atas RNG `xoshiro256++`. Keluaran lengkap mencakup verifikasi Eropa vs Black–Scholes, tiga estimator harga opsi Asia (Naive, Antithetic, Control Variate Kemna–Vorst), dua estimator Delta (Pathwise vs Bump CRN), kurva konvergensi $N \in [1.000, 200.000]$, serta waktu eksekusi per komponen yang disimpan di [outputs/day001e/results.json](../../outputs/day001e/results.json) dan dua grafik di `outputs/figures/`.
 
 ## 4. Uraian Kode
-- [projects/go/day001e_asian_options/go.mod](../../projects/go/day001e_asian_options/go.mod) — modul Go 1.22+ tanpa dependensi pihak ketiga (hanya standard library).
+- [projects/go/day001e_asian_options/go.mod](../../projects/go/day001e_asian_options/go.mod) — modul dengan direktif Go 1.24.0 dan dependensi plotting `gonum.org/v1/plot`.
 - [projects/go/day001e_asian_options/options/options.go](../../projects/go/day001e_asian_options/options/options.go) — fungsi tertutup Black–Scholes dan Kemna–Vorst menggunakan `math.Erfc` dari stdlib.
 - [projects/go/day001e_asian_options/options/options.go](../../projects/go/day001e_asian_options/options/options.go) — PRNG `xoshiro256++` dengan *SplitMix64 seeding* dan transformasi Box–Muller.
 - [projects/go/day001e_asian_options/options/options.go](../../projects/go/day001e_asian_options/options/options.go) — goroutine worker pool (`sync.WaitGroup`) dengan pembagian chunk deterministik dan slot output terindeks.

@@ -99,6 +99,7 @@ python scripts/check_docs.py           # verifikasi tautan relatif, path absolut
 ```text
 100QB/
 ├── README.md              # dokumentasi ini
+├── flaws.md               # aturan audit berulang dan daftar temuan proyek
 ├── docs/                  # ROADMAP, CHANGELOG, dan penjelasan proyek
 ├── projects/              # proyek per bahasa (C, C++, Go, Ruby, Rust, TypeScript)
 ├── LICENSE                # MIT

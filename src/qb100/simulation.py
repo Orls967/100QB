@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from statistics import NormalDist
 from typing import Callable
 
 import numpy as np
@@ -66,16 +67,24 @@ def monte_carlo(
 
 
 def mc_summary(samples: np.ndarray, ci: float = 0.95) -> dict[str, float]:
-    """Ringkasan hasil Monte Carlo: mean, std, standard error, dan interval kepercayaan."""
+    """Ringkasan Monte Carlo dengan interval normal-approximation untuk mean."""
     x = np.asarray(samples, dtype=float).ravel()
     if x.size < 2:
         raise ValueError("butuh minimal 2 sampel")
+    if not 0.0 < ci < 1.0:
+        raise ValueError("ci harus di antara 0 dan 1")
     mean = float(x.mean())
     std = float(x.std(ddof=1))
     se = std / np.sqrt(x.size)
     alpha = (1 - ci) / 2
-    lo, hi = np.quantile(x, [alpha, 1 - alpha])
-    return {"mean": mean, "std": std, "se": float(se), "ci_low": float(lo), "ci_high": float(hi)}
+    z = NormalDist().inv_cdf(1 - alpha)
+    return {
+        "mean": mean,
+        "std": std,
+        "se": float(se),
+        "ci_low": float(mean - z * se),
+        "ci_high": float(mean + z * se),
+    }
 
 
 def running_mean(samples: np.ndarray) -> np.ndarray:

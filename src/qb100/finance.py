@@ -23,7 +23,7 @@ def _to_pandas(x):
 def simple_returns(prices):
     """Return sederhana: ``r_t = P_t / P_{t-1} - 1`` (baris pertama dibuang)."""
     p = _to_pandas(prices)
-    return p.pct_change().iloc[1:]
+    return (p / p.shift(1) - 1.0).iloc[1:]
 
 
 def log_returns(prices):

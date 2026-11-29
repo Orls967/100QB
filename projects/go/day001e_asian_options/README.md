@@ -1,6 +1,6 @@
 # day001e — Opsi Asia (Go): Monte Carlo, Variance Reduction & Greeks
 
-Implementasi ulang **day001c** (Python) dan **day001d** (Rust) dalam bahasa **Go** (*module* Go 1.22+), dengan spesifikasi perhitungan yang identik:
+Implementasi ulang **day001c** (Python) dan **day001d** (Rust) dalam bahasa **Go** (Go 1.24+ sesuai `go.mod`), dengan spesifikasi perhitungan yang identik:
 
 - Model GBM (`S0 = 100`, `K = 100`, `r = 0.05`, `sigma = 0.20`, `T = 1.0`, `252` langkah harian, `seed = 42`).
 - *Sanity check* call Eropa Black-Scholes vs Monte Carlo (`200.000` path).

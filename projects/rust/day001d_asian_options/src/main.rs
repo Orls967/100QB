@@ -91,11 +91,11 @@ fn find_repo_root() -> Result<PathBuf, Box<dyn Error>> {
         }
     }
     let manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    Ok(manifest
-        .parent()
-        .and_then(|p| p.parent())
-        .map(PathBuf::from)
-        .unwrap_or(manifest))
+    let root = manifest
+        .ancestors()
+        .find(|path| path.join("src").join("qb100").exists())
+        .ok_or("repository root not found from Cargo manifest")?;
+    Ok(root.to_path_buf())
 }
 
 fn plot_convergence(
