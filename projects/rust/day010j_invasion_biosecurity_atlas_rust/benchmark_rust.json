@@ -1,0 +1,61 @@
+{
+  "language": "rust",
+  "workers": 4,
+  "runs": [
+    {
+      "run": 1,
+      "total_elapsed_sec": 10.8698,
+      "s43_parallel_exec": 1.3375,
+      "s44_write_scenario_csvs": 0.5417,
+      "s50_crn_ensemble": 1.8817,
+      "s60_svg_strategy_matrices": 0.5436,
+      "det_csv_fnv1a": "7f0d76720821ef65",
+      "det_svg_fnv1a": "987709ef2c7b66e2",
+      "worker_parity_hex": "234f0ecefd9b6689"
+    },
+    {
+      "run": 2,
+      "total_elapsed_sec": 10.177,
+      "s43_parallel_exec": 0.9781,
+      "s44_write_scenario_csvs": 0.2866,
+      "s50_crn_ensemble": 1.8822,
+      "s60_svg_strategy_matrices": 0.5421,
+      "det_csv_fnv1a": "7f0d76720821ef65",
+      "det_svg_fnv1a": "987709ef2c7b66e2",
+      "worker_parity_hex": "234f0ecefd9b6689"
+    },
+    {
+      "run": 3,
+      "total_elapsed_sec": 10.188,
+      "s43_parallel_exec": 0.9861,
+      "s44_write_scenario_csvs": 0.3131,
+      "s50_crn_ensemble": 1.8734,
+      "s60_svg_strategy_matrices": 0.5361,
+      "det_csv_fnv1a": "7f0d76720821ef65",
+      "det_svg_fnv1a": "987709ef2c7b66e2",
+      "worker_parity_hex": "234f0ecefd9b6689"
+    }
+  ],
+  "medians": {
+    "total_elapsed_sec": {
+      "median": 10.188,
+      "mad": 0.011000000000001009
+    },
+    "s43_parallel_exec": {
+      "median": 0.9861,
+      "mad": 0.008000000000000007
+    },
+    "s44_write_scenario_csvs": {
+      "median": 0.3131,
+      "mad": 0.026499999999999968
+    },
+    "s50_crn_ensemble": {
+      "median": 1.8817,
+      "mad": 0.000500000000000167
+    },
+    "s60_svg_strategy_matrices": {
+      "median": 0.5421,
+      "mad": 0.0014999999999999458
+    }
+  }
+}
