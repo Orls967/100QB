@@ -1,0 +1,5 @@
+demand_id,name,scale,morning_skew,urban_bias
+D0,UniformMarket,0.900000,1.000000,1.000000
+D1,MorningMarket,1.000000,1.450000,1.050000
+D2,EveningFeast,1.050000,0.720000,1.150000
+D3,PolarizedHubs,1.150000,1.150000,1.500000

@@ -1,0 +1,9 @@
+cap_id,name,fleet_cap_kg_hr,hub_cap_kg,outage_hr,link_cut
+W0,Nominal_NoOutage,1100.000000,3200.000000,0,false
+W1,TightFleet_NoOutage,650.000000,3000.000000,0,false
+W2,SmallHub_NoOutage,1000.000000,1600.000000,0,false
+W3,PowerOutage_8h,1050.000000,3000.000000,8,false
+W4,PowerOutage_16h,1050.000000,3000.000000,16,false
+W5,LinkCut_8hOutage,950.000000,2600.000000,8,true
+W6,TightFleet_16hOutage,700.000000,2200.000000,16,false
+W7,SevereCompound,620.000000,1600.000000,18,true

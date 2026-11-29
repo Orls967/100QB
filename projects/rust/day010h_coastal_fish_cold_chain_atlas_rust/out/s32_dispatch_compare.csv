@@ -1,0 +1,4 @@
+dispatch_id,name,fill_rate_pct,mean_arrival_q,mean_travel_hr,disparity_pct,jain
+P0,FastestRoute,99.588679,85.394375,0.949676,1.103089,0.999977
+P1,QualityUrgencyFEFO,99.588679,84.667911,1.207752,1.806985,0.999946
+P2,BalancedEquity,99.588679,85.422255,0.940958,1.003771,0.999983

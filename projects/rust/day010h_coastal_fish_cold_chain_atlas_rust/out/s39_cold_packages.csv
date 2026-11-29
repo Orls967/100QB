@@ -1,0 +1,6 @@
+pkg_id,name,cost_units,transit_k,ice_offset_c,hub_backup_frac
+K0,Baseline_NoUpgrade,0.000000,0.360000,0.000000,0.000000
+K1,InsulatedBoxes,120.000000,0.140000,0.500000,0.000000
+K2,ScheduledIce,120.000000,0.300000,4.200000,0.250000
+K3,HubBackupPower,120.000000,0.360000,0.000000,1.000000
+K4,BalancedColdChain,120.000000,0.230000,2.200000,0.650000

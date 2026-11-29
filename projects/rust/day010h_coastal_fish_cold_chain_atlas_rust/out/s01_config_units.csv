@@ -1,0 +1,10 @@
+param,value,unit
+city_size_m,2400.000000,m
+landings,4,sites
+cold_hubs,3,hubs
+markets,16,markets
+horizon_steps,72,hours
+t_cool_c,2.000000,degC
+t_ref_c,4.000000,degC
+q_spoil_min,40.000000,quality_pts
+equal_budget_cap,120.000000,cost_units

@@ -1,0 +1,4 @@
+param,value,unit
+alpha_exposure,0.220000,pts_per_degCh
+alpha_age,0.550000,pts_per_hr
+max_age_hr,48,hr
