@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 011b] — 2026-11-30 · Atlas Konsorsium Sains Terbuka Nawasagara (Go, 64 Tahap)
+
+### Ditambahkan (`day011b`)
+- Proyek Go stdlib murni `projects/go/day011b_open_science_consortium_go/` (`4.504` baris Go efektif, `go vet`, `go test ./...`, `go test -race ./...`, dan `selftest` lulus):
+  - **Upscale ≥ +25% dari `day011a`**: `336` entitas (`ENT_000`–`ENT_335`), `104` peran kanonis (`RL000`–`RL103` dalam `13` keluarga × `8` peran), `9` ekosistem riset sintetis (`38×3 + 37×6`), `192` langkah waktu, `112.560` interaksi berarah per skenario (`336 × 335`, `all_pairs_failures = 0`), dan `30.720` skenario faktorial (`8 × 5 × 4 × 4 × 4 × 3 × 4`).
+  - **Keluaran Kanonis (`outputs/day011b/`)**: `32.902` berkas (`30.835` CSV, `2.065` SVG valid XML maks `5.752 B`, `33` trace termasuk `ref_all_pairs_112560.csv`, `9` berkas benchmark ekosistem terpisah, `atlas_index.html` 0 tautan rusak, `results.json`), `12/12` kriteria `tercapai`, `vacuous_flags = []`, deterministik lintas `workers 1/2/4/8` (`3cb7ecb21c3bb7f1`) dan 2× full run (`det_csv_fnv1a = 493d540fd099f82c`, `det_svg_fnv1a = 0069f310ac1ab204`), serta [day011b_open-science-consortium-go.md](project-explanations/day011b_open-science-consortium-go.md).
+
 ## [Hari 011a] — 2026-11-30 · Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20, 64 Tahap)
 
 ### Ditambahkan (`day011a`)
