@@ -1,0 +1,8 @@
+factor,full_levels,active_levels,description
+weather_profiles,8,8,W0..W7_4_equal_total_pairs
+crop_portfolios,4,4,C0..C3_12_fields_on_3_branches
+soil_classes,4,4,S0..S3_taw_infil_classes
+reservoir_quotas,4,4,Q0..Q3_180k_to_624k_m3
+canal_conditions,4,4,K0..K3_branch_disruptions
+irrigation_policies,5,5,P0_rainfed_plus_P1..P4_equal_budget
+total_scenarios,10240,10240,full_10240_grid

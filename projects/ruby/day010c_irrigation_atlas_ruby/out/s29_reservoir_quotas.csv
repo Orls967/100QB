@@ -1,0 +1,5 @@
+quota_id,name,quota_m3,valley_mm
+Q0,SevereScarcity_150mm,180000.000000,150.000000
+Q1,ModerateDeficit_250mm,300000.000000,250.000000
+Q2,DesignSupply_370mm,444000.000000,370.000000
+Q3,AmpleSupply_520mm,624000.000000,520.000000

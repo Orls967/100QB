@@ -1,0 +1,2 @@
+first_file,last_file,scenarios_written
+out/scenarios/sc_00001.csv,out/scenarios/sc_10240.csv,10240

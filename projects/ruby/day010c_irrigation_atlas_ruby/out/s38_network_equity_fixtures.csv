@@ -1,0 +1,4 @@
+fixture,jain_equity,expected_jain,gini_coeff,expected_gini
+uniform_12,1.000000,1.000000,0.000000,0.000000
+branch_graded,0.857143,0.857143,0.222222,0.222222
+single_field_only,0.083333,0.083333,0.916667,0.916667

@@ -1,0 +1,3 @@
+fixture,obs_y,exp_y,abs_err
+full_water_corn,1.000000,1.000000,0.000000
+zero_water_corn,0.000000,0.000000,0.000000

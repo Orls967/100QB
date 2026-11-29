@@ -1,0 +1,7 @@
+parameter,value,unit
+n_fields,12,fields
+n_branches,3,branches
+season_days,120,days
+field_area_m2,100000.000000,m2
+mm_to_m3_per_field,100.000000,m3/mm
+valley_area_m2,1200000.000000,m2

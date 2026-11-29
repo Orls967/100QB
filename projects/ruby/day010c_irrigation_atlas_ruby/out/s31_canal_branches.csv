@@ -1,0 +1,13 @@
+canal_id,name,branch,branch_code,cap_m3_day,loss_frac
+K0,Normal,0,B0,3200.000000,0.080000
+K0,Normal,1,B1,2800.000000,0.120000
+K0,Normal,2,B2,2400.000000,0.160000
+K1,WestRestricted_50,0,B0,1600.000000,0.080000
+K1,WestRestricted_50,1,B1,2800.000000,0.120000
+K1,WestRestricted_50,2,B2,2400.000000,0.160000
+K2,EastRestricted_40,0,B0,3200.000000,0.080000
+K2,EastRestricted_40,1,B1,2800.000000,0.120000
+K2,EastRestricted_40,2,B2,960.000000,0.160000
+K3,SharedBottleneck_65,0,B0,2080.000000,0.080000
+K3,SharedBottleneck_65,1,B1,1820.000000,0.120000
+K3,SharedBottleneck_65,2,B2,1560.000000,0.160000

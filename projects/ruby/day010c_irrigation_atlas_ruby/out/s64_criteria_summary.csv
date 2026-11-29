@@ -1,0 +1,17 @@
+criterion,status,measured,threshold
+c1,tercapai,max_rel_res=7.59e-15 (fac=7.59e-15 mc=6.54e-15),rel_residual <= 1e-9
+c2,tercapai,max_zero_err=6.06e-15,rain=0 & irrig=0 -> created=0 within 1e-12
+c3,tercapai,fixtures=3 max_err=5.68e-13,3 manual fixtures err <= 1e-9
+c4,tercapai,max_branch_util=1.000000 max_quota_frac=1.000000,branch_util <= 1.0 & quota_frac <= 1.0
+c5,tercapai,"probe_viol=0 grid_Y=[0.000, 1.000]","ks, yield_idx strictly in [0, 1]"
+c6,tercapai,mono_viol=0 min_P2_vs_P0_loss_ratio=10.00,0 mono viol & Critical/Init penalty >= 2.0
+c7,tercapai,zero_stress_err=0.00e+00 rainfed_control=exact_0,"over-irrig Y=1.0, stress_days=0; P0=0"
+c8,tercapai,max_budget_excess=5.82e-11 m3 pair_shape_max=0.877,P1..P4 share exact quota Q & CRN CI95 reported
+c9,tercapai,"tight_crit_P3_beats_P1=true ample_best=P3 jain=[0.250,1.000]",regime-specific winners documented & exact Jain/Gini fixtures
+c10,tercapai,min_P_vs_P0_t=57.79 scarce_P3vsP1_t=88.87 P3vsP2_t=13.44,shared CRN shocks & targeted |t| >= 3.0 SE
+c11,tercapai,h1=8b518b8c4f97f139 h2=8b518b8c4f97f139 h4=8b518b8c4f97f139,1/2/4 workers & repeat identical
+c12,tercapai,sc=10240 files=11110 svgs=768 max_svg=9681 B broken=0,">=10240 sc, >=700 SVG <=30KB, 0 broken"
+c13,tercapai,vacuous_flags=0,vacuous_flags == 0
+c14,tercapai,synthetic_valley_lembah_sagara_yield_index_no_agronomic_claim,explicit synthetic bounds & non-agronomic scope
+c15,tercapai,effective_lines=2979 stdlib_only=true,2500 <= Ruby effective lines <= 4500 & stdlib only
+c16,tercapai,selftest=true repeat_hash=8b518b8c4f97f139,selftest pass & 2x deterministic hash identical

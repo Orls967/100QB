@@ -1,0 +1,5 @@
+artifact,cols,convention
+scenario_csv,16,one_row_per_scenario_id_sc_00001_to_sc_10240
+sentinel_trace_csv,7,120_days_x_7_cols_daily_balance
+svg_figure,1,rexml_validated_le_30720_bytes
+results_json,1,pretty_json_criteria_hashes_flags
