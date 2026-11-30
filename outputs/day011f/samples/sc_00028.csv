@@ -1,0 +1,2 @@
+dis_id,qual_id,cost_id,cap_id,cont_id,pol_id,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,reject_ratio,quality_loss_ratio,total_cost_k,cap_util_ratio,synth_risk_impact,avg_salvage_steps,equity_gini,accepted_pairs,rejected_pairs,stored_pairs
+0,0,0,0,3,1,304700915,66722303,134701892,467175,36051818,66757727,0.661055,0.001533,0.118319,64906.945,0.911075,46562.896,262.002,0.024598,720552,1098,460721
