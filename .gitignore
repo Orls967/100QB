@@ -78,6 +78,14 @@ outputs/day011e/svgs/*.svg
 !outputs/day011e/svgs/svg_000[0-9].svg
 !outputs/day011e/svgs/svg_001[0-9].svg
 !outputs/day011e/svgs/svg_002[0-3].svg
+outputs/day011f/scenarios_all.csv
+outputs/day011f/stages/
+outputs/day011f/traces/*.csv
+outputs/day011f/traces/*.csv.gz
+outputs/day011f/svgs/*.svg
+!outputs/day011f/svgs/svg_000[0-9].svg
+!outputs/day011f/svgs/svg_001[0-9].svg
+!outputs/day011f/svgs/svg_002[0-3].svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
 

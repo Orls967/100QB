@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SESSIONS = ["010b", "010c", "010d", "010e", "010f", "010g", "010h",
-            "010i", "010j", "011a", "011b", "011c", "011d", "011e"]
+            "010i", "010j", "011a", "011b", "011c", "011d", "011e", "011f"]
 
 
 def source_dir(session: str):
@@ -93,9 +93,10 @@ def rebuild(session: str):
 
 
 def verify_session(session: str) -> dict:
-    if session == "011e":
+    if session in ("011e", "011f"):
+        expected_rows = 64800 if session == "011e" else 81000
         arc = archive_path(session)
-        raw_csv = ROOT / "outputs" / "day011e" / "scenarios_all.csv"
+        raw_csv = ROOT / "outputs" / f"day{session}" / "scenarios_all.csv"
         if not arc.is_file():
             return {"session": session, "status": "tidak ada sumber"}
         with gzip.open(arc, "rb") as fh:
@@ -104,7 +105,7 @@ def verify_session(session: str) -> dict:
             return {"session": session, "status": "GAGAL", "reason": "gzip mismatch vs scenarios_all.csv"}
         lines = arc_bytes.decode("utf-8").splitlines()
         head = lines[0].split(",", 1)[1]
-        samples_dir = ROOT / "outputs" / "day011e" / "samples"
+        samples_dir = ROOT / "outputs" / f"day{session}" / "samples"
         mism = 0
         for i in range(60):
             sp = samples_dir / f"sc_{i:05d}.csv"
@@ -112,7 +113,7 @@ def verify_session(session: str) -> dict:
                 expected = (head + "\n" + lines[1 + i].split(",", 1)[1] + "\n").encode("utf-8")
                 if sp.read_bytes() != expected:
                     mism += 1
-        return {"session": session, "status": "OK" if mism == 0 and len(lines) == 64801 else "GAGAL",
+        return {"session": session, "status": "OK" if mism == 0 and len(lines) == expected_rows + 1 else "GAGAL",
                 "rows": len(lines) - 1, "sample_mismatch": mism}
     src = source_dir(session)
     if src is None:
