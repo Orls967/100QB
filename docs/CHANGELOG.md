@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 011e] — 2026-11-30 · Nemawashi: Simulasi Koordinasi Konsensus & Penyelarasan Lintas-Sektor (C11, 110 Tahap)
+
+### Ditambahkan (`day011e`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day011e_nemawashi_c/` (`11.195` baris C efektif, `make selftest` & `workers 1/2/4/8` lulus):
+  - **Upscale ≥ +25% dari `day011d`**: `680` entitas (`ENT_000`–`ENT_679`, `34`/ekosistem), `220` peran (`RL000`–`RL219`, `22` keluarga × `10` peran), `20` ekosistem (`E00_GRID_DISPATCH` s.d. `E19_FESTIVAL_CROWD`), `420` langkah waktu, `461.720` interaksi berarah/skenario (`680 × 679`, `missing=0`, `self=0`), `110` tahap (`S01`–`S110`), `15` kriteria a priori, dan `64.800` skenario faktorial (`10 × 9 × 5 × 4 × 4 × 9`).
+  - **Output RAMPING (`outputs/day011e/`)**: `3×` bench median **`6,3688 s`** (`MAD 0,1867 s`); `2×` full run (`53,20 s` & `52,25 s`) identik (`det_csv_fnv1a = 378215ebfdfb52ca`, `det_svg_fnv1a = 0618d8ad1227e975`, `worker_parity = dcbd1b4533b4a312`), `scenarios_all.csv.gz` (`3,6 MB`, `64.800` baris, `0` kolom konstan), `60` sampel `samples/sc_00000..00059.csv`, `svgs_all.tar.gz` (`273 KB`, `4.370` SVG valid XML maks `2.056 B`), `trace_all_011e.csv.gz` (`4,3 MB`), `results.json` (`5,8 KB`), `70.313` entri manifest logis, serta [day011e_nemawashi-c.md](project-explanations/day011e_nemawashi-c.md).
+
 ## [Perapihan lanjutan] — 2026-11-30 · Item 3–9
 
 ### Diubah
