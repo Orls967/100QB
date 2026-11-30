@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+5,E05_COLD_FREIGHT,ColdFreight,dock_align_ratio,0.210571,dwell_breach_rate,0.623043,604394256632,56739603386,106865422157,352757028225,59516167383,28516035481,0.270693,-0.519307

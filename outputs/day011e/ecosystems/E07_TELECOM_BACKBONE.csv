@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+7,E07_TELECOM_BACKBONE,TelecomBackbone,reroute_align_rate,0.734466,packet_drop_proxy,57.152935,603211220794,68477245555,130249745096,326064005288,46722276001,31697948854,0.329448,-0.550552

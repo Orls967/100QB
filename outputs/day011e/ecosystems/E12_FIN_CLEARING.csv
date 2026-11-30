@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+12,E12_FIN_CLEARING,FinClearing,settlement_sync_rate,0.322173,intraday_stall_idx,0.636185,604881765477,69317773243,132166859609,325365285373,45923324218,32108523034,0.333098,-0.556902

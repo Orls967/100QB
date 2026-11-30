@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+16,E16_CLOUD_COMPUTE,CloudCompute,cluster_align_rate,0.779809,sla_jitter_idx,41.908410,603049799494,66233531557,125548020181,334014282009,46526186760,30727778987,0.318019,-0.551981

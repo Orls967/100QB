@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+9,E09_FACTORY_SHIFT,FactoryShift,shift_handoff_eff,0.311252,line_idle_ratio,0.744931,601970518656,53541854015,100001971708,369694868260,52651754352,26080070321,0.255069,-0.544931

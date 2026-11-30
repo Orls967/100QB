@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+0,E00_GRID_DISPATCH,GridDispatch,peak_align_ratio,0.237492,reserve_margin_bp,786.286667,603928717926,52475422113,96950383624,388925805553,41407014531,24170092105,0.247423,-0.592577

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+8,E08_AGRI_COOP,AgriCoop,harvest_sync_rate,0.195748,spoilage_risk_idx,0.284640,603364681079,41950946932,76156403213,417841943223,46687092021,20728295690,0.195748,-0.574252

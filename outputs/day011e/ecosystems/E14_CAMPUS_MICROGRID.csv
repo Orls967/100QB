@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+14,E14_CAMPUS_MICROGRID,CampusMicrogrid,microgrid_self_sync,0.103005,curtailment_ratio,0.114428,601103094350,53840437169,99895429765,378584202006,44019323919,24763701491,0.255756,-0.584244

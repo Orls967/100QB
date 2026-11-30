@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+2,E02_RAIL_CORRIDOR,RailCorridor,slot_adherence_rate,0.733243,headway_conflict_rate,0.640751,602631758449,58293893012,109130633321,364090331805,44093389743,27023510568,0.277822,-0.572178

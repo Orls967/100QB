@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+18,E18_CONSTRUCTION_SITE,ConstructionSite,pour_window_sync,0.121480,site_idle_ratio,0.820796,601925084135,38376579054,69490855868,428383910887,46627889821,19045848505,0.179204,-0.570796

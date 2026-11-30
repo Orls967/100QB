@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+19,E19_FESTIVAL_CROWD,FestivalCrowd,crowd_flow_sync,0.255214,choke_risk_idx,0.820185,602913938976,56381131358,105369280844,367087208998,47383255440,26693062336,0.268281,-0.561719

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+10,E10_AVIATION_GATE,AviationGate,gate_turn_sync,0.264400,ground_hold_steps,8.884659,603997292978,59898546751,113174024248,346526279710,54982586289,29415855980,0.286545,-0.533455

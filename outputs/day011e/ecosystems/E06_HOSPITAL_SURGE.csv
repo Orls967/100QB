@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+6,E06_HOSPITAL_SURGE,HospitalSurge,triage_route_eff,0.292576,bed_saturation_idx,0.723527,601240214386,62182208653,117885537737,337270110701,54001963745,29900393550,0.299494,-0.530506

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+4,E04_URBAN_TRANSIT,UrbanTransit,transfer_sync_rate,0.168979,crowd_overflow_idx,0.662403,601905912063,50912503039,94221611949,385703196717,46841128093,24227472265,0.241124,-0.568876

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+15,E15_DISTRICT_HEATING,DistrictHeating,thermal_loop_sync,0.229305,pressure_drop_idx,0.188249,602320873890,49697180294,91814112134,391162603909,46420546790,23226430763,0.234943,-0.575057

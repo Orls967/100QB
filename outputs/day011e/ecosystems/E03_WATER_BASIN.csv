@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,benchmark_delta
+3,E03_WATER_BASIN,WaterBasin,basin_balance_idx,0.226017,spill_deficit_ratio,0.761644,603103482149,50733644881,93019620409,402027587789,34896053856,22426575214,0.238356,-0.621644
