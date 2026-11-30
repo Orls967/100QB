@@ -71,6 +71,13 @@ outputs/day01[01]?/large_s48_all_*.csv
 # 24 pertama + yang dirujuk dokumen tetap terlacak. Berkas lain tetap ada di disk.
 outputs/day011[a-d]/figures/*.svg
 outputs/day011d/svgs/*.svg
+outputs/day011e/scenarios_all.csv
+outputs/day011e/stages/
+outputs/day011e/traces/*.csv
+outputs/day011e/svgs/*.svg
+!outputs/day011e/svgs/svg_000[0-9].svg
+!outputs/day011e/svgs/svg_001[0-9].svg
+!outputs/day011e/svgs/svg_002[0-3].svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
 
