@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 011f] — 2026-11-30 · Kintsugi: Federasi Pelestarian Arsip & Warisan Budaya Sintetis (Go, 138 Tahap)
+
+### Ditambahkan (`day011f`)
+- Proyek Go stdlib murni `projects/go/day011f_kintsugi_go/` (`2.353` baris logika Go, `gofmt`, `go vet`, `make selftest` & `workers 1/2/4/8` lulus):
+  - **Upscale ≥ +25% dari `day011e`**: `850` entitas (`ENT_000`–`ENT_849`, `34`/ekosistem), `275` peran (`RL000`–`RL274`, `25 × 11`), `25` ekosistem pelestarian (`E00_PAPER_MANUSCRIPT` s.d. `E24_COMMUNITY_HERITAGE`), `525` langkah waktu, `721.650` interaksi berarah/skenario (`850 × 849`, dihitung nyata dari bitmap), `138` tahap (`S01`–`S138`), `19` kriteria a priori, dan `81.000` skenario faktorial (`10 × 9 × 5 × 4 × 5 × 9`).
+  - **Output RAMPING (`outputs/day011f/`)**: `3×` bench median **`11,7334 s`** (`MAD 1,0121 s`); `2×` full run identik (`det_csv_fnv1a = f5bd35d2b625ef2e`, `det_svg_fnv1a = 27d87179359b7bfe`, `worker_parity = adc254b303e5fe92`), `scenarios_all.csv.gz` (`81.000` baris, `0` kolom konstan), `60` sampel, `svgs_all.tar.gz` (`5.564` SVG valid XML maks `2.065 B`), `trace_all_011f.csv.gz`, `results.json` (`19/19` `tercapai`), `87.965` entri manifest logis, serta [day011f_kintsugi-go.md](project-explanations/day011f_kintsugi-go.md).
+
 ## [Hari 011e] — 2026-11-30 · Nemawashi: Simulasi Koordinasi Konsensus & Penyelarasan Lintas-Sektor (C11, 110 Tahap)
 
 ### Ditambahkan (`day011e`)
