@@ -1,0 +1,2 @@
+dis_id,qual_id,cost_id,cap_id,cont_id,pol_id,flow_in,aligned_reused,recovered,rejected,rule_lost,stored,align_ratio,reject_ratio,quality_loss_ratio,total_cost_k,cap_util_ratio,synth_impact,avg_consensus_steps,equity_gini,accepted_pairs,rejected_pairs,stored_pairs
+0,0,0,0,2,1,201205829,40923878,84477948,9927612,23465483,42410908,0.623251,0.049341,0.116624,42604.365,0.866611,30049.090,209.498,0.057530,438954,22766,282045
