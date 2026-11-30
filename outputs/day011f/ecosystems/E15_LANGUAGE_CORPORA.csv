@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+15,E15_LANGUAGE_CORPORA,LanguageCorpora,corpus_coverage_idx,0.748713,encoding_corrupt_rate,0.155400,918422245467,83001175862,154459271516,586539486488,54741855283,39680456318,0.258553,-0.601447

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+3,E03_MAGNETIC_TAPE,MagneticTape,tape_signal_recovery,0.244746,binder_shed_rate,0.094269,918481729372,79133958088,149084149095,560924491451,86584351950,42754778788,0.248473,-0.521527

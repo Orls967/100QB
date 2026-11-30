@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+12,E12_TEXTILE_ARTIFACTS,TextileArtifacts,fiber_tensile_retain,0.765369,uv_fade_loss,0.190550,915139832620,68643488243,127866039671,604048537479,77892365018,36689402209,0.214732,-0.545268

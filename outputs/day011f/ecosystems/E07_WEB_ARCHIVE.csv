@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+7,E07_WEB_ARCHIVE,WebArchive,warc_replay_score,0.225396,link_rot_ratio,0.672011,918515009461,77322138441,143154337629,606191550065,54977532323,36869451003,0.240036,-0.609964

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+5,E05_OPTICAL_DISC,OpticalDisc,ecc_recovery_rate,0.251255,disc_rot_loss,0.241417,917505649461,80919773343,150903443347,582144427238,64076971558,39461033975,0.252667,-0.577333

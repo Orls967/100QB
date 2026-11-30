@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+11,E11_ARCH_DRAWINGS,ArchitectureDrawings,blueprint_contrast_idx,0.167198,trace_tear_rate,0.065568,916465276437,65377690445,120086376108,638208042258,60091072417,32702095209,0.202369,-0.597631

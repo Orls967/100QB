@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+9,E09_SCIENTIFIC_DATASETS,ScientificDatasets,fair_schema_score,0.748990,bit_corrupt_rate,0.064189,918322027850,92164933947,173342401370,549585631186,58945929907,44283131440,0.289122,-0.580878

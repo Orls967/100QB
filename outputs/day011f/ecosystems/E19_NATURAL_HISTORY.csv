@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+19,E19_NATURAL_HISTORY,NaturalHistorySpecimens,specimen_preserve_idx,0.743139,pest_damage_loss,0.075214,921243992002,68304373605,126795577867,620972428829,69290218015,35881393686,0.211779,-0.568221

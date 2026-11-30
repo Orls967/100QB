@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+4,E04_VINYL_SHELLAC,VinylShellac,groove_fidelity_idx,0.705115,warping_reject_rate,0.645811,916945560423,76777465035,143181219206,592173942968,66175270629,38637662585,0.239882,-0.570118

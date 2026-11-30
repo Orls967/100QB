@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+1,E01_PHOTO_NEGATIVE,PhotoNegative,emulsion_retain_rate,0.207156,vinegar_syndrome_risk,0.327484,914938293465,79274896305,148451296105,573733361124,73215046094,40263693837,0.248898,-0.551102

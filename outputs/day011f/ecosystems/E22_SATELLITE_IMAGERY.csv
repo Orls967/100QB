@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+22,E22_SATELLITE_IMAGERY,SatelliteImagery,band_calib_score,0.766402,telemetry_drop_rate,0.065064,917308659418,85814973158,160890938963,569466302579,59683422041,41453022677,0.268945,-0.591055

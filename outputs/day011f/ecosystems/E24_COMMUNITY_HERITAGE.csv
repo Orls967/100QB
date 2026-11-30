@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+24,E24_COMMUNITY_HERITAGE,CommunityHeritageItems,community_consent_rate,0.158800,access_veto_rate,0.697377,913925495728,67988799808,124867957676,637350647684,51209079614,32509010946,0.211020,-0.618980

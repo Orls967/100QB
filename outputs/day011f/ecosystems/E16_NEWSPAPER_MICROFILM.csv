@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+16,E16_NEWSPAPER_MICROFILM,NewspaperMicrofilm,microfilm_ocr_yield,0.206231,blemish_reject_rate,0.680402,915494839142,70967513933,130609618489,622904927986,56562631849,34450146885,0.220184,-0.599816

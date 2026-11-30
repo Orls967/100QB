@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+14,E14_ORAL_HISTORIES,OralHistories,transcript_align_rate,0.201614,consent_hold_rate,0.684714,919744772995,70618694782,130201083349,622691890061,60884107968,35348996835,0.218343,-0.591657

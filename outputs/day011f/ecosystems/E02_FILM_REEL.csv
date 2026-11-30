@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+2,E02_FILM_REEL,FilmReel,reel_transfer_yield,0.236965,splice_loss_rate,0.209039,919652942975,79774088425,150118019387,569752227743,78292457241,41716150179,0.249977,-0.540023

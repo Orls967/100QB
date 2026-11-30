@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+20,E20_HERBARIUM_SEEDBANK,HerbariumSeedbank,seed_viability_rate,0.256975,moisture_breach_loss,0.314934,918856507788,83785244877,156960433628,573002849623,63692121147,41415858513,0.262006,-0.577994

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+18,E18_LEGAL_RECORDS,LegalRecords,seal_authenticity_idx,0.262743,redaction_hold_rate,0.655450,916640224514,89196147092,167776149804,558416522577,58855926798,42395478243,0.280342,-0.589658

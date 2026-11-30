@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+10,E10_MAPS_ATLASES,MapsAtlases,map_flat_integrity,0.169392,fold_tear_loss,0.065048,913524293635,65228251602,119354121443,644438254719,53152430374,31351235497,0.202055,-0.617945

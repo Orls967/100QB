@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+0,E00_PAPER_MANUSCRIPT,PaperManuscript,paper_integrity_idx,0.772867,acid_reject_rate,0.686407,918348993229,71141087363,130849816708,630361420497,51663055936,34333612725,0.219950,-0.620050

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+13,E13_CERAMICS_ARCHAEOLOGY,CeramicsArchaeology,shard_rejoin_rate,0.151098,salt_effloresce_rej,0.731193,914339824254,60900711663,110776142031,668558938437,45639925042,28464107081,0.187760,-0.642240

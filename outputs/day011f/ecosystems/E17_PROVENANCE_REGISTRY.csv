@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+17,E17_PROVENANCE_REGISTRY,ProvenanceRegistry,custody_chain_score,0.773800,gap_reject_rate,0.612746,916696273391,89294308966,167678378945,561702409183,55626710035,42394466262,0.280325,-0.599675

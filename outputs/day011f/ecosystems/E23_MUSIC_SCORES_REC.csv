@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+23,E23_MUSIC_SCORES_REC,MusicScoresRecordings,score_legibility_idx,0.201198,rights_clearance_hold,0.682183,915609267558,70338072351,130104599621,617596229132,62485962285,35084404169,0.218917,-0.581083

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+6,E06_BORN_DIGITAL_DOCS,BornDigitalDocs,fixity_pass_rate,0.769110,format_drift_rate,0.616280,916978711519,96306449534,181632993523,536271626378,57688731707,45078910377,0.303103,-0.586897

@@ -1,0 +1,2 @@
+eco_id,code,name,primary_metric,primary_val,secondary_metric,secondary_val,objects_in,salvaged,migrated,rejected,rule_lost,stored,preserve_ratio,benchmark_delta
+21,E21_SOFTWARE_GAME_PRES,SoftwareGamePreservation,emulation_boot_rate,0.240751,rom_checksum_fail,0.925571,917193149048,82347812169,153792505178,580657410387,60655893014,39739528300,0.257460,-0.592540
