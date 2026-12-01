@@ -86,6 +86,21 @@ outputs/day011f/svgs/*.svg
 !outputs/day011f/svgs/svg_000[0-9].svg
 !outputs/day011f/svgs/svg_001[0-9].svg
 !outputs/day011f/svgs/svg_002[0-3].svg
+outputs/day012a/scenarios_all.csv
+outputs/day012a/stages/
+outputs/day012a/traces/*.csv
+outputs/day012a/svgs/*.svg
+!outputs/day012a/svgs/svg_000[0-9].svg
+!outputs/day012a/svgs/svg_001[0-9].svg
+!outputs/day012a/svgs/svg_002[0-3].svg
+outputs/day012a/scenarios_all.csv
+outputs/day012a/stages/
+outputs/day012a/traces/*.csv
+outputs/day012a/traces/*.csv.gz
+outputs/day012a/svgs/*.svg
+!outputs/day012a/svgs/svg_000[0-9].svg
+!outputs/day012a/svgs/svg_001[0-9].svg
+!outputs/day012a/svgs/svg_002[0-3].svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
 
