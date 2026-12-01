@@ -1,0 +1,13 @@
+{
+  "eco_id": 4,
+  "code": "E04",
+  "name": "PalmPlantation",
+  "zone": 1,
+  "metric_name": "palm_canopy_eff_bp",
+  "utilization_ratio": 0.268934,
+  "quality_reject_ratio": 0.495493,
+  "specific_metric_bp": 3764.85,
+  "benchmark_target_bp": 7300,
+  "meets_benchmark": false,
+  "balanced": true
+}

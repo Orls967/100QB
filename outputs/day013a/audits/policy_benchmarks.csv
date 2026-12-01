@@ -1,0 +1,10 @@
+policy_id,code,name,mean_resilience,std_resilience,mean_utilization,mean_salt_idx,crn_t_stat,salt_t_stat
+0,POL_0,NoIntervention,0.071044,0.051420,0.097161,22.354482,0.00,0.00
+1,POL_1,PriorityRights,0.082324,0.059357,0.116846,26.615621,7.15,-10.07
+2,POL_2,OpenRightsTrading,0.096417,0.064864,0.130718,29.711564,9.30,-8.88
+3,POL_3,ProgressiveTariff,0.087725,0.062589,0.124769,28.229761,7.65,-10.15
+4,POL_4,RotationSchedule,0.088469,0.064707,0.127619,29.057969,6.48,-8.39
+5,POL_5,DroughtReserve,0.086218,0.062219,0.123600,28.030960,7.22,-10.10
+6,POL_6,CanalLining,0.089518,0.064665,0.131022,29.804985,7.23,-9.59
+7,POL_7,SalinityQuota,0.093348,0.064924,0.137713,26.171320,9.20,-11.88
+8,POL_8,BalancedDujiangyan,0.107367,0.073289,0.158769,34.386895,9.79,-11.90

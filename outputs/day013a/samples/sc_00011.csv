@@ -1,0 +1,2 @@
+disruption_id,quality_id,tariff_id,capacity_id,contract_id,policy_id,vol_offered_kl,vol_utilized_kl,vol_recycled_kl,vol_rejected_kl,vol_lost_kl,vol_stored_kl,utilization_ratio,recycle_ratio,rejection_ratio,loss_ratio,storage_ratio,quality_compliance_ratio,salt_intrusion_idx,crop_failure_idx,upstream_downstream_conflict_idx,conveyance_cost_k,equity_gini,basin_resilience_score
+0,0,0,0,1,2,508392387,202106795,62525154,149570184,46684368,47505886,0.397541,0.122986,0.294202,0.091827,0.093443,0.397541,54.664792,268.155670,114.473546,10593.070,0.296550,0.252975

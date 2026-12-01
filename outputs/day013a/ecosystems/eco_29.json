@@ -1,0 +1,13 @@
+{
+  "eco_id": 29,
+  "code": "E29",
+  "name": "DrylandRainfed",
+  "zone": 1,
+  "metric_name": "dryland_deficit_mit_bp",
+  "utilization_ratio": 0.223398,
+  "quality_reject_ratio": 0.474420,
+  "specific_metric_bp": 1715.67,
+  "benchmark_target_bp": 6400,
+  "meets_benchmark": false,
+  "balanced": true
+}

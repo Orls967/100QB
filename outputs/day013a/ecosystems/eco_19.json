@@ -1,0 +1,13 @@
+{
+  "eco_id": 19,
+  "code": "E19",
+  "name": "GroundwaterWells",
+  "zone": 1,
+  "metric_name": "well_drawdown_bp",
+  "utilization_ratio": 0.028349,
+  "quality_reject_ratio": 0.723036,
+  "specific_metric_bp": 430.35,
+  "benchmark_target_bp": 7500,
+  "meets_benchmark": false,
+  "balanced": true
+}

@@ -1,0 +1,13 @@
+{
+  "eco_id": 1,
+  "code": "E01",
+  "name": "PaddyTerraced",
+  "zone": 0,
+  "metric_name": "terrace_return_bp",
+  "utilization_ratio": 0.035557,
+  "quality_reject_ratio": 0.598155,
+  "specific_metric_bp": 906.07,
+  "benchmark_target_bp": 7200,
+  "meets_benchmark": false,
+  "balanced": true
+}

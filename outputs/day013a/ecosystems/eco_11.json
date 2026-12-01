@@ -1,0 +1,13 @@
+{
+  "eco_id": 11,
+  "code": "E11",
+  "name": "AquaculturePonds",
+  "zone": 2,
+  "metric_name": "aqua_exchange_bp",
+  "utilization_ratio": 0.067353,
+  "quality_reject_ratio": 0.596404,
+  "specific_metric_bp": 0.00,
+  "benchmark_target_bp": 7000,
+  "meets_benchmark": false,
+  "balanced": true
+}

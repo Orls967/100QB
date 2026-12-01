@@ -1,0 +1,13 @@
+{
+  "eco_id": 15,
+  "code": "E15",
+  "name": "PeriUrbanGardens",
+  "zone": 1,
+  "metric_name": "periurban_flex_bp",
+  "utilization_ratio": 0.100140,
+  "quality_reject_ratio": 0.568254,
+  "specific_metric_bp": 2171.08,
+  "benchmark_target_bp": 7200,
+  "meets_benchmark": false,
+  "balanced": true
+}

@@ -1,0 +1,10 @@
+policy_id,code,name,mean_resilience,mean_cost_k,pareto_optimal
+0,POL_0,NoIntervention,0.071044,87429.769,true
+1,POL_1,PriorityRights,0.082324,89149.293,true
+2,POL_2,OpenRightsTrading,0.096417,91567.768,true
+3,POL_3,ProgressiveTariff,0.087725,112939.404,false
+4,POL_4,RotationSchedule,0.088469,90906.925,true
+5,POL_5,DroughtReserve,0.086218,91996.155,false
+6,POL_6,CanalLining,0.089518,93563.498,false
+7,POL_7,SalinityQuota,0.093348,93436.698,false
+8,POL_8,BalancedDujiangyan,0.107367,103374.829,true

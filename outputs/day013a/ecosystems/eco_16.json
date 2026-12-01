@@ -1,0 +1,13 @@
+{
+  "eco_id": 16,
+  "code": "E16",
+  "name": "ReservoirOps",
+  "zone": 0,
+  "metric_name": "reservoir_buffer_bp",
+  "utilization_ratio": 0.120088,
+  "quality_reject_ratio": 0.610546,
+  "specific_metric_bp": 2315.75,
+  "benchmark_target_bp": 8400,
+  "meets_benchmark": false,
+  "balanced": true
+}

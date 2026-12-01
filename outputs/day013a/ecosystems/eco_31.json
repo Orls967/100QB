@@ -1,0 +1,13 @@
+{
+  "eco_id": 31,
+  "code": "E31",
+  "name": "HydropowerCoupling",
+  "zone": 0,
+  "metric_name": "hydro_return_flow_bp",
+  "utilization_ratio": 0.126156,
+  "quality_reject_ratio": 0.365923,
+  "specific_metric_bp": 2208.45,
+  "benchmark_target_bp": 8500,
+  "meets_benchmark": false,
+  "balanced": true
+}

@@ -1,0 +1,13 @@
+{
+  "eco_id": 20,
+  "code": "E20",
+  "name": "RainwaterHarvest",
+  "zone": 0,
+  "metric_name": "rain_capture_bp",
+  "utilization_ratio": 0.006165,
+  "quality_reject_ratio": 0.696756,
+  "specific_metric_bp": 1179.78,
+  "benchmark_target_bp": 7900,
+  "meets_benchmark": false,
+  "balanced": true
+}

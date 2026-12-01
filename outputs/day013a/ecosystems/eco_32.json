@@ -1,0 +1,13 @@
+{
+  "eco_id": 32,
+  "code": "E32",
+  "name": "IndustrialIntake",
+  "zone": 2,
+  "metric_name": "ind_recycle_bp",
+  "utilization_ratio": 0.228171,
+  "quality_reject_ratio": 0.376919,
+  "specific_metric_bp": 3180.35,
+  "benchmark_target_bp": 7700,
+  "meets_benchmark": false,
+  "balanced": true
+}

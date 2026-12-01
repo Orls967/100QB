@@ -1,0 +1,13 @@
+{
+  "eco_id": 36,
+  "code": "E36",
+  "name": "WastewaterReuse",
+  "zone": 2,
+  "metric_name": "reuse_recovery_bp",
+  "utilization_ratio": 0.164182,
+  "quality_reject_ratio": 0.324169,
+  "specific_metric_bp": 3633.77,
+  "benchmark_target_bp": 8300,
+  "meets_benchmark": false,
+  "balanced": true
+}

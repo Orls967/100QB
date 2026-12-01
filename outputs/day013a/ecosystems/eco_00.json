@@ -1,0 +1,13 @@
+{
+  "eco_id": 0,
+  "code": "E00",
+  "name": "PaddyLowland",
+  "zone": 1,
+  "metric_name": "paddy_flood_coverage_bp",
+  "utilization_ratio": 0.076613,
+  "quality_reject_ratio": 0.653047,
+  "specific_metric_bp": 0.00,
+  "benchmark_target_bp": 7600,
+  "meets_benchmark": false,
+  "balanced": true
+}

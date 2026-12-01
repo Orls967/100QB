@@ -1,0 +1,13 @@
+{
+  "eco_id": 18,
+  "code": "E18",
+  "name": "PumpingStations",
+  "zone": 1,
+  "metric_name": "pump_lift_avail_bp",
+  "utilization_ratio": 0.176413,
+  "quality_reject_ratio": 0.585929,
+  "specific_metric_bp": 1804.65,
+  "benchmark_target_bp": 7800,
+  "meets_benchmark": false,
+  "balanced": true
+}

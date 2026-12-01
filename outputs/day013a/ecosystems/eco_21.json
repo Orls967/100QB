@@ -1,0 +1,13 @@
+{
+  "eco_id": 21,
+  "code": "E21",
+  "name": "RechargeBasins",
+  "zone": 1,
+  "metric_name": "recharge_infil_bp",
+  "utilization_ratio": 0.258328,
+  "quality_reject_ratio": 0.356353,
+  "specific_metric_bp": 1800.31,
+  "benchmark_target_bp": 7400,
+  "meets_benchmark": false,
+  "balanced": true
+}

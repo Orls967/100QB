@@ -1,0 +1,13 @@
+{
+  "eco_id": 25,
+  "code": "E25",
+  "name": "TidalGates",
+  "zone": 2,
+  "metric_name": "tidal_gate_seal_bp",
+  "utilization_ratio": 0.023091,
+  "quality_reject_ratio": 0.730975,
+  "specific_metric_bp": 1317.82,
+  "benchmark_target_bp": 7100,
+  "meets_benchmark": false,
+  "balanced": true
+}

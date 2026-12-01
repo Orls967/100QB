@@ -1,0 +1,13 @@
+{
+  "eco_id": 3,
+  "code": "E03",
+  "name": "SugarcaneEstate",
+  "zone": 1,
+  "metric_name": "cane_yield_proxy_bp",
+  "utilization_ratio": 0.199034,
+  "quality_reject_ratio": 0.558329,
+  "specific_metric_bp": 1094.47,
+  "benchmark_target_bp": 7100,
+  "meets_benchmark": false,
+  "balanced": true
+}

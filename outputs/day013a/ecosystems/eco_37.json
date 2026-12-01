@@ -1,0 +1,13 @@
+{
+  "eco_id": 37,
+  "code": "E37",
+  "name": "DesalinationPlants",
+  "zone": 2,
+  "metric_name": "desal_brine_ctrl_bp",
+  "utilization_ratio": 0.084207,
+  "quality_reject_ratio": 0.524613,
+  "specific_metric_bp": 2970.39,
+  "benchmark_target_bp": 7900,
+  "meets_benchmark": false,
+  "balanced": true
+}

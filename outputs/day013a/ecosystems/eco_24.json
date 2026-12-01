@@ -1,0 +1,13 @@
+{
+  "eco_id": 24,
+  "code": "E24",
+  "name": "EstuarySalinity",
+  "zone": 2,
+  "metric_name": "estuary_salt_barrier_bp",
+  "utilization_ratio": 0.014726,
+  "quality_reject_ratio": 0.729593,
+  "specific_metric_bp": 1735.16,
+  "benchmark_target_bp": 6600,
+  "meets_benchmark": false,
+  "balanced": true
+}

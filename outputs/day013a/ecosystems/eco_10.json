@@ -1,0 +1,13 @@
+{
+  "eco_id": 10,
+  "code": "E10",
+  "name": "OrchardCooperative",
+  "zone": 1,
+  "metric_name": "orchard_bloom_quota_bp",
+  "utilization_ratio": 0.048192,
+  "quality_reject_ratio": 0.696020,
+  "specific_metric_bp": 199.86,
+  "benchmark_target_bp": 7500,
+  "meets_benchmark": false,
+  "balanced": true
+}

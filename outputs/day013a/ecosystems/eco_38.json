@@ -1,0 +1,13 @@
+{
+  "eco_id": 38,
+  "code": "E38",
+  "name": "FogHarvest",
+  "zone": 0,
+  "metric_name": "fog_purity_yield_bp",
+  "utilization_ratio": 0.000162,
+  "quality_reject_ratio": 0.723076,
+  "specific_metric_bp": 3864.22,
+  "benchmark_target_bp": 8200,
+  "meets_benchmark": false,
+  "balanced": true
+}

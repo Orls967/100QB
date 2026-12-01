@@ -1,0 +1,13 @@
+{
+  "eco_id": 5,
+  "code": "E05",
+  "name": "RubberSmallholder",
+  "zone": 0,
+  "metric_name": "rubber_tapping_stability_bp",
+  "utilization_ratio": 0.071938,
+  "quality_reject_ratio": 0.670498,
+  "specific_metric_bp": 1478.57,
+  "benchmark_target_bp": 7500,
+  "meets_benchmark": false,
+  "balanced": true
+}

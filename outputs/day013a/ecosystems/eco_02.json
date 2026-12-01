@@ -1,0 +1,13 @@
+{
+  "eco_id": 2,
+  "code": "E02",
+  "name": "MaizeBelt",
+  "zone": 1,
+  "metric_name": "maize_moisture_idx",
+  "utilization_ratio": 0.224645,
+  "quality_reject_ratio": 0.540884,
+  "specific_metric_bp": 2059.11,
+  "benchmark_target_bp": 7400,
+  "meets_benchmark": false,
+  "balanced": true
+}

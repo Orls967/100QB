@@ -1,0 +1,13 @@
+{
+  "eco_id": 12,
+  "code": "E12",
+  "name": "LivestockWatering",
+  "zone": 1,
+  "metric_name": "livestock_uptime_bp",
+  "utilization_ratio": 0.321607,
+  "quality_reject_ratio": 0.376049,
+  "specific_metric_bp": 2933.77,
+  "benchmark_target_bp": 8200,
+  "meets_benchmark": false,
+  "balanced": true
+}

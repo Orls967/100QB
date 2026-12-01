@@ -1,0 +1,13 @@
+{
+  "eco_id": 34,
+  "code": "E34",
+  "name": "FloodRetention",
+  "zone": 1,
+  "metric_name": "flood_peak_shave_bp",
+  "utilization_ratio": 0.375014,
+  "quality_reject_ratio": 0.254874,
+  "specific_metric_bp": 2192.56,
+  "benchmark_target_bp": 8000,
+  "meets_benchmark": false,
+  "balanced": true
+}

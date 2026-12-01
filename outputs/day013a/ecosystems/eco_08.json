@@ -1,0 +1,13 @@
+{
+  "eco_id": 8,
+  "code": "E08",
+  "name": "TeaTerrace",
+  "zone": 0,
+  "metric_name": "tea_purity_bp",
+  "utilization_ratio": 0.004199,
+  "quality_reject_ratio": 0.753516,
+  "specific_metric_bp": 2358.37,
+  "benchmark_target_bp": 8300,
+  "meets_benchmark": false,
+  "balanced": true
+}

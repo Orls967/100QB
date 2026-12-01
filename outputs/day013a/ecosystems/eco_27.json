@@ -1,0 +1,13 @@
+{
+  "eco_id": 27,
+  "code": "E27",
+  "name": "KarstSprings",
+  "zone": 0,
+  "metric_name": "karst_conduit_bp",
+  "utilization_ratio": 0.067789,
+  "quality_reject_ratio": 0.673187,
+  "specific_metric_bp": 1244.17,
+  "benchmark_target_bp": 8200,
+  "meets_benchmark": false,
+  "balanced": true
+}

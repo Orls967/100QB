@@ -1,0 +1,13 @@
+{
+  "eco_id": 13,
+  "code": "E13",
+  "name": "GreenhouseHydroponic",
+  "zone": 1,
+  "metric_name": "hydro_ec_compliance_bp",
+  "utilization_ratio": 0.000582,
+  "quality_reject_ratio": 0.510162,
+  "specific_metric_bp": 3466.22,
+  "benchmark_target_bp": 8600,
+  "meets_benchmark": false,
+  "balanced": true
+}

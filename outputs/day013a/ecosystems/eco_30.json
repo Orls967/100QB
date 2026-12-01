@@ -1,0 +1,13 @@
+{
+  "eco_id": 30,
+  "code": "E30",
+  "name": "WaterUserAssociations",
+  "zone": 1,
+  "metric_name": "wua_compliance_bp",
+  "utilization_ratio": 0.132002,
+  "quality_reject_ratio": 0.561948,
+  "specific_metric_bp": 2417.32,
+  "benchmark_target_bp": 8100,
+  "meets_benchmark": false,
+  "balanced": true
+}

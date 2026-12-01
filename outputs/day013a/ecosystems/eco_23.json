@@ -1,0 +1,13 @@
+{
+  "eco_id": 23,
+  "code": "E23",
+  "name": "DeltaDistributaries",
+  "zone": 2,
+  "metric_name": "delta_tail_equity_bp",
+  "utilization_ratio": 0.007043,
+  "quality_reject_ratio": 0.754046,
+  "specific_metric_bp": 81.61,
+  "benchmark_target_bp": 6800,
+  "meets_benchmark": false,
+  "balanced": true
+}

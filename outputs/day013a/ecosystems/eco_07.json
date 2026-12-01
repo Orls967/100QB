@@ -1,0 +1,13 @@
+{
+  "eco_id": 7,
+  "code": "E07",
+  "name": "CocoaAgroforest",
+  "zone": 0,
+  "metric_name": "cocoa_shade_retention_bp",
+  "utilization_ratio": 0.028654,
+  "quality_reject_ratio": 0.706658,
+  "specific_metric_bp": 2761.35,
+  "benchmark_target_bp": 7900,
+  "meets_benchmark": false,
+  "balanced": true
+}

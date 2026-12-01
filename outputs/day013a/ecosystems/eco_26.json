@@ -1,0 +1,13 @@
+{
+  "eco_id": 26,
+  "code": "E26",
+  "name": "HighlandSprings",
+  "zone": 0,
+  "metric_name": "spring_head_yield_bp",
+  "utilization_ratio": 0.050048,
+  "quality_reject_ratio": 0.708538,
+  "specific_metric_bp": 2757.45,
+  "benchmark_target_bp": 8800,
+  "meets_benchmark": false,
+  "balanced": true
+}

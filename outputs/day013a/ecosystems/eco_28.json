@@ -1,0 +1,13 @@
+{
+  "eco_id": 28,
+  "code": "E28",
+  "name": "VolcanicSprings",
+  "zone": 0,
+  "metric_name": "volcanic_baseflow_bp",
+  "utilization_ratio": 0.059166,
+  "quality_reject_ratio": 0.690049,
+  "specific_metric_bp": 1755.18,
+  "benchmark_target_bp": 8700,
+  "meets_benchmark": false,
+  "balanced": true
+}

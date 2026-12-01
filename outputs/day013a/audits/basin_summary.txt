@@ -1,0 +1,8 @@
+Dujiangyan Synthetic Basin Summary (day013a)
+===========================================
+Atkinson (eps=0.5): 0.258128
+Theil T index     : 0.471294
+Pareto policies   : 5
+Best policy       : POL_8 (BalancedDujiangyan)
+Worst disruption  : DIS_1 (FlashFlood)
+Worst quality     : QUAL_10 (EstuaryBrackish)

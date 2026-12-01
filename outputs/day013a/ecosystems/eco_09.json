@@ -1,0 +1,13 @@
+{
+  "eco_id": 9,
+  "code": "E09",
+  "name": "VegetableMarket",
+  "zone": 1,
+  "metric_name": "veg_fresh_supply_bp",
+  "utilization_ratio": 0.021728,
+  "quality_reject_ratio": 0.700786,
+  "specific_metric_bp": 1090.95,
+  "benchmark_target_bp": 7700,
+  "meets_benchmark": false,
+  "balanced": true
+}

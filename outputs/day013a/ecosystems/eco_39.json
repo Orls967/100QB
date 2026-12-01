@@ -1,0 +1,13 @@
+{
+  "eco_id": 39,
+  "code": "E39",
+  "name": "SedimentManagement",
+  "zone": 1,
+  "metric_name": "sediment_trap_bp",
+  "utilization_ratio": 0.450482,
+  "quality_reject_ratio": 0.182609,
+  "specific_metric_bp": 5463.46,
+  "benchmark_target_bp": 7800,
+  "meets_benchmark": true,
+  "balanced": true
+}

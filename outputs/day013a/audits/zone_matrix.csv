@@ -1,0 +1,4 @@
+zone_id,zone_name,utilization_ratio,quality_reject_ratio,loss_ratio
+0,Upstream,0.046302,0.664815,0.075012
+1,Midstream,0.180137,0.512202,0.075001
+2,Downstream,0.117980,0.536782,0.074998
