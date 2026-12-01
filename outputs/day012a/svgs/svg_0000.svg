@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+<rect width="640" height="320" fill="#0f172a"/>
+<text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13">CRN 9-Policy Productive Ratio</text>
+<text x="20" y="46" fill="#94a3b8" font-family="monospace" font-size="10">Synthetic Koryu Model (day012a) - Not real-world data</text>
+<rect x="30.0" y="184.4" width="61.4" height="75.6" fill="#38bdf8"/>
+<text x="30.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P0</text>
+<rect x="94.4" y="162.9" width="61.4" height="97.1" fill="#38bdf8"/>
+<text x="94.4" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P1</text>
+<rect x="158.9" y="150.3" width="61.4" height="109.7" fill="#38bdf8"/>
+<text x="158.9" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P2</text>
+<rect x="223.3" y="130.1" width="61.4" height="129.9" fill="#38bdf8"/>
+<text x="223.3" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P3</text>
+<rect x="287.8" y="105.4" width="61.4" height="154.6" fill="#38bdf8"/>
+<text x="287.8" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P4</text>
+<rect x="352.2" y="141.5" width="61.4" height="118.5" fill="#38bdf8"/>
+<text x="352.2" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P5</text>
+<rect x="416.7" y="147.0" width="61.4" height="113.0" fill="#38bdf8"/>
+<text x="416.7" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P6</text>
+<rect x="481.1" y="105.7" width="61.4" height="154.3" fill="#38bdf8"/>
+<text x="481.1" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P7</text>
+<rect x="545.6" y="70.0" width="61.4" height="190.0" fill="#38bdf8"/>
+<text x="545.6" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">P8</text>
+</svg>

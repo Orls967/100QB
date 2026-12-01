@@ -1,0 +1,12 @@
+{
+  "eco_id": 19,
+  "eco_code": "E19_Maritime",
+  "metric_name": "port_pilot_endorsement",
+  "ctrl_measured": 0.429664,
+  "ctrl_benchmark": 0.256000,
+  "full_mean_productive": 0.142043,
+  "full_mean_reject": 0.717410,
+  "full_mean_decay_loss": 0.057237,
+  "total_cross_pairs": 1189743,
+  "ledger_balanced": true
+}

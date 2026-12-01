@@ -1,0 +1,12 @@
+{
+  "eco_id": 11,
+  "eco_code": "E11_Shipbuilding",
+  "metric_name": "hull_weld_guild_index",
+  "ctrl_measured": 0.495611,
+  "ctrl_benchmark": 0.250000,
+  "full_mean_productive": 0.148700,
+  "full_mean_reject": 0.718297,
+  "full_mean_decay_loss": 0.050833,
+  "total_cross_pairs": 1189169,
+  "ledger_balanced": true
+}

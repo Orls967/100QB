@@ -1,0 +1,12 @@
+{
+  "eco_id": 31,
+  "eco_code": "E31_EmergencyServices",
+  "metric_name": "first_responder_mutual_aid",
+  "ctrl_measured": 0.381922,
+  "ctrl_benchmark": 0.246000,
+  "full_mean_productive": 0.153742,
+  "full_mean_reject": 0.718849,
+  "full_mean_decay_loss": 0.044799,
+  "total_cross_pairs": 1186594,
+  "ledger_balanced": true
+}

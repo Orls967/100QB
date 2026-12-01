@@ -1,0 +1,12 @@
+{
+  "eco_id": 23,
+  "eco_code": "E23_PublicHealthSupport",
+  "metric_name": "epidemic_surge_roster",
+  "ctrl_measured": 0.561542,
+  "ctrl_benchmark": 0.268000,
+  "full_mean_productive": 0.153379,
+  "full_mean_reject": 0.718763,
+  "full_mean_decay_loss": 0.046735,
+  "total_cross_pairs": 1187520,
+  "ledger_balanced": true
+}

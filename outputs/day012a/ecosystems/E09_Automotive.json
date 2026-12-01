@@ -1,0 +1,12 @@
+{
+  "eco_id": 9,
+  "eco_code": "E09_Automotive",
+  "metric_name": "ev_powertrain_reskill",
+  "ctrl_measured": 0.610073,
+  "ctrl_benchmark": 0.282000,
+  "full_mean_productive": 0.154756,
+  "full_mean_reject": 0.718425,
+  "full_mean_decay_loss": 0.045968,
+  "total_cross_pairs": 1189409,
+  "ledger_balanced": true
+}

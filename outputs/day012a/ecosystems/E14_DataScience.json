@@ -1,0 +1,12 @@
+{
+  "eco_id": 14,
+  "eco_code": "E14_DataScience",
+  "metric_name": "ml_pipeline_refresh",
+  "ctrl_measured": 0.698754,
+  "ctrl_benchmark": 0.308000,
+  "full_mean_productive": 0.163771,
+  "full_mean_reject": 0.718082,
+  "full_mean_decay_loss": 0.036998,
+  "total_cross_pairs": 1188745,
+  "ledger_balanced": true
+}

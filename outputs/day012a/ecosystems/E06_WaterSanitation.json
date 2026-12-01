@@ -1,0 +1,12 @@
+{
+  "eco_id": 6,
+  "eco_code": "E06_WaterSanitation",
+  "metric_name": "water_treatment_readiness",
+  "ctrl_measured": 0.492614,
+  "ctrl_benchmark": 0.260000,
+  "full_mean_productive": 0.131316,
+  "full_mean_reject": 0.745657,
+  "full_mean_decay_loss": 0.049882,
+  "total_cross_pairs": 1062014,
+  "ledger_balanced": true
+}

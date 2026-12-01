@@ -1,0 +1,12 @@
+{
+  "eco_id": 1,
+  "eco_code": "E01_FoodProcessing",
+  "metric_name": "food_hygiene_cert_rate",
+  "ctrl_measured": 0.656508,
+  "ctrl_benchmark": 0.270000,
+  "full_mean_productive": 0.144739,
+  "full_mean_reject": 0.717859,
+  "full_mean_decay_loss": 0.056400,
+  "total_cross_pairs": 1190496,
+  "ledger_balanced": true
+}

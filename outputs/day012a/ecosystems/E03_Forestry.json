@@ -1,0 +1,12 @@
+{
+  "eco_id": 3,
+  "eco_code": "E03_Forestry",
+  "metric_name": "forestry_steward_index",
+  "ctrl_measured": 0.536999,
+  "ctrl_benchmark": 0.248000,
+  "full_mean_productive": 0.110362,
+  "full_mean_reject": 0.771388,
+  "full_mean_decay_loss": 0.051663,
+  "total_cross_pairs": 939186,
+  "ledger_balanced": true
+}

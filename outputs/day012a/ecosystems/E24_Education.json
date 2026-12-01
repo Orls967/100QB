@@ -1,0 +1,12 @@
+{
+  "eco_id": 24,
+  "eco_code": "E24_Education",
+  "metric_name": "faculty_pedagogy_share",
+  "ctrl_measured": 0.693340,
+  "ctrl_benchmark": 0.305000,
+  "full_mean_productive": 0.156826,
+  "full_mean_reject": 0.718971,
+  "full_mean_decay_loss": 0.044871,
+  "total_cross_pairs": 1186912,
+  "ledger_balanced": true
+}

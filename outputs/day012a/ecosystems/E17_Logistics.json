@@ -1,0 +1,12 @@
+{
+  "eco_id": 17,
+  "eco_code": "E17_Logistics",
+  "metric_name": "fleet_dispatch_coverage",
+  "ctrl_measured": 0.614381,
+  "ctrl_benchmark": 0.295000,
+  "full_mean_productive": 0.145792,
+  "full_mean_reject": 0.718231,
+  "full_mean_decay_loss": 0.054936,
+  "total_cross_pairs": 1189013,
+  "ledger_balanced": true
+}

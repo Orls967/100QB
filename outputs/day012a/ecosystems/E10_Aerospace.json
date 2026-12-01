@@ -1,0 +1,12 @@
+{
+  "eco_id": 10,
+  "eco_code": "E10_Aerospace",
+  "metric_name": "airworthiness_signoff",
+  "ctrl_measured": 0.423283,
+  "ctrl_benchmark": 0.245000,
+  "full_mean_productive": 0.160267,
+  "full_mean_reject": 0.717855,
+  "full_mean_decay_loss": 0.039437,
+  "total_cross_pairs": 1190436,
+  "ledger_balanced": true
+}

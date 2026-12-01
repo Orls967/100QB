@@ -1,0 +1,12 @@
+{
+  "eco_id": 0,
+  "eco_code": "E00_Agriculture",
+  "metric_name": "seasonal_ag_readiness",
+  "ctrl_measured": 0.549010,
+  "ctrl_benchmark": 0.255000,
+  "full_mean_productive": 0.151575,
+  "full_mean_reject": 0.691898,
+  "full_mean_decay_loss": 0.067694,
+  "total_cross_pairs": 1315072,
+  "ledger_balanced": true
+}

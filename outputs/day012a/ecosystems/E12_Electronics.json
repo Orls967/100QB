@@ -1,0 +1,12 @@
+{
+  "eco_id": 12,
+  "eco_code": "E12_Electronics",
+  "metric_name": "fab_cleanroom_currency",
+  "ctrl_measured": 0.632525,
+  "ctrl_benchmark": 0.278000,
+  "full_mean_productive": 0.173695,
+  "full_mean_reject": 0.691364,
+  "full_mean_decay_loss": 0.047317,
+  "total_cross_pairs": 1315692,
+  "ledger_balanced": true
+}

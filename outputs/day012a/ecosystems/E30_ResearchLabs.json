@@ -1,0 +1,12 @@
+{
+  "eco_id": 30,
+  "eco_code": "E30_ResearchLabs",
+  "metric_name": "cross_lab_fellowship",
+  "ctrl_measured": 0.565622,
+  "ctrl_benchmark": 0.289000,
+  "full_mean_productive": 0.198904,
+  "full_mean_reject": 0.665441,
+  "full_mean_decay_loss": 0.039309,
+  "total_cross_pairs": 1439736,
+  "ledger_balanced": true
+}
