@@ -4,9 +4,9 @@
   "metric_name": "flight_crew_recency",
   "ctrl_measured": 0.422038,
   "ctrl_benchmark": 0.244000,
-  "full_mean_productive": 0.157116,
-  "full_mean_reject": 0.718137,
-  "full_mean_decay_loss": 0.041157,
-  "total_cross_pairs": 1188198,
+  "full_mean_productive": 0.139279,
+  "full_mean_reject": 0.735457,
+  "full_mean_decay_loss": 0.057334,
+  "total_cross_pairs": 892751675,
   "ledger_balanced": true
 }

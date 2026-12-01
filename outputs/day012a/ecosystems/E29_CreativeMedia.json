@@ -4,9 +4,9 @@
   "metric_name": "studio_pipeline_versatility",
   "ctrl_measured": 0.616041,
   "ctrl_benchmark": 0.292000,
-  "full_mean_productive": 0.137330,
-  "full_mean_reject": 0.744228,
-  "full_mean_decay_loss": 0.046829,
-  "total_cross_pairs": 1064069,
+  "full_mean_productive": 0.120960,
+  "full_mean_reject": 0.760699,
+  "full_mean_decay_loss": 0.060287,
+  "total_cross_pairs": 781967150,
   "ledger_balanced": true
 }

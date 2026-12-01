@@ -4,9 +4,9 @@
   "metric_name": "mine_safety_cert_coverage",
   "ctrl_measured": 0.379955,
   "ctrl_benchmark": 0.228000,
-  "full_mean_productive": 0.120021,
-  "full_mean_reject": 0.745055,
-  "full_mean_decay_loss": 0.061226,
-  "total_cross_pairs": 1063355,
+  "full_mean_productive": 0.105871,
+  "full_mean_reject": 0.759924,
+  "full_mean_decay_loss": 0.074078,
+  "total_cross_pairs": 793927825,
   "ledger_balanced": true
 }

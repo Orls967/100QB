@@ -4,9 +4,9 @@
   "metric_name": "actuarial_underwrite_fit",
   "ctrl_measured": 0.561816,
   "ctrl_benchmark": 0.279000,
-  "full_mean_productive": 0.140909,
-  "full_mean_reject": 0.743965,
-  "full_mean_decay_loss": 0.041104,
-  "total_cross_pairs": 1063127,
+  "full_mean_productive": 0.123700,
+  "full_mean_reject": 0.762430,
+  "full_mean_decay_loss": 0.054519,
+  "total_cross_pairs": 777884925,
   "ledger_balanced": true
 }

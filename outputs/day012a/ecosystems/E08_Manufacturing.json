@@ -4,9 +4,9 @@
   "metric_name": "lean_cell_skill_uptime",
   "ctrl_measured": 0.592456,
   "ctrl_benchmark": 0.285000,
-  "full_mean_productive": 0.166650,
-  "full_mean_reject": 0.692059,
-  "full_mean_decay_loss": 0.052784,
-  "total_cross_pairs": 1313522,
+  "full_mean_productive": 0.142353,
+  "full_mean_reject": 0.722334,
+  "full_mean_decay_loss": 0.066419,
+  "total_cross_pairs": 931028050,
   "ledger_balanced": true
 }

@@ -4,9 +4,9 @@
   "metric_name": "faculty_pedagogy_share",
   "ctrl_measured": 0.693340,
   "ctrl_benchmark": 0.305000,
-  "full_mean_productive": 0.156826,
-  "full_mean_reject": 0.718971,
-  "full_mean_decay_loss": 0.044871,
-  "total_cross_pairs": 1186912,
+  "full_mean_productive": 0.133275,
+  "full_mean_reject": 0.748620,
+  "full_mean_decay_loss": 0.056918,
+  "total_cross_pairs": 827403900,
   "ledger_balanced": true
 }

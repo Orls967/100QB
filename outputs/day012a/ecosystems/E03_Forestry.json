@@ -4,9 +4,9 @@
   "metric_name": "forestry_steward_index",
   "ctrl_measured": 0.536999,
   "ctrl_benchmark": 0.248000,
-  "full_mean_productive": 0.110362,
-  "full_mean_reject": 0.771388,
-  "full_mean_decay_loss": 0.051663,
-  "total_cross_pairs": 939186,
+  "full_mean_productive": 0.097501,
+  "full_mean_reject": 0.785684,
+  "full_mean_decay_loss": 0.062889,
+  "total_cross_pairs": 692363050,
   "ledger_balanced": true
 }

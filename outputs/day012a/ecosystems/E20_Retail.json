@@ -4,9 +4,9 @@
   "metric_name": "omnichannel_floor_fit",
   "ctrl_measured": 0.603854,
   "ctrl_benchmark": 0.298000,
-  "full_mean_productive": 0.128165,
-  "full_mean_reject": 0.744372,
-  "full_mean_decay_loss": 0.055773,
-  "total_cross_pairs": 1065024,
+  "full_mean_productive": 0.111088,
+  "full_mean_reject": 0.765183,
+  "full_mean_decay_loss": 0.066913,
+  "total_cross_pairs": 763038375,
   "ledger_balanced": true
 }

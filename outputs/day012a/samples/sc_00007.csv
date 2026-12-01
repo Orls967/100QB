@@ -1,2 +1,2 @@
 dis_id,reg_id,cost_id,cap_id,cont_id,pol_id,hours_offered,hours_placed,hours_reskilled,hours_rejected,hours_decayed,hours_queued,productive_ratio,reject_ratio,decay_loss_ratio,total_cost_k,seat_util_ratio,overtime_impact,avg_placement_steps,equity_gini,accepted_pairs,rejected_pairs,queued_pairs
-0,0,0,0,2,7,498809000,35861985,55858033,318759517,20238149,68091316,0.183878,0.639041,0.040573,15942324.683,0.353018,8664644.779,329.582,0.064554,426742,755914,366642
+0,0,0,0,0,7,498809000,16706891,24234655,419006533,8777271,30083650,0.082079,0.840014,0.017596,7941942.708,0.156770,9750116.682,329.859,0.133779,189058,993598,162233

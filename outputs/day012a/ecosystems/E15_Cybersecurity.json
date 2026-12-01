@@ -4,9 +4,9 @@
   "metric_name": "soc_incident_currency",
   "ctrl_measured": 0.487269,
   "ctrl_benchmark": 0.275000,
-  "full_mean_productive": 0.194129,
-  "full_mean_reject": 0.664693,
-  "full_mean_decay_loss": 0.044395,
-  "total_cross_pairs": 1439691,
+  "full_mean_productive": 0.172101,
+  "full_mean_reject": 0.683533,
+  "full_mean_decay_loss": 0.064791,
+  "total_cross_pairs": 1085276450,
   "ledger_balanced": true
 }

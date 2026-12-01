@@ -4,9 +4,9 @@
   "metric_name": "site_crew_cross_cert",
   "ctrl_measured": 0.560550,
   "ctrl_benchmark": 0.252000,
-  "full_mean_productive": 0.154592,
-  "full_mean_reject": 0.692019,
-  "full_mean_decay_loss": 0.065516,
-  "total_cross_pairs": 1315249,
+  "full_mean_productive": 0.134551,
+  "full_mean_reject": 0.714483,
+  "full_mean_decay_loss": 0.080266,
+  "total_cross_pairs": 959774875,
   "ledger_balanced": true
 }

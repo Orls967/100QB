@@ -4,9 +4,9 @@
   "metric_name": "grid_ops_qualification",
   "ctrl_measured": 0.656226,
   "ctrl_benchmark": 0.265000,
-  "full_mean_productive": 0.134320,
-  "full_mean_reject": 0.744414,
-  "full_mean_decay_loss": 0.046853,
-  "total_cross_pairs": 1065055,
+  "full_mean_productive": 0.120018,
+  "full_mean_reject": 0.757105,
+  "full_mean_decay_loss": 0.061553,
+  "total_cross_pairs": 807958975,
   "ledger_balanced": true
 }

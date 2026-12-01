@@ -4,9 +4,9 @@
   "metric_name": "epidemic_surge_roster",
   "ctrl_measured": 0.561542,
   "ctrl_benchmark": 0.268000,
-  "full_mean_productive": 0.153379,
-  "full_mean_reject": 0.718763,
-  "full_mean_decay_loss": 0.046735,
-  "total_cross_pairs": 1187520,
+  "full_mean_productive": 0.133342,
+  "full_mean_reject": 0.741340,
+  "full_mean_decay_loss": 0.060824,
+  "total_cross_pairs": 864552575,
   "ledger_balanced": true
 }

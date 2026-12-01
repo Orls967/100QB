@@ -4,9 +4,9 @@
   "metric_name": "ran_field_cert_parity",
   "ctrl_measured": 0.575331,
   "ctrl_benchmark": 0.280000,
-  "full_mean_productive": 0.169836,
-  "full_mean_reject": 0.691332,
-  "full_mean_decay_loss": 0.049897,
-  "total_cross_pairs": 1314477,
+  "full_mean_productive": 0.146566,
+  "full_mean_reject": 0.718113,
+  "full_mean_decay_loss": 0.064996,
+  "total_cross_pairs": 947082675,
   "ledger_balanced": true
 }

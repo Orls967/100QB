@@ -4,9 +4,9 @@
   "metric_name": "fintech_risk_charter",
   "ctrl_measured": 0.719020,
   "ctrl_benchmark": 0.284000,
-  "full_mean_productive": 0.159205,
-  "full_mean_reject": 0.717559,
-  "full_mean_decay_loss": 0.041302,
-  "total_cross_pairs": 1187916,
+  "full_mean_productive": 0.138262,
+  "full_mean_reject": 0.741081,
+  "full_mean_decay_loss": 0.055704,
+  "total_cross_pairs": 858695825,
   "ledger_balanced": true
 }

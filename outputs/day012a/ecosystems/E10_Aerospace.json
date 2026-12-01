@@ -4,9 +4,9 @@
   "metric_name": "airworthiness_signoff",
   "ctrl_measured": 0.423283,
   "ctrl_benchmark": 0.245000,
-  "full_mean_productive": 0.160267,
-  "full_mean_reject": 0.717855,
-  "full_mean_decay_loss": 0.039437,
-  "total_cross_pairs": 1190436,
+  "full_mean_productive": 0.142429,
+  "full_mean_reject": 0.733984,
+  "full_mean_decay_loss": 0.056167,
+  "total_cross_pairs": 902780275,
   "ledger_balanced": true
 }

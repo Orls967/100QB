@@ -4,9 +4,9 @@
   "metric_name": "stack_mobility_velocity",
   "ctrl_measured": 0.665187,
   "ctrl_benchmark": 0.315000,
-  "full_mean_productive": 0.211284,
-  "full_mean_reject": 0.639400,
-  "full_mean_decay_loss": 0.046576,
-  "total_cross_pairs": 1563608,
+  "full_mean_productive": 0.179726,
+  "full_mean_reject": 0.676010,
+  "full_mean_decay_loss": 0.064278,
+  "total_cross_pairs": 1106043250,
   "ledger_balanced": true
 }

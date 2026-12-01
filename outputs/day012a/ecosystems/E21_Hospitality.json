@@ -4,9 +4,9 @@
   "metric_name": "guest_service_rotation",
   "ctrl_measured": 0.503748,
   "ctrl_benchmark": 0.288000,
-  "full_mean_productive": 0.112324,
-  "full_mean_reject": 0.772217,
-  "full_mean_decay_loss": 0.051320,
-  "total_cross_pairs": 937764,
+  "full_mean_productive": 0.097965,
+  "full_mean_reject": 0.789643,
+  "full_mean_decay_loss": 0.061447,
+  "total_cross_pairs": 676321050,
   "ledger_balanced": true
 }

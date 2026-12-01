@@ -2,24 +2,24 @@
 <rect width="640" height="320" fill="#0f172a"/>
 <text x="20" y="28" fill="#f8fafc" font-family="monospace" font-size="13">Koryu Sweep Profile #12</text>
 <text x="20" y="46" fill="#94a3b8" font-family="monospace" font-size="10">Synthetic Koryu Model (day012a) - Not real-world data</text>
-<rect x="30.0" y="258.0" width="55.0" height="2.0" fill="#a78bfa"/>
+<rect x="30.0" y="70.0" width="55.0" height="190.0" fill="#a78bfa"/>
 <text x="30.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F0</text>
-<rect x="88.0" y="96.1" width="55.0" height="163.9" fill="#a78bfa"/>
+<rect x="88.0" y="77.6" width="55.0" height="182.4" fill="#a78bfa"/>
 <text x="88.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F1</text>
-<rect x="146.0" y="255.5" width="55.0" height="4.5" fill="#a78bfa"/>
+<rect x="146.0" y="87.3" width="55.0" height="172.7" fill="#a78bfa"/>
 <text x="146.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F2</text>
-<rect x="204.0" y="253.2" width="55.0" height="6.8" fill="#a78bfa"/>
+<rect x="204.0" y="100.8" width="55.0" height="159.2" fill="#a78bfa"/>
 <text x="204.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F3</text>
-<rect x="262.0" y="251.0" width="55.0" height="9.0" fill="#a78bfa"/>
+<rect x="262.0" y="118.0" width="55.0" height="142.0" fill="#a78bfa"/>
 <text x="262.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F4</text>
-<rect x="320.0" y="248.7" width="55.0" height="11.3" fill="#a78bfa"/>
+<rect x="320.0" y="139.1" width="55.0" height="120.9" fill="#a78bfa"/>
 <text x="320.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F5</text>
-<rect x="378.0" y="246.5" width="55.0" height="13.5" fill="#a78bfa"/>
+<rect x="378.0" y="167.6" width="55.0" height="92.4" fill="#a78bfa"/>
 <text x="378.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F6</text>
-<rect x="436.0" y="71.3" width="55.0" height="188.7" fill="#a78bfa"/>
+<rect x="436.0" y="86.1" width="55.0" height="173.9" fill="#a78bfa"/>
 <text x="436.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F7</text>
-<rect x="494.0" y="242.0" width="55.0" height="18.0" fill="#a78bfa"/>
+<rect x="494.0" y="83.8" width="55.0" height="176.2" fill="#a78bfa"/>
 <text x="494.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F8</text>
-<rect x="552.0" y="70.0" width="55.0" height="190.0" fill="#a78bfa"/>
+<rect x="552.0" y="81.4" width="55.0" height="178.6" fill="#a78bfa"/>
 <text x="552.0" y="278" fill="#cbd5e1" font-family="monospace" font-size="8">F9</text>
 </svg>

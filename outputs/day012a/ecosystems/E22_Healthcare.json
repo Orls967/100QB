@@ -4,9 +4,9 @@
   "metric_name": "clinical_license_parity",
   "ctrl_measured": 0.419274,
   "ctrl_benchmark": 0.240000,
-  "full_mean_productive": 0.162846,
-  "full_mean_reject": 0.718143,
-  "full_mean_decay_loss": 0.036846,
-  "total_cross_pairs": 1189031,
+  "full_mean_productive": 0.145581,
+  "full_mean_reject": 0.732556,
+  "full_mean_decay_loss": 0.054209,
+  "total_cross_pairs": 908896250,
   "ledger_balanced": true
 }

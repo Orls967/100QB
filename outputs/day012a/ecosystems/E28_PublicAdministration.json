@@ -4,9 +4,9 @@
   "metric_name": "civic_service_secondment",
   "ctrl_measured": 0.536959,
   "ctrl_benchmark": 0.274000,
-  "full_mean_productive": 0.146761,
-  "full_mean_reject": 0.717329,
-  "full_mean_decay_loss": 0.053482,
-  "total_cross_pairs": 1190156,
+  "full_mean_productive": 0.124936,
+  "full_mean_reject": 0.746576,
+  "full_mean_decay_loss": 0.064831,
+  "total_cross_pairs": 834581600,
   "ledger_balanced": true
 }

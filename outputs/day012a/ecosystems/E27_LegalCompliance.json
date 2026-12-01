@@ -4,9 +4,9 @@
   "metric_name": "regulatory_bar_reciprocity",
   "ctrl_measured": 0.443718,
   "ctrl_benchmark": 0.266000,
-  "full_mean_productive": 0.157776,
-  "full_mean_reject": 0.718776,
-  "full_mean_decay_loss": 0.042206,
-  "total_cross_pairs": 1188683,
+  "full_mean_productive": 0.140217,
+  "full_mean_reject": 0.734657,
+  "full_mean_decay_loss": 0.058587,
+  "total_cross_pairs": 892810450,
   "ledger_balanced": true
 }

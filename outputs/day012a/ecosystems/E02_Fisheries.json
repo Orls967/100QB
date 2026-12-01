@@ -4,9 +4,9 @@
   "metric_name": "maritime_catch_skill_fit",
   "ctrl_measured": 0.380755,
   "ctrl_benchmark": 0.242000,
-  "full_mean_productive": 0.122259,
-  "full_mean_reject": 0.744621,
-  "full_mean_decay_loss": 0.058318,
-  "total_cross_pairs": 1063026,
+  "full_mean_productive": 0.108164,
+  "full_mean_reject": 0.759471,
+  "full_mean_decay_loss": 0.071293,
+  "total_cross_pairs": 789929700,
   "ledger_balanced": true
 }
