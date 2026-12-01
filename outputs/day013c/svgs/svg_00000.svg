@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="160" viewBox="0 0 380 160">
+  <rect width="380" height="160" fill="#0f172a" rx="6"/>
+  <text x="14" y="22" fill="#f8fafc" font-size="12" font-family="monospace">Nagare day013c #00000 (Scen 0)</text>
+  <text x="14" y="46" fill="#94a3b8" font-size="10" font-family="monospace">Settled </text>
+  <rect x="84" y="36" width="114" height="13" fill="#22c55e" rx="2"/>
+  <text x="204" y="46" fill="#e2e8f0" font-size="10" font-family="monospace">0.520</text>
+  <text x="14" y="66" fill="#94a3b8" font-size="10" font-family="monospace">Netted  </text>
+  <rect x="84" y="56" width="50" height="13" fill="#38bdf8" rx="2"/>
+  <text x="140" y="66" fill="#e2e8f0" font-size="10" font-family="monospace">0.231</text>
+  <text x="14" y="86" fill="#94a3b8" font-size="10" font-family="monospace">Rejected</text>
+  <rect x="84" y="76" width="19" height="13" fill="#f59e0b" rx="2"/>
+  <text x="109" y="86" fill="#e2e8f0" font-size="10" font-family="monospace">0.090</text>
+  <text x="14" y="106" fill="#94a3b8" font-size="10" font-family="monospace">Lost    </text>
+  <rect x="84" y="96" width="5" height="13" fill="#ef4444" rx="2"/>
+  <text x="95" y="106" fill="#e2e8f0" font-size="10" font-family="monospace">0.026</text>
+  <text x="14" y="126" fill="#94a3b8" font-size="10" font-family="monospace">Buffered</text>
+  <rect x="84" y="116" width="29" height="13" fill="#a855f7" rx="2"/>
+  <text x="119" y="126" fill="#e2e8f0" font-size="10" font-family="monospace">0.134</text>
+  <text x="14" y="148" fill="#64748b" font-size="10" font-family="monospace">D0 Q0 F0 K0 M0 P0 | ctg=0.098 lat=1.60</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "se_floor_rel": 1.0e-09,
+  "max_drift_n24_n48_pct": 0.0591,
+  "all_nonzero_variance": true,
+  "hypotheses": [
+    {"id": "C25", "label": "D1_RepoFreeze: P1_CentralBankRepo vs P0 settled_ratio", "mean_a": 0.355267, "mean_b": 0.335174, "mean_diff": 0.020093, "sd": 0.001466, "se": 0.000212, "t_stat": -188.5828, "effect_size": -27.2196, "ci95_low": 0.019678, "ci95_high": 0.020508, "drift_pct": 0.0093, "status": "gagal"},
+    {"id": "C26", "label": "D3_CcpMarginSpike: P3_HaircutFloor vs P0 lost_ratio", "mean_a": 0.036990, "mean_b": 0.046917, "mean_diff": -0.009927, "sd": 0.000794, "se": 0.000115, "t_stat": 131.4872, "effect_size": 18.9785, "ci95_low": -0.010152, "ci95_high": -0.009702, "drift_pct": 0.0338, "status": "gagal"},
+    {"id": "C27", "label": "D8_FireSaleCascade: P2_MultilateralNetting vs P0 netted_ratio", "mean_a": 0.415453, "mean_b": 0.346582, "mean_diff": 0.068872, "sd": 0.000159, "se": 0.000023, "t_stat": 824.4301, "effect_size": 118.9962, "ci95_low": 0.068827, "ci95_high": 0.068916, "drift_pct": 0.0053, "status": "tercapai"},
+    {"id": "C28", "label": "D9_SystemicCompound: P8_BalancedPackage vs P0 contagion_index", "mean_a": 0.381893, "mean_b": 0.507842, "mean_diff": -0.125949, "sd": 0.001613, "se": 0.000233, "t_stat": -197.3095, "effect_size": -28.4792, "ci95_low": -0.126405, "ci95_high": -0.125492, "drift_pct": 0.0591, "status": "tercapai"},
+    {"id": "C29", "label": "D5_FxSwapSqueeze: P7_EmergencySwapLine vs P0 settled_ratio", "mean_a": 0.348230, "mean_b": 0.354005, "mean_diff": -0.005776, "sd": 0.001460, "se": 0.000211, "t_stat": -217.1753, "effect_size": -31.3466, "ci95_low": -0.006189, "ci95_high": -0.005362, "drift_pct": 0.0122, "status": "gagal"},
+    {"id": "C30", "label": "D7_BankRunSynthetic: P8_BalancedPackage vs P4_ExposureCap settled_ratio", "mean_a": 0.249593, "mean_b": 0.213108, "mean_diff": 0.036486, "sd": 0.001130, "se": 0.000163, "t_stat": 101.1087, "effect_size": 14.5938, "ci95_low": 0.036166, "ci95_high": 0.036805, "drift_pct": 0.0458, "status": "tercapai"},
+    {"id": "C31", "label": "NegativeControl D0+Q00+K4: P5_MarginBuffer vs P0 lost_ratio", "mean_a": 0.000584, "mean_b": 0.001013, "mean_diff": -0.000429, "sd": 0.000127, "se": 0.000018, "t_stat": -23.4443, "effect_size": -3.3839, "ci95_low": -0.000465, "ci95_high": -0.000393, "drift_pct": 0.0092, "status": "tercapai"}
+  ]
+}

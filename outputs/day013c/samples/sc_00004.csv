@@ -1,0 +1,2 @@
+disruption,quality,funding,capacity,contract,policy,offered_liq,settled_liq,netted_liq,rejected_liq,lost_liq,buffered_liq,settled_ratio,netted_ratio,rejected_ratio,lost_ratio,contagion_index,clearing_latency,ledger_ok
+0,0,0,0,0,4,550829988,221105808,144003096,107736732,13088736,64895616,0.4014,0.2614,0.1956,0.0238,0.0900,1.5914,1

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="160" viewBox="0 0 380 160">
+  <rect width="380" height="160" fill="#0f172a" rx="6"/>
+  <text x="14" y="22" fill="#f8fafc" font-size="12" font-family="monospace">Nagare day013c #00001 (Scen 11)</text>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="2" points="16,114 30,112 44,111 58,110 72,111 86,112 100,120 114,122 128,123 142,124 156,123 170,122 184,120 198,119 212,118 226,110 240,111 254,112 268,114 282,115 296,117 310,117 324,117 338,115 "/>
+  <text x="14" y="148" fill="#94a3b8" font-size="10" font-family="monospace">1290-step curve D0 P2 set=0.325</text>
+</svg>
