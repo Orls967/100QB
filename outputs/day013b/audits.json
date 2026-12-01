@@ -1,0 +1,18 @@
+{
+  "inequality": {"atkinson_eps05": 0.318563, "theil_t": 0.520682, "eco_std": 0.212352, "eco_iqr": 0.362972},
+  "diagnostics": {"max_pol_res": 0.234508, "min_pol_res": 0.143503, "qual_spread": 0.257723, "dis_spread": 0.031641},
+  "season_served": [0.456730, 0.154296, 0.047805],
+  "category_served": [0.028567, 0.256745, 0.421870],
+  "step_bins_total": 2888300,
+  "policies": [
+    {"code": "POL_0", "name": "NoIntervention", "mean_resilience": 0.143503, "mean_cost_k": 47247.04, "pareto": true},
+    {"code": "POL_1", "name": "PermittedDailyQuota", "mean_resilience": 0.156330, "mean_cost_k": 56359.42, "pareto": true},
+    {"code": "POL_2", "name": "DynamicPricing", "mean_resilience": 0.176653, "mean_cost_k": 63897.89, "pareto": true},
+    {"code": "POL_3", "name": "TimedEntryReserve", "mean_resilience": 0.190680, "mean_cost_k": 71497.11, "pareto": true},
+    {"code": "POL_4", "name": "AlternativeDiversion", "mean_resilience": 0.215565, "mean_cost_k": 89345.10, "pareto": true},
+    {"code": "POL_5", "name": "CrossDestBundle", "mean_resilience": 0.214754, "mean_cost_k": 91217.74, "pareto": false},
+    {"code": "POL_6", "name": "SeasonalRestriction", "mean_resilience": 0.171881, "mean_cost_k": 62374.52, "pareto": true},
+    {"code": "POL_7", "name": "OffSeasonIncentive", "mean_resilience": 0.198648, "mean_cost_k": 75289.70, "pareto": true},
+    {"code": "POL_8", "name": "BalancedSatoyama", "mean_resilience": 0.234508, "mean_cost_k": 92612.13, "pareto": true}
+  ]
+}

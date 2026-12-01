@@ -1,0 +1,2 @@
+disruption_id,quality_id,price_id,capacity_id,contract_id,policy_id,quota_offered,quota_served,quota_diverted,quota_rejected,quota_noshow,quota_waitlisted,served_ratio,diverted_ratio,overcrowding_idx,eco_damage_idx,resident_conflict_idx,experience_quality,service_cost_k,equity_gini,satoyama_resilience
+0,0,0,0,3,0,1093218152,212651868,173490547,519659885,109430891,77984961,0.19452,0.15870,51.74010,19.37218,132.42411,0.93704,9859.74,0.47012,0.24451
