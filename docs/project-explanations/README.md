@@ -89,6 +89,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `12a` (`day012a`) | `sesi bebas` | `sim` | `rust` | [Kōryū: Federasi Pertukaran Talenta & Kapabilitas Keterampilan Sintetis (Rust, 175 Tahap): 32 Ekosistem, 352 Peran, 1.088 Entitas, 660 Langkah, 1.182.656 Pasangan Berarah/Skenario, 101.250 Skenario & CRN](day012a_koryu-rust.md) |
 | `13a` (`day013a`) | `sesi bebas` | `sim` | `c` | [Dujiangyan: Federasi Alokasi dan Hak Air Irigasi Sintetis (C11, 219 Tahap): 40 Ekosistem, 440 Peran, 1.360 Entitas, 825 Langkah, 1.848.240 Pasangan Berarah/Skenario, 135.000 Skenario & CRN](day013a_dujiangyan-c.md) |
 | `13b` (`day013b`) | `sesi bebas` | `sim` | `c` | [Satoyama: Federasi Daya Dukung Wisata dan Kuota Kunjungan Sintetis (C11, 274 Tahap): 50 Ekosistem, 550 Peran, 1.700 Entitas, 1.032 Langkah, 2.888.300 Pasangan Berarah/Skenario, 168.750 Skenario & CRN](day013b_satoyama-c.md) |
+| `13c` (`day013c`) | `sesi bebas` | `sim` | `c` | [Nagare: Federasi Likuiditas, Agunan, dan Kliring Antar-Lembaga Keuangan Sintetis (C11, 343 Tahap): 60 Ekosistem, 720 Peran, 2.160 Entitas, 1.290 Langkah, 4.663.440 Pasangan Berarah/Skenario, 225.000 Skenario & SE-Floor](day013c_nagare-c.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

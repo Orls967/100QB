@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 013c] — 2026-12-02 · Nagare: Federasi Likuiditas, Agunan, dan Kliring Antar-Lembaga Keuangan Sintetis (C11, 343 Tahap)
+
+### Ditambahkan (`day013c`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day013c_nagare_c/` (`7.192` baris logika C, `8.420` total, `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Upscale ≥ +25% dari `day013b` aktual**: `2.160` entitas (`ENT_0000`–`ENT_2159`, `36`/ekosistem), `720` peran (`R000`–`R719`, `60 × 12`), `60` ekosistem segmen (`E00_OvernightRepo` s.d. `E59_ResolutionAuthorities`), `1.290` langkah waktu, `4.663.440` interaksi berarah/skenario (`2160 × 2159`, dihitung nyata dari bitmap), `343` tahap (`S001`–`S343`), `48` kriteria a priori (dengan `SE_FLOOR_REL = 1e-9` & `N=48` replikasi stokastik nyata), dan `225.000` skenario faktorial (`10 × 20 × 5 × 5 × 5 × 9`).
+  - **Output RAMPING (`outputs/day013c/`)**: Dual full run (`276,29 s` & `278,66 s`, `peak_rss_mb = 40,92 MB <= 1 GB`) identik (`scenarios_hash = ad57cd540fc80974`, `global_hash = 5987e7e90a2a4dd1`), `scenarios_all.csv.gz` (`6,8 MB`, `225.000` baris × `20` kolom), `30` sampel, `svgs_all.tar.gz` (`999 KB`, `19.000` SVG XML valid), `trace_all_013c.csv.gz` (`14 KB`), `ecosystems.csv`, `audits.json`, `telemetry_summary.json`, `telemetry_breakdowns.json`, `results.json` (`43/48` `tercapai`, `5` `gagal` dilaporkan jujur: `C25`, `C26`, `C29`, `C39`, `C40`), `244.439` entri manifest logis, serta [day013c_nagare-c.md](project-explanations/day013c_nagare-c.md).
+
 ## [Hari 013b] — 2026-12-02 · Satoyama: Federasi Daya Dukung Wisata dan Kuota Kunjungan Sintetis (C11, 274 Tahap)
 
 ### Ditambahkan (`day013b`)
