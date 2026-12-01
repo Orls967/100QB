@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SESSIONS = ["010b", "010c", "010d", "010e", "010f", "010g", "010h",
-            "010i", "010j", "011a", "011b", "011c", "011d", "011e", "011f", "012a"]
+            "010i", "010j", "011a", "011b", "011c", "011d", "011e", "011f", "012a", "013a"]
 
 
 def source_dir(session: str):
@@ -93,8 +93,8 @@ def rebuild(session: str):
 
 
 def verify_session(session: str) -> dict:
-    if session in ("011e", "011f", "012a"):
-        expected_rows = {"011e": 64800, "011f": 81000, "012a": 101250}[session]
+    if session in ("011e", "011f", "012a", "013a"):
+        expected_rows = {"011e": 64800, "011f": 81000, "012a": 101250, "013a": 135000}[session]
         arc = archive_path(session)
         raw_csv = ROOT / "outputs" / f"day{session}" / "scenarios_all.csv"
         if not arc.is_file():
