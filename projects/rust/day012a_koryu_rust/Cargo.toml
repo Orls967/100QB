@@ -1,0 +1,15 @@
+[package]
+name = "day012a_koryu_rust"
+version = "0.1.0"
+edition = "2021"
+description = "Koryu: Synthetic multi-sector talent and skill-capability exchange federation simulation (std-only Rust)"
+
+[[bin]]
+name = "koryu"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
