@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 013a] — 2026-12-02 · Dujiangyan: Federasi Alokasi dan Hak Air Irigasi Sintetis (C11, 219 Tahap)
+
+### Ditambahkan (`day013a`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day013a_dujiangyan_c/` (`4.351` baris logika C, `4.938` total, `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Upscale ≥ +25% dari `day012a` aktual**: `1.360` entitas (`ENT_0000`–`ENT_1359`, `34`/ekosistem), `440` peran (`R000`–`R439`, `40 × 11`), `40` ekosistem cekungan (`E00_PaddyLowland` s.d. `E39_SedimentManagement`), `825` langkah waktu, `1.848.240` interaksi berarah/skenario (`1360 × 1359`, dihitung nyata dari bitmap), `219` tahap (`S001`–`S219`), `30` kriteria a priori, dan `135.000` skenario faktorial (`10 × 12 × 5 × 5 × 5 × 9`).
+  - **Output RAMPING (`outputs/day013a/`)**: `3×` bench median **`0,3648 s`** (`MAD 0,0077 s`); `2×` full run (`258,8378 s` & `272,6168 s`, `target_arch=aarch64`) identik (`det_csv_fnv1a = c36e41715a3e9de5`, `det_svg_fnv1a = 467ca9d3e7759e82`, `worker_parity = 1a49344db49b0ae2`, `scenarios_all.csv.gz` SHA-256 `7ee9522b4d8ae70edcd42d3702e150499d65ff1d8f60f50be821e7e0f40bcb97`), `scenarios_all.csv.gz` (`9,8 MB`, `135.000` baris, `0` kolom konstan), `60` sampel, `svgs_all.tar.gz` (`0,57 MB`, `8.700` SVG valid XML maks `1.712 B`), `trace_all_013a.csv.gz` (`9,8 KB`), `results.json` (`11 KB`, `29/30` `tercapai`, `1` `belum tercapai`: `C26_UpstreamDownstream` `t=2,65`), `144.022` entri manifest logis, serta [day013a_dujiangyan-c.md](project-explanations/day013a_dujiangyan-c.md).
+
 ## [Hari 012a] — 2026-12-01 · Kōryū: Federasi Pertukaran Talenta & Kapabilitas Keterampilan Sintetis (Rust, 175 Tahap)
 
 ### Ditambahkan (`day012a`)

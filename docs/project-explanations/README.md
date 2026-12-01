@@ -87,6 +87,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `11e` (`day011e`) | `sesi bebas` | `sim` | `c` | [Nemawashi: Simulasi Koordinasi Konsensus & Penyelarasan Lintas-Sektor (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day011e_nemawashi-c.md) |
 | `11f` (`day011f`) | `sesi bebas` | `sim` | `go` | [Kintsugi: Federasi Pelestarian Arsip & Warisan Budaya Sintetis (Go, 138 Tahap): 25 Ekosistem, 275 Peran, 850 Entitas, 525 Langkah, 721.650 Pasangan Berarah/Skenario, 81.000 Skenario & CRN](day011f_kintsugi-go.md) |
 | `12a` (`day012a`) | `sesi bebas` | `sim` | `rust` | [Kōryū: Federasi Pertukaran Talenta & Kapabilitas Keterampilan Sintetis (Rust, 175 Tahap): 32 Ekosistem, 352 Peran, 1.088 Entitas, 660 Langkah, 1.182.656 Pasangan Berarah/Skenario, 101.250 Skenario & CRN](day012a_koryu-rust.md) |
+| `13a` (`day013a`) | `sesi bebas` | `sim` | `c` | [Dujiangyan: Federasi Alokasi dan Hak Air Irigasi Sintetis (C11, 219 Tahap): 40 Ekosistem, 440 Peran, 1.360 Entitas, 825 Langkah, 1.848.240 Pasangan Berarah/Skenario, 135.000 Skenario & CRN](day013a_dujiangyan-c.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
