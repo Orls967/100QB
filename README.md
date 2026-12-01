@@ -158,7 +158,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 87/100 sesi (87%)** · quant: 45 · sim: 42
+**Progres: 88/100 sesi (88%)** · quant: 45 · sim: 43
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -249,6 +249,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 11c | 085 | `sim` | `go` | Atlas Manajemen Lalu Lintas Orbit Sintetis (Go) | 2026-11-30 | [day011c_orbital_conjunction_atlas_go](projects/go/day011c_orbital_conjunction_atlas_go) |
 | 11e | 086 | `sim` | `c` | Nemawashi: Simulasi Koordinasi Konsensus & Penyelarasan Lintas-Sektor (C11) | 2026-11-30 | [day011e_nemawashi_c](projects/c/day011e_nemawashi_c) |
 | 11f | 087 | `sim` | `go` | Kintsugi: Federasi Pelestarian Arsip & Warisan Budaya Sintetis (Go) | 2026-11-30 | [day011f_kintsugi_go](projects/go/day011f_kintsugi_go) |
+| 12a | 088 | `sim` | `rust` | Koryu: Federasi Pertukaran Talenta & Kapabilitas Keterampilan Sintetis (Rust) | 2026-12-01 | [day012a_koryu_rust](projects/rust/day012a_koryu_rust) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
