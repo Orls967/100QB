@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 013b] — 2026-12-02 · Satoyama: Federasi Daya Dukung Wisata dan Kuota Kunjungan Sintetis (C11, 274 Tahap)
+
+### Ditambahkan (`day013b`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day013b_satoyama_c/` (`5.685` baris logika C, `6.485` total, `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Upscale ≥ +25% dari `day013a` aktual**: `1.700` entitas (`ENT_0000`–`ENT_1699`, `34`/ekosistem), `550` peran (`R000`–`R549`, `50 × 11`), `50` ekosistem destinasi/layanan (`E00_BeachCoast` s.d. `E49_WasteSanitationServices`), `1.032` langkah waktu, `2.888.300` interaksi berarah/skenario (`1700 × 1699`, dihitung nyata dari bitmap), `274` tahap (`S001`–`S274`), `38` kriteria a priori, dan `168.750` skenario faktorial (`10 × 15 × 5 × 5 × 5 × 9`).
+  - **Output RAMPING (`outputs/day013b/`)**: `3×` bench median **`0,5946 s`** (`MAD 0,0045 s`); `2×` full run (`551,4259 s` & `554,3616 s`, `peak_rss_mb = 45,64 MB <= 1 GB`, `target_arch=aarch64`) identik (`det_csv_fnv1a = adc788785537bf26`, `det_svg_fnv1a = da91e6d8360e6254`, `worker_parity = 08660e2538780af8`, `scenarios_all.csv.gz` SHA-256 `d2531e85e5f31a9dcf4b29561a62f4b766bd20145abe5b496699600dc2282f93`), `scenarios_all.csv.gz` (`10 MB`, `168.750` baris, `0` kolom konstan), `30` sampel, `svgs_all.tar.gz` (`0,96 MB`, `14.800` SVG valid XML maks `1.718 B`), `trace_all_013b.csv.gz` (`12 KB`), `ecosystems.csv`, `audits.json`, `results.json` (`13 KB`, `38/38` `tercapai`), `183.910` entri manifest logis, `124` berkas terlacak baru (`<= 150`), serta [day013b_satoyama-c.md](project-explanations/day013b_satoyama-c.md).
+
 ## [Hari 013a] — 2026-12-02 · Dujiangyan: Federasi Alokasi dan Hak Air Irigasi Sintetis (C11, 219 Tahap)
 
 ### Ditambahkan (`day013a`)
