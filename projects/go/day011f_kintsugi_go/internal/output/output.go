@@ -13,10 +13,10 @@ import (
 )
 
 type SVGSuiteSummary struct {
-	SVGCount   int
-	MaxBytes   int
-	Oversized  int
-	DetSVGFnv  uint64
+	SVGCount  int
+	MaxBytes  int
+	Oversized int
+	DetSVGFnv uint64
 }
 
 func writeOneSVG(path, title, sub string, labels [8]string, vals [8]float64, color string, maxB, over *int, hash *uint64) error {
@@ -233,4 +233,3 @@ func WriteReferenceTrace(outDir string, t *pairs.PairsTable) error {
 	}
 	return f.Close()
 }
-
