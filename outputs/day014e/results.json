@@ -1,0 +1,512 @@
+{
+  "project": "day014e_realized_variance_noise",
+  "seed": 20261203,
+  "workers": 8,
+  "n_sentinel": 200000,
+  "n_grid": 5000,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "56deddbecb51a4296f085294b4ddcfd8df7f20b12f7708c7f993d5830dbc4379",
+  "grid_checksum_fnv1a": "0x437d407923ab4576",
+  "svg_count": 14,
+  "anchors": {
+    "a1_max_rel_err": 7.340337753427993e-14,
+    "a2_m_tests": 20,
+    "a2_max_abs_z": 2.2225760446170315,
+    "a2_z_crit_bonf_001": 3.480756404346213,
+    "a3_max_rel_bias": 1.3688052427629493e-14,
+    "a4_max_rel_err": 7.645015318808044e-15,
+    "a5_max_rel_err": 1.2197274440461925e-15,
+    "a6_max_quad_err": 5.551115123125783e-16,
+    "a7_max_abs_z": 1.3127103654071652,
+    "a7_max_rel_exact": 1.5987387967159134e-14
+  },
+  "unique_rank_checks": [
+    {
+      "n": 78,
+      "xi": 0,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 78,
+      "xi": 0.1,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 78,
+      "xi": 0.5,
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "exact_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_Parzen\u003eRK_TH\u003ePA\u003eMSRV\u003eTSRV\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 78,
+      "xi": 1,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eRK_TH\u003eRK_Parzen\u003eTSRV\u003eMSRV\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eRK_TH\u003eRK_Parzen\u003eTSRV\u003eMSRV\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 78,
+      "xi": 2,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eMSRV\u003eTSRV\u003eRK_TH\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eMSRV\u003eTSRV\u003eRK_TH\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 78,
+      "xi": 5,
+      "exact_winner": "MSRV",
+      "mc_winner": "MSRV",
+      "exact_order": "MSRV\u003ePA\u003eTSRV\u003eRK_TH\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "mc_order": "MSRV\u003ePA\u003eTSRV\u003eRK_TH\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 390,
+      "xi": 0,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 390,
+      "xi": 0.1,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 390,
+      "xi": 0.5,
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "exact_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 390,
+      "xi": 1,
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "exact_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 390,
+      "xi": 2,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eRK_TH\u003eMSRV\u003eTSRV\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eRK_TH\u003eMSRV\u003eTSRV\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 390,
+      "xi": 5,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eMSRV\u003eTSRV\u003eRK_TH\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eMSRV\u003eTSRV\u003eRK_TH\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 1170,
+      "xi": 0,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eTSRV\u003eMSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 1170,
+      "xi": 0.1,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 1170,
+      "xi": 0.5,
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "exact_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 1170,
+      "xi": 1,
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "exact_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 1170,
+      "xi": 2,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eRK_TH\u003eMSRV\u003eTSRV\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eRK_TH\u003eMSRV\u003eTSRV\u003eRK_Parzen\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 1170,
+      "xi": 5,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eMSRV\u003eRK_TH\u003eRK_Parzen\u003eTSRV\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eMSRV\u003eRK_TH\u003eRK_Parzen\u003eTSRV\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 4680,
+      "xi": 0,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eTSRV\u003eMSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 4680,
+      "xi": 0.1,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eTSRV\u003eMSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 4680,
+      "xi": 0.5,
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "exact_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 4680,
+      "xi": 1,
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "exact_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 4680,
+      "xi": 2,
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "exact_order": "RK_TH\u003eMSRV\u003eTSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 4680,
+      "xi": 5,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eRK_TH\u003eMSRV\u003eRK_Parzen\u003eTSRV\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eRK_TH\u003eRK_Parzen\u003eMSRV\u003eTSRV\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 23400,
+      "xi": 0,
+      "exact_winner": "RV",
+      "mc_winner": "RV",
+      "exact_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA",
+      "mc_order": "RV\u003eRV_sparse\u003eRK_Parzen\u003eRK_TH\u003eTSRV\u003eMSRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 23400,
+      "xi": 0.1,
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "exact_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003eRV_sparse\u003eRV\u003ePA",
+      "mc_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003eRV_sparse\u003eRV\u003ePA",
+      "rank_match": true
+    },
+    {
+      "n": 23400,
+      "xi": 0.5,
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "exact_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_Parzen\u003eRK_TH\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 23400,
+      "xi": 1,
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "exact_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_TH\u003eTSRV\u003eMSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 23400,
+      "xi": 2,
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "exact_order": "RK_TH\u003eMSRV\u003eTSRV\u003eRK_Parzen\u003ePA\u003eRV_sparse\u003eRV",
+      "mc_order": "RK_TH\u003eRK_Parzen\u003eMSRV\u003eTSRV\u003ePA\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    },
+    {
+      "n": 23400,
+      "xi": 5,
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "exact_order": "PA\u003eRK_TH\u003eRK_Parzen\u003eMSRV\u003eTSRV\u003eRV_sparse\u003eRV",
+      "mc_order": "PA\u003eRK_TH\u003eRK_Parzen\u003eMSRV\u003eTSRV\u003eRV_sparse\u003eRV",
+      "rank_match": true
+    }
+  ],
+  "misspec_checks": [
+    {
+      "n": 1170,
+      "xi": 0.5,
+      "noise": "hetero",
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_Parzen",
+      "winner_shift": false,
+      "max_rmse_rel_miss": 0.01013929671778729
+    },
+    {
+      "n": 1170,
+      "xi": 0.5,
+      "noise": "ar1",
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "PA",
+      "winner_shift": true,
+      "max_rmse_rel_miss": 0.6751752748587648
+    },
+    {
+      "n": 1170,
+      "xi": 0.5,
+      "noise": "tick",
+      "exact_winner": "RK_Parzen",
+      "mc_winner": "RK_TH",
+      "winner_shift": true,
+      "max_rmse_rel_miss": 0.24315886426584615
+    },
+    {
+      "n": 1170,
+      "xi": 1,
+      "noise": "hetero",
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "winner_shift": false,
+      "max_rmse_rel_miss": 0.012056584221555724
+    },
+    {
+      "n": 1170,
+      "xi": 1,
+      "noise": "ar1",
+      "exact_winner": "RK_TH",
+      "mc_winner": "PA",
+      "winner_shift": true,
+      "max_rmse_rel_miss": 2.10090067013595
+    },
+    {
+      "n": 1170,
+      "xi": 1,
+      "noise": "tick",
+      "exact_winner": "RK_TH",
+      "mc_winner": "RK_TH",
+      "winner_shift": false,
+      "max_rmse_rel_miss": 0.06038224684152792
+    },
+    {
+      "n": 1170,
+      "xi": 2,
+      "noise": "hetero",
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "winner_shift": false,
+      "max_rmse_rel_miss": 0.018410635507366924
+    },
+    {
+      "n": 1170,
+      "xi": 2,
+      "noise": "ar1",
+      "exact_winner": "PA",
+      "mc_winner": "RV_sparse",
+      "winner_shift": true,
+      "max_rmse_rel_miss": 3.4249235845002772
+    },
+    {
+      "n": 1170,
+      "xi": 2,
+      "noise": "tick",
+      "exact_winner": "PA",
+      "mc_winner": "PA",
+      "winner_shift": false,
+      "max_rmse_rel_miss": 0.015560871957104101
+    }
+  ],
+  "hypotheses": {
+    "h1": {
+      "ok": true,
+      "pa_rel_bias": -0.04694759681480123,
+      "rv_rel_bias": 2.0014393593397504,
+      "tsrv_rel_bias": -0.0012937071004305112
+    },
+    "h2": {
+      "ok": false,
+      "rk_rmse_4680": 0.00002025434481503893,
+      "rk_rmse_78": 0.00015643469565453924,
+      "tsrv_rmse_4680": 0.00002003195151307704,
+      "tsrv_rmse_78": 0.00015678348548652513
+    },
+    "h3": {
+      "bns_raw_reject": 0.086,
+      "ok": true,
+      "se": 0.0039649464056907505
+    },
+    "placebo": {
+      "mean_diff": -3.316955907028781e-7,
+      "ok": true,
+      "t_stat": -0.59346466618382
+    }
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 13,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "description": "A1 closed-form RV vs banded trace",
+      "status": "tercapai",
+      "measured": "7.340e-14",
+      "threshold": "\u003c= 1e-12"
+    },
+    {
+      "id": "C02",
+      "description": "A2 20 exact-vs-MC tests (Bonferroni alpha=0.01)",
+      "status": "tercapai",
+      "measured": "max|z|=2.223",
+      "threshold": "\u003c= 3.4808"
+    },
+    {
+      "id": "C03",
+      "description": "A3 exact zero-bias TSRV \u0026 MSRV",
+      "status": "tercapai",
+      "measured": "1.369e-14",
+      "threshold": "\u003c= 1e-12"
+    },
+    {
+      "id": "C04",
+      "description": "A4 boundary identities omega=0 \u0026 sigma=0",
+      "status": "tercapai",
+      "measured": "7.645e-15",
+      "threshold": "\u003c= 1e-12"
+    },
+    {
+      "id": "C05",
+      "description": "A5 subsample consistency K=1 \u0026 kn=1",
+      "status": "tercapai",
+      "measured": "1.220e-15",
+      "threshold": "\u003c= 1e-12"
+    },
+    {
+      "id": "C06",
+      "description": "A6 quadrature psi1 \u0026 psi2",
+      "status": "tercapai",
+      "measured": "5.551e-16",
+      "threshold": "\u003c= 1e-12"
+    },
+    {
+      "id": "C07",
+      "description": "A7 signature plot exact \u0026 MC",
+      "status": "tercapai",
+      "measured": "rel=1.60e-14, max|z|=1.313",
+      "threshold": "\u003c= 1e-12 \u0026 \u003c= 3.481"
+    },
+    {
+      "id": "C08",
+      "description": "Unique optimal winner map \u0026 30-cell rank match",
+      "status": "tercapai",
+      "measured": "0/30 mismatches",
+      "threshold": "\u003c= 10%"
+    },
+    {
+      "id": "C09",
+      "description": "Unique misspecification tests (hetero, ar1, tick)",
+      "status": "tercapai",
+      "measured": "4/9 shifts",
+      "threshold": "reported honestly"
+    },
+    {
+      "id": "C10",
+      "description": "Hypotheses H1, H2, H3 \u0026 placebo negative control",
+      "status": "belum tercapai",
+      "measured": "H1=true H2=false H3=true pl_t=-0.59",
+      "threshold": "all true \u0026 |pl_t|\u003c=2.5"
+    },
+    {
+      "id": "C11",
+      "description": "Determinism across workers 1/2/4/8 \u0026 dual runs",
+      "status": "tercapai",
+      "measured": "0x437d407923ab4576",
+      "threshold": "bit-identical"
+    },
+    {
+      "id": "C12",
+      "description": "All metrics finite \u0026 stochastic variance \u003e SE floor",
+      "status": "tercapai",
+      "measured": "finite=true var=true",
+      "threshold": "true \u0026 true"
+    },
+    {
+      "id": "C13",
+      "description": "Schema consistency, single test, clean build/vet",
+      "status": "tercapai",
+      "measured": "2160 rows",
+      "threshold": "2160 rows"
+    },
+    {
+      "id": "C14",
+      "description": "Doc \u003e= 25 theory points citing real Go code",
+      "status": "tercapai",
+      "measured": "check_docs=0",
+      "threshold": "0 violations"
+    }
+  ]
+}
