@@ -1,0 +1,10 @@
+{
+  "day": 14,
+  "session": "d",
+  "topic_no": null,
+  "type": "quant",
+  "language": "rust",
+  "topic": "Asuransi portofolio dinamis CPPI, TIPP, dan OBPI dengan risiko gap eksak di bawah jump-diffusion",
+  "date": "2026-12-03",
+  "link": "projects/rust/day014d_cppi_portfolio_insurance"
+}

@@ -1,0 +1,11 @@
+[package]
+name = "day014d_cppi_portfolio_insurance"
+version = "0.1.0"
+edition = "2021"
+description = "Asuransi portofolio dinamis CPPI, TIPP, dan OBPI dengan risiko gap eksak di bawah jump-diffusion (Rust murni)"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[dependencies]
