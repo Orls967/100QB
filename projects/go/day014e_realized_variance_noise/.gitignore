@@ -1,0 +1,5 @@
+*.exe
+*.test
+*.out
+day014e_run
+day014e_selftest
