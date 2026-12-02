@@ -1,0 +1,2 @@
+scenario_id,disruption,mix,fuel,grid_cap,contract,policy,offered_mwh,delivered_mwh,stored_mwh,rejected_mwh,lost_mwh,queued_mwh,delivered_ratio,curtailment_ratio,unserved_ratio,congestion_idx,emission_intensity,unit_dispatch_cost,stability_score
+21,0,0,0,0,2,3,1946408401,1008530593,102501002,705233223,59328152,70815431,0.51815,0.03259,0.39871,0.46657,129.345,37.980,0.55828

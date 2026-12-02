@@ -1,0 +1,35 @@
+{
+  "project": "day013d_pingheng_c",
+  "sentinel_n": 48,
+  "max_convergence_drift_pct": 3.348076,
+  "emission_rank_corr": 0.999066,
+  "seed_robustness_pct": 87.50,
+  "size_robustness_pct": 87.50,
+  "hypotheses": [
+    {"id": "C27", "status": "tercapai", "mean": -0.129353, "sd": 0.000935, "se": 0.00013493, "ci95_half": 0.000264, "t_stat": -958.6727, "effect_size": -138.3725, "power": 1.0000, "drift_n24_n48_pct": 0.0658},
+    {"id": "C28", "status": "tercapai", "mean": -0.039932, "sd": 0.000002, "se": 0.00000025, "ci95_half": 0.000000, "t_stat": -160401.6616, "effect_size": -23151.9856, "power": 1.0000, "drift_n24_n48_pct": 0.0002},
+    {"id": "C29", "status": "hampa", "mean": -0.316460, "sd": 0.000000, "se": 0.00000000, "ci95_half": 0.000000, "t_stat": 0.0000, "effect_size": 0.0000, "power": 0.0000, "drift_n24_n48_pct": 0.0000},
+    {"id": "C30", "status": "belum tercapai", "mean": -0.522771, "sd": 0.038008, "se": 0.00548601, "ci95_half": 0.010753, "t_stat": -95.2916, "effect_size": -13.7542, "power": 1.0000, "drift_n24_n48_pct": 0.0077},
+    {"id": "C31", "status": "belum tercapai", "mean": 0.054858, "sd": 0.000606, "se": 0.00008752, "ci95_half": 0.000172, "t_stat": 626.7977, "effect_size": 90.4705, "power": 1.0000, "drift_n24_n48_pct": 0.1279},
+    {"id": "C32", "status": "tercapai", "mean": 0.088201, "sd": 0.006178, "se": 0.00089173, "ci95_half": 0.001748, "t_stat": 98.9090, "effect_size": 14.2763, "power": 1.0000, "drift_n24_n48_pct": 0.4815},
+    {"id": "C33", "status": "hampa", "mean": -2.485541, "sd": 0.000000, "se": 0.00000000, "ci95_half": 0.000000, "t_stat": 0.0000, "effect_size": 0.0000, "power": 0.0000, "drift_n24_n48_pct": 0.0000},
+    {"id": "C34", "status": "tercapai", "mean": 0.069603, "sd": 0.007107, "se": 0.00102575, "ci95_half": 0.002010, "t_stat": 67.8555, "effect_size": 9.7941, "power": 1.0000, "drift_n24_n48_pct": 0.8979},
+    {"id": "C35", "status": "tercapai", "mean": 0.000004, "sd": 0.000001, "se": 0.00000017, "ci95_half": 0.000000, "t_stat": 26.0165, "effect_size": 3.7552, "power": 1.0000, "drift_n24_n48_pct": 3.3481}
+  ],
+  "policy_crn": [
+    {"policy": "P0_NoIntervention", "mean": 0.602062, "ci95": 0.002327, "diff": 0.000000, "se": 0.00000000, "t_stat": 0.00, "effect_size": 0.0000, "ge_3se": false},
+    {"policy": "P1_NodalPricing", "mean": 0.617708, "ci95": 0.000836, "diff": 0.015646, "se": 0.00042631, "t_stat": 36.70, "effect_size": 5.2972, "ge_3se": true},
+    {"policy": "P2_LongTermContracts", "mean": 0.599429, "ci95": 0.000066, "diff": -0.002634, "se": 0.00003375, "t_stat": -78.03, "effect_size": -11.2625, "ge_3se": true},
+    {"policy": "P3_StorageIncentive", "mean": 0.599560, "ci95": 0.000135, "diff": -0.002502, "se": 0.00006908, "t_stat": -36.22, "effect_size": -5.2275, "ge_3se": true},
+    {"policy": "P4_DemandResponse", "mean": 0.581215, "ci95": 0.000723, "diff": -0.020847, "se": 0.00036890, "t_stat": -56.51, "effect_size": -8.1567, "ge_3se": true},
+    {"policy": "P5_EmissionCap", "mean": 0.604063, "ci95": 0.000162, "diff": 0.002001, "se": 0.00008264, "t_stat": 24.22, "effect_size": 3.4951, "ge_3se": true},
+    {"policy": "P6_CapacityReserve", "mean": 0.546573, "ci95": 0.000082, "diff": -0.055489, "se": 0.00004202, "t_stat": -1320.54, "effect_size": -190.6029, "ge_3se": true},
+    {"policy": "P7_CrossRegionCoord", "mean": 0.625806, "ci95": 0.001934, "diff": 0.023743, "se": 0.00098673, "t_stat": 24.06, "effect_size": 3.4731, "ge_3se": true},
+    {"policy": "P8_BalancedPackage", "mean": 0.586515, "ci95": 0.002037, "diff": -0.015547, "se": 0.00103944, "t_stat": -14.96, "effect_size": -2.1589, "ge_3se": true}
+  ],
+  "gradients": {
+    "mix_sensitivity": {"mean": 0.041064, "se": 0.00000021, "t_stat": 195147.72, "status": "tercapai"},
+    "vre_vs_dispatch": {"mean": 0.024032, "se": 0.00001546, "t_stat": 1554.19, "status": "tercapai"},
+    "cross_vs_within_reject": {"mean": 0.143557, "se": 0.00078076, "t_stat": 183.87, "status": "tercapai"}
+  }
+}
