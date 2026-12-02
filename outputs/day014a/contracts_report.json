@@ -1,0 +1,12 @@
+{
+  "all_bins_balanced": true,
+  "step_bins": 11,
+  "steps_per_bin": 75,
+  "contracts": [
+    {"name": "K0_OpenStandard", "licensed_ratio": 0.442141, "sublicense_ratio": 0.104921, "dispute_idx": 0.086127},
+    {"name": "K1_FixedTerm", "licensed_ratio": 0.440475, "sublicense_ratio": 0.078183, "dispute_idx": 0.090962},
+    {"name": "K2_TerritoryLocked", "licensed_ratio": 0.431774, "sublicense_ratio": 0.046129, "dispute_idx": 0.110170},
+    {"name": "K3_ProportionalRoyalty", "licensed_ratio": 0.439885, "sublicense_ratio": 0.082305, "dispute_idx": 0.093754},
+    {"name": "K4_StrictExclusive", "licensed_ratio": 0.426747, "sublicense_ratio": 0.021272, "dispute_idx": 0.115229}
+  ]
+}

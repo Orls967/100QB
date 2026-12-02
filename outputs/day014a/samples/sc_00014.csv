@@ -1,0 +1,2 @@
+_scenario,disruption_id,quality_id,cost_id,capacity_id,contract_id,policy_id,units_offered,units_licensed,units_sublicensed,units_rejected,units_lost,units_queued,licensed_ratio,sublicense_ratio,rejection_ratio,loss_ratio,queued_ratio,rights_conflict_reject_ratio,royalty_leakage_idx,dispute_idx,owner_platform_conflict_idx,transaction_cost_k,royalty_gini,federation_health_score
+sc_00014,0,0,0,0,1,5,180451885,47585375,32151571,5257511,10949732,84507696,0.263701,0.178173,0.029135,0.060680,0.468312,0.028270,0.012700,0.118774,0.102577,0.000,0.108810,0.648148

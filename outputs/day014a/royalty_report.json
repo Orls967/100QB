@@ -1,0 +1,11 @@
+{
+  "scenarios_aggregated": 135000,
+  "hhi_index": 0.025648,
+  "theil_t_index": 0.012891,
+  "theil_l_index": 0.012940,
+  "atkinson_index": 0.012857,
+  "top10_eco_share": 0.128708,
+  "total_royalty_k": 148511308239278,
+  "total_tx_cost_k": 40788145945289,
+  "policy_calm_dispute": [0.089812, 0.041361, 0.058924, 0.003871, 0.013356, 0.129730, 0.034542, 0.079876, 0.002652]
+}

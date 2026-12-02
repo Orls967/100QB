@@ -1,0 +1,7 @@
+{
+  "meta_cliff_slope": 0.129896,
+  "orphan_risk_ratio": 0.153899,
+  "piracy_elasticity": 0.964094,
+  "monotonicity_ok": true,
+  "dis_loss_ratio": [0.060338, 0.134739, 0.072864, 0.076581, 0.084744, 0.074027, 0.092805, 0.082240, 0.093152, 0.117769]
+}

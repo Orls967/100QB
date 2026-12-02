@@ -1,0 +1,7 @@
+{
+  "mean_queue_wait_steps": 101.8587,
+  "backlog_clearing_rate": 0.276619,
+  "congested_ecosystems": 40,
+  "cap_tier_queue_ratios": [0.437563, 0.350521, 0.266628, 0.205293, 0.143078],
+  "policy_queue_ratios": [0.247683, 0.255268, 0.212662, 0.330175, 0.268777, 0.286003, 0.341945, 0.278347, 0.292307]
+}

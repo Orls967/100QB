@@ -1,0 +1,6 @@
+{
+  "fixtures_120_passed": 120,
+  "benchmarks_met": 40,
+  "density_group_lic": [0.691727, 0.532977, 0.413626],
+  "scope_group_lic": [0.484763, 0.472121, 0.570700]
+}

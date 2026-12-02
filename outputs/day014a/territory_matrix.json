@@ -1,0 +1,7 @@
+{
+  "intra_licensed_ratio": 0.561260,
+  "cross_licensed_ratio": 0.539085,
+  "cross_ter_reject_ratio": 0.215621,
+  "pol5_unlock_gain": 0.062814,
+  "diag_offered": [2810882, 3121055, 2995461, 2036060, 2506250, 3019513, 2874467, 2774614]
+}
