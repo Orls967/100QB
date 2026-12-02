@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014e] — 2026-12-03 · Estimasi Varians Terintegrasi di Bawah Derau Mikrostruktur (Go Murni, Quant)
+
+### Ditambahkan (`day014e`)
+- Proyek Go murni (`go 1.22`, stdlib saja, tanpa cgo, tanpa dependensi eksternal) `projects/go/day014e_realized_variance_noise/` (`go build ./...` & `go vet ./...` bersih, `go test -v ./...` `TestSelftest` tunggal lulus, paritas `workers 1/2/4/8` bit-identik `0xc42f7a78c9519d94`):
+  - **7 Anchor Eksak (`A1`–`A7`) & Peta Estimator-Optimal**: aljabar matriks berpita $O(n \cdot b)$ untuk `RV`, `RV_sparse`, `TSRV`, `MSRV`, `PA`, `RK_Parzen`, `RK_TH`; `20` uji A2 Bonferroni ($\alpha = 0{,}01$, $z_{\text{crit}} = 3{,}4808$) lulus (`max|z| = 2,223`); `0/30` ketidakcocokan peringkat eksak vs MC; uji salah-spesifikasi (`hetero`, `ar1`, `tick`) mencatat `4/9` pergeseran pemenang.
+  - **Grid & Hipotesis (`outputs/day014e/`)**: `126,143 s` (`workers=8`) & `205,232 s` (`workers=4`) bit-identik (`0x437d407923ab4576`), `grid_results.csv` (`353 KB`, `2.160` baris), `results.json` (`13 tercapai`, `1 belum tercapai`: `C10` karena `H2=false`, `0 hampa`), `14` SVG valid XML (`<= 8.669 B`), `rv_gallery.html`, serta [day014e_quant_realized-variance-noise.md](project-explanations/day014e_quant_realized-variance-noise.md).
+
 ## [Hari 014d] — 2026-12-03 · Asuransi Portofolio Dinamis (CPPI, TIPP, OBPI) dengan Risiko Gap Eksak (Rust Murni, Quant)
 
 ### Ditambahkan (`day014d`)
