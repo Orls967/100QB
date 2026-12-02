@@ -1,0 +1,10 @@
+{
+  "day": 14,
+  "session": "f",
+  "topic_no": null,
+  "type": "quant",
+  "language": "python",
+  "topic": "Volatilitas lokal-stokastik (LSV) dengan metode partikel dan risiko model eksotik",
+  "date": "2026-12-03",
+  "link": "projects/python/day014f_lsv_particle_calibration"
+}
