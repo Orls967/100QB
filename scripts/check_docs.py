@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VALID_STATUSES = {"tercapai", "sebagian", "belum tercapai", "belum diketahui"}
+VALID_STATUSES = {"tercapai", "sebagian", "belum tercapai", "hampa", "belum diketahui"}
 LINK_RE = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)")
 SKIP_PARTS = {"build", "build-asan", "build-ubsan", "build_asan", "build_ubsan", "build_release", "node_modules", "_deps", "target", ".venv"}
 

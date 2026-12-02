@@ -122,6 +122,14 @@ outputs/day013c/samples/*.csv
 !outputs/day013c/samples/sc_0000[0-4].csv
 outputs/day013c/svgs/*.svg
 !outputs/day013c/svgs/svg_0000[0-5].svg
+outputs/day013d/scenarios_all.csv
+outputs/day013d/small_scenarios.csv
+outputs/day013d/stages/
+outputs/day013d/traces/*.csv
+outputs/day013d/telemetry_*.json
+outputs/day013d/svgs/*.svg
+!outputs/day013d/svgs/svg_000[01][0-9].svg
+!outputs/day013d/svgs/svg_0002[0-3].svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
 
