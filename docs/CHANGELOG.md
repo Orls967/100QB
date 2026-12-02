@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 013d] — 2026-12-02 · Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11, 429 Tahap)
+
+### Ditambahkan (`day013d`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day013d_pingheng_c/` (`9.409` baris logika C, `10.826` total, `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Upscale ≥ +25% dari `day013c` aktual**: `2.700` entitas (`ENT_0000`–`ENT_2699`, `36`/ekosistem), `900` peran (`75 × 12`), `75` ekosistem sistem tenaga (`CoalFleet` s.d. `MeteringAudit`), `1.620` langkah waktu, `7.287.300` interaksi berarah/skenario (`2700 × 2699`, evaluasi non-degenerat per pasangan dengan `nondeg_rel_diff = 0,348709`, bitmap `observed_pairs = 7.287.300`, `missing = 0`, `self = 0`, ledger 5 komponen independen `ledger_failures = 0`), `429` tahap (`S001`–`S429`), `60` kriteria a priori (dengan `SE_FLOOR_REL = 1e-9`), dan `281.250` skenario faktorial (`10 × 25 × 5 × 5 × 5 × 9`).
+  - **Output RAMPING (`outputs/day013d/`)**: `3×` bench median **`20,661 s`** (`MAD 0,193 s`, RSS `19,17 MB`); dual full run (`2624,53 s` & `finalize 2852,20 s`, `peak_rss_mb = 77,08 MB <= 1024 MB`, `macOS arm64`) identik (`det_csv_fnv1a = de225c576ecb08ed`, `det_svg_fnv1a = de225c576ecb5e8a`), `scenarios_all.csv.gz` (`15 MB`, `281.250` baris × `20` kolom), `30` sampel, `svgs_all.tar.gz` (`565 KB`, `24.600` SVG XML valid maks `1.990 B`), `trace_all_013d.csv.gz` (`12 KB`), `ecosystems.csv`, `audits.json`, `results.json` baku (`54 tercapai`, `3 belum tercapai`: `C30, C31, C49`, `3 hampa`: `C29, C33, C47`), `306.289` entri manifest logis, serta [day013d_pingheng-c.md](project-explanations/day013d_pingheng-c.md).
+
 ## [Hari 013c] — 2026-12-02 · Nagare: Federasi Likuiditas, Agunan, dan Kliring Antar-Lembaga Keuangan Sintetis (C11, 343 Tahap)
 
 ### Ditambahkan (`day013c`)
