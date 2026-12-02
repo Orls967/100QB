@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="190" viewBox="0 0 360 190">
+  <rect x="0" y="0" width="360" height="190" fill="#f8fafc"/>
+  <text x="12" y="20" font-size="11" font-family="monospace" fill="#0f172a">Xietong #0008 POL_8_BalancedXietong</text>
+  <rect x="90" y="34" width="118.4" height="14" fill="#2563eb"/>
+  <rect x="90" y="54" width="3.6" height="14" fill="#0891b2"/>
+  <rect x="90" y="74" width="31.4" height="14" fill="#dc2626"/>
+  <rect x="90" y="94" width="14.1" height="14" fill="#d97706"/>
+  <rect x="90" y="114" width="52.7" height="14" fill="#64748b"/>
+  <rect x="90" y="138" width="110.8" height="14" fill="#16a34a"/>
+  <text x="12" y="45" font-size="10" fill="#334155">Used</text>
+  <text x="12" y="65" font-size="10" fill="#334155">Shared</text>
+  <text x="12" y="85" font-size="10" fill="#334155">Rejected</text>
+  <text x="12" y="105" font-size="10" fill="#334155">Lost</text>
+  <text x="12" y="125" font-size="10" fill="#334155">Stored</text>
+  <text x="12" y="149" font-size="10" fill="#334155">CRN_Mean</text>
+  <text x="12" y="174" font-size="9" fill="#475569">sc_00104 sir_idx=0.043</text>
+</svg>

@@ -1,0 +1,2 @@
+_scenario,disruption_id,signal_id,cost_id,capacity_id,contract_id,policy_id,units_offered,units_used,units_shared,units_rejected,units_lost,units_stored,used_ratio,shared_ratio,rejection_ratio,loss_ratio,stored_ratio,interference_reject_ratio,interference_idx,dispute_idx,spectrum_gini
+sc_00027,0,0,0,0,3,0,44987391,12452965,2062232,6415179,2874763,21182252,0.276810,0.045840,0.142599,0.063902,0.470849,0.004620,0.042904,0.050692,0.166312
