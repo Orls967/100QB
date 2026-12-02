@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014b] — 2026-12-03 · Xietong: Federasi Alokasi Spektrum Frekuensi dan Kanal Komunikasi Sintetis (C11, 110 Tahap)
+
+### Ditambahkan (`day014b`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day014b_xietong_c/` (`2.420` baris logika C, `2.755` total, `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Skala baseline `day011e` (tanpa kenaikan)**: `680` entitas (`ENT_000`–`ENT_679`, `34`/ekosistem), `220` peran (`R000`–`R219`, `22 × 10`), `20` ekosistem spektrum (`E00_CellularUrban` s.d. `E19_ScientificSensing`), `420` langkah waktu, `461.720` interaksi berarah/skenario (`680 × 679`, dihitung nyata dari bitmap `observed_pairs=461720`, `missing=0`, `self=0`, ledger 5 komponen independen `unbalanced=0`), `110` tahap (`S001`–`S110`), `15` kriteria a priori, dan `64.800` skenario faktorial (`10 × 9 × 5 × 4 × 4 × 9`).
+  - **Output RAMPING (`outputs/day014b/`)**: `3×` bench median **`2,0888 s`** (`MAD 0,0256 s`); dual full run (`61,6841 s` & `58,0700 s`, `10` worker, `peak_rss_mb = 18,23 MB`, `macOS arm64`) identik (`det_csv_fnv1a = b915ca37142c0f00`, `det_svg_fnv1a = e081b35ae810ce63`, `worker_parity = b97481d1cfd13f28`), `scenarios_all.csv.gz` (`3,6 MB`, `64.800` baris × `23` kolom), `60` sampel, `svgs_all.tar.gz` (`177 KB`, `4.370` SVG valid XML maks `1.189 B`), `trace_all_014b.csv.gz` (`5,9 KB`), `ecosystems.csv`, `audits.json`, `results.json` (`14/15` `tercapai`, `1` `sebagian`: `C13`), `70.361` entri manifest logis, serta [day014b_xietong-c.md](project-explanations/day014b_xietong-c.md).
+
 ## [Hari 014a] — 2026-12-03 · Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11, 219 Tahap)
 
 ### Ditambahkan (`day014a`)
