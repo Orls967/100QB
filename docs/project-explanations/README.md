@@ -93,6 +93,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `13d` (`day013d`) | `sesi bebas` | `sim` | `c` | [Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11, 429 Tahap): 75 Ekosistem, 900 Peran, 2.700 Entitas, 1.620 Langkah, 7.287.300 Pasangan Berarah/Skenario, 281.250 Skenario & Evaluasi Pasangan Non-Degenerat](day013d_pingheng-c.md) |
 | `14a` (`day014a`) | `sesi bebas` | `sim` | `c` | [Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11, 219 Tahap): 40 Ekosistem, 440 Peran, 1.360 Entitas, 825 Langkah, 1.848.240 Pasangan Berarah/Skenario, 135.000 Skenario & CRN](day014a_shakkei-c.md) |
 | `14b` (`day014b`) | `sesi bebas` | `sim` | `c` | [Xietong: Federasi Alokasi Spektrum Frekuensi dan Kanal Komunikasi Sintetis (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day014b_xietong-c.md) |
+| `14c` (`day014c`) | `sesi bebas` | `sim` | `c` | [Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day014c_gongsheng-c.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

@@ -158,7 +158,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 94/100 sesi (94%)** · quant: 45 · sim: 49
+**Progres: 95/100 sesi (95%)** · quant: 45 · sim: 50
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -256,6 +256,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 13d | 092 | `sim` | `c` | Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11) | 2026-12-02 | [day013d_pingheng_c](projects/c/day013d_pingheng_c) |
 | 14a | 093 | `sim` | `c` | Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11) | 2026-12-03 | [day014a_shakkei_c](projects/c/day014a_shakkei_c) |
 | 14b | 094 | `sim` | `c` | Xietong: Federasi Alokasi Spektrum Frekuensi dan Kanal Komunikasi Sintetis (C11) | 2026-12-03 | [day014b_xietong_c](projects/c/day014b_xietong_c) |
+| 14c | 095 | `sim` | `c` | Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11) | 2026-12-03 | [day014c_gongsheng_c](projects/c/day014c_gongsheng_c) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

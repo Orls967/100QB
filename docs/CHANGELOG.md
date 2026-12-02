@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014c] — 2026-12-03 · Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11, 110 Tahap)
+
+### Ditambahkan (`day014c`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day014c_gongsheng_c/` (`2.372` baris logika C, `2.701` total, `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Skala baseline `day011e` (tanpa kenaikan)**: `680` entitas (`ENT_000`–`ENT_679`, `34`/ekosistem), `220` peran (`R000`–`R219`, `22 × 10`), `20` ekosistem permukiman (`E00_StudentHousing` s.d. `E19_RepairAndMaintenancePools`), `420` langkah waktu, `461.720` interaksi berarah/skenario (`680 × 679`, dihitung nyata dari bitmap `observed_pairs=461720`, `missing=0`, `self=0`, ledger 5 komponen independen `unbalanced=0`), `110` tahap (`S001`–`S110`), `15` kriteria a priori, dan `64.800` skenario faktorial (`10 × 9 × 5 × 4 × 4 × 9`).
+  - **Output RAMPING (`outputs/day014c/`)**: `3×` bench median **`1,9766 s`** (`MAD 0,0066 s`); dual full run (`58,8717 s` & `56,9916 s`, `10` worker, `peak_rss_mb = 17,92 MB`, `macOS arm64`) identik (`det_csv_fnv1a = 9d967e34fb830768`, `det_svg_fnv1a = c332c2c14e5ca9a6`, `worker_parity = 243a0b898dd8a400`), `scenarios_all.csv.gz` (`3,6 MB`, `64.800` baris × `23` kolom), `60` sampel, `svgs_all.tar.gz` (`184 KB`, `4.370` SVG valid XML maks `1.192 B`), `trace_all_014c.csv.gz` (`6,1 KB`), `ecosystems.csv`, `audits.json`, `results.json` (`15/15` `tercapai`), `70.361` entri manifest logis, serta [day014c_gongsheng-c.md](project-explanations/day014c_gongsheng-c.md).
+
 ## [Hari 014b] — 2026-12-03 · Xietong: Federasi Alokasi Spektrum Frekuensi dan Kanal Komunikasi Sintetis (C11, 110 Tahap)
 
 ### Ditambahkan (`day014b`)
