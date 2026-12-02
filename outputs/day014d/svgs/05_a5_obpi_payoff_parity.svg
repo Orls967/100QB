@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" font-family="system-ui,-apple-system,sans-serif">
+<rect width="680" height="400" fill="#ffffff"/>
+<text x="340" y="26" text-anchor="middle" font-size="14" font-weight="600" fill="#111827">A5: OBPI Terminal Payoff vs Protected Floor F_T (T=1)</text>
+<line x1="72.0" y1="342.0" x2="656.0" y2="342.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="66.0" y="345.5" text-anchor="end" font-size="10" fill="#4b5563">84.369</text>
+<line x1="72.0" y1="48.0" x2="72.0" y2="342.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="72.0" y="358.0" text-anchor="middle" font-size="10" fill="#4b5563">60.00</text>
+<line x1="72.0" y1="268.5" x2="656.0" y2="268.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="66.0" y="272.0" text-anchor="end" font-size="10" fill="#4b5563">103.501</text>
+<line x1="218.0" y1="48.0" x2="218.0" y2="342.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="218.0" y="358.0" text-anchor="middle" font-size="10" fill="#4b5563">85.00</text>
+<line x1="72.0" y1="195.0" x2="656.0" y2="195.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="66.0" y="198.5" text-anchor="end" font-size="10" fill="#4b5563">122.632</text>
+<line x1="364.0" y1="48.0" x2="364.0" y2="342.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="364.0" y="358.0" text-anchor="middle" font-size="10" fill="#4b5563">110.00</text>
+<line x1="72.0" y1="121.5" x2="656.0" y2="121.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="66.0" y="125.0" text-anchor="end" font-size="10" fill="#4b5563">141.763</text>
+<line x1="510.0" y1="48.0" x2="510.0" y2="342.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="510.0" y="358.0" text-anchor="middle" font-size="10" fill="#4b5563">135.00</text>
+<line x1="72.0" y1="48.0" x2="656.0" y2="48.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="66.0" y="51.5" text-anchor="end" font-size="10" fill="#4b5563">160.894</text>
+<line x1="656.0" y1="48.0" x2="656.0" y2="342.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="656.0" y="358.0" text-anchor="middle" font-size="10" fill="#4b5563">160.00</text>
+<rect x="72.0" y="48.0" width="584.0" height="294.0" fill="none" stroke="#374151" stroke-width="1.2"/>
+<text x="364.0" y="386.0" text-anchor="middle" font-size="11" fill="#1f2937">Terminal Spot S_T</text>
+<text x="16" y="195.0" text-anchor="middle" font-size="11" fill="#1f2937" transform="rotate(-90 16 195.0)">Portfolio Value V_T</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="72.0,326.2 101.2,326.2 130.4,326.2 159.6,326.2 188.8,326.2 218.0,326.2 247.2,326.2 276.4,308.5 305.6,289.6 334.8,270.8 364.0,252.0 393.2,233.2 422.4,214.3 451.6,195.5 480.8,176.7 510.0,157.9 539.2,139.0 568.4,120.2 597.6,101.4 626.8,82.6 656.0,63.8"/>
+<circle cx="72.0" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="101.2" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="130.4" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="159.6" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="188.8" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="218.0" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="247.2" cy="326.2" r="2.8" fill="#2563eb"/>
+<circle cx="276.4" cy="308.5" r="2.8" fill="#2563eb"/>
+<circle cx="305.6" cy="289.6" r="2.8" fill="#2563eb"/>
+<circle cx="334.8" cy="270.8" r="2.8" fill="#2563eb"/>
+<circle cx="364.0" cy="252.0" r="2.8" fill="#2563eb"/>
+<circle cx="393.2" cy="233.2" r="2.8" fill="#2563eb"/>
+<circle cx="422.4" cy="214.3" r="2.8" fill="#2563eb"/>
+<circle cx="451.6" cy="195.5" r="2.8" fill="#2563eb"/>
+<circle cx="480.8" cy="176.7" r="2.8" fill="#2563eb"/>
+<circle cx="510.0" cy="157.9" r="2.8" fill="#2563eb"/>
+<circle cx="539.2" cy="139.0" r="2.8" fill="#2563eb"/>
+<circle cx="568.4" cy="120.2" r="2.8" fill="#2563eb"/>
+<circle cx="597.6" cy="101.4" r="2.8" fill="#2563eb"/>
+<circle cx="626.8" cy="82.6" r="2.8" fill="#2563eb"/>
+<circle cx="656.0" cy="63.8" r="2.8" fill="#2563eb"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" points="72.0,326.2 101.2,326.2 130.4,326.2 159.6,326.2 188.8,326.2 218.0,326.2 247.2,326.2 276.4,326.2 305.6,326.2 334.8,326.2 364.0,326.2 393.2,326.2 422.4,326.2 451.6,326.2 480.8,326.2 510.0,326.2 539.2,326.2 568.4,326.2 597.6,326.2 626.8,326.2 656.0,326.2"/>
+<circle cx="72.0" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="101.2" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="130.4" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="159.6" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="188.8" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="218.0" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="247.2" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="276.4" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="305.6" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="334.8" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="364.0" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="393.2" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="422.4" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="451.6" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="480.8" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="510.0" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="539.2" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="568.4" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="597.6" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="626.8" cy="326.2" r="2.8" fill="#dc2626"/>
+<circle cx="656.0" cy="326.2" r="2.8" fill="#dc2626"/>
+<line x1="82.0" y1="62.0" x2="98.0" y2="62.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="104.0" y="65.5" font-size="10" fill="#111827">OBPI Payoff</text>
+<line x1="82.0" y1="77.0" x2="98.0" y2="77.0" stroke="#dc2626" stroke-width="2.5"/>
+<text x="104.0" y="80.5" font-size="10" fill="#111827">Floor F_T</text>
+</svg>
