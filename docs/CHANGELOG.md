@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014f] — 2026-12-03 · Volatilitas Lokal-Stokastik (LSV) dengan Metode Partikel & Risiko Model Eksotik (Python, Quant)
+
+### Ditambahkan (`day014f`)
+- Proyek Python murni (`numpy` + `scipy` + stdlib saja, 0 dependensi baru) `projects/python/day014f_lsv_particle_calibration/` (`compileall` bersih, `pytest -q` `test_selftest` tunggal lulus, paritas `workers 1/2/4` bit-identik `0xdefb5c408c92a7bc`):
+  - **Anchor A1–A7 & Kalibrasi Partikel**: Gil–Pelaez vs Lewis (`1,73e-12`), *parity* (`7,11e-15`), batas $\xi\to 0$ BS (`2,54e-9`); A2 QE vs Fourier (`max|z| = 1,728 <= 3,4029`); A3 kalibrasi LSV vs PDE Crank–Nicolson `max_rms = 0,0585`; A4 kontrak log (`max|z| = 1,825`); A5 martingale (`max|z| = 1,763`); A6 (`2,08e-17`).
+  - **Risiko Model Eksotik (`outputs/day014f/`)**: `153,275 s` (`workers=4`, `checksum = 0x9d78b9cc927d6459`), `12 tercapai`, `2 belum tercapai` (`C08`, `C10` karena *up-and-out barrier* naik dengan $\eta$, $t = -118,51$, dan laju $N$ jenuh di lantai diskretisasi), `0 hampa`, *forward skew* berkorelasi `r = 0,9957` dengan *barrier*, `12` SVG valid XML (`<= 7.267 B`), `lsv_gallery.html`, serta [day014f_quant_lsv-particle-calibration.md](project-explanations/day014f_quant_lsv-particle-calibration.md).
+
 ## [Hari 014e] — 2026-12-03 · Estimasi Varians Terintegrasi di Bawah Derau Mikrostruktur (Go Murni, Quant)
 
 ### Ditambahkan (`day014e`)

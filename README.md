@@ -158,7 +158,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 97/100 sesi (97%)** · quant: 47 · sim: 50
+**Progres: 100/100 sesi (100%)** · quant: 48 · sim: 52
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -243,22 +243,25 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 10h | 079 | `sim` | `rust` | day010h_coastal_fish_cold_chain_atlas_rust | - | [day010h_coastal_fish_cold_chain_atlas_rust](projects/rust/day010h_coastal_fish_cold_chain_atlas_rust) |
 | 10i | 080 | `sim` | `cpp` | Atlas Ekosistem Kepulauan Nawasagara (C++20) | 2026-11-29 | [day010i_archipelago_ecosystems_cpp](projects/cpp/day010i_archipelago_ecosystems_cpp) |
 | 10i | 081 | `sim` | `go` | Atlas Ekosistem Kepulauan Nawasagara (Go) | 2026-11-29 | [day010i_archipelago_ecosystems_go](projects/go/day010i_archipelago_ecosystems_go) |
-| 10j | 082 | `sim` | `rust` | Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust) | 2026-11-29 | [day010j_invasion_biosecurity_atlas_rust](projects/rust/day010j_invasion_biosecurity_atlas_rust) |
-| 11a | 083 | `sim` | `cpp` | Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20) | 2026-11-30 | [day011a_software_security_federation_cpp](projects/cpp/day011a_software_security_federation_cpp) |
-| 11b | 084 | `sim` | `go` | Atlas Konsorsium Sains Terbuka Nawasagara (Go) | 2026-11-30 | [day011b_open_science_consortium_go](projects/go/day011b_open_science_consortium_go) |
-| 11c | 085 | `sim` | `go` | Atlas Manajemen Lalu Lintas Orbit Sintetis (Go) | 2026-11-30 | [day011c_orbital_conjunction_atlas_go](projects/go/day011c_orbital_conjunction_atlas_go) |
-| 11e | 086 | `sim` | `c` | Nemawashi: Simulasi Koordinasi Konsensus & Penyelarasan Lintas-Sektor (C11) | 2026-11-30 | [day011e_nemawashi_c](projects/c/day011e_nemawashi_c) |
-| 11f | 087 | `sim` | `go` | Kintsugi: Federasi Pelestarian Arsip & Warisan Budaya Sintetis (Go) | 2026-11-30 | [day011f_kintsugi_go](projects/go/day011f_kintsugi_go) |
-| 12a | 088 | `sim` | `rust` | Koryu: Federasi Pertukaran Talenta & Kapabilitas Keterampilan Sintetis (Rust) | 2026-12-01 | [day012a_koryu_rust](projects/rust/day012a_koryu_rust) |
-| 13a | 089 | `sim` | `c` | Dujiangyan: Federasi Alokasi dan Hak Air Irigasi Sintetis (C11) | 2026-12-02 | [day013a_dujiangyan_c](projects/c/day013a_dujiangyan_c) |
-| 13b | 090 | `sim` | `c` | Satoyama: Federasi Daya Dukung Wisata dan Kuota Kunjungan Sintetis (C11) | 2026-12-02 | [day013b_satoyama_c](projects/c/day013b_satoyama_c) |
-| 13c | 091 | `sim` | `c` | Nagare: Federasi Likuiditas, Agunan, dan Kliring Antar-Lembaga Sintetis (C11) | 2026-12-02 | [day013c_nagare_c](projects/c/day013c_nagare_c) |
-| 13d | 092 | `sim` | `c` | Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11) | 2026-12-02 | [day013d_pingheng_c](projects/c/day013d_pingheng_c) |
-| 14a | 093 | `sim` | `c` | Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11) | 2026-12-03 | [day014a_shakkei_c](projects/c/day014a_shakkei_c) |
-| 14b | 094 | `sim` | `c` | Xietong: Federasi Alokasi Spektrum Frekuensi dan Kanal Komunikasi Sintetis (C11) | 2026-12-03 | [day014b_xietong_c](projects/c/day014b_xietong_c) |
-| 14c | 095 | `sim` | `c` | Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11) | 2026-12-03 | [day014c_gongsheng_c](projects/c/day014c_gongsheng_c) |
-| 14d | 096 | `quant` | `rust` | Asuransi portofolio dinamis CPPI, TIPP, dan OBPI dengan risiko gap eksak di bawah jump-diffusion | 2026-12-03 | [day014d_cppi_portfolio_insurance](projects/rust/day014d_cppi_portfolio_insurance) |
-| 14e | 097 | `quant` | `go` | Estimasi varians terintegrasi di bawah derau mikrostruktur | 2026-12-03 | [day014e_realized_variance_noise](projects/go/day014e_realized_variance_noise) |
+| 10j | 082 | `sim` | `python` | Atlas Biosekuriti Invasi Kepulauan Nawasagara (Python) | 2026-11-29 | [day010j_invasion_biosecurity_atlas_python](projects/python/day010j_invasion_biosecurity_atlas_python) |
+| 10j | 083 | `sim` | `rust` | Atlas Biosekuriti Invasi Kepulauan Nawasagara (Rust) | 2026-11-29 | [day010j_invasion_biosecurity_atlas_rust](projects/rust/day010j_invasion_biosecurity_atlas_rust) |
+| 11a | 084 | `sim` | `cpp` | Federasi Respons Insiden Keamanan Perangkat Lunak Sintetis (C++20) | 2026-11-30 | [day011a_software_security_federation_cpp](projects/cpp/day011a_software_security_federation_cpp) |
+| 11b | 085 | `sim` | `go` | Atlas Konsorsium Sains Terbuka Nawasagara (Go) | 2026-11-30 | [day011b_open_science_consortium_go](projects/go/day011b_open_science_consortium_go) |
+| 11c | 086 | `sim` | `go` | Atlas Manajemen Lalu Lintas Orbit Sintetis (Go) | 2026-11-30 | [day011c_orbital_conjunction_atlas_go](projects/go/day011c_orbital_conjunction_atlas_go) |
+| 11d | 087 | `sim` | `python` | Mottainai: Manajemen Simbiosis Industri Sirkular (Python) | 2026-11-30 | [day011d_mottainai_circular_industry_python](projects/python/day011d_mottainai_circular_industry_python) |
+| 11e | 088 | `sim` | `c` | Nemawashi: Simulasi Koordinasi Konsensus & Penyelarasan Lintas-Sektor (C11) | 2026-11-30 | [day011e_nemawashi_c](projects/c/day011e_nemawashi_c) |
+| 11f | 089 | `sim` | `go` | Kintsugi: Federasi Pelestarian Arsip & Warisan Budaya Sintetis (Go) | 2026-11-30 | [day011f_kintsugi_go](projects/go/day011f_kintsugi_go) |
+| 12a | 090 | `sim` | `rust` | Koryu: Federasi Pertukaran Talenta & Kapabilitas Keterampilan Sintetis (Rust) | 2026-12-01 | [day012a_koryu_rust](projects/rust/day012a_koryu_rust) |
+| 13a | 091 | `sim` | `c` | Dujiangyan: Federasi Alokasi dan Hak Air Irigasi Sintetis (C11) | 2026-12-02 | [day013a_dujiangyan_c](projects/c/day013a_dujiangyan_c) |
+| 13b | 092 | `sim` | `c` | Satoyama: Federasi Daya Dukung Wisata dan Kuota Kunjungan Sintetis (C11) | 2026-12-02 | [day013b_satoyama_c](projects/c/day013b_satoyama_c) |
+| 13c | 093 | `sim` | `c` | Nagare: Federasi Likuiditas, Agunan, dan Kliring Antar-Lembaga Sintetis (C11) | 2026-12-02 | [day013c_nagare_c](projects/c/day013c_nagare_c) |
+| 13d | 094 | `sim` | `c` | Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11) | 2026-12-02 | [day013d_pingheng_c](projects/c/day013d_pingheng_c) |
+| 14a | 095 | `sim` | `c` | Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11) | 2026-12-03 | [day014a_shakkei_c](projects/c/day014a_shakkei_c) |
+| 14b | 096 | `sim` | `c` | Xietong: Federasi Alokasi Spektrum Frekuensi dan Kanal Komunikasi Sintetis (C11) | 2026-12-03 | [day014b_xietong_c](projects/c/day014b_xietong_c) |
+| 14c | 097 | `sim` | `c` | Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11) | 2026-12-03 | [day014c_gongsheng_c](projects/c/day014c_gongsheng_c) |
+| 14d | 098 | `quant` | `rust` | Asuransi portofolio dinamis CPPI, TIPP, dan OBPI dengan risiko gap eksak di bawah jump-diffusion | 2026-12-03 | [day014d_cppi_portfolio_insurance](projects/rust/day014d_cppi_portfolio_insurance) |
+| 14e | 099 | `quant` | `go` | Estimasi varians terintegrasi di bawah derau mikrostruktur | 2026-12-03 | [day014e_realized_variance_noise](projects/go/day014e_realized_variance_noise) |
+| 14f | 100 | `quant` | `python` | Volatilitas lokal-stokastik (LSV) dengan metode partikel dan risiko model eksotik | 2026-12-03 | [day014f_lsv_particle_calibration](projects/python/day014f_lsv_particle_calibration) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

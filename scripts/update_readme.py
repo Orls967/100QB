@@ -24,7 +24,7 @@ import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
 DAYS_DIR = ROOT / "days"
-LANG_DIRS = tuple(f"projects/{name}" for name in ("rust", "go", "typescript", "ts", "cpp", "c", "ruby"))
+LANG_DIRS = tuple(f"projects/{name}" for name in ("rust", "go", "typescript", "ts", "cpp", "c", "ruby", "python"))
 README = ROOT / "README.md"
 BASELINE_TOTAL = 100  # baseline sementara, ubah di sini bila target berubah (mis. 200)
 TOTAL_DAYS = BASELINE_TOTAL

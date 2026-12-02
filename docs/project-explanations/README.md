@@ -96,6 +96,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `14c` (`day014c`) | `sesi bebas` | `sim` | `c` | [Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day014c_gongsheng-c.md) |
 | `14d` (`day014d`) | `sesi bebas` | `quant` | `rust` | [Asuransi Portofolio Dinamis (CPPI, TIPP, OBPI) dengan Risiko Gap Eksak di Bawah Jump-Diffusion (Rust Murni): 7 Anchor Eksak, Anggaran Risiko Gap m*(eps), Grid 2.205 Sel & CRN](day014d_quant_cppi-portfolio-insurance.md) |
 | `14e` (`day014e`) | `sesi bebas` | `quant` | `go` | [Estimasi Varians Terintegrasi di Bawah Derau Mikrostruktur (Go Murni): Aljabar Matriks Berpita Eksak, Peta Estimator-Optimal, Uji Salah-Spesifikasi, Grid 240 Sel & CRN](day014e_quant_realized-variance-noise.md) |
+| `14f` (`day014f`) | `sesi bebas` | `quant` | `python` | [Volatilitas Lokal-Stokastik (LSV) dengan Metode Partikel Guyon–Henry-Labordère & Risiko Model Eksotik (Python): Kalibrasi Nadaraya–Watson, PDE Crank–Nicolson, Forward Skew & Spread Eksotik](day014f_quant_lsv-particle-calibration.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
