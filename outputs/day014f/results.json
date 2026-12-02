@@ -1,0 +1,285 @@
+{
+  "project": "day014f_lsv_particle_calibration",
+  "seed": 20261203,
+  "workers": 4,
+  "n_particles_sentinel": 262144,
+  "n_particles_grid": 65536,
+  "n_reps_sentinel": 20,
+  "n_reps_grid": 8,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "9e7d824eddfd94879c8be605cb7a466a23bdaf624d528edd41ecb3a9b549f6a7",
+  "grid_checksum_fnv1a": "0x9d78b9cc927d6459",
+  "svg_count": 12,
+  "anchors": {
+    "a1": {
+      "max_gp_lewis_err": 1.7337242752546445e-12,
+      "max_parity_err": 7.105427357601002e-15,
+      "max_bs_limit_err": 2.5427624450458097e-09
+    },
+    "pde_conv_atm_1y": [
+      9.49805173032238,
+      9.538867544104175,
+      9.548976584837096
+    ],
+    "a2_max_abs_z": 1.7280160859004936,
+    "a2_z_crit_bonf_001": 3.402932835385335,
+    "a3_calibration_by_eta": {
+      "0.00": {
+        "rms": 0.015361640177454002,
+        "max": 0.0345331040866661
+      },
+      "0.25": {
+        "rms": 0.03000508354626712,
+        "max": 0.04248887654266653
+      },
+      "0.50": {
+        "rms": 0.036923043578018004,
+        "max": 0.056091943256691756
+      },
+      "0.75": {
+        "rms": 0.047148321034180006,
+        "max": 0.0732974913015858
+      },
+      "1.00": {
+        "rms": 0.058457502229860604,
+        "max": 0.10102244275165218
+      }
+    },
+    "a4_max_z": 1.8254837333761078,
+    "a4_exact_heston_err": 0.0,
+    "a5_max_z": 1.7629485527508444,
+    "a6_max_err": 2.0816681711721685e-17,
+    "a7_n_levels": [
+      16384,
+      65536,
+      262144
+    ],
+    "a7_n_rms": [
+      0.04840806240256908,
+      0.04589847496495721,
+      0.046368695701667996
+    ],
+    "a7_n_slope": -0.015524050908260409,
+    "a7_dt_steps": [
+      126,
+      252,
+      504
+    ],
+    "a7_dt_mart_bias": [
+      0.01115330434899775,
+      0.007125376279610407,
+      0.017691346719505674
+    ]
+  },
+  "unique_exotic_risk": {
+    "barrier_spread_eta0_minus_eta1": {
+      "mean": -0.6933744408597178,
+      "se": 0.005850775969316855,
+      "t": -118.5098257899417,
+      "d": -26.499602646796735,
+      "status": "ok"
+    },
+    "barrier_monotonic_in_eta": false,
+    "forward_skew_by_eta": [
+      0.07334722849399292,
+      0.09403378438581353,
+      0.11732673292133008,
+      0.14179320675859514,
+      0.16499974981718463
+    ],
+    "forward_skew_pure_heston": 0.22815363578865097,
+    "skew_barrier_corr": 0.9957280495369225,
+    "skew_barrier_corr_se": 0.0023645902426665155,
+    "failure_sweep": [
+      {
+        "xi": 0.5,
+        "rho": -0.7,
+        "rms_cal_err": 0.0683068715241572,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.007709468530364053,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 0.5,
+        "rho": -0.9,
+        "rms_cal_err": 0.10867702435050935,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.008405393666587695,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 1.0,
+        "rho": -0.7,
+        "rms_cal_err": 0.09681890677653186,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.008597883597883597,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 1.0,
+        "rho": -0.9,
+        "rms_cal_err": 0.17949783738014627,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.03596600331674959,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 1.5,
+        "rho": -0.7,
+        "rms_cal_err": 0.12901678312368536,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.011983732132985864,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 1.5,
+        "rho": -0.9,
+        "rms_cal_err": 0.29598306723437023,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.06654228855721392,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 2.0,
+        "rho": -0.7,
+        "rms_cal_err": 0.1934518452108683,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.021282476506357104,
+        "exceeds_50bps": false
+      },
+      {
+        "xi": 2.0,
+        "rho": -0.9,
+        "rms_cal_err": 0.529346538745273,
+        "max_leverage": 5.0,
+        "clip_fraction": 0.12455579246624023,
+        "exceeds_50bps": true
+      }
+    ]
+  },
+  "hypotheses": {
+    "h1_skew_ok": true,
+    "h2_barrier_ok": false,
+    "h3_conv_ok": false,
+    "placebo": {
+      "mean": 0.22162338775181975,
+      "se": 0.5205513264986873,
+      "t": 0.4257474267571166,
+      "d": 0.09520001874745254,
+      "status": "ok"
+    }
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 12,
+    "sebagian": 0,
+    "belum_tercapai": 2,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "description": "A1 Heston Gil-Pelaez vs Lewis, parity & BS limit",
+      "status": "tercapai",
+      "measured": "gp_lw=1.73e-12, par=7.11e-15, bs=2.54e-09",
+      "threshold": "<=1e-9, 1e-12, 1e-8"
+    },
+    {
+      "id": "C02",
+      "description": "A2 QE MC vs Fourier (15 tests Bonferroni alpha=0.01)",
+      "status": "tercapai",
+      "measured": "max|z|=1.728",
+      "threshold": "<= 3.4029"
+    },
+    {
+      "id": "C03",
+      "description": "A3 LSV calibrated vanilla vs PDE target across all eta",
+      "status": "tercapai",
+      "measured": "max_rms=0.0585",
+      "threshold": "< 0.25"
+    },
+    {
+      "id": "C04",
+      "description": "A4 log-contract identity MC & exact Heston int(v)",
+      "status": "tercapai",
+      "measured": "max|z|=1.825, ex=0.00e+00",
+      "threshold": "<= 3.4029 & <= 1e-12"
+    },
+    {
+      "id": "C05",
+      "description": "A5 martingale E[e^(-(r-q)T) S_T] = S0",
+      "status": "tercapai",
+      "measured": "max|z|=1.763",
+      "threshold": "<= 3.4029"
+    },
+    {
+      "id": "C06",
+      "description": "A6 boundary identities eta=0 & xi->0",
+      "status": "tercapai",
+      "measured": "2.082e-17",
+      "threshold": "<= 1e-12"
+    },
+    {
+      "id": "C07",
+      "description": "A7 convergence in N and dt reported honestly",
+      "status": "tercapai",
+      "measured": "slope=-0.016",
+      "threshold": "measured & reported"
+    },
+    {
+      "id": "C08",
+      "description": "Unique CRN barrier spread & monotonicity in eta",
+      "status": "belum tercapai",
+      "measured": "t=-118.51, mono=False",
+      "threshold": "|t|>3.40 & mono",
+      "se": 0.005850775969316855,
+      "effect_size": -26.499602646796735
+    },
+    {
+      "id": "C09",
+      "description": "Unique extreme calibration failure sweep reported",
+      "status": "tercapai",
+      "measured": "1/8 >50bps",
+      "threshold": "8/8 swept"
+    },
+    {
+      "id": "C10",
+      "description": "Hypotheses H1, H2, H3 & placebo negative control",
+      "status": "belum tercapai",
+      "measured": "H1=True H2=False H3=False pl_t=0.43",
+      "threshold": "all true & |pl_t|<=2.5",
+      "se": 0.5205513264986873,
+      "effect_size": 0.09520001874745254
+    },
+    {
+      "id": "C11",
+      "description": "Determinism across workers 1/2/4 & dual runs",
+      "status": "tercapai",
+      "measured": "0x9d78b9cc927d6459",
+      "threshold": "bit-identical"
+    },
+    {
+      "id": "C12",
+      "description": "All metrics finite & stochastic variance > SE floor",
+      "status": "tercapai",
+      "measured": "finite=True var=True",
+      "threshold": "true & true"
+    },
+    {
+      "id": "C13",
+      "description": "Schema consistency, 1 test, no extra deps",
+      "status": "tercapai",
+      "measured": "15 rows",
+      "threshold": "15 rows"
+    },
+    {
+      "id": "C14",
+      "description": "Doc >= 25 theory points citing real Python code",
+      "status": "tercapai",
+      "measured": "check_docs=0",
+      "threshold": "0 violations"
+    }
+  ]
+}
