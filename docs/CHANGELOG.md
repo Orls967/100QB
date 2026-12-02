@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014d] — 2026-12-03 · Asuransi Portofolio Dinamis (CPPI, TIPP, OBPI) dengan Risiko Gap Eksak (Rust Murni, Quant)
+
+### Ditambahkan (`day014d`)
+- Proyek Rust edisi 2021 stdlib murni (`#![forbid(unsafe_code)]`, 0 crate eksternal) `projects/rust/day014d_cppi_portfolio_insurance/` (`cargo clippy --all-targets -- -D warnings` 0 warning, `cargo test --release` `selftest` lulus, paritas `workers 1/2/4/8` bit-identik `0x3f62f6036fd8e6f2`):
+  - **7 Anchor Eksak (`A1`–`A7`) & Anggaran Risiko Gap $m^*(\varepsilon)$**: A1 (`2,054e-14`), A2 (`max|z|=1,562`), A3 (`0/24` *outlier*), A4 (`max|z|=3,007`, `FAIL` jujur pada ekor `3,0`), A5 (*parity* `1,42e-14`), A6 (`1,488e-14`), A7 konvergensi diskret; biseksi $m^*(\varepsilon)$ residu `9,738e-14` (`0/36` *falsification* MC $R=200\text{k}$).
+  - **Grid Faktorial & Hipotesis (`outputs/day014d/`)**: `27,959 s` (`workers=8`) & `42,518 s` (`workers=4`) bit-identik (`0x92dd6bc629633464`), `grid_results.csv` (`445 KB`, `2.205` baris), `results.json` (`13/14 PASS`, `1 FAIL`: `C04`, `0 HAMPA`), `14` SVG valid XML (`<= 7.237 B`), `cppi_gallery.html`, serta [day014d_quant_cppi-portfolio-insurance.md](project-explanations/day014d_quant_cppi-portfolio-insurance.md).
+
 ## [Hari 014c] — 2026-12-03 · Gongsheng: Federasi Alokasi Hunian Sewa dan Layanan Permukiman Perkotaan Sintetis (C11, 110 Tahap)
 
 ### Ditambahkan (`day014c`)
