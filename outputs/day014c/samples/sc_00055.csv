@@ -1,0 +1,2 @@
+_scenario,disruption_id,habitability_id,cost_id,capacity_id,contract_id,policy_id,units_offered,units_occupied,units_sublet,units_rejected,units_lost,units_stored,occupied_ratio,sublet_ratio,rejection_ratio,loss_ratio,stored_ratio,habitability_reject_ratio,arrears_idx,eviction_risk_idx,housing_gini
+sc_00055,0,0,0,1,2,1,45078999,19845869,1416049,8492466,1336856,13987759,0.440246,0.031413,0.188391,0.029656,0.310294,0.005600,0.012390,0.001000,0.097264

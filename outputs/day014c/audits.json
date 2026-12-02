@@ -1,0 +1,15 @@
+{
+  "total_scenarios": 64800,
+  "pair_mismatch_count": 0,
+  "total_missing_pairs": 0,
+  "total_self_pairs": 0,
+  "ledger_unbalanced_count": 0,
+  "non_finite_count": 0,
+  "out_of_bounds_count": 0,
+  "constant_columns_count": 0,
+  "mean_occupied_ratio": 0.467087,
+  "mean_sublet_ratio": 0.057538,
+  "mean_rejection_ratio": 0.127000,
+  "mean_loss_ratio": 0.069467,
+  "mean_stored_ratio": 0.278908
+}
