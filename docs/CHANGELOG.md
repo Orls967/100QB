@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014a] — 2026-12-03 · Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11, 219 Tahap)
+
+### Ditambahkan (`day014a`)
+- Proyek C11 (`-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, libc/libm + `pthreads`) `projects/c/day014a_shakkei_c/` (`4.355` baris logika C pada `make lines`, `4.969` total; `4.259` tercatat di `results.json` pra-edit paralelisasi akhir; `0` warning, `make selftest`, paritas `-O0`, & `workers 1/2/4/8` lulus):
+  - **Skala baseline `day013a` (tanpa kenaikan)**: `1.360` entitas (`ENT_0000`–`ENT_1359`, `34`/ekosistem), `440` peran (`R000`–`R439`, `40 × 11`), `40` ekosistem kreatif (`E00_MusicRecordings` s.d. `E39_AdvertisingCreative`), `825` langkah waktu, `1.848.240` interaksi berarah/skenario (`1360 × 1359`, dihitung nyata dari bitmap `observed_pairs=1848240`, `missing=0`, `self=0`, ledger 5 komponen independen `unbalanced=0`), `219` tahap (`S001`–`S219`), `30` kriteria a priori, dan `135.000` skenario faktorial (`10 × 12 × 5 × 5 × 5 × 9`).
+  - **Output RAMPING (`outputs/day014a/`)**: `3×` bench median **`11,0836 s`** (`MAD 0,0720 s`); dual full run (`577,0902 s` & `575,6949 s`, `10` worker, `peak_rss_mb = 45,78 MB`, `macOS arm64`) identik (`det_csv_fnv1a = acaff06610e166aa`, `det_svg_fnv1a = 275c76f8d79ea959`, `worker_parity = a661b1a299039cf7`), `scenarios_all.csv.gz` (`9,5 MB`, `135.000` baris × `26` kolom), `60` sampel, `svgs_all.tar.gz` (`409 KB`, `8.700` SVG valid XML maks `1.341 B`), `trace_all_014a.csv.gz` (`11 KB`), `ecosystems.csv`, `audits.json`, `results.json` (`28/30` `tercapai`, `1` `sebagian`: `C25`, `1` `belum tercapai`: `C16`), `144.024` entri manifest logis, serta [day014a_shakkei-c.md](project-explanations/day014a_shakkei-c.md).
+
 ## [Hari 013d] — 2026-12-02 · Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11, 429 Tahap)
 
 ### Ditambahkan (`day013d`)

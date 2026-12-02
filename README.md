@@ -158,7 +158,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 92/100 sesi (92%)** · quant: 45 · sim: 47
+**Progres: 93/100 sesi (93%)** · quant: 45 · sim: 48
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -254,6 +254,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 13b | 090 | `sim` | `c` | Satoyama: Federasi Daya Dukung Wisata dan Kuota Kunjungan Sintetis (C11) | 2026-12-02 | [day013b_satoyama_c](projects/c/day013b_satoyama_c) |
 | 13c | 091 | `sim` | `c` | Nagare: Federasi Likuiditas, Agunan, dan Kliring Antar-Lembaga Sintetis (C11) | 2026-12-02 | [day013c_nagare_c](projects/c/day013c_nagare_c) |
 | 13d | 092 | `sim` | `c` | Pingheng: Federasi Pertukaran Energi dan Kapasitas Jaringan Listrik Sintetis (C11) | 2026-12-02 | [day013d_pingheng_c](projects/c/day013d_pingheng_c) |
+| 14a | 093 | `sim` | `c` | Shakkei: Federasi Lisensi Konten dan Hak Kreatif Sintetis (C11) | 2026-12-03 | [day014a_shakkei_c](projects/c/day014a_shakkei_c) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
