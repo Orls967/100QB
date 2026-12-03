@@ -237,11 +237,12 @@ def validate_prompt(prompt_path: Path, root: Path = ROOT_DEFAULT) -> list[str]:
     skala = card.get("skala", "")
 
     if jenis == "sim":
+        if skala not in ("11e", "11e15"):
+            errors.append(f"SIM-01/SIM-10: bidang 'skala'='{skala}' wajib '11e' atau '11e15' untuk sim")
         expected = {
             "bahasa": "c",
-            "skala": "11e",
             "jumlah_kriteria": "15",
-            "maks_commit": "10",
+            "maks_commit": "15" if skala == "11e15" else "10",
             "maks_berkas_terlacak": "60",
             "jumlah_tes": "1",
         }
@@ -302,7 +303,7 @@ def validate_prompt(prompt_path: Path, root: Path = ROOT_DEFAULT) -> list[str]:
             errors.append(f"PRE-04: prompt tidak menyebut 'ikuti standar {lock_hash}' atau ID wajib: {missing_ids[:5]}")
 
     if jenis == "sim" and re.search(r"\bskala\s*[:=]?\s*13a\b", text, re.IGNORECASE):
-        errors.append("SIM-01: isi prompt menyebut skala '13a' yang bertentangan dengan '11e'")
+        errors.append("SIM-01: isi prompt menyebut skala '13a' yang bertentangan dengan '11e'/'11e15'")
     if re.search(r"\bjumlah_tes\s*[:=]\s*[2-9]\d*\b", text, re.IGNORECASE):
         errors.append("UMM-01: isi prompt menyebut jumlah_tes > 1")
 
