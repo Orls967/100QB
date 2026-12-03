@@ -1,0 +1,2 @@
+scenario_id,dis,dec,dem,cap,rule,pol,observed_pairs,missing_pairs,self_pairs,unbalanced_ledgers,offered,transferred_out,transferred_in,transit_lost,retained,rejected,lost,quarantined,exchange_fulfillment_ratio,viable_end_ratio,dispatched_fail_ratio,transit_loss_rate,duplicate_coverage_idx
+34,0,0,0,0,3,7,1039380,0,0,0,113150108,95335497,94640736,694761,5121123,9505190,1875878,1312420,0.842558,0.716932,0.110000,0.007288,0.306000

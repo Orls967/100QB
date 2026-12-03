@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f8fafc"/>
+<text x="40" y="26" font-size="12" font-weight="bold" fill="#0f172a">Epidosis #0011 | SC=143 POL=8 DIS=0 DEC=0</text>
+<text x="40" y="42" font-size="10" fill="#475569">Jaringan Pertukaran Aksesi &amp; Duplikat Cadangan</text>
+<line x1="320.0" y1="188.0" x2="450.0" y2="188.0" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="450.0" cy="188.0" r="11.0" fill="#16a34a"/>
+<text x="450.0" y="191.0" font-size="8" text-anchor="middle" fill="#ffffff">B0</text>
+<line x1="320.0" y1="188.0" x2="411.9" y2="262.2" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="411.9" cy="262.2" r="11.0" fill="#16a34a"/>
+<text x="411.9" y="265.2" font-size="8" text-anchor="middle" fill="#ffffff">B1</text>
+<line x1="320.0" y1="188.0" x2="320.0" y2="293.0" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="320.0" cy="293.0" r="11.0" fill="#16a34a"/>
+<text x="320.0" y="296.0" font-size="8" text-anchor="middle" fill="#ffffff">B2</text>
+<line x1="320.0" y1="188.0" x2="228.1" y2="262.2" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="228.1" cy="262.2" r="11.0" fill="#16a34a"/>
+<text x="228.1" y="265.2" font-size="8" text-anchor="middle" fill="#ffffff">B3</text>
+<line x1="320.0" y1="188.0" x2="190.0" y2="188.0" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="190.0" cy="188.0" r="11.0" fill="#16a34a"/>
+<text x="190.0" y="191.0" font-size="8" text-anchor="middle" fill="#ffffff">B4</text>
+<line x1="320.0" y1="188.0" x2="228.1" y2="113.8" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="228.1" cy="113.8" r="11.0" fill="#16a34a"/>
+<text x="228.1" y="116.8" font-size="8" text-anchor="middle" fill="#ffffff">B5</text>
+<line x1="320.0" y1="188.0" x2="320.0" y2="83.0" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="320.0" cy="83.0" r="11.0" fill="#16a34a"/>
+<text x="320.0" y="86.0" font-size="8" text-anchor="middle" fill="#ffffff">B6</text>
+<line x1="320.0" y1="188.0" x2="411.9" y2="113.8" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="411.9" cy="113.8" r="11.0" fill="#16a34a"/>
+<text x="411.9" y="116.8" font-size="8" text-anchor="middle" fill="#ffffff">B7</text>
+<circle cx="320.0" cy="188.0" r="20.0" fill="#0f172a"/>
+<text x="320.0" y="191.0" font-size="8" text-anchor="middle" fill="#ffffff">HUB</text>
+</svg>
