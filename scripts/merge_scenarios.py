@@ -2,7 +2,7 @@
 """Gabung puluhan ribu CSV skenario per sesi menjadi satu berkas ``scenarios_all.csv.gz``.
 
 Perintah:
-  merge    gabung semua sesi yang dikenal (hanya stdlib; gzip deterministik, mtime=0)
+  merge [SESI...]   gabung sesi yang dipilih (tanpa argumen = semua sesi yang dikenal) (hanya stdlib; gzip deterministik, mtime=0)
   verify   rekonstruksi tiap berkas dari arsip dan bandingkan bit-demi-bit dengan sumber
   extract  SESI TUJUAN   tulis ulang berkas skenario asli dari arsip ke folder TUJUAN
 
@@ -143,13 +143,18 @@ def extract(session: str, dest: Path) -> int:
 
 def main(argv) -> int:
     cmd = argv[1] if len(argv) > 1 else "merge"
+    sel = list(argv[2:]) if cmd in ("merge", "verify") and len(argv) > 2 else list(SESSIONS)
+    unknown = [x for x in sel if x not in SESSIONS]
+    if unknown:
+        print("sesi tidak dikenal:", unknown)
+        return 2
     if cmd == "merge":
-        for s in SESSIONS:
+        for s in sel:
             print(merge_session(s), flush=True)
         return 0
     if cmd == "verify":
         bad = 0
-        for s in SESSIONS:
+        for s in sel:
             r = verify_session(s)
             print(r, flush=True)
             bad += r.get("status") == "GAGAL"

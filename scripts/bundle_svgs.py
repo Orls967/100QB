@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Bundel SVG massal per sesi menjadi ``svgs_all.tar.gz`` (deterministik; hanya stdlib).
 
-  bundle   buat arsip untuk semua kumpulan yang dikenal
-  verify   bandingkan isi arsip dengan berkas di disk (bit-demi-bit)
+  bundle [SESI...]  buat arsip (tanpa argumen = semua kumpulan; kumpulan tanpa SVG sumber di disk dilewati)
+  verify [SESI...]  bandingkan isi arsip dengan berkas di disk (bit-demi-bit)
   extract  KUMPULAN TUJUAN   tulis ulang SVG dari arsip ke folder TUJUAN
 Kumpulan = nama sesi, mis. 011d, 010a. Sumber kebenaran tetap generator tiap sesi.
 """
@@ -49,6 +49,8 @@ def archive(s: str) -> Path:
 
 def bundle(s: str) -> dict:
     fs = files(s)
+    if not fs:  # sumber tidak ada di disk: jangan menimpa arsip yang sudah ada
+        return {"set": s, "status": "SKIP (tidak ada SVG sumber di disk, arsip tidak diubah)"}
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w", format=tarfile.PAX_FORMAT) as tf:
         for f in fs:
@@ -57,6 +59,11 @@ def bundle(s: str) -> dict:
             ti.size, ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname, ti.mode = len(data), 0, 0, 0, "", "", 0o644
             tf.addfile(ti, io.BytesIO(data))
     out = archive(s)
+    if out.exists():  # jangan menimpa arsip yang lebih lengkap dengan sumber yang tak lengkap
+        with tarfile.open(out, "r:gz") as old:
+            n_old = sum(1 for _ in old)
+        if len(fs) < n_old:
+            return {"set": s, "status": f"SKIP (disk {len(fs)} berkas < arsip {n_old}; arsip tidak diubah)"}
     with open(out, "wb") as ro:
         with gzip.GzipFile(filename="", mode="wb", fileobj=ro, compresslevel=9, mtime=0) as gz:
             gz.write(buf.getvalue())
@@ -66,6 +73,8 @@ def bundle(s: str) -> dict:
 
 def verify(s: str) -> dict:
     fs = {f.name: f for f in files(s)}
+    if not fs:
+        return {"set": s, "status": "SKIP", "reason": "tidak ada SVG sumber di disk"}
     bad = missing = 0
     with tarfile.open(archive(s), "r:gz") as tf:
         names = set()
@@ -93,13 +102,18 @@ def extract(s: str, dest: Path) -> int:
 
 def main(argv) -> int:
     cmd = argv[1] if len(argv) > 1 else "bundle"
+    sel = list(argv[2:]) if cmd in ("bundle", "verify") and len(argv) > 2 else list(SETS)
+    unknown = [x for x in sel if x not in SETS]
+    if unknown:
+        print("kumpulan tidak dikenal:", unknown)
+        return 2
     if cmd == "bundle":
-        for s in SETS:
+        for s in sel:
             print(bundle(s), flush=True)
         return 0
     if cmd == "verify":
         bad = 0
-        for s in SETS:
+        for s in sel:
             r = verify(s)
             print(r, flush=True)
             bad += r["status"] != "OK"
