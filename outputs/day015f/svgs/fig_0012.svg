@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#0f172a"/>
+<rect x="24" y="42" width="592" height="278" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<line x1="24" y1="70" x2="616" y2="70" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="73" fill="#64748b" font-size="9">100</text>
+<line x1="24" y1="130" x2="616" y2="130" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="133" fill="#64748b" font-size="9">75</text>
+<line x1="24" y1="190" x2="616" y2="190" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="193" fill="#64748b" font-size="9">50</text>
+<line x1="24" y1="250" x2="616" y2="250" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="253" fill="#64748b" font-size="9">25</text>
+<line x1="24" y1="320" x2="616" y2="320" stroke="#475569" stroke-width="1"/>
+<line x1="24" y1="42" x2="24" y2="320" stroke="#475569" stroke-width="1"/>
+<text x="24" y="350" fill="#64748b" font-size="10">Kleroterion S06 Synthetic Federation (1020 ent, 30 eco, 97200 sc) | dis=0 isc=0 pol=3</text>
+<text x="20" y="28" fill="#e2e8f0" font-size="14">Kleroterion SVG #0012 [Policy Trade-off] sc=156 pol=3</text>
+<rect x="36" y="182" width="42" height="128" fill="#38bdf8"/>
+<text x="48" y="330" fill="#94a3b8" font-size="10">P0</text>
+<rect x="100" y="190" width="42" height="120" fill="#38bdf8"/>
+<text x="112" y="330" fill="#94a3b8" font-size="10">P1</text>
+<rect x="164" y="179" width="42" height="131" fill="#38bdf8"/>
+<text x="176" y="330" fill="#94a3b8" font-size="10">P2</text>
+<rect x="228" y="186" width="42" height="124" fill="#38bdf8"/>
+<text x="240" y="330" fill="#94a3b8" font-size="10">P3</text>
+<rect x="292" y="182" width="42" height="128" fill="#38bdf8"/>
+<text x="304" y="330" fill="#94a3b8" font-size="10">P4</text>
+<rect x="356" y="180" width="42" height="130" fill="#38bdf8"/>
+<text x="368" y="330" fill="#94a3b8" font-size="10">P5</text>
+<rect x="420" y="179" width="42" height="131" fill="#38bdf8"/>
+<text x="432" y="330" fill="#94a3b8" font-size="10">P6</text>
+<rect x="484" y="181" width="42" height="129" fill="#38bdf8"/>
+<text x="496" y="330" fill="#94a3b8" font-size="10">P7</text>
+<rect x="548" y="190" width="42" height="120" fill="#38bdf8"/>
+<text x="560" y="330" fill="#94a3b8" font-size="10">P8</text>
+</svg>

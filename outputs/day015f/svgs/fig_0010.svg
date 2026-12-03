@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#0f172a"/>
+<rect x="24" y="42" width="592" height="278" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+<line x1="24" y1="70" x2="616" y2="70" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="73" fill="#64748b" font-size="9">100</text>
+<line x1="24" y1="130" x2="616" y2="130" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="133" fill="#64748b" font-size="9">75</text>
+<line x1="24" y1="190" x2="616" y2="190" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="193" fill="#64748b" font-size="9">50</text>
+<line x1="24" y1="250" x2="616" y2="250" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="6" y="253" fill="#64748b" font-size="9">25</text>
+<line x1="24" y1="320" x2="616" y2="320" stroke="#475569" stroke-width="1"/>
+<line x1="24" y1="42" x2="24" y2="320" stroke="#475569" stroke-width="1"/>
+<text x="24" y="350" fill="#64748b" font-size="10">Kleroterion S06 Synthetic Federation (1020 ent, 30 eco, 97200 sc) | dis=0 isc=0 pol=4</text>
+<text x="20" y="28" fill="#e2e8f0" font-size="14">Kleroterion SVG #0010 [Far Cluster Fulfill] far=76.27% dist=39.7</text>
+<rect x="40" y="113" width="48" height="187" fill="#a78bfa"/>
+<rect x="110" y="104" width="48" height="196" fill="#a78bfa"/>
+<rect x="180" y="95" width="48" height="205" fill="#a78bfa"/>
+<rect x="250" y="86" width="48" height="214" fill="#a78bfa"/>
+<rect x="320" y="257" width="48" height="43" fill="#a78bfa"/>
+<rect x="390" y="248" width="48" height="52" fill="#a78bfa"/>
+<rect x="460" y="239" width="48" height="61" fill="#a78bfa"/>
+<rect x="530" y="230" width="48" height="70" fill="#a78bfa"/>
+</svg>

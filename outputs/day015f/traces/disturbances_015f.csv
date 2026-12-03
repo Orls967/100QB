@@ -1,0 +1,11 @@
+dis_idx,name,amplitude,start_step,duration_steps,affected_clusters,recovery_mode
+0,D0_NominalBaseline,0.00,0,0,0,0
+1,D1_LocalBriefOutage,0.25,120,36,2,1
+2,D2_CorridorCongestion,0.35,150,140,4,2
+3,D3_CorrelatedDemandSpike,0.48,200,90,6,3
+4,D4_HubCapacityBottleneck,0.42,100,180,5,4
+5,D5_ClusterIsolation,0.60,250,75,3,5
+6,D6_IschemiaHeatStress,0.50,180,120,8,6
+7,D7_CourierFleetShortage,0.55,160,150,7,1
+8,D8_DualCorridorDemand,0.70,210,160,9,5
+9,D9_FederationCompoundShock,0.85,140,210,12,2

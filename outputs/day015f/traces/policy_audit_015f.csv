@@ -1,0 +1,10 @@
+pol_idx,policy_name,scenarios,unbalanced,mean_fulfill_pct,mean_expired_per_1000,mean_wait_hr,mean_dist_su
+0,POL_0_Control,10800,0,62.5450,127.6957,3.3384,43.0429
+1,POL_1_HighMatchWeight,10800,0,57.7400,127.3405,3.3384,43.2184
+2,POL_2_IschemiaUrgency,10800,0,64.1280,102.0305,3.5472,43.1979
+3,POL_3_InterClusterBackup,10800,0,60.9037,134.3828,3.4960,40.9723
+4,POL_4_DistanceCapacityRoute,10800,0,62.7940,126.3931,3.3018,40.8026
+5,POL_5_SharedValidationPool,10800,0,63.5515,122.7793,3.1992,43.0149
+6,POL_6_WaitTimeQueuePriority,10800,0,63.6674,111.5973,2.7806,43.0658
+7,POL_7_DisturbanceReserveCap,10800,0,62.8857,125.7910,3.2815,40.7782
+8,POL_8_PackageMatchAndRoute,10800,0,57.9525,126.0511,3.3018,40.9620

@@ -1,0 +1,2 @@
+scenario_id,dis,isc,dem,cap,rule,pol,units_available,units_allocated,units_rejected,units_expired,units_pending,units_end_stock,transferred_out,transferred_in,transit_lost,demand_fulfillment_pct,expired_per_1000,median_wait_hours,mean_route_dist_su,throughput_per_step,cluster_disparity_idx,low_match_alloc_ratio,far_cluster_fulfill_pct
+4,0,0,0,0,0,4,32756,16911,530,10164,9,5142,16911,16911,0,75.009980,310.294297,2.919216,46.024642,26.842857,0.220656,0.619360,73.201581
