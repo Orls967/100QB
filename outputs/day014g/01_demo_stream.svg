@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="320.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111827">Synthetic Return Stream (jumps at t=40, t=80)</text>
+<line x1="65.0" y1="310.0" x2="615.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="314.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">-5.56</text>
+<line x1="65.0" y1="242.5" x2="615.0" y2="242.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="246.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">-3.16</text>
+<line x1="65.0" y1="175.0" x2="615.0" y2="175.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="179.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">-0.76</text>
+<line x1="65.0" y1="107.5" x2="615.0" y2="107.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="111.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">1.63</text>
+<line x1="65.0" y1="40.0" x2="615.0" y2="40.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="44.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">4.03</text>
+<line x1="65.0" y1="40.0" x2="65.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">1.0</text>
+<line x1="202.5" y1="40.0" x2="202.5" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="202.5" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">30.75</text>
+<line x1="340.0" y1="40.0" x2="340.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="340.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">60.5</text>
+<line x1="477.5" y1="40.0" x2="477.5" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="477.5" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">90.25</text>
+<line x1="615.0" y1="40.0" x2="615.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="615.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">120.0</text>
+<rect x="65.0" y="40.0" width="550.0" height="270.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="340.0" y="350.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">t</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151" transform="rotate(-90 16 175.0)">x_t</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="65.0,180.97 69.62,145.77 74.24,140.08 78.87,115.39 83.49,109.06 88.11,187.03 92.73,167.96 97.35,181.67 101.97,109.4 106.6,129.65 111.22,165.86 115.84,158.26 120.46,103.72 125.08,182.86 129.71,156.41 134.33,121.17 138.95,162.12 143.57,141.64 148.19,141.79 152.82,168.68 157.44,205.9 162.06,125.55 166.68,152.06 171.3,136.79 175.92,136.05 180.55,124.91 185.17,137.16 189.79,178.62 194.41,157.27 199.03,167.55 203.66,114.35 208.28,171.91 212.9,123.95 217.52,191.69 222.14,265.63 226.76,129.29 231.39,140.31 236.01,157.44 240.63,183.22 245.25,209.15 249.87,153.39 254.5,102.15 259.12,56.78 263.74,114.51 268.36,100.03 272.98,147.68 277.61,98.71 282.23,159.05 286.85,75.61 291.47,120.93 296.09,81.81 300.71,73.45 305.34,101.34 309.96,51.47 314.58,76.58 319.2,122.15 323.82,169.5 328.45,94.12 333.07,109.69 337.69,113.07 342.31,160.14 346.93,158.53 351.55,83.7 356.18,99.5 360.8,58.48 365.42,151.38 370.04,107.24 374.66,79.51 379.29,63.68 383.91,40.0 388.53,75.89 393.15,100.99 397.77,118.99 402.39,122.09 407.02,116.08 411.64,109.45 416.26,91.8 420.88,103.56 425.5,101.7 430.13,118.78 434.75,228.13 439.37,254.3 443.99,200.36 448.61,84.76 453.24,310.0 457.86,128.5 462.48,268.76 467.1,172.1 471.72,238.14 476.34,130.55 480.97,219.45 485.59,207.75 490.21,138.08 494.83,214.42 499.45,202.42 504.08,94.34 508.7,86.08 513.32,144.44 517.94,148.95 522.56,114.49 527.18,125.2 531.81,97.97 536.43,211.67 541.05,294.87 545.67,206.04 550.29,224.57 554.92,166.56 559.54,92.13 564.16,199.17 568.78,150.03 573.4,138.21 578.03,235.55 582.65,224.95 587.27,169.26 591.89,268.05 596.51,141.31 601.13,184.69 605.76,285.7 610.38,109.3 615.0,129.64"/>
+<line x1="75.0" y1="52.0" x2="93.0" y2="52.0" stroke="#2563eb" stroke-width="2"/>
+<text x="99.0" y="56.0" font-family="sans-serif" font-size="10" fill="#111827">x_t</text>
+</svg>

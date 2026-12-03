@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="320.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111827">Delay vs log10(ARL0) Frontier (gaussian_iid, mean_0_5)</text>
+<line x1="65.0" y1="310.0" x2="615.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="314.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">19.82</text>
+<line x1="65.0" y1="242.5" x2="615.0" y2="242.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="246.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">103.23</text>
+<line x1="65.0" y1="175.0" x2="615.0" y2="175.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="179.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">186.64</text>
+<line x1="65.0" y1="107.5" x2="615.0" y2="107.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="111.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">270.04</text>
+<line x1="65.0" y1="40.0" x2="615.0" y2="40.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="44.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">353.45</text>
+<line x1="65.0" y1="40.0" x2="65.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">2.0</text>
+<line x1="202.5" y1="40.0" x2="202.5" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="202.5" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">2.33</text>
+<line x1="340.0" y1="40.0" x2="340.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="340.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">2.65</text>
+<line x1="477.5" y1="40.0" x2="477.5" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="477.5" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">2.98</text>
+<line x1="615.0" y1="40.0" x2="615.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="615.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">3.3</text>
+<rect x="65.0" y="40.0" width="550.0" height="270.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="340.0" y="350.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">log10(ARL0)</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151" transform="rotate(-90 16 175.0)">Mean Delay (steps)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="65.0,310.0 360.48,295.75 615.0,278.24"/>
+<line x1="75.0" y1="52.0" x2="93.0" y2="52.0" stroke="#2563eb" stroke-width="2"/>
+<text x="99.0" y="56.0" font-family="sans-serif" font-size="10" fill="#111827">CUSUM</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="65.0,266.47 360.48,124.37 615.0,40.0"/>
+<line x1="220.0" y1="52.0" x2="238.0" y2="52.0" stroke="#16a34a" stroke-width="2"/>
+<text x="244.0" y="56.0" font-family="sans-serif" font-size="10" fill="#111827">BOCPD-Gauss</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="65.0,272.09 360.48,141.7 615.0,45.03"/>
+<line x1="365.0" y1="52.0" x2="383.0" y2="52.0" stroke="#dc2626" stroke-width="2"/>
+<text x="389.0" y="56.0" font-family="sans-serif" font-size="10" fill="#111827">BOCPD-t4</text>
+</svg>

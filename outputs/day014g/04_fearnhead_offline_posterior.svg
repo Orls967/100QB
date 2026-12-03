@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="320.0" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111827">Fearnhead Offline Posterior P(c_t = 1 | x_{1:T})</text>
+<line x1="65.0" y1="310.0" x2="615.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="314.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.0</text>
+<line x1="65.0" y1="242.5" x2="615.0" y2="242.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="246.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.18</text>
+<line x1="65.0" y1="175.0" x2="615.0" y2="175.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="179.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.36</text>
+<line x1="65.0" y1="107.5" x2="615.0" y2="107.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="111.5" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.54</text>
+<line x1="65.0" y1="40.0" x2="615.0" y2="40.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.0" y="44.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.72</text>
+<line x1="65.0" y1="40.0" x2="65.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">1.0</text>
+<line x1="202.5" y1="40.0" x2="202.5" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="202.5" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">30.5</text>
+<line x1="340.0" y1="40.0" x2="340.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="340.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">60.0</text>
+<line x1="477.5" y1="40.0" x2="477.5" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="477.5" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">89.5</text>
+<line x1="615.0" y1="40.0" x2="615.0" y2="310.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="615.0" y="326.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">119.0</text>
+<rect x="65.0" y="40.0" width="550.0" height="270.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="340.0" y="350.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">t</text>
+<text x="16" y="175.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151" transform="rotate(-90 16 175.0)">P(c_t=1)</text>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2" points="65.0,305.41 69.66,307.68 74.32,308.23 78.98,308.61 83.64,307.84 88.31,309.07 92.97,309.23 97.63,309.21 102.29,309.29 106.95,309.22 111.61,309.34 116.27,309.32 120.93,309.02 125.59,309.3 130.25,309.33 134.92,309.1 139.58,309.14 144.24,308.89 148.9,308.43 153.56,308.44 158.22,308.91 162.88,308.97 167.54,308.79 172.2,308.42 176.86,307.67 181.53,306.18 186.19,303.23 190.85,304.81 195.51,302.44 200.17,300.37 204.83,293.79 209.49,292.29 214.15,264.26 218.81,283.9 223.47,298.01 228.14,307.03 232.8,306.03 237.46,304.44 242.12,303.58 246.78,226.82 251.44,81.79 256.1,256.8 260.76,303.84 265.42,306.8 270.08,308.07 274.75,307.8 279.41,308.73 284.07,306.88 288.73,308.95 293.39,308.95 298.05,309.39 302.71,309.56 307.37,309.53 312.03,309.48 316.69,309.15 321.36,309.35 326.02,309.52 330.68,309.61 335.34,309.6 340.0,309.41 344.66,309.34 349.32,307.52 353.98,308.67 358.64,308.9 363.31,309.16 367.97,307.13 372.63,306.62 377.29,307.66 381.95,308.43 386.61,301.88 391.27,294.8 395.93,300.68 400.59,304.69 405.25,306.3 409.92,307.14 414.58,307.07 419.24,303.7 423.9,290.18 428.56,226.2 433.22,40.0 437.88,305.48 442.54,301.53 447.2,301.33 451.86,309.48 456.53,309.55 461.19,309.85 465.85,309.51 470.51,309.73 475.17,309.48 479.83,309.77 484.49,309.71 489.15,309.6 493.81,309.79 498.47,309.58 503.14,305.77 507.8,309.39 512.46,309.68 517.12,309.91 521.78,309.92 526.44,309.83 531.1,309.34 535.76,305.94 540.42,309.8 545.08,309.9 549.75,309.97 554.41,309.92 559.07,310.0 563.73,309.92 568.39,309.97 573.05,309.95 577.71,309.79 582.37,309.93 587.03,309.96 591.69,309.93 596.36,309.85 601.02,309.79 605.68,309.25 610.34,287.63 615.0,302.41"/>
+<line x1="75.0" y1="52.0" x2="93.0" y2="52.0" stroke="#7c3aed" stroke-width="2"/>
+<text x="99.0" y="56.0" font-family="sans-serif" font-size="10" fill="#111827">Offline CP</text>
+</svg>

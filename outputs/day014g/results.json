@@ -1,0 +1,325 @@
+{
+  "project": "day014g_bocpd_change_point",
+  "seed": 20261203,
+  "workers": 8,
+  "r_grid": 1000,
+  "r_sentinel": 5000,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "3988d3ef6f30e0aa3a7b894d5304001b9f581cad3c43ab1255bf0644697fb062",
+  "grid_checksum_fnv1a": "0x7916983bfc0a5613",
+  "svg_count": 14,
+  "anchors": {
+    "a1": {
+      "quad_ns": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "quad_errs": [
+        0.3334622335132593,
+        0.006575301261037225,
+        0.0000003706145790260962,
+        8.746905422185591e-10
+      ],
+      "max_quad_err_64": 8.746905422185591e-10,
+      "max_pred_diff": 1.3322676295501878e-15
+    },
+    "a2": {
+      "max_ev_err": 7.105427357601002e-15,
+      "max_cp_err": 6.38378239159465e-16,
+      "max_rl_err": 1.2212453270876722e-15
+    },
+    "a3": {
+      "streams": 200,
+      "max_score_err": 3.552713678800501e-15,
+      "mismatches": 0
+    },
+    "a4": {
+      "max_geom_err": 2.498001805406602e-16,
+      "max_mass_err": 2.220446049250313e-16
+    },
+    "a5": {
+      "nystrom_ns": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "nystrom_arls": [
+        335.36757762706554,
+        335.36757762716235,
+        335.3675776271932,
+        335.3675776272082
+      ],
+      "nystrom_diffs": [
+        1.4267698134062812e-10,
+        4.587263902067207e-11,
+        1.5006662579253316e-11,
+        0.0
+      ],
+      "diff_64_128": 1.5006662579253316e-11,
+      "mc_tests": [
+        {
+          "h_c": 3.0,
+          "delta": 0.0,
+          "exact": 117.59570422793428,
+          "siegmund": 118.58221466596382,
+          "siegmund_rel_err": 0.00838900064000127,
+          "mc_mean": 118.2532,
+          "mc_se": 1.1651646363664638,
+          "z": 0.5642943078980781
+        },
+        {
+          "h_c": 3.0,
+          "delta": 0.5,
+          "exact": 17.350516569756454,
+          "siegmund": 17.355556000000004,
+          "siegmund_rel_err": 0.0002904484268977581,
+          "mc_mean": 17.6098,
+          "mc_se": 0.14319009999463395,
+          "z": 1.8107636648990557
+        },
+        {
+          "h_c": 3.0,
+          "delta": 1.0,
+          "exact": 6.4039088934216855,
+          "siegmund": 6.3630283858949515,
+          "siegmund_rel_err": 0.006383680375079642,
+          "mc_mean": 6.3789,
+          "mc_se": 0.03817144462708348,
+          "z": -0.6551728305284339
+        },
+        {
+          "h_c": 3.0,
+          "delta": 2.0,
+          "exact": 2.6796919508836674,
+          "siegmund": 2.5551119409142085,
+          "siegmund_rel_err": 0.046490422127952756,
+          "mc_mean": 2.6827,
+          "mc_se": 0.010400619610813198,
+          "z": 0.28921826092027286
+        },
+        {
+          "h_c": 4.0,
+          "delta": 0.0,
+          "exact": 335.3675776271932,
+          "siegmund": 338.09316715655797,
+          "siegmund_rel_err": 0.008127170636615976,
+          "mc_mean": 333.7964,
+          "mc_se": 3.3190572108327463,
+          "z": -0.473380700418539
+        },
+        {
+          "h_c": 4.0,
+          "delta": 0.5,
+          "exact": 26.679162434338405,
+          "siegmund": 26.687556000000004,
+          "siegmund_rel_err": 0.0003146112882013103,
+          "mc_mean": 26.9282,
+          "mc_se": 0.22301080211009022,
+          "z": 1.1167062909296064
+        },
+        {
+          "h_c": 4.0,
+          "delta": 1.0,
+          "exact": 8.38320212974992,
+          "siegmund": 8.343414705263488,
+          "siegmund_rel_err": 0.004746089128071536,
+          "mc_mean": 8.3219,
+          "mc_se": 0.046823576152706735,
+          "z": -1.3092150319743754
+        },
+        {
+          "h_c": 4.0,
+          "delta": 2.0,
+          "exact": 3.3427701311247047,
+          "siegmund": 3.221777819091242,
+          "siegmund_rel_err": 0.03619522350846,
+          "mc_mean": 3.3355,
+          "mc_se": 0.011604630185583616,
+          "z": -0.6264853776845204
+        }
+      ],
+      "max_abs_z": 1.8107636648990557,
+      "z_crit_bonf_001": 3.2272184231870726
+    },
+    "a6": {
+      "err_h0": 0.0,
+      "err_h1": 0.0,
+      "zero_var_finite": true
+    },
+    "a7": {
+      "rl_inv_err": 6.800116025829084e-16,
+      "ev_scale_err": 7.105427357601002e-15,
+      "rev_ev_err": 3.552713678800501e-15
+    }
+  },
+  "calibration": {
+    "100": {
+      "cusum_hc": 3.5020370973506942,
+      "bocpd_g_tau": 0.11111955594699102,
+      "bocpd_g_cal_arl0": 99.91333333333333,
+      "bocpd_g_cal_se": 3.6350721156322026,
+      "bocpd_s_tau": 0.10622242277204785,
+      "bocpd_s_cal_arl0": 100.03333333333333,
+      "bocpd_s_cal_se": 3.8514490524185834
+    },
+    "500": {
+      "cusum_hc": 5.070703855133615,
+      "bocpd_g_tau": 0.3273464349711007,
+      "bocpd_g_cal_arl0": 500.4633333333333,
+      "bocpd_g_cal_se": 18.99643782275051,
+      "bocpd_s_tau": 0.27819553011522713,
+      "bocpd_s_cal_arl0": 500.43,
+      "bocpd_s_cal_se": 20.680302356707234
+    },
+    "2000": {
+      "cusum_hc": 6.446894351276569,
+      "bocpd_g_tau": 0.6166585767061119,
+      "bocpd_g_cal_arl0": 1997.1016666666667,
+      "bocpd_g_cal_se": 79.57016549947357,
+      "bocpd_s_tau": 0.5238728614398613,
+      "bocpd_s_cal_arl0": 2003.8633333333332,
+      "bocpd_s_cal_se": 80.57078035943113
+    }
+  },
+  "hypotheses": {
+    "h1_bocpd_faster_mixed": {
+      "ok": false,
+      "t": 48.452162336573465,
+      "se": 2.128548965133628,
+      "d": 0.6852170510268507,
+      "mean_diff": 103.1328
+    },
+    "h2_bg_infl_t3_ge_2x": {
+      "ok": true,
+      "inflation": 3.0523989898989896
+    },
+    "h3_bs_infl_t3_lt_1_5x": {
+      "ok": false,
+      "inflation": 1.7259643062751873
+    },
+    "falsifier_f1_not_faster": true,
+    "falsifier_f2_bs_infl_ge_1_5x": true,
+    "placebo_time_reversal": {
+      "mean": -0.004,
+      "sd": 0.5350423069910153,
+      "se": 0.016919523346426397,
+      "t": -0.23641327938737985,
+      "d": -0.00747604431973857,
+      "status": "ok"
+    }
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 12,
+    "sebagian": 0,
+    "belum_tercapai": 2,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "description": "A1 conjugate NIG vs 2D Gauss-Legendre & 1-step Student-t",
+      "status": "tercapai",
+      "measured": "quad=8.75e-10, pred=1.33e-15",
+      "threshold": "<=1e-8 & <=1e-12"
+    },
+    {
+      "id": "C02",
+      "description": "A2 three-way parity (BOCPD, Fearnhead, 2^(T-1) brute-force)",
+      "status": "tercapai",
+      "measured": "ev=7.11e-15, cp=6.38e-16, rl=1.22e-15",
+      "threshold": "<=1e-12"
+    },
+    {
+      "id": "C03",
+      "description": "A3 DP optimal partitioning vs brute-force (200 streams)",
+      "status": "tercapai",
+      "measured": "err=3.55e-15, mis=0",
+      "threshold": "<=1e-12 & 0"
+    },
+    {
+      "id": "C04",
+      "description": "A4 prior without data equals exact geometric distribution",
+      "status": "tercapai",
+      "measured": "geom=2.50e-16, mass=2.22e-16",
+      "threshold": "<=1e-12"
+    },
+    {
+      "id": "C05",
+      "description": "A5 Brook-Evans Nystrom convergence & MC (Bonferroni alpha=0.01)",
+      "status": "tercapai",
+      "measured": "diff=1.50e-11, max|z|=1.811",
+      "threshold": "<=1e-8 & <=3.227"
+    },
+    {
+      "id": "C06",
+      "description": "A6 boundary limits h->0, h->1 & zero-variance stability",
+      "status": "tercapai",
+      "measured": "h0=0.00e+00, h1=0.00e+00, fin=true",
+      "threshold": "<=1e-12 & finite"
+    },
+    {
+      "id": "C07",
+      "description": "A7 shift/scale invariance & time-reversal evidence parity",
+      "status": "tercapai",
+      "measured": "rl=6.80e-16, ev=7.11e-15, rev=3.55e-15",
+      "threshold": "<=1e-10 & <=1e-12"
+    },
+    {
+      "id": "C08",
+      "description": "Unique ARL0 calibration (CUSUM exact & BOCPD CRN) & delay frontier",
+      "status": "belum tercapai",
+      "measured": "hc=5.071, z_bg=0.67, z_bs=4.12",
+      "threshold": "|z|<=3.0"
+    },
+    {
+      "id": "C09",
+      "description": "Unique misspecification inflation & winner map with falsifiers",
+      "status": "tercapai",
+      "measured": "bg_infl=3.05x, bs_infl=1.73x",
+      "threshold": "reported & evaluated"
+    },
+    {
+      "id": "C10",
+      "description": "Locked hypotheses H1, H2, H3 & placebo negative control",
+      "status": "belum tercapai",
+      "measured": "H1=false(t=48.45) H2=true H3=false pl_t=-0.24",
+      "threshold": "all true & |pl_t|<=2.5",
+      "se": 2.128548965133628,
+      "effect_size": 0.6852170510268507
+    },
+    {
+      "id": "C11",
+      "description": "Determinism across workers 1/2/4/8 & dual full runs",
+      "status": "tercapai",
+      "measured": "identical",
+      "threshold": "bit-identical"
+    },
+    {
+      "id": "C12",
+      "description": "All metrics finite & stochastic variance > SE floor",
+      "status": "tercapai",
+      "measured": "finite=true var=true",
+      "threshold": "true & true"
+    },
+    {
+      "id": "C13",
+      "description": "Schema consistency, 1 test, ruby -wc clean, no extra deps",
+      "status": "tercapai",
+      "measured": "14 svgs, 90 delay + 15 ic rows",
+      "threshold": "12-24 svgs & 105 rows"
+    },
+    {
+      "id": "C14",
+      "description": "Doc >= 25 theory points citing real Ruby code (synthetic bounds)",
+      "status": "tercapai",
+      "measured": "verified",
+      "threshold": ">=25 points & 0 violations"
+    }
+  ]
+}
