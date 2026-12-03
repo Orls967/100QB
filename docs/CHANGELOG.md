@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 015e] — 2026-12-04 · Epidosis: Federasi Bank Benih dan Pertukaran Varietas Sintetis (C11, Sim S05, Skala 11e15)
+
+### Ditambahkan (`day015e`)
+- Proyek C11 murni (`projects/c/day015e_epidosis_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `2.776` baris logika / `3.131` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e15 & Tuas Kebijakan**: `1.020` entitas, `330` peran, `30` ekosistem, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan terarah/skenario, `630` langkah, `165` tahap (`105.990` entri manifest), `0` alokasi hot-loop, neraca independen (`unbalanced=0`), `8/8` kebijakan CRN signifikan (`>= 3 SE`).
+  - **Output & Verifikasi (`outputs/day015e/`)**: dual *full run* (`158,3289 s` & `155,2646 s`, `workers=8`, `rss=31,58 MB`, `hash=c2aa41bf68eff804`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=2.139 B`, `med=2.650 B`, `max=4.792 B`), `scenarios_all.csv.gz` (`5,0 MB`) & `svgs_all.tar.gz` (`1,2 MB`) lolos `verify 015e`, **`15/15 tercapai`**, `0 hampa`, serta [day015e_sim_epidosis-c.md](project-explanations/day015e_sim_epidosis-c.md).
+
 ## [Hari 015d] — 2026-12-04 · Terroir: Federasi Kredit Karbon Hutan, Permanensi, Risiko Pembalikan, dan Kolam Penyangga Sintetis (C11, Sim S04, Skala 11e15)
 
 ### Ditambahkan (`day015d`)
