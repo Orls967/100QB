@@ -1,0 +1,2 @@
+_scenario,dis,tide,cost,cap,prio,pol,observed_pairs,missing_pairs,self_pairs,unbalanced,offered,used,diverted,rejected,lost,queued,used_ratio,wait_mean,bunch_ratio,peak_queue,demurrage_cost
+sc_00057,0,0,0,1,2,3,461720,0,0,0,41021519,35576550,783997,0,1416077,3244895,0.867266,39.0835,0.211681,54.00,1998.8748

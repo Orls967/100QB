@@ -1,0 +1,10 @@
+{
+  "checked_scenarios": 64800,
+  "pair_failures": 0,
+  "missing_total": 0,
+  "self_total": 0,
+  "ledger_failures": 0,
+  "non_finite_total": 0,
+  "oob_total": 0,
+  "constant_columns": 0
+}
