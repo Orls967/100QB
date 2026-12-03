@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f8fafc"/>
+<text x="40" y="26" font-size="12" font-weight="bold" fill="#0f172a">Terroir #0012 | SC=156 POL=3 DIS=0 REV=0</text>
+<line x1="40.0" y1="305.0" x2="610.0" y2="305.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="45.0" x2="40.0" y2="305.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="245.0" x2="610.0" y2="245.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="8.0" y="248.0" font-size="9" fill="#64748b">0.25</text>
+<line x1="40.0" y1="185.0" x2="610.0" y2="185.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="8.0" y="188.0" font-size="9" fill="#64748b">0.50</text>
+<line x1="40.0" y1="125.0" x2="610.0" y2="125.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="8.0" y="128.0" font-size="9" fill="#64748b">0.75</text>
+<line x1="40.0" y1="65.0" x2="610.0" y2="65.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="8.0" y="68.0" font-size="9" fill="#64748b">1.00</text>
+<text x="320.0" y="345.0" font-size="10" text-anchor="middle" fill="#334155">Ekosistem (sampel 10)</text>
+<text x="14.0" y="175.0" font-size="10" transform="rotate(-90 14,175)" text-anchor="middle" fill="#334155">Issued Ratio</text>
+<rect x="50.0" y="129.3" width="38.0" height="175.7" fill="#0f766e"/>
+<text x="58.0" y="318.0" font-size="8" fill="#475569">E06</text>
+<rect x="105.0" y="117.3" width="38.0" height="187.7" fill="#0f766e"/>
+<text x="113.0" y="318.0" font-size="8" fill="#475569">E07</text>
+<rect x="160.0" y="136.9" width="38.0" height="168.1" fill="#0f766e"/>
+<text x="168.0" y="318.0" font-size="8" fill="#475569">E08</text>
+<rect x="215.0" y="128.8" width="38.0" height="176.2" fill="#0f766e"/>
+<text x="223.0" y="318.0" font-size="8" fill="#475569">E09</text>
+<rect x="270.0" y="97.9" width="38.0" height="207.1" fill="#0f766e"/>
+<text x="278.0" y="318.0" font-size="8" fill="#475569">E10</text>
+<rect x="325.0" y="123.4" width="38.0" height="181.6" fill="#0f766e"/>
+<text x="333.0" y="318.0" font-size="8" fill="#475569">E11</text>
+<rect x="380.0" y="124.4" width="38.0" height="180.6" fill="#0f766e"/>
+<text x="388.0" y="318.0" font-size="8" fill="#475569">E12</text>
+<rect x="435.0" y="129.4" width="38.0" height="175.6" fill="#0f766e"/>
+<text x="443.0" y="318.0" font-size="8" fill="#475569">E13</text>
+<rect x="490.0" y="151.7" width="38.0" height="153.3" fill="#0f766e"/>
+<text x="498.0" y="318.0" font-size="8" fill="#475569">E14</text>
+<rect x="545.0" y="104.6" width="38.0" height="200.4" fill="#0f766e"/>
+<text x="553.0" y="318.0" font-size="8" fill="#475569">E15</text>
+</svg>

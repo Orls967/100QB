@@ -1,0 +1,2 @@
+scenario_id,dis,rev,price_reg,cap,rule,pol,observed_pairs,missing_pairs,self_pairs,unbalanced_ledgers,offered,issued,buffered,rejected,reversed,stored,issued_ratio,uncovered_reversal_ratio,problematic_issued_ratio,illegal_logging_rate,carbon_price_idx
+5,0,0,0,0,0,5,1039380,0,0,0,117012982,100262811,945049,8618438,3103100,4083584,0.856852,0.094602,0.131494,0.054000,15.1959

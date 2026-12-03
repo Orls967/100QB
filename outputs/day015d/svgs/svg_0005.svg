@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f8fafc"/>
+<text x="40" y="26" font-size="12" font-weight="bold" fill="#0f172a">Terroir #0005 | SC=65 POL=2 DIS=0 REV=0</text>
+<text x="40" y="42" font-size="10" fill="#475569">Jaringan Kolam Penyangga &amp; Registri</text>
+<line x1="320.0" y1="188.0" x2="446.0" y2="214.0" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="446.0" cy="214.0" r="11.0" fill="#15803d"/>
+<text x="446.0" y="217.0" font-size="8" text-anchor="middle" fill="#ffffff">N0</text>
+<line x1="320.0" y1="188.0" x2="386.3" y2="278.3" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="386.3" cy="278.3" r="11.0" fill="#15803d"/>
+<text x="386.3" y="281.3" font-size="8" text-anchor="middle" fill="#ffffff">N1</text>
+<line x1="320.0" y1="188.0" x2="287.8" y2="289.7" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="287.8" cy="289.7" r="11.0" fill="#15803d"/>
+<text x="287.8" y="292.7" font-size="8" text-anchor="middle" fill="#ffffff">N2</text>
+<line x1="320.0" y1="188.0" x2="208.2" y2="241.6" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="208.2" cy="241.6" r="11.0" fill="#15803d"/>
+<text x="208.2" y="244.6" font-size="8" text-anchor="middle" fill="#ffffff">N3</text>
+<line x1="320.0" y1="188.0" x2="194.0" y2="162.0" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="194.0" cy="162.0" r="11.0" fill="#15803d"/>
+<text x="194.0" y="165.0" font-size="8" text-anchor="middle" fill="#ffffff">N4</text>
+<line x1="320.0" y1="188.0" x2="253.7" y2="97.7" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="253.7" cy="97.7" r="11.0" fill="#15803d"/>
+<text x="253.7" y="100.7" font-size="8" text-anchor="middle" fill="#ffffff">N5</text>
+<line x1="320.0" y1="188.0" x2="352.2" y2="86.3" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="352.2" cy="86.3" r="11.0" fill="#15803d"/>
+<text x="352.2" y="89.3" font-size="8" text-anchor="middle" fill="#ffffff">N6</text>
+<line x1="320.0" y1="188.0" x2="431.8" y2="134.4" stroke="#64748b" stroke-width="1.5"/>
+<circle cx="431.8" cy="134.4" r="11.0" fill="#15803d"/>
+<text x="431.8" y="137.4" font-size="8" text-anchor="middle" fill="#ffffff">N7</text>
+<circle cx="320.0" cy="188.0" r="20.0" fill="#0f172a"/>
+<text x="320.0" y="191.0" font-size="8" text-anchor="middle" fill="#ffffff">POOL</text>
+</svg>
