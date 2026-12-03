@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 015f] — 2026-12-04 · Kleroterion: Simulasi Federasi Alokasi Donor Darah dan Organ Sintetis (C11, Sim S06, Skala 11e15)
+
+### Ditambahkan (`day015f`)
+- Proyek C11 murni (`projects/c/day015f_kleroterion_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `2.775` baris logika / `3.125` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e15 & Model Bipartit**: `1.020` entitas (`510` sumber, `510` penerima), `330` peran, `30` ekosistem, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan terarah/skenario, `630` langkah, `165` tahap (`105.930` entri manifest), `0` alokasi hot-loop, neraca independen (`unbalanced=0`), `8/8` kebijakan CRN signifikan (`>= 3 SE`), `3` hipotesis + plasebo lulus, dan uji interaksi `POL_8`.
+  - **Output & Verifikasi (`outputs/day015f/`)**: dual *full run* (`44,5273 s` & `41,0921 s`, `workers=8`, `rss=29,67 MB`, `hash=1da9b4fd9ce08c8e`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=1.373 B`, `med=1.757 B`, `max=2.376 B`), `scenarios_all.csv.gz` (`5,5 MB`) & `svgs_all.tar.gz` (`456 KB`) lolos `verify 015f`, **`15/15 tercapai`**, `0 hampa`, serta [day015f_sim_kleroterion-c.md](project-explanations/day015f_sim_kleroterion-c.md).
+
 ## [Hari 015e] — 2026-12-04 · Epidosis: Federasi Bank Benih dan Pertukaran Varietas Sintetis (C11, Sim S05, Skala 11e15)
 
 ### Ditambahkan (`day015e`)

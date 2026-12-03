@@ -104,6 +104,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `15c` (`day015c`) | `konsep S03` | `sim` | `c` | [Limes: Federasi Berbagi Sumber Daya Pemadam Kebakaran Lahan Antar-Wilayah Sintetis (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day015c_sim_limes-c.md) |
 | `15d` (`day015d`) | `konsep S04` | `sim` | `c` | [Terroir: Federasi Kredit Karbon Hutan, Permanensi, Risiko Pembalikan, dan Kolam Penyangga Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day015d_sim_terroir-c.md) |
 | `15e` (`day015e`) | `konsep S05` | `sim` | `c` | [Epidosis: Federasi Bank Benih dan Pertukaran Varietas Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day015e_sim_epidosis-c.md) |
+| `15f` (`day015f`) | `konsep S06` | `sim` | `c` | [Kleroterion: Simulasi Federasi Alokasi Donor Darah dan Organ Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day015f_sim_kleroterion-c.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
