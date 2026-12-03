@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+require_relative 'bocpd_change_point/rng'
+require_relative 'bocpd_change_point/special'
+require_relative 'bocpd_change_point/quad'
+require_relative 'bocpd_change_point/nig'
+require_relative 'bocpd_change_point/hazard'
+require_relative 'bocpd_change_point/bocpd'
+require_relative 'bocpd_change_point/offline'
+require_relative 'bocpd_change_point/brute'
+require_relative 'bocpd_change_point/cusum'
+require_relative 'bocpd_change_point/arl'
+require_relative 'bocpd_change_point/detectors'
+require_relative 'bocpd_change_point/stats'
+require_relative 'bocpd_change_point/mc'
+require_relative 'bocpd_change_point/grid'
+require_relative 'bocpd_change_point/svg'
+require_relative 'bocpd_change_point/jsonout'

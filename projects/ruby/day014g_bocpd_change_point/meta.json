@@ -1,0 +1,10 @@
+{
+  "day": 14,
+  "session": "g",
+  "topic_no": null,
+  "type": "quant",
+  "language": "ruby",
+  "topic": "Deteksi titik perubahan Bayesian online (BOCPD) vs CUSUM dengan anchor enumerasi eksak",
+  "date": "2026-12-03",
+  "link": "projects/ruby/day014g_bocpd_change_point"
+}

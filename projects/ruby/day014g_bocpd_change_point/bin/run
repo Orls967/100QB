@@ -1,0 +1,60 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'bocpd_change_point'
+require 'optparse'
+require 'fileutils'
+
+options = {
+  workers: 8,
+  out_dir: File.expand_path('../../../../outputs/day014g', __dir__),
+  r_grid: 1000,
+  r_sentinel: 5000,
+  r_cal: 600,
+  small: false
+}
+
+OptionParser.new do |opts|
+  opts.on('--workers N', Integer) { |v| options[:workers] = v }
+  opts.on('--out-dir DIR', String) { |v| options[:out_dir] = v }
+  opts.on('--r-grid N', Integer) { |v| options[:r_grid] = v }
+  opts.on('--r-sentinel N', Integer) { |v| options[:r_sentinel] = v }
+  opts.on('--r-cal N', Integer) { |v| options[:r_cal] = v }
+  opts.on('--small') do
+    options[:small] = true
+    options[:r_grid] = 80
+    options[:r_sentinel] = 200
+    options[:r_cal] = 150
+  end
+end.parse!
+
+FileUtils.mkdir_p(options[:out_dir])
+spec_path = File.expand_path('../SPEC.md', __dir__)
+
+t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+anchors_res = BocpdChangePoint::JsonOut.run_anchors(workers: options[:workers])
+grid_res = BocpdChangePoint::Grid.run_all(
+  workers: options[:workers],
+  r_grid: options[:r_grid],
+  r_sentinel: options[:r_sentinel],
+  r_cal: options[:r_cal]
+)
+csv_path = BocpdChangePoint::Grid.write_combined_csv(options[:out_dir], grid_res)
+svg_files = BocpdChangePoint::Svg.generate_all(options[:out_dir], anchors_res, grid_res)
+json_path = BocpdChangePoint::JsonOut.write_results_json(
+  options[:out_dir],
+  spec_path: spec_path,
+  workers: options[:workers],
+  r_grid: options[:r_grid],
+  r_sentinel: options[:r_sentinel],
+  anchors_res: anchors_res,
+  grid_res: grid_res,
+  svg_files: svg_files,
+  csv_path: csv_path
+)
+elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
+
+checksum = BocpdChangePoint::JsonOut.grid_checksum(csv_path)
+puts format('day014g completed in %.2fs | workers=%d | checksum=%s | svgs=%d | json=%s',
+            elapsed, options[:workers], checksum, svg_files.size, File.basename(json_path))
