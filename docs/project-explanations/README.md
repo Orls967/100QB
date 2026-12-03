@@ -100,6 +100,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `14g` (`day014g`) | `sesi bebas` | `quant` | `ruby` | [Deteksi Titik Perubahan Bayesian Online (BOCPD) vs CUSUM dengan Anchor Enumerasi Eksak (Ruby Murni): Paritas Brute-Force 2^(T-1), Brook–Evans Nyström, Frontier Delay–ARL0 & Salah-Spesifikasi](day014g_quant_bocpd-change-point.md) |
 | `14h` (`day014h`) | `sesi bebas` | `quant` | `rust` | [Uji Sekuensial SPRT Wald, Biaya Mengintip, dan Alpha-Spending (Rust Murni): DP Eksak (iid & Markov), Gambler's Ruin, Pocock/OBF & Multi-Strategi Berkorelasi](day014h_quant_sprt-peeking.md) |
 | `15a` (`day015a`) | `konsep S01` | `sim` | `c` | [Hanse: Federasi Penjadwalan Dermaga dan Jalur Pelayaran Antar-Pelabuhan Sintetis (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day015a_sim_hanse-c.md) |
+| `15b` (`day015b`) | `konsep S02` | `sim` | `c` | [Bocage: Federasi Jaringan Penyerbukan dan Rute Perpindahan Sarang Lebah Sintetis (C11, 110 Tahap): 20 Ekosistem, 220 Peran, 680 Entitas, 420 Langkah, 461.720 Pasangan Berarah/Skenario, 64.800 Skenario & CRN](day015b_sim_bocage-c.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

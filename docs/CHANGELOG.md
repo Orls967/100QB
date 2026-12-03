@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 015b] — 2026-12-04 · Bocage: Federasi Jaringan Penyerbukan dan Rute Sarang Lebah Sintetis (C11, Sim S02)
+
+### Ditambahkan (`day015b`)
+- Proyek C11 murni (`projects/c/day015b_bocage_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `1.928` baris logika / `2.195` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e & Tuas Kebijakan**: `680` entitas, `220` peran, `20` ekosistem, `64.800` skenario (`10×9×5×4×4×9`), `461.720` pasangan terarah/skenario, `420` langkah, `110` tahap (`71.588` entri manifest), `0` alokasi hot-loop, neraca independen (`unbalanced=0`), `8/8` kebijakan CRN signifikan (`>= 3 SE`).
+  - **Output & Verifikasi (`outputs/day015b/`)**: dual *full run* (`48,8640 s` & `48,5584 s`, `workers=8`, `rss=17,98 MB`, `hash=b52b2c87a5810ffe`), `4.370` SVG valid XML ber-hash unik (`med=837 B`, `max=837 B`), `scenarios_all.csv.gz` (`2,5 MB`) & `svgs_all.tar.gz` (`185 KB`) lolos `verify 015b`, **`15/15 tercapai`**, `0 hampa`, serta [day015b_sim_bocage-c.md](project-explanations/day015b_sim_bocage-c.md).
+
 ## [Hari 015a] — 2026-12-04 · Hanse: Federasi Penjadwalan Dermaga dan Jalur Pelayaran Sintetis (C11, Sim S01)
 
 ### Ditambahkan (`day015a`)

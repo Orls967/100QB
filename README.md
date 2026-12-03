@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 103/200 sesi (52%)** · quant: 50 · sim: 53
+**Progres: 104/200 sesi (52%)** · quant: 50 · sim: 54
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -171,6 +171,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 14g | 101 | `quant` | `ruby` | Deteksi titik perubahan Bayesian online (BOCPD) vs CUSUM dengan anchor enumerasi eksak | 2026-12-03 | [day014g_bocpd_change_point](projects/ruby/day014g_bocpd_change_point) |
 | 14h | 102 | `quant` | `rust` | Uji sekuensial SPRT Wald, galat tipe-I akibat mengintip berulang, dan alpha-spending | 2026-12-03 | [day014h_sprt_peeking](projects/rust/day014h_sprt_peeking) |
 | 15a | 103 | `sim` | `c` | Hanse: Federasi Penjadwalan Dermaga dan Jalur Pelayaran Antar-Pelabuhan Sintetis (C11) | 2026-12-04 | [day015a_hanse_c](projects/c/day015a_hanse_c) |
+| 15b | 104 | `sim` | `c` | Bocage: Federasi Jaringan Penyerbukan dan Rute Perpindahan Sarang Lebah Sintetis (C11) | 2026-12-04 | [day015b_bocage_c](projects/c/day015b_bocage_c) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
