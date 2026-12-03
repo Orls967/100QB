@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import re
+import unicodedata
 import subprocess
 import sys
 from datetime import datetime
@@ -148,14 +149,23 @@ def _is_concept_used(root: Path, code: str, pegangan: str, kind: str) -> bool:
 
 
 def _reference_words(root: Path) -> set[str]:
+    """Kumpulkan semua nama satu kata bertanda **tebal** di reference.md (sebelum bagian usulan pasangan)."""
     ref = root / "reference.md"
     if not ref.exists():
         return set()
+    text = ref.read_text(encoding="utf-8", errors="ignore").split("## Usulan pasangan", 1)[0]
     words: set[str] = set()
-    for line in ref.read_text(encoding="utf-8", errors="ignore").splitlines():
-        m = re.match(r"^\s*-\s+\*\*([A-Za-z][A-Za-z0-9_-]*)", line)
-        if m:
-            words.add(m.group(1).lower())
+    for line in text.splitlines():
+        if not line.lstrip().startswith("-"):
+            continue
+        for content in re.findall(r"\*\*([^*]+)\*\*", line):
+            m = re.fullmatch(r"(\S+)(?:\s*\(.*\))?", content.strip())
+            if not m:
+                continue  # nama multi-kata tidak dihitung
+            tok = unicodedata.normalize("NFKD", m.group(1))
+            tok = "".join(c for c in tok if not unicodedata.combining(c))
+            if re.fullmatch(r"[A-Za-z]+", tok):
+                words.add(tok.lower())
     return words
 
 
