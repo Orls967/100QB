@@ -151,6 +151,13 @@ outputs/day014c/svgs/*.svg
 !outputs/day014c/svgs/svg_000[0-9].svg
 !outputs/day014c/svgs/svg_001[0-9].svg
 !outputs/day014c/svgs/svg_002[0-3].svg
+outputs/day015a/scenarios_all.csv
+outputs/day015a/stages/
+outputs/day015a/traces/*.csv
+outputs/day015a/svgs/*.svg
+!outputs/day015a/svgs/svg_000[0-9].svg
+!outputs/day015a/svgs/svg_001[0-9].svg
+!outputs/day015a/svgs/svg_002[0-3].svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
 
