@@ -1,0 +1,53 @@
+{
+  "project": "day014h_sprt_peeking",
+  "seed": 20261203,
+  "workers": 4,
+  "reps": 20000,
+  "n_fix": 266,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "grid_checksum_fnv1a": "0x257c88774d4960f2",
+  "svg_count": 9,
+  "anchors": {
+    "a1_max_oc_err": 3.8857805861880479e-15,
+    "a1_max_asn_err": 1.9895196601282805e-13,
+    "a2_wald_oc_err": 4.1920548580937356e-3,
+    "a2_wald_asn_err": 4.5272782580348263e0,
+    "a2_overshoot_upper": 9.1280163004420850e-2,
+    "a2_overshoot_lower": 1.1924884832457093e-1,
+    "a3_max_wald_eq_err": 2.2737367544323206e-13,
+    "a3_com_err": 2.2204460492503131e-16,
+    "a3_max_residual": 9.9770136375416433e-18,
+    "a4_max_brute_err": 0.0000000000000000e0,
+    "a4_max_lit_diff": 1.5514970333583206e-2,
+    "a5_max_brute_err": 0.0000000000000000e0,
+    "a5_max_alpha_excess": 0.0000000000000000e0,
+    "placebo_err": 0.0000000000000000e0
+  },
+  "hypotheses": {
+    "h1_alpha_phi02_gt_1_5x": true,
+    "h2_asn_savings_threshold": false,
+    "falsifier_f1": false,
+    "falsifier_f2": false
+  },
+  "criteria_summary": {
+    "total": 10,
+    "tercapai": 9,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {"id": "C01", "description": "A1 Gambler's Ruin vs DP (12 pairs)", "status": "tercapai", "measured": "oc=3.89e-15, asn=1.99e-13", "threshold": "<=1e-12"},
+    {"id": "C02", "description": "A2 Wald approx vs Exact DP & overshoot reported", "status": "tercapai", "measured": "oc_err=0.0042, asn_err=4.53", "threshold": "reported honestly"},
+    {"id": "C03", "description": "A3 Wald identities & change of measure <= 1e-12", "status": "tercapai", "measured": "eq=2.27e-13, com=2.22e-16, res=9.98e-18", "threshold": "<=1e-12"},
+    {"id": "C04", "description": "A4 Naive peeking DP vs 2^20 brute-force & AMR(1969)", "status": "tercapai", "measured": "br=0.00e0, lit=0.0155", "threshold": "<=1e-12 & <=0.03"},
+    {"id": "C05", "description": "A5 Alpha-spending Pocock/OBF total alpha <= 0.05 & brute-force", "status": "tercapai", "measured": "br=0.00e0, ex=0.00e0", "threshold": "<=0.05 & <=1e-12"},
+    {"id": "C06", "description": "Unique Markov DP map across phi & ASN savings + falsifier F1", "status": "tercapai", "measured": "a(0.2)=0.1136, sav(0)=49.2%, sav(0.4)=65.4%", "threshold": "reported & evaluated"},
+    {"id": "C07", "description": "Unique Multi-strategy indep exact vs MC (rho=0..0.6, Bonferroni)", "status": "tercapai", "measured": "max|z|(rho=0)=1.589, t(M20,0.6)=-65.09", "threshold": "<=3.023 & |t|>=3.023"},
+    {"id": "C08", "description": "Locked hypotheses H1, H2 & placebo symmetry control", "status": "belum tercapai", "measured": "H1=true H2=false placebo=0.00e0", "threshold": "all true & <=1e-12"},
+    {"id": "C09", "description": "Determinism (workers 1/2/4 & dual runs) & variance > SE floor", "status": "tercapai", "measured": "finite=true var=true chk=0x257c88774d4960f2", "threshold": "bit-identical & true"},
+    {"id": "C10", "description": "Schema consistency, 1 test, clean build, no extra deps/unsafe", "status": "tercapai", "measured": "9 svgs, 12 mc cells, 1 test", "threshold": "8-10 svgs & 0 warnings"}
+  ]
+}

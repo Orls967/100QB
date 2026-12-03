@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="320" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111827">Exact SPRT Operating Characteristic P(Reject H0 | p)</text>
+<line x1="65.00" y1="310.00" x2="615.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="314.00" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.000</text>
+<line x1="65.00" y1="40.00" x2="65.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65.00" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">0.40</text>
+<line x1="65.00" y1="242.50" x2="615.00" y2="242.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="246.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.250</text>
+<line x1="202.50" y1="40.00" x2="202.50" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="202.50" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">0.46</text>
+<line x1="65.00" y1="175.00" x2="615.00" y2="175.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="179.00" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.499</text>
+<line x1="340.00" y1="40.00" x2="340.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="340.00" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">0.53</text>
+<line x1="65.00" y1="107.50" x2="615.00" y2="107.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="111.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.749</text>
+<line x1="477.50" y1="40.00" x2="477.50" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="477.50" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">0.59</text>
+<line x1="65.00" y1="40.00" x2="615.00" y2="40.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="44.00" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">0.998</text>
+<line x1="615.00" y1="40.00" x2="615.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="615.00" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">0.65</text>
+<rect x="65.00" y="40.00" width="550.00" height="270.00" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="340.00" y="350.00" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">True win probability p</text>
+<text x="16" y="175.00" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151" transform="rotate(-90 16 175.00)">P(Reject H0)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="65.00,310.00 87.00,309.97 109.00,309.93 131.00,309.84 153.00,309.68 175.00,309.39 197.00,308.86 219.00,307.89 241.00,306.15 263.00,303.02 285.00,297.51 307.00,288.03 329.00,272.42 351.00,248.47 373.00,215.40 395.00,175.87 417.00,136.04 439.00,102.26 461.00,77.61 483.00,61.54 505.00,51.83 527.00,46.24 549.00,43.13 571.00,41.42 593.00,40.49 615.00,40.00"/>
+<line x1="75.00" y1="52.00" x2="93.00" y2="52.00" stroke="#2563eb" stroke-width="2"/>
+<text x="99.00" y="56.00" font-family="sans-serif" font-size="10" fill="#111827">Exact DP OC</text>
+</svg>

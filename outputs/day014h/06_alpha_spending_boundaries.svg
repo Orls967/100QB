@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="320" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#111827">Alpha-Spending Critical Constants (alpha=0.05, N=100)</text>
+<line x1="65.00" y1="310.00" x2="615.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="314.00" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">2.000</text>
+<line x1="65.00" y1="40.00" x2="65.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="65.00" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">2.00</text>
+<line x1="65.00" y1="242.50" x2="615.00" y2="242.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="246.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">2.132</text>
+<line x1="202.50" y1="40.00" x2="202.50" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="202.50" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">4.00</text>
+<line x1="65.00" y1="175.00" x2="615.00" y2="175.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="179.00" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">2.265</text>
+<line x1="340.00" y1="40.00" x2="340.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="340.00" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">6.00</text>
+<line x1="65.00" y1="107.50" x2="615.00" y2="107.50" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="111.50" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">2.397</text>
+<line x1="477.50" y1="40.00" x2="477.50" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="477.50" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">8.00</text>
+<line x1="65.00" y1="40.00" x2="615.00" y2="40.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="57.00" y="44.00" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4b5563">2.530</text>
+<line x1="615.00" y1="40.00" x2="615.00" y2="310.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="615.00" y="326.00" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4b5563">10.00</text>
+<rect x="65.00" y="40.00" width="550.00" height="270.00" fill="none" stroke="#9ca3af" stroke-width="1"/>
+<text x="340.00" y="350.00" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">Number of peeks K</text>
+<text x="16" y="175.00" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151" transform="rotate(-90 16 175.00)">c boundary</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="65.00,208.08 133.75,175.97 271.25,106.16 615.00,40.00"/>
+<line x1="75.00" y1="52.00" x2="93.00" y2="52.00" stroke="#2563eb" stroke-width="2"/>
+<text x="99.00" y="56.00" font-family="sans-serif" font-size="10" fill="#111827">Pocock c_P</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3" points="65.00,310.00 133.75,310.00 271.25,310.00 615.00,310.00"/>
+<line x1="220.00" y1="52.00" x2="238.00" y2="52.00" stroke="#16a34a" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="244.00" y="56.00" font-family="sans-serif" font-size="10" fill="#111827">OBF c_OBF</text>
+</svg>
