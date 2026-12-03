@@ -1,0 +1,2 @@
+_scenario,dis,phen,cost,cap,route,pol,observed_pairs,missing_pairs,self_pairs,unbalanced,offered,served,relocated,rejected,lost,stored,served_ratio,nectar_gap_mean,mortality_rate,excess_density_ratio,lease_cost_idx
+sc_00052,0,0,0,1,1,7,461720,0,0,0,38844617,34516207,481673,0,1908652,1938085,0.888571,12.0140,0.047037,0.171086,4870.86
