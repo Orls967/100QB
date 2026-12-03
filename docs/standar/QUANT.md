@@ -1,0 +1,16 @@
+# Standar Kuantitatif (Quant) 200QB
+
+Standar baku untuk proyek kuantitatif (`quant`) pada sesi 103–200.
+
+## Daftar Aturan
+
+- **QNT-01** [wajib]: Konsep proyek diambil dari `1` baris unik tabel `Q01`–`Q50` di `docs/PENGEMBANGAN_200QB.md` yang belum pernah dipakai pada `docs/`, `projects/`, atau `docs/ROADMAP.md`. Bukti: `docs/PENGEMBANGAN_200QB.md`. Cek: otomatis (`scripts/preflight.py`).
+- **QNT-02** [wajib]: Setiap klaim numerik memiliki jangkar eksak atau pembanding independen dengan toleransi numerik yang dikunci di `SPEC.md` sebelum eksekusi. Bukti: `docs/PENGEMBANGAN_200QB.md`. Cek: manual (bandingkan toleransi di `SPEC.md` dengan `anchors` dan `criteria` di `results.json`).
+- **QNT-03** [wajib]: Simulasi Monte Carlo menggunakan replikasi dengan varians stokastik nyata dan lantai galat baku (`SE >= 1e-12` atau batas lantai tertulis di `SPEC.md`); hasil tanpa varians pada skema stokastik ditandai `hampa`. Bukti: `docs/REKAP_100QB.md`. Cek: manual (periksa `SE` di `results.json` dan `SPEC.md`).
+- **QNT-04** [wajib]: Pengujian hipotesis Monte Carlo ganda (`m >= 2` uji simultan) memakai ambang terkoreksi multiplisitas (seperti Bonferroni `z_crit`) yang dikunci sebelum eksekusi. Bukti: `outputs/day014e/results.json`. Cek: manual (periksa `z_crit` di `anchors` dan `criteria` pada `results.json`).
+- **QNT-05** [wajib]: Setiap proyek menyertakan minimal `1` kontrol negatif plasebo yang bernilai nol atau simetris menurut konstruksi. Bukti: `docs/REKAP_100QB.md`. Cek: manual (periksa bagian plasebo pada `hypotheses` atau `anchors` di `results.json`).
+- **QNT-06** [wajib]: Setiap proyek menyertakan `1` bagian unik dengan syarat gagal eksplisit yang ditulis di muka pada `SPEC.md`. Bukti: `docs/PENGEMBANGAN_200QB.md`. Cek: manual (periksa `SPEC.md` dan objek bagian unik di `results.json`).
+- **QNT-07** [wajib]: Sesi penuh wajib memenuhi `14` kriteria, `<=5` commit, dan `<=60` berkas terlacak; sesi setengah ukuran wajib memenuhi `10` kriteria, `<=3` commit, dan `<=40` berkas terlacak. Bukti: `belum ada bukti` (sesi penuh di `docs/PENGEMBANGAN_200QB.md`; batas setengah ukuran `<=3` commit dan `<=40` berkas belum tercantum di dokumen sebelumnya). Cek: otomatis (`scripts/preflight.py` dan `scripts/check_project_standard.py`).
+- **QNT-08** [wajib]: Proyek `quant` memiliki tepat `1` fungsi tes yang menguji determinisme PRNG, jangkar eksak/independen, kontrol negatif, dan paritas worker. Bukti: `outputs/day014e/results.json`. Cek: otomatis (`scripts/check_project_standard.py`).
+- **QNT-09** [wajib]: Berkas `outputs/dayXXX/results.json` wajib memuat kunci `project`, `seed`, `workers`, `tests_count` (`1`), `run_completed_without_errors`, `spec_sha256`, `grid_checksum_fnv1a`, `anchors`, `hypotheses`, `criteria_summary` (`total`, `tercapai`, `sebagian`, `belum_tercapai`, `hampa`, `belum_diketahui`), dan `criteria` (`14` atau `10` entri). Bukti: `outputs/day014e/results.json`. Cek: otomatis (`scripts/check_project_standard.py`).
+- **QNT-10** [wajib]: Nilai `grid_checksum_fnv1a` identik secara bit untuk jumlah worker `1`, `2`, `4`, dan `8`. Bukti: `projects/go/day014e_realized_variance_noise/selftest_test.go`. Cek: manual (jalankan tes/pemeriksaan paritas worker pada proyek).
