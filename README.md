@@ -22,6 +22,8 @@ Setiap notebook harian masuk ke salah satu dari dua jenis:
 
 Daftar lengkap 100 topik (dari dasar ke lanjut) ada di **[docs/ROADMAP.md](docs/ROADMAP.md)**.
 
+Standar untuk sesi 103–200 (200QB): **[docs/PENGEMBANGAN_200QB.md](docs/PENGEMBANGAN_200QB.md)**.
+
 ## ⚙️ Setup
 
 Butuh **Python 3.11+**.
