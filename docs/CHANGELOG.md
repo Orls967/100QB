@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 015a] — 2026-12-04 · Hanse: Federasi Penjadwalan Dermaga dan Jalur Pelayaran Sintetis (C11, Sim S01)
+
+### Ditambahkan (`day015a`)
+- Proyek C11 murni (`projects/c/day015a_hanse_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `1.851` baris logika / `2.118` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e & Audit Bitmap**: `680` entitas, `220` peran, `20` ekosistem, `64.800` skenario (`10×9×5×4×4×9`), `461.720` pasangan terarah/skenario, `420` langkah, `110` tahap (`71.588` entri manifest), `0` alokasi hot-loop, neraca integer independen (`unbalanced=0`).
+  - **Output & Verifikasi (`outputs/day015a/`)**: dual *full run* (`43,7298 s` & `43,8169 s`, `workers=8`, `rss=18,05 MB`, `hash=b0198c1aad1edd64`), `4.370` SVG valid XML (`<= 500 B`), `scenarios_all.csv.gz` (`2,7 MB`) & `svgs_all.tar.gz` (`85 KB`) lolos `verify`, `14 tercapai`, `1 sebagian` (`C13`), `0 hampa`, serta [day015a_sim_hanse-c.md](project-explanations/day015a_sim_hanse-c.md).
+
 ## [Hari 014h] — 2026-12-03 · Uji Sekuensial SPRT Wald, Biaya Mengintip, dan Alpha-Spending (Rust Murni, Quant)
 
 ### Ditambahkan (`day014h`)
