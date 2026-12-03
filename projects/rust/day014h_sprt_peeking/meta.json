@@ -1,0 +1,10 @@
+{
+  "day": 14,
+  "session": "h",
+  "topic_no": null,
+  "type": "quant",
+  "language": "rust",
+  "topic": "Uji sekuensial SPRT Wald, galat tipe-I akibat mengintip berulang, dan alpha-spending",
+  "date": "2026-12-03",
+  "link": "projects/rust/day014h_sprt_peeking"
+}
