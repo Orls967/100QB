@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014h] — 2026-12-03 · Uji Sekuensial SPRT Wald, Biaya Mengintip, dan Alpha-Spending (Rust Murni, Quant)
+
+### Ditambahkan (`day014h`)
+- Proyek Rust edisi 2021 (`rustc 1.93.1`, `std` saja, tanpa dependensi eksternal, tanpa `unsafe`) `projects/rust/day014h_sprt_peeking/` (`cargo build --release` 0 warning, `cargo test --release` `selftest` tunggal lulus `0.28s`, paritas `workers 1/2/4` bit-identik):
+  - **Anchor Eksak (`A1`–`A5`)**: Gambler's Ruin vs DP 12 pasang (`oc=3,89e-15`, `asn=1,99e-13`); Wald vs eksak (`oc_err=0,0042`, `asn_err=4,53`); identitas Wald (`2,27e-13`) & perubahan ukuran (`2,22e-16`); mengintip DP vs $2^{20}$ (`0,00`) & AMR 1969 (`max_diff=0,0155`); *alpha-spending* Pocock/OBF (`excess=0,00`).
+  - **Kegagalan iid & Multi-Strategi (`outputs/day014h/`)**: dual *full run* (`2,143s` & `2,088s`, `workers=4`, `reps=20.000`, `checksum=0x257c88774d4960f2`), `9 tercapai`, `1 belum tercapai` (`C08` karena `H2=false`), `0 hampa`, `9` SVG valid XML ($\le 4.060$ B), `index.html`, serta [day014h_quant_sprt-peeking.md](project-explanations/day014h_quant_sprt-peeking.md).
+
 ## [Hari 014g] — 2026-12-03 · Deteksi Titik Perubahan Bayesian Online (BOCPD) vs CUSUM dengan Anchor Enumerasi Eksak (Ruby Murni, Quant)
 
 ### Ditambahkan (`day014g`)

@@ -98,6 +98,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `14e` (`day014e`) | `sesi bebas` | `quant` | `go` | [Estimasi Varians Terintegrasi di Bawah Derau Mikrostruktur (Go Murni): Aljabar Matriks Berpita Eksak, Peta Estimator-Optimal, Uji Salah-Spesifikasi, Grid 240 Sel & CRN](day014e_quant_realized-variance-noise.md) |
 | `14f` (`day014f`) | `sesi bebas` | `quant` | `python` | [Volatilitas Lokal-Stokastik (LSV) dengan Metode Partikel Guyon–Henry-Labordère & Risiko Model Eksotik (Python): Kalibrasi Nadaraya–Watson, PDE Crank–Nicolson, Forward Skew & Spread Eksotik](day014f_quant_lsv-particle-calibration.md) |
 | `14g` (`day014g`) | `sesi bebas` | `quant` | `ruby` | [Deteksi Titik Perubahan Bayesian Online (BOCPD) vs CUSUM dengan Anchor Enumerasi Eksak (Ruby Murni): Paritas Brute-Force 2^(T-1), Brook–Evans Nyström, Frontier Delay–ARL0 & Salah-Spesifikasi](day014g_quant_bocpd-change-point.md) |
+| `14h` (`day014h`) | `sesi bebas` | `quant` | `rust` | [Uji Sekuensial SPRT Wald, Biaya Mengintip, dan Alpha-Spending (Rust Murni): DP Eksak (iid & Markov), Gambler's Ruin, Pocock/OBF & Multi-Strategi Berkorelasi](day014h_quant_sprt-peeking.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
