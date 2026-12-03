@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 015c] — 2026-12-04 · Limes: Federasi Berbagi Sumber Daya Pemadam Kebakaran Lahan Sintetis (C11, Sim S03)
+
+### Ditambahkan (`day015c`)
+- Proyek C11 murni (`projects/c/day015c_limes_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `1.979` baris logika / `2.250` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e & Tuas Kebijakan**: `680` entitas, `220` peran, `20` ekosistem, `64.800` skenario (`10×9×5×4×4×9`), `461.720` pasangan terarah/skenario, `420` langkah, `110` tahap (`71.588` entri manifest), `0` alokasi hot-loop, neraca independen (`unbalanced=0`), `8/8` kebijakan CRN signifikan (`>= 3 SE`).
+  - **Output & Verifikasi (`outputs/day015c/`)**: dual *full run* (`54,6026 s` & `54,4322 s`, `workers=8`, `rss=17,92 MB`, `hash=fad4826c2ddc7347`), `4.370` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=489 B`, `med=860 B`, `max=2.092 B`), `scenarios_all.csv.gz` (`2,6 MB`) & `svgs_all.tar.gz` (`342 KB`) lolos `verify 015c`, **`15/15 tercapai`**, `0 hampa`, serta [day015c_sim_limes-c.md](project-explanations/day015c_sim_limes-c.md).
+
 ## [Hari 015b] — 2026-12-04 · Bocage: Federasi Jaringan Penyerbukan dan Rute Sarang Lebah Sintetis (C11, Sim S02)
 
 ### Ditambahkan (`day015b`)
