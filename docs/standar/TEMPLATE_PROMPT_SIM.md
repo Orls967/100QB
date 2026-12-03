@@ -1,0 +1,48 @@
+# Template Prompt Sesi Simulasi (Sim) 200QB
+
+Salin seluruh kerangka ini untuk setiap prompt sesi `sim` dan isi nilai di dalam `<...>`.
+
+````markdown
+## KARTU STANDAR
+
+jenis: sim
+bahasa: c
+kode_konsep: <S01..S48>
+nama_proyek: <satu_kata_dari_reference_md>
+skala: 11e
+jumlah_kriteria: 15
+maks_commit: 10
+maks_berkas_terlacak: 60
+jumlah_tes: 1
+versi_standar: <hash_gabungan_STANDAR_lock>
+tanggal_wita: <YYYY-MM-DD>
+nomor_hari_sesi: <dayNNNx>
+
+## Langkah 0: Gerbang Praflight (Wajib Sebelum Perubahan Apa Pun)
+
+Jalankan perintah berikut sebelum membuat atau mengubah berkas apa pun:
+
+```bash
+.venv/bin/python scripts/preflight.py --prompt <path-berkas-prompt>
+```
+
+Jika perintah keluar dengan kode selain `0` atau mencetak `GAGAL PRAFLIGHT`, hentikan pekerjaan segera, pastikan `scripts/rollback.py` telah mengembalikan repo ke baseline, dan laporkan daftar pelanggaran tanpa melanjutkan tugas.
+
+## Tugas
+
+Ikuti standar `<hash_gabungan_STANDAR_lock>` (`docs/standar/UMUM.md`, `docs/standar/SIM.md`, `docs/standar/BAHASA_C.md`).
+Bangun proyek simulasi C11 di `projects/c/<nomor_hari_sesi>_<nama_proyek>_c/` untuk konsep `<kode_konsep>` dengan skala terkunci `11e` (`680` entitas, `220` peran, `20` ekosistem, `64800` skenario, `461720` pasangan terarah, `420` langkah, `110` tahap).
+Kunci `SPEC.md` dan catat `spec_lock_hash` sebelum eksekusi penuh.
+
+## Kriteria
+
+Tepat `15` kriteria (`C01`–`C15`) sesuai `docs/standar/SIM.md` dan `outputs/<nomor_hari_sesi>/results.json`.
+Gunakan hanya `5` status sah (`tercapai`, `sebagian`, `belum tercapai`, `hampa`, `belum diketahui`) dan laporkan kegagalan apa adanya.
+
+## Batas
+
+- Maksimal `10` commit atas nama `Orls967 <2410817210017@mhs.ulm.ac.id>` tanpa trailer lain; jangan `git push`.
+- Maksimal `60` berkas terlacak pada folder proyek; tepat `1` executable `selftest` di `tests/selftest.c`.
+- Jangan mencentang `docs/ROADMAP.md`; perbarui penomoran `README.md` per sesi dan tulis dokumen penjelasan `11` bagian di `docs/project-explanations/`.
+- Jalankan `pytest -q`, `python scripts/check_docs.py`, dan `python scripts/check_project_standard.py --kind sim --lang c <folder-proyek>` sebelum commit terakhir.
+````

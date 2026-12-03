@@ -1,6 +1,6 @@
 # PENGEMBANGAN 200QB
 
-Dokumen ini adalah **standar kerja** untuk sesi 103–200: memperluas 100QB menjadi 200QB. Isinya konsep, bukan prompt. Prompt per sesi tetap ditulis satu per satu dan mengikuti dokumen ini.
+Dokumen ini adalah **standar kerja** untuk sesi 103–200: memperluas 100QB menjadi 200QB. Isinya konsep, bukan prompt. Prompt per sesi tetap ditulis satu per satu dan mengikuti dokumen ini serta [standar terukur 200QB](standar/README.md).
 
 ## 1. Hitungan
 
