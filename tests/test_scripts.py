@@ -123,7 +123,7 @@ def test_update_readme_collect_and_render_sessions(tmp_path, monkeypatch):
     monkeypatch.setattr(update_readme, "ROOT", tmp_path.parent)
     rows = update_readme.collect_days(tmp_path)
     assert [(r["day"], r["session"], r["topic_no"]) for r in rows] == [(1, "a", 1), (1, "b", 2)]
-    table = update_readme.render_table(rows)
+    table = update_readme.render_table(rows, first_shown=1)
     assert "| 1a | 001 | `quant` | `python` |" in table
     assert "| 1b | 002 | `sim` | `python` |" in table
 
@@ -137,7 +137,7 @@ def test_update_readme_legacy_bonus_topic_no_gets_sequential_session(tmp_path, m
     monkeypatch.setattr(update_readme, "ROOT", tmp_path.parent)
     rows = update_readme.collect_days(tmp_path)
     assert rows[0]["topic_no"] is None
-    table = update_readme.render_table(rows)
+    table = update_readme.render_table(rows, first_shown=1)
     assert "| 1c | 001 | `quant` | `python` |" in table
     assert "bonus" not in table
 
@@ -180,7 +180,7 @@ def test_update_readme_collects_multi_language_meta(tmp_path, monkeypatch):
     )
     assert len(rows) == 4
     assert [r["language"] for r in rows] == ["rust", "go", "typescript", "ruby"]
-    table = update_readme.render_table(rows)
+    table = update_readme.render_table(rows, first_shown=1)
     assert "| 1d | 001 | `quant` | `rust` | Opsi Asia (Rust) | 2026-11-19 | [day001d_asian](projects/rust/day001d_asian) |" in table
     assert "| 1e | 002 | `quant` | `go` | Opsi Asia (Go) | 2026-11-19 | [day001e_asian](projects/go/day001e_asian) |" in table
     assert "| 1f | 003 | `quant` | `typescript` | Opsi Asia (TypeScript) | 2026-11-19 | [day001f_asian](projects/typescript/day001f_asian) |" in table

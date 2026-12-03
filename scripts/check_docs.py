@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -12,6 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 VALID_STATUSES = {"tercapai", "sebagian", "belum tercapai", "hampa", "belum diketahui"}
 LINK_RE = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|!\[[^\]]*\]\(([^)\s]+)\)")
 SKIP_PARTS = {"build", "build-asan", "build-ubsan", "build_asan", "build_ubsan", "build_release", "node_modules", "_deps", "target", ".venv"}
+
+
+def _is_tracked(path: Path, root: Path) -> bool:
+    """True bila berkas dilacak git (mis. disembunyikan sparse-checkout) atau di-ignore sebagai hasil generate."""
+    try:
+        rel = path.relative_to(root.resolve()).as_posix()
+        res = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", rel],
+            cwd=root, capture_output=True, text=True, check=False,
+        )
+    except (ValueError, OSError):
+        return False
+    if res.returncode == 0:
+        return True
+    # berkas hasil generate yang di-ignore git (mis. CSV besar): tautannya sah walau berkas dihapus lokal
+    ign = subprocess.run(["git", "check-ignore", "-q", "--", rel], cwd=root, capture_output=True, check=False)
+    return ign.returncode == 0
 
 
 def _iter_markdown_files(root: Path) -> list[Path]:
@@ -49,7 +67,7 @@ def check_links(files: list[Path]) -> list[str]:
             if not rel_path:
                 continue
             resolved = (f.parent / rel_path).resolve()
-            if not resolved.exists():
+            if not resolved.exists() and not _is_tracked(resolved, ROOT):
                 errors.append(f"{f}: tautan rusak -> {target}")
     return errors
 

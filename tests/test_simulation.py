@@ -1,3 +1,5 @@
+from statistics import NormalDist
+
 import numpy as np
 import pytest
 
@@ -87,8 +89,9 @@ def test_mc_summary_keys_and_values():
     assert s["mean"] == pytest.approx(50.5)
     assert s["std"] == pytest.approx(x.std(ddof=1))
     assert s["se"] == pytest.approx(x.std(ddof=1) / 10)
-    assert s["ci_low"] == pytest.approx(np.quantile(x, 0.05))
-    assert s["ci_high"] == pytest.approx(np.quantile(x, 0.95))
+    z = NormalDist().inv_cdf(0.95)
+    assert s["ci_low"] == pytest.approx(50.5 - z * s["se"])
+    assert s["ci_high"] == pytest.approx(50.5 + z * s["se"])
 
 
 def test_mc_summary_needs_two_samples():
