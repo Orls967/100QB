@@ -1,0 +1,2 @@
+_scenario,dis,fuel,cost,cap,prio,pol,observed_pairs,missing_pairs,self_pairs,unbalanced,offered,deployed,lent,rejected,lost,stored,deployed_ratio,burn_area_ratio,response_min,fatigue_loss_rate,deploy_cost_idx
+sc_00032,0,0,0,0,3,5,461720,0,0,0,34233788,31354827,242262,0,1614889,1021810,0.915903,0.151065,26.4261,0.051098,4970.04
