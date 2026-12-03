@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 015d] — 2026-12-04 · Terroir: Federasi Kredit Karbon Hutan, Permanensi, Risiko Pembalikan, dan Kolam Penyangga Sintetis (C11, Sim S04, Skala 11e15)
+
+### Ditambahkan (`day015d`)
+- Proyek C11 murni (`projects/c/day015d_terroir_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `2.777` baris logika / `3.132` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e15 & Tuas Kebijakan**: `1.020` entitas, `330` peran, `30` ekosistem, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan terarah/skenario, `630` langkah, `165` tahap (`105.990` entri manifest), `0` alokasi hot-loop, neraca independen (`unbalanced=0`), `8/8` kebijakan CRN signifikan (`>= 3 SE`).
+  - **Output & Verifikasi (`outputs/day015d/`)**: dual *full run* (`186,7533 s` & `189,9414 s`, `workers=8`, `rss=30,61 MB`, `hash=c724dfa2fdcdc2d5`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=2.133 B`, `med=2.632 B`, `max=4.811 B`), `scenarios_all.csv.gz` (`3,9 MB`) & `svgs_all.tar.gz` (`1,2 MB`) lolos `verify 015d`, **`15/15 tercapai`**, `0 hampa`, serta [day015d_sim_terroir-c.md](project-explanations/day015d_sim_terroir-c.md).
+
 ## [Hari 015c] — 2026-12-04 · Limes: Federasi Berbagi Sumber Daya Pemadam Kebakaran Lahan Sintetis (C11, Sim S03)
 
 ### Ditambahkan (`day015c`)

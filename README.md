@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 105/200 sesi (52%)** · quant: 50 · sim: 55
+**Progres: 106/200 sesi (53%)** · quant: 50 · sim: 56
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -173,6 +173,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 15a | 103 | `sim` | `c` | Hanse: Federasi Penjadwalan Dermaga dan Jalur Pelayaran Antar-Pelabuhan Sintetis (C11) | 2026-12-04 | [day015a_hanse_c](projects/c/day015a_hanse_c) |
 | 15b | 104 | `sim` | `c` | Bocage: Federasi Jaringan Penyerbukan dan Rute Perpindahan Sarang Lebah Sintetis (C11) | 2026-12-04 | [day015b_bocage_c](projects/c/day015b_bocage_c) |
 | 15c | 105 | `sim` | `c` | Limes: Federasi Berbagi Sumber Daya Pemadam Kebakaran Lahan Antar-Wilayah Sintetis (C11) | 2026-12-04 | [day015c_limes_c](projects/c/day015c_limes_c) |
+| 15d | 106 | `sim` | `c` | Terroir: Federasi Kredit Karbon Hutan, Permanensi, Risiko Pembalikan, dan Kolam Penyangga Sintetis (C11) | 2026-12-04 | [day015d_terroir_c](projects/c/day015d_terroir_c) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
