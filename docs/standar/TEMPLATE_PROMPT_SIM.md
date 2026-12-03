@@ -9,9 +9,9 @@ jenis: sim
 bahasa: c
 kode_konsep: <S01..S48>
 nama_proyek: <satu_kata_dari_reference_md>
-skala: 11e
+skala: <11e|11e15>
 jumlah_kriteria: 15
-maks_commit: 10
+maks_commit: <10 untuk 11e, 15 untuk 11e15>
 maks_berkas_terlacak: 60
 jumlah_tes: 1
 versi_standar: <hash_gabungan_STANDAR_lock>
@@ -31,7 +31,7 @@ Jika perintah keluar dengan kode selain `0` atau mencetak `GAGAL PRAFLIGHT`, hen
 ## Tugas
 
 Ikuti standar `<hash_gabungan_STANDAR_lock>` (`docs/standar/UMUM.md`, `docs/standar/SIM.md`, `docs/standar/BAHASA_C.md`).
-Bangun proyek simulasi C11 di `projects/c/<nomor_hari_sesi>_<nama_proyek>_c/` untuk konsep `<kode_konsep>` dengan skala terkunci `11e` (`680` entitas, `220` peran, `20` ekosistem, `64800` skenario, `461720` pasangan terarah, `420` langkah, `110` tahap).
+Bangun proyek simulasi C11 di `projects/c/<nomor_hari_sesi>_<nama_proyek>_c/` untuk konsep `<kode_konsep>` dengan skala terkunci `<skala>` (`11e`: `680` entitas, `220` peran, `20` ekosistem, `64800` skenario, `461720` pasangan terarah, `420` langkah, `110` tahap; `11e15`: `1020` entitas, `330` peran, `30` ekosistem, `97200` skenario, `1039380` pasangan terarah, `630` langkah, `165` tahap).
 Kunci `SPEC.md` dan catat `spec_lock_hash` sebelum eksekusi penuh.
 
 ## Kriteria

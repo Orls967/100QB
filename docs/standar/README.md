@@ -5,7 +5,7 @@ Kumpulan standar terukur dan gerbang praflight untuk sesi 103–200 (perluasan 1
 ## Daftar Berkas
 
 - [UMUM.md](UMUM.md) — `12` aturan lintas jenis (`UMM-01` s.d. `UMM-12`).
-- [SIM.md](SIM.md) — `8` aturan proyek simulasi skala `11e` (`SIM-01` s.d. `SIM-08`).
+- [SIM.md](SIM.md) — `10` aturan proyek simulasi skala `11e` atau `11e15` (`SIM-01` s.d. `SIM-10`).
 - [QUANT.md](QUANT.md) — `10` aturan proyek kuantitatif (`QNT-01` s.d. `QNT-10`).
 - [BAHASA_C.md](BAHASA_C.md) — `7` aturan C11 (`C-01` s.d. `C-07`).
 - [BAHASA_RUST.md](BAHASA_RUST.md) — `7` aturan Rust 2021 (`RST-01` s.d. `RST-07`).
