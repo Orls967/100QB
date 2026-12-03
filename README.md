@@ -158,7 +158,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 100/100 sesi (100%)** · quant: 48 · sim: 52
+**Progres: 101/100 sesi (101%)** · quant: 49 · sim: 52
 
 | Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |
 |:----:|:--------:|:-----:|:------:|-------|---------|-----------------|
@@ -262,6 +262,7 @@ Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana l
 | 14d | 098 | `quant` | `rust` | Asuransi portofolio dinamis CPPI, TIPP, dan OBPI dengan risiko gap eksak di bawah jump-diffusion | 2026-12-03 | [day014d_cppi_portfolio_insurance](projects/rust/day014d_cppi_portfolio_insurance) |
 | 14e | 099 | `quant` | `go` | Estimasi varians terintegrasi di bawah derau mikrostruktur | 2026-12-03 | [day014e_realized_variance_noise](projects/go/day014e_realized_variance_noise) |
 | 14f | 100 | `quant` | `python` | Volatilitas lokal-stokastik (LSV) dengan metode partikel dan risiko model eksotik | 2026-12-03 | [day014f_lsv_particle_calibration](projects/python/day014f_lsv_particle_calibration) |
+| 14g | 101 | `quant` | `ruby` | Deteksi titik perubahan Bayesian online (BOCPD) vs CUSUM dengan anchor enumerasi eksak | 2026-12-03 | [day014g_bocpd_change_point](projects/ruby/day014g_bocpd_change_point) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

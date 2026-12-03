@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 014g] — 2026-12-03 · Deteksi Titik Perubahan Bayesian Online (BOCPD) vs CUSUM dengan Anchor Enumerasi Eksak (Ruby Murni, Quant)
+
+### Ditambahkan (`day014g`)
+- Proyek Ruby murni (`ruby 4.0.9`, stdlib saja, tanpa gem eksternal) `projects/ruby/day014g_bocpd_change_point/` (`ruby -wc` bersih, `rake test` `test_selftest` tunggal lulus `57 assertions`, paritas `workers 1/2/4/8` bit-identik):
+  - **7 Anchor Eksak (`A1`–`A7`)**: NIG vs kuadratur 2D Gauss–Legendre (`8,75e-10`) & prediktif Student-$t$ (`1,33e-15`); paritas 3 jalur BOCPD–Fearnhead–BruteForce $2^{T-1}$ (`<= 7,11e-15`); DP vs brute-force 200 aliran (`3,55e-15`, `0` ketidakcocokan); prior geometrik A4 (`2,50e-16`); Brook–Evans/Nyström (`1,50e-11`, `max|z| = 1,811 <= 3,227`); batas A6 (`0,00`); invariansi & pembalikan waktu A7 (`<= 7,11e-15`).
+  - **Frontier Delay–$\text{ARL}_0$ & Salah-Spesifikasi (`outputs/day014g/`)**: benchmark 3× median `43,18 s` (MAD `0,17 s`), dua *full run* (`355,39 s` & `351,83 s`, `workers=8`, `r_grid=1000`, `r_sentinel=5000`) identik bit-per-bit (`checksum = 0x7916983bfc0a5613`), `grid_results.csv` (`105` baris), `results.json` (`12 tercapai`, `2 belum tercapai`: `C08` karena `z_bs=4,12` & `C10` karena `H1=false`, `H3=false`, `0 hampa`), `14` SVG valid XML (`<= 9.084 B`), `index.html`, serta [day014g_quant_bocpd-change-point.md](project-explanations/day014g_quant_bocpd-change-point.md).
+
 ## [Hari 014f] — 2026-12-03 · Volatilitas Lokal-Stokastik (LSV) dengan Metode Partikel & Risiko Model Eksotik (Python, Quant)
 
 ### Ditambahkan (`day014f`)

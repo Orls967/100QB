@@ -97,6 +97,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `14d` (`day014d`) | `sesi bebas` | `quant` | `rust` | [Asuransi Portofolio Dinamis (CPPI, TIPP, OBPI) dengan Risiko Gap Eksak di Bawah Jump-Diffusion (Rust Murni): 7 Anchor Eksak, Anggaran Risiko Gap m*(eps), Grid 2.205 Sel & CRN](day014d_quant_cppi-portfolio-insurance.md) |
 | `14e` (`day014e`) | `sesi bebas` | `quant` | `go` | [Estimasi Varians Terintegrasi di Bawah Derau Mikrostruktur (Go Murni): Aljabar Matriks Berpita Eksak, Peta Estimator-Optimal, Uji Salah-Spesifikasi, Grid 240 Sel & CRN](day014e_quant_realized-variance-noise.md) |
 | `14f` (`day014f`) | `sesi bebas` | `quant` | `python` | [Volatilitas Lokal-Stokastik (LSV) dengan Metode Partikel Guyon–Henry-Labordère & Risiko Model Eksotik (Python): Kalibrasi Nadaraya–Watson, PDE Crank–Nicolson, Forward Skew & Spread Eksotik](day014f_quant_lsv-particle-calibration.md) |
+| `14g` (`day014g`) | `sesi bebas` | `quant` | `ruby` | [Deteksi Titik Perubahan Bayesian Online (BOCPD) vs CUSUM dengan Anchor Enumerasi Eksak (Ruby Murni): Paritas Brute-Force 2^(T-1), Brook–Evans Nyström, Frontier Delay–ARL0 & Salah-Spesifikasi](day014g_quant_bocpd-change-point.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
