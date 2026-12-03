@@ -54,7 +54,7 @@ def test_update_readme_collect_and_render(tmp_path, monkeypatch):
     monkeypatch.setattr(update_readme, "ROOT", tmp_path.parent)
     rows = update_readme.collect_days(tmp_path)
     assert rows[0]["day"] == 1 and rows[0]["type"] == "sim"
-    table = update_readme.render_table(rows)
+    table = update_readme.render_table(rows, total=100, first_shown=1)
     assert "1/100 sesi" in table and "Pi \\| MC" in table and "bonus" not in table
 
 

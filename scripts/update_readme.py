@@ -26,7 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DAYS_DIR = ROOT / "days"
 LANG_DIRS = tuple(f"projects/{name}" for name in ("rust", "go", "typescript", "ts", "cpp", "c", "ruby", "python"))
 README = ROOT / "README.md"
-BASELINE_TOTAL = 100  # baseline sementara, ubah di sini bila target berubah (mis. 200)
+BASELINE_TOTAL = 200  # target sesi; fase 1 (001-100) selesai, sekarang diperluas ke 200QB
+FIRST_SHOWN = 101  # sesi 001-100 sudah dirangkum di docs/REKAP_100QB.md, tabel README mulai dari sini
 TOTAL_DAYS = BASELINE_TOTAL
 
 START = "<!-- PROGRESS:START -->"
@@ -115,7 +116,7 @@ def collect_days(
     return sorted(rows, key=lambda r: (r["day"], _session_rank(r["session"]), r["file"]))
 
 
-def render_table(rows: list[dict], total: int = BASELINE_TOTAL) -> str:
+def render_table(rows: list[dict], total: int = BASELINE_TOTAL, first_shown: int = FIRST_SHOWN) -> str:
     """Render ringkasan + tabel markdown progres (string kosong bila belum ada notebook)."""
     if not rows:
         return ""
@@ -126,10 +127,14 @@ def render_table(rows: list[dict], total: int = BASELINE_TOTAL) -> str:
     lines = [
         f"**Progres: {done}/{total} sesi ({pct}%)** · {counts_summary}",
         "",
+        "Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.",
+        "",
         "| Hari | No. Sesi | Jenis | Bahasa | Topik | Tanggal | Notebook / Kode |",
         "|:----:|:--------:|:-----:|:------:|-------|---------|-----------------|",
     ]
     for idx, r in enumerate(rows, start=1):
+        if idx < first_shown:
+            continue
         topic = str(r["topic"]).replace("|", "\\|")
         day_label = f"{r['day']}{r.get('session', '')}"
         sess_no = f"{idx:03d}"
