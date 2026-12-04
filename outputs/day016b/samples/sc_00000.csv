@@ -1,0 +1,2 @@
+scenario_id,disturbance,demand_regime,wear_regime,capacity_level,queue_rule,policy,observed_pairs,missing_pairs,self_pairs,requested,filled_local,filled_interlibrary,queued_end,rejected,failed_damaged_or_lost,phantom_hits,filled_ratio,interlibrary_share,wait_mean,damage_loss_ratio,phantom_hold_ratio,handling_cost_idx,avg_condition_end,queue_pressure_idx,pair_hash
+0,0,0,0,0,0,0,1039380,0,0,5647,1260,630,89,3601,67,200,0.334691,0.333333,15.829932,0.011865,0.035417,0.411112,0.571964,0.653444,e908f7ef8018774b

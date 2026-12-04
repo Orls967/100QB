@@ -1,0 +1,43 @@
+{
+  "project_id": "day016b_stoa_cpp",
+  "project_title": "Stoa: Simulasi Federasi Pinjam-Antar Perpustakaan Sintetis",
+  "day": 16,
+  "session": "b",
+  "spec_lock_hash": "b19e1fed2400d155f9b32da03b81bcf72e9a1b65f7c567f97bab45afff513ef8",
+  "synthetic_scope_disclaimer": "100% synthetic Stoa interlibrary loan federation model. Not real-world library data, catalogs, or management advice.",
+  "run_completed_without_errors": true,
+  "runtime": {"language": "C++", "standard": "C++20", "os": "macos", "target_arch": "arm64", "workers": 8, "small_mode": false, "elapsed_sec": 54.1832, "peak_rss_mb": 23.9688},
+  "counts": {"entities": 1020, "roles": 330, "ecosystems": 30, "entities_per_eco": 34, "steps": 630, "stages_completed": 165, "scenario_rows": 97200, "directed_pairs": 1039380, "svg_files": 6555, "svg_chart_types": 6, "svg_unique_hashes": 6555, "min_svg_bytes": 1392, "med_svg_bytes": 1810, "max_svg_bytes": 5179, "logical_manifest_entries": 105555, "logical_cpp_lines": 2786, "total_cpp_lines": 3233},
+  "determinism": {"det_csv_fnv1a": "5845aefc4e74f563", "det_svg_fnv1a": "9d8cc5c1de9fab31", "worker_parity_fnv1a": "299fb604d56896b4", "run1_hash": "5845aefc4e74f563", "run2_hash": "5845aefc4e74f563", "small_csv_fnv1a": "b4b21409391d10e4"},
+  "all_pairs_audit": {"expected_pairs": 1039380, "observed_pairs": 1039380, "missing_pairs": 0, "self_pairs": 0, "pair_failures": 0, "ledger_failures": 0, "hole_neg_ctrl_ok": true, "sensitivity_pair_ok": true, "constant_columns": 0, "loop_allocs": 0},
+  "vacuous_flags": [],
+  "schema_audit": {"valid_schema": true, "archive_verified": true, "csv_columns": 27, "criteria_count": 15},
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 steps=630 stages=165 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x with unique jobdesks; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3 eco=34 dup=0", "threshold": "unused=0, min>=3, dup=0"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed_pairs=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0, self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference trace covers steps, hold queue, wear, catalog drift", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_CopyLoanLedger", "description": "Independent integer loan-copy ledger conservation (residual=0)", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0, oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated hold queue, wear, catalog sync, interlibrary fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Benchmark 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs and workers 1/2/4/8 identical FNV-1a hashes", "status": "tercapai", "measured": "run1=5845aefc4e74f563 run2=5845aefc4e74f563", "threshold": "all equal"},
+    {"id": "C10_OutputVolumes", "description": ">=97200 rows, >=6555 SVGs <=15KB (6 types), >=105470 manifest entries", "status": "tercapai", "measured": "svgs=6555 types=6 manifest=105555", "threshold": "all >= target"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns in scenarios_all.csv", "status": "tercapai", "measured": "const_cols=0", "threshold": "const_cols=0"},
+    {"id": "C12_AntiVacuous", "description": "vacuous_flags empty; SE>=1e-6, |t|<=1e3, |d|<=50", "status": "tercapai", "measured": "vacuous=0", "threshold": "vacuous=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9-policy + H1(POL_1) + H2(POL_3) + H3(POL_2 trade-off) + placebo", "status": "tercapai", "measured": "h1_t=-12.5305 h2_t=-16.6314 h3_fill_t=10.2235 h3_wear_t=14.6787 plac_t=0", "threshold": "all hyp & placebo pass", "se": 0.00958777, "effect_size": 1.86655},
+    {"id": "C14_ArchiveAndSchema", "description": "scenarios_all.csv.gz & svgs_all.tar.gz verified; spec_lock_hash matches", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verify OK"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Synthetic scope, C++20 flags, 0 loop allocs, >=2775 logical lines", "status": "tercapai", "measured": "logical=2786 total=3233 loop_allocs=0", "threshold": "logical>=2775, allocs=0"}
+  ],
+  "policy_crn_summary": [
+    {"policy": "POL_0_Control", "mean_filled_ratio": 0.529464, "mean_damage_loss_ratio": 0.0889881, "mean_phantom_hold_ratio": 0.100116, "mean_wait_mean": 13.389, "mean_handling_cost_idx": 0.633584, "ci95": 0.0271822, "diff_vs_ctrl": 0, "se": 0, "t_stat": 0, "effect_size": 0, "ge_3se": false, "is_hampa": false},
+    {"policy": "POL_1_FrequentCatalogSync", "mean_filled_ratio": 0.54208, "mean_damage_loss_ratio": 0.0999239, "mean_phantom_hold_ratio": 0.020369, "mean_wait_mean": 13.4313, "mean_handling_cost_idx": 0.683501, "ci95": 0.00385549, "diff_vs_ctrl": 0.0126162, "se": 0.00188533, "t_stat": 6.69178, "effect_size": 1.22175, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_2_ShorterLoanPeriod", "mean_filled_ratio": 0.627485, "mean_damage_loss_ratio": 0.11762, "mean_phantom_hold_ratio": 0.100045, "mean_wait_mean": 12.5077, "mean_handling_cost_idx": 0.905565, "ci95": 0.019607, "diff_vs_ctrl": 0.0980209, "se": 0.00958777, "t_stat": 10.2235, "effect_size": 1.86655, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_3_PreventiveBindingRepair", "mean_filled_ratio": 0.537645, "mean_damage_loss_ratio": 0.0459398, "mean_phantom_hold_ratio": 0.100029, "mean_wait_mean": 13.5909, "mean_handling_cost_idx": 0.718455, "ci95": 0.00199902, "diff_vs_ctrl": 0.00818077, "se": 0.000977516, "t_stat": 8.36894, "effect_size": 1.52795, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_4_FrequentInterlibraryCourier", "mean_filled_ratio": 0.594269, "mean_damage_loss_ratio": 0.0890087, "mean_phantom_hold_ratio": 0.100021, "mean_wait_mean": 8.64704, "mean_handling_cost_idx": 0.855876, "ci95": 0.00789079, "diff_vs_ctrl": 0.0648053, "se": 0.00385858, "t_stat": 16.7951, "effect_size": 3.06636, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_5_PopularTitleCopies", "mean_filled_ratio": 0.548715, "mean_damage_loss_ratio": 0.0866421, "mean_phantom_hold_ratio": 0.100076, "mean_wait_mean": 13.1607, "mean_handling_cost_idx": 0.746056, "ci95": 0.0069917, "diff_vs_ctrl": 0.0192516, "se": 0.00341893, "t_stat": 5.63088, "effect_size": 1.02805, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_6_MemberLoanCap", "mean_filled_ratio": 0.602577, "mean_damage_loss_ratio": 0.0737143, "mean_phantom_hold_ratio": 0.100102, "mean_wait_mean": 12.6896, "mean_handling_cost_idx": 0.690041, "ci95": 0.00422189, "diff_vs_ctrl": 0.0731133, "se": 0.0020645, "t_stat": 35.4146, "effect_size": 6.46579, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_7_CollectivePrebooking", "mean_filled_ratio": 0.59069, "mean_damage_loss_ratio": 0.0890067, "mean_phantom_hold_ratio": 0.10012, "mean_wait_mean": 15.9357, "mean_handling_cost_idx": 0.729404, "ci95": 0.00957435, "diff_vs_ctrl": 0.0612263, "se": 0.00468184, "t_stat": 13.0774, "effect_size": 2.3876, "ge_3se": true, "is_hampa": false},
+    {"policy": "POL_8_BalancedPackage", "mean_filled_ratio": 0.569144, "mean_damage_loss_ratio": 0.0740142, "mean_phantom_hold_ratio": 0.040523, "mean_wait_mean": 11.6082, "mean_handling_cost_idx": 0.814231, "ci95": 0.00751385, "diff_vs_ctrl": 0.03968, "se": 0.00367425, "t_stat": 10.7995, "effect_size": 1.9717, "ge_3se": true, "is_hampa": false}
+  ]
+}
