@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Dugnad CRN 95% CI #0016</text>
+<line x1="151.5" y1="52" x2="301.5" y2="52" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="222.5" y="48" width="8" height="8" fill="#0d9488"/>
+<line x1="228.7" y1="75" x2="269.7" y2="75" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="245.2" y="71" width="8" height="8" fill="#0d9488"/>
+<line x1="214.2" y1="98" x2="258.5" y2="98" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="232.4" y="94" width="8" height="8" fill="#0d9488"/>
+<line x1="226.5" y1="121" x2="275.2" y2="121" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="246.9" y="117" width="8" height="8" fill="#0d9488"/>
+<line x1="225.7" y1="144" x2="264.4" y2="144" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="241.0" y="140" width="8" height="8" fill="#0d9488"/>
+<line x1="207.4" y1="167" x2="237.8" y2="167" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="218.6" y="163" width="8" height="8" fill="#0d9488"/>
+<line x1="228.3" y1="190" x2="275.5" y2="190" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="247.9" y="186" width="8" height="8" fill="#0d9488"/>
+<line x1="220.8" y1="213" x2="256.0" y2="213" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="234.4" y="209" width="8" height="8" fill="#0d9488"/>
+<line x1="230.8" y1="236" x2="280.8" y2="236" stroke="#0f172a" stroke-width="1.8"/>
+<rect x="251.8" y="232" width="8" height="8" fill="#0d9488"/>
+</svg>

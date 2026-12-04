@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Dugnad Tier Dispatch Graph #0015</text>
+<line x1="80.0" y1="90.0" x2="240.0" y2="90.0" stroke="#64748b" stroke-width="2.7"/>
+<line x1="80.0" y1="200.0" x2="240.0" y2="200.0" stroke="#64748b" stroke-width="1.2"/>
+<line x1="240.0" y1="90.0" x2="400.0" y2="145.0" stroke="#64748b" stroke-width="1.7"/>
+<line x1="240.0" y1="200.0" x2="400.0" y2="145.0" stroke="#64748b" stroke-width="2.2"/>
+<line x1="80.0" y1="90.0" x2="240.0" y2="200.0" stroke="#64748b" stroke-width="2.7"/>
+<line x1="240.0" y1="90.0" x2="240.0" y2="265.0" stroke="#64748b" stroke-width="1.2"/>
+<line x1="400.0" y1="145.0" x2="240.0" y2="265.0" stroke="#64748b" stroke-width="1.7"/>
+<circle cx="80.0" cy="90.0" r="14" fill="#2563eb"/>
+<circle cx="80.0" cy="200.0" r="14" fill="#2563eb"/>
+<circle cx="240.0" cy="90.0" r="14" fill="#2563eb"/>
+<circle cx="240.0" cy="200.0" r="14" fill="#2563eb"/>
+<circle cx="400.0" cy="145.0" r="14" fill="#dc2626"/>
+<circle cx="240.0" cy="265.0" r="14" fill="#dc2626"/>
+<path d="M 95 90 Q 160 60 225 90" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="16" y="286" font-family="monospace" font-size="10" fill="#334155">ForestPerimeterCrew inter=0.0045</text>
+</svg>

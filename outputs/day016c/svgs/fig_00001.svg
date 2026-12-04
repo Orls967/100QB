@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Dugnad Fatigue Trajectory #0001</text>
+<polygon points="30,245 30.0,183.6 56.2,175.1 82.5,166.7 108.8,158.2 135.0,192.4 161.2,183.9 187.5,160.1 213.8,151.6 240.0,185.8 266.2,177.3 292.5,168.9 318.8,160.4 345.0,194.6 371.2,170.7 397.5,162.3 423.8,153.8 450.0,188.0 450,245" fill="#bfdbfe" fill-opacity="0.45"/>
+<polyline points="30.0,183.6 56.2,175.1 82.5,166.7 108.8,158.2 135.0,192.4 161.2,183.9 187.5,160.1 213.8,151.6 240.0,185.8 266.2,177.3 292.5,168.9 318.8,160.4 345.0,194.6 371.2,170.7 397.5,162.3 423.8,153.8 450.0,188.0 " fill="none" stroke="#1d4ed8" stroke-width="2.2"/>
+<line x1="30" y1="245" x2="450" y2="245" stroke="#334155" stroke-width="1"/>
+<text x="16" y="284" font-family="monospace" font-size="10" fill="#475569">fat=0.4094 rest=0.3333</text>
+</svg>

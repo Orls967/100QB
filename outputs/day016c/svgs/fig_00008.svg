@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Dugnad Activation vs Fatigue #0008</text>
+<line x1="36" y1="250" x2="452" y2="250" stroke="#475569" stroke-width="1"/>
+<line x1="36" y1="44" x2="36" y2="250" stroke="#475569" stroke-width="1"/>
+<circle cx="219.2" cy="220.8" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="224.5" cy="221.7" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="166.7" cy="221.2" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="222.7" cy="223.3" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="210.7" cy="221.8" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="212.5" cy="228.2" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="228.2" cy="224.6" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="220.7" cy="221.8" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="209.4" cy="221.5" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="215.5" cy="226.0" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="222.4" cy="225.9" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="166.5" cy="225.3" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="222.7" cy="226.3" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="209.8" cy="225.8" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="211.3" cy="230.5" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="227.5" cy="226.5" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="251.6" cy="200.7" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="240.0" cy="201.5" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="247.6" cy="200.8" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="259.3" cy="202.2" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="196.6" cy="201.3" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="259.3" cy="203.0" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="242.9" cy="201.7" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="246.2" cy="212.1" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="258.8" cy="204.3" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="250.1" cy="203.5" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+</svg>

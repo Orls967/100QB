@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Dugnad Activation vs Fatigue #0002</text>
+<line x1="36" y1="250" x2="452" y2="250" stroke="#475569" stroke-width="1"/>
+<line x1="36" y1="44" x2="36" y2="250" stroke="#475569" stroke-width="1"/>
+<circle cx="224.0" cy="218.4" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="212.3" cy="217.8" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="213.4" cy="224.6" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="228.4" cy="218.9" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="219.6" cy="220.5" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="208.3" cy="220.2" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="217.2" cy="220.8" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="224.4" cy="220.6" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="167.2" cy="220.1" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="223.4" cy="221.3" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="210.4" cy="220.8" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="213.9" cy="227.7" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="227.5" cy="224.6" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="219.4" cy="221.8" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="208.4" cy="221.6" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="217.4" cy="221.7" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="224.4" cy="221.9" r="3.2" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="167.6" cy="221.1" r="4.0" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="223.9" cy="223.3" r="4.8" fill="#0284c7" fill-opacity="0.72"/>
+<circle cx="211.4" cy="221.9" r="5.6" fill="#0284c7" fill-opacity="0.72"/>
+</svg>
