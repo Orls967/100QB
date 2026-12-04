@@ -8,10 +8,12 @@ Kumpulan standar terukur dan gerbang praflight untuk sesi 103–200 (perluasan 1
 - [SIM.md](SIM.md) — `10` aturan proyek simulasi skala `11e` atau `11e15` (`SIM-01` s.d. `SIM-10`).
 - [QUANT.md](QUANT.md) — `10` aturan proyek kuantitatif (`QNT-01` s.d. `QNT-10`).
 - [BAHASA_C.md](BAHASA_C.md) — `7` aturan C11 (`C-01` s.d. `C-07`).
+- [BAHASA_CPP.md](BAHASA_CPP.md) — `7` aturan C++20 (`CPP-01` s.d. `CPP-07`).
 - [BAHASA_RUST.md](BAHASA_RUST.md) — `7` aturan Rust 2021 (`RST-01` s.d. `RST-07`).
 - [BAHASA_GO.md](BAHASA_GO.md) — `7` aturan Go 1.22+ (`GO-01` s.d. `GO-07`).
 - [BAHASA_PYTHON.md](BAHASA_PYTHON.md) — `7` aturan Python 3.11+ (`PY-01` s.d. `PY-07`).
 - [BAHASA_RUBY.md](BAHASA_RUBY.md) — `7` aturan Ruby 3.3+ (`RB-01` s.d. `RB-07`).
+- [BAHASA_TYPESCRIPT.md](BAHASA_TYPESCRIPT.md) — `7` aturan TypeScript (`TS-01` s.d. `TS-07`).
 - [TEMPLATE_PROMPT_SIM.md](TEMPLATE_PROMPT_SIM.md) — kerangka prompt wajib untuk sesi `sim`.
 - [TEMPLATE_PROMPT_QUANT.md](TEMPLATE_PROMPT_QUANT.md) — kerangka prompt wajib untuk sesi `quant`.
 - [STANDAR.lock](STANDAR.lock) — daftar SHA-256 tiap berkas standar dan hash gabungan `versi_standar`.
@@ -36,3 +38,6 @@ Hasil pemeriksaan `scripts/check_project_standard.py` terhadap `7` proyek terakh
 | `day014f_lsv_particle_calibration` | quant / python | 0 | Patuh penuh |
 | `day014g_bocpd_change_point` | quant / ruby | 0 | Patuh penuh |
 | `day014h_sprt_peeking` | quant / rust | 2 | `RST-01` (tanpa `src/main.rs`), `UMM-04` (`results.json` tidak mencatat `spec_sha256`/`spec_lock_hash`) |
+| `day011a_software_security_federation_cpp` | sim / cpp | 4 | `CPP-01` (tanpa `tests/selftest.cpp`), `UMM-06` (`68` berkas terlacak > `60`), `UMM-04` (`results.json` tanpa `spec_sha256`/`spec_lock_hash`), `SIM-02` (`7` kriteria, wajib `15`) |
+| `day010i_archipelago_ecosystems_cpp` | sim / cpp | 3 | `UMM-04`/`UMM-11` (tanpa `SPEC.md`), `CPP-01` (tanpa `tests/selftest.cpp`), `SIM-02` (`17` kriteria, wajib `15`) |
+| `day003d_tail_risk` | quant / typescript | 5 | `UMM-04`/`UMM-11` (tanpa `SPEC.md`), `TS-01` (tanpa `tests/selftest.test.ts`), `UMM-01` (`0` fungsi tes `test(`), `QNT-07` (`0` kriteria), `QNT-09` (tanpa `criteria_summary`) |

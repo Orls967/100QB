@@ -6,7 +6,7 @@ Salin seluruh kerangka ini untuk setiap prompt sesi `quant` dan isi nilai di dal
 ## KARTU STANDAR
 
 jenis: quant
-bahasa: <rust|go|python|ruby>
+bahasa: <rust|go|python|ruby|cpp|typescript>
 kode_konsep: <Q01..Q50>
 nama_proyek: <satu_kata_dari_reference_md>
 skala: <penuh|setengah>
