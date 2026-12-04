@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 016c] — 2026-12-05 · Dugnad: Simulasi Federasi Brigade Relawan Darurat Sintetis (Go 1.22+, Sim S09, Skala 11e15)
+
+### Ditambahkan (`day016c`)
+- Proyek Go 1.22+ murni tanpa dependensi eksternal (`projects/go/day016c_dugnad_go/`, `2.811` baris logika / `3.187` total, `make selftest` tunggal lulus, `go vet` & `go test -race` bersih, paritas `workers 1/2/4/8`, `-gcflags='all=-N -l'`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Brigade Relawan Darurat**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`FireBrigades`, `FloodTeams`, `RescueBoats`, `FirstAidPosts` + `26` kategori sintetis), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` langkah, `165` tahap (`106.405` entri manifest), `0` alokasi hot-loop, ledger independen (`ledger_failures=0`), `8/8` tuas kebijakan hidup termasuk *trade-off* non-monoton `POL_1` & `POL_2`, uji interaksi `POL_8`, dan plasebo bit-identik (`t=0.00`).
+  - **Output & Verifikasi (`outputs/day016c/`)**: dual *full run* (`187,45 s` & `180,26 s`, `workers=8`, `rss=51,83 MB` / `50,86 MB`, `hash=6acfc2b9865d2106`, `small_csv_fnv1a=372e7403c25c56ab`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=1.007 B`, `med=1.770 B`, `max=4.698 B`), `scenarios_all.csv.gz` (`6,8 MB`) & `svgs_all.tar.gz` (`719 KB`) lolos `verify 016c`, **`15/15 tercapai`**, `0 hampa`, serta [day016c_sim_dugnad-go.md](project-explanations/day016c_sim_dugnad-go.md).
+
 ## [Hari 016b] — 2026-12-05 · Stoa: Simulasi Federasi Pinjam-Antar Perpustakaan Sintetis (C++20, Sim S08, Skala 11e15)
 
 ### Ditambahkan (`day016b`)

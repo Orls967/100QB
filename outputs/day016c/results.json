@@ -1,0 +1,311 @@
+{
+  "project_id": "day016c_dugnad_go",
+  "project_title": "Dugnad: Simulasi Federasi Brigade Relawan Darurat Sintetis",
+  "day": 16,
+  "session": "c",
+  "spec_lock_hash": "4ff57d2ac65683593ee77ad1c20bbc63bef1ae265054753079dac82e4bc337f7",
+  "synthetic_scope_disclaimer": "100% synthetic Dugnad volunteer emergency brigade federation model. Not real-world dispatch, safety guidance, or operational advice.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 180.262485709,
+    "go_version": "go1.27.4",
+    "language": "Go",
+    "os": "darwin",
+    "peak_rss_mb": 50.859375,
+    "small_mode": false,
+    "target_arch": "arm64",
+    "workers": 8
+  },
+  "counts": {
+    "directed_pairs": 1039380,
+    "ecosystems": 30,
+    "entities": 1020,
+    "entities_per_eco": 34,
+    "logical_lines": 2811,
+    "logical_manifest_entries": 106405,
+    "max_svg_bytes": 4698,
+    "med_svg_bytes": 1770,
+    "min_svg_bytes": 1007,
+    "roles": 330,
+    "scenario_rows": 97200,
+    "stages_completed": 165,
+    "steps": 630,
+    "svg_chart_types": 6,
+    "svg_files": 6555,
+    "svg_unique_hashes": 6555,
+    "total_lines": 3187
+  },
+  "determinism": {
+    "det_csv_fnv1a": "6acfc2b9865d2106",
+    "det_svg_fnv1a": "c599650839f4fb60",
+    "run1_hash": "6acfc2b9865d2106",
+    "run2_hash": "6acfc2b9865d2106",
+    "small_csv_fnv1a": "372e7403c25c56ab",
+    "worker_parity_fnv1a": "372e7403c25c56ab"
+  },
+  "all_pairs_audit": {
+    "constant_columns": 0,
+    "expected_pairs": 1039380,
+    "hole_neg_ctrl_ok": true,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 1039380,
+    "pair_failures": 0,
+    "self_pairs": 0,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "archive_verified": true,
+    "criteria_count": 15,
+    "csv_columns": 35,
+    "valid_schema": true
+  },
+  "criteria": [
+    {
+      "id": "C01_ExactDimensions",
+      "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios",
+      "status": "tercapai",
+      "measured": "ent=1020 role=330 eco=30 steps=630 stages=165 sc=97200",
+      "threshold": "exact match"
+    },
+    {
+      "id": "C02_RoleCoverage",
+      "description": "All 330 roles used \u003e=3x with unique jobdesks; 1 role \u0026 1 eco/entity",
+      "status": "tercapai",
+      "measured": "unused=0 min_role=3 dup=0 eco_mismatch=0",
+      "threshold": "unused=0, min\u003e=3, dup=0"
+    },
+    {
+      "id": "C03_AllPairsBitmap",
+      "description": "Every scenario observed_pairs=1039380, missing=0, self_pairs=0",
+      "status": "tercapai",
+      "measured": "pair_fail=0 self=0",
+      "threshold": "fail=0, self=0"
+    },
+    {
+      "id": "C04_ReferenceTrace",
+      "description": "Reference \u0026 sentinel trace valid and auditable",
+      "status": "tercapai",
+      "measured": "trace_valid=true",
+      "threshold": "valid trace"
+    },
+    {
+      "id": "C05_IndependentLedgers",
+      "description": "Independent integer task-call and volunteer-minute ledgers (residual=0)",
+      "status": "tercapai",
+      "measured": "ledger_fail=0",
+      "threshold": "unbalanced=0"
+    },
+    {
+      "id": "C06_FiniteBounds",
+      "description": "All scenario metrics finite and within locked bounds",
+      "status": "tercapai",
+      "measured": "non_finite=0 oob=0",
+      "threshold": "non_finite=0, oob=0"
+    },
+    {
+      "id": "C07_HandFixtures",
+      "description": "Hand-calculated shift, fatigue, recovery, and simultaneous dispatch fixtures",
+      "status": "tercapai",
+      "measured": "fixtures=true",
+      "threshold": "all pass"
+    },
+    {
+      "id": "C08_EcosystemDistinct",
+      "description": "Control benchmarks across 30 ecosystems substantively distinct",
+      "status": "tercapai",
+      "measured": "distinct=30/30",
+      "threshold": "\u003e=20/30 distinct"
+    },
+    {
+      "id": "C09_DeterminismParity",
+      "description": "Two full runs and workers 1/2/4/8 identical FNV-1a hashes",
+      "status": "tercapai",
+      "measured": "run1=6acfc2b9865d2106 run2=6acfc2b9865d2106 w1=372e7403c25c56ab w8=372e7403c25c56ab",
+      "threshold": "all equal"
+    },
+    {
+      "id": "C10_OutputVolumes",
+      "description": "97200 rows, \u003e=6555 SVGs \u003c=15360B (\u003e=6 types), \u003e=105470 manifest entries",
+      "status": "tercapai",
+      "measured": "svgs=6555 types=6 max_b=4698 manifest=106405",
+      "threshold": "all \u003e= target"
+    },
+    {
+      "id": "C11_NoConstantColumns",
+      "description": "Zero constant metric columns in scenarios_all.csv",
+      "status": "tercapai",
+      "measured": "const_cols=0",
+      "threshold": "const_cols=0"
+    },
+    {
+      "id": "C12_AntiVacuous",
+      "description": "vacuous_flags empty; SE\u003e=1e-6, |t|\u003c=1e3, |d|\u003c=50",
+      "status": "tercapai",
+      "measured": "vacuous=0",
+      "threshold": "vacuous=0"
+    },
+    {
+      "id": "C13_CRNAndHypotheses",
+      "description": "CRN 9-policy + 3 hypotheses + 2 trade-offs + POL_8 interaction + placebo",
+      "status": "tercapai",
+      "measured": "live=8/8 h1_t=-10.21 h2_t=-41.04 h3_t=-20.53 int_t=-3.47 plac_t=0.00",
+      "threshold": "all hyp, live=8/8 \u0026 placebo pass",
+      "se": 0.0002834442574626444,
+      "effect_size": -7.492498975658395
+    },
+    {
+      "id": "C14_ArchiveAndSchema",
+      "description": "scenarios_all.csv.gz \u0026 svgs_all.tar.gz verified; spec_lock_hash matches",
+      "status": "tercapai",
+      "measured": "archive_verified=true",
+      "threshold": "verify OK"
+    },
+    {
+      "id": "C15_ScopePortabilityDocs",
+      "description": "Synthetic scope, Go 1.22+ stdlib, 0 loop allocs, \u003e=2775 logical lines",
+      "status": "tercapai",
+      "measured": "logical=2811 total=3187 loop_allocs=0",
+      "threshold": "logical\u003e=2775, allocs=0"
+    }
+  ],
+  "policy_crn_summary": [
+    {
+      "policy": "POL_0_Control",
+      "mean_completion_ratio": 0.4552283203636594,
+      "mean_queued_ratio": 0.0021820281615066764,
+      "mean_fatigue_unavail_ratio": 0.37288764394646745,
+      "mean_activation_tick": 13.044324288432424,
+      "mean_intercluster_share": 0.11656602158095737,
+      "ci95": 0.0754831737425875,
+      "diff_vs_ctrl": 0,
+      "se": 0.03851182333805485,
+      "t_stat": 0,
+      "effect_size": 0,
+      "ge_3se": false,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_1_LocalFirstDispatch",
+      "mean_completion_ratio": 0.5262684393144325,
+      "mean_queued_ratio": 0.0018779725384772796,
+      "mean_fatigue_unavail_ratio": 0.3756153127917834,
+      "mean_activation_tick": 10.291465122928706,
+      "mean_intercluster_share": 0.08787873074269921,
+      "ci95": 0.007216685514165973,
+      "diff_vs_ctrl": 0.071040118950773,
+      "se": 0.0036819824051867213,
+      "t_stat": 19.29398653581301,
+      "effect_size": 3.522583883288581,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_2_FatigueRecoveryThreshold",
+      "mean_completion_ratio": 0.4861320548947623,
+      "mean_queued_ratio": 0.0019214323762967122,
+      "mean_fatigue_unavail_ratio": 0.36125562817719686,
+      "mean_activation_tick": 13.43684836226961,
+      "mean_intercluster_share": 0.11679343069436807,
+      "ci95": 0.009074428584576947,
+      "diff_vs_ctrl": 0.03090373453110297,
+      "se": 0.004629810502335177,
+      "t_stat": 6.674945878565827,
+      "effect_size": 1.2186728092722143,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_3_CrossClusterReserve",
+      "mean_completion_ratio": 0.5315335522133218,
+      "mean_queued_ratio": 0.001827442041964163,
+      "mean_fatigue_unavail_ratio": 0.3716197219628592,
+      "mean_activation_tick": 13.637273146414042,
+      "mean_intercluster_share": 0.3018471665787516,
+      "ci95": 0.011506447862332393,
+      "diff_vs_ctrl": 0.07630523184966233,
+      "se": 0.005870636664455303,
+      "t_stat": 12.997777960210756,
+      "effect_size": 2.3730587287503058,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_4_StaggeredShift",
+      "mean_completion_ratio": 0.5132234284913472,
+      "mean_queued_ratio": 0.002084477916426439,
+      "mean_fatigue_unavail_ratio": 0.37450897395995436,
+      "mean_activation_tick": 12.701248325065754,
+      "mean_intercluster_share": 0.10524952413405277,
+      "ci95": 0.005965823773576762,
+      "diff_vs_ctrl": 0.05799510812768787,
+      "se": 0.0030437876395799806,
+      "t_stat": 19.05359867211063,
+      "effect_size": 3.4786952647884903,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_5_CrossSkilledLimited",
+      "mean_completion_ratio": 0.44313432255935487,
+      "mean_queued_ratio": 0.0021971447532663255,
+      "mean_fatigue_unavail_ratio": 0.37212205622989936,
+      "mean_activation_tick": 12.939961762207705,
+      "mean_intercluster_share": 0.13301971863704642,
+      "ci95": 0.0013566943609199245,
+      "diff_vs_ctrl": -0.01209399780430452,
+      "se": 0.0006921910004693493,
+      "t_stat": -17.472052939295693,
+      "effect_size": -3.189945840258897,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_6_PriorityCallQueue",
+      "mean_completion_ratio": 0.5348132580655559,
+      "mean_queued_ratio": 0.002834804673766639,
+      "mean_fatigue_unavail_ratio": 0.3719212055192449,
+      "mean_activation_tick": 12.623069570297723,
+      "mean_intercluster_share": 0.09162983209287814,
+      "ci95": 0.01067460202219175,
+      "diff_vs_ctrl": 0.07958493770189641,
+      "se": 0.0054462255215264035,
+      "t_stat": 14.612861216880216,
+      "effect_size": 2.667931239392562,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_7_SplitTeamConcurrent",
+      "mean_completion_ratio": 0.49255786658599726,
+      "mean_queued_ratio": 0.001995204697659917,
+      "mean_fatigue_unavail_ratio": 0.37381367361759515,
+      "mean_activation_tick": 12.445078581799175,
+      "mean_intercluster_share": 0.10198117473929168,
+      "ci95": 0.0039727637559725405,
+      "diff_vs_ctrl": 0.03732954622233782,
+      "se": 0.0020269202836594594,
+      "t_stat": 18.416879303680357,
+      "effect_size": 3.3624467444919226,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_8_BalancedPackage",
+      "mean_completion_ratio": 0.5468306836480017,
+      "mean_queued_ratio": 0.0016571608087022221,
+      "mean_fatigue_unavail_ratio": 0.3641365805581492,
+      "mean_activation_tick": 13.650370916304565,
+      "mean_intercluster_share": 0.26004385974123007,
+      "ci95": 0.012199024075187274,
+      "diff_vs_ctrl": 0.09160236328434213,
+      "se": 0.006223991875095548,
+      "t_stat": 14.71762256806222,
+      "effect_size": 2.6870579577915965,
+      "ge_3se": true,
+      "is_hampa": false
+    }
+  ]
+}
