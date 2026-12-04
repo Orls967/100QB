@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_project_standard  # noqa: E402
+import compare_sim_code  # noqa: E402
 import preflight  # noqa: E402
 import rollback  # noqa: E402
 
@@ -256,3 +257,109 @@ def test_count_test_functions_cpp_and_typescript(tmp_path: Path) -> None:
 
     sim_ts_errs = check_project_standard.check_project(ts_proj, "sim", "typescript", root=tmp_path)
     assert any("typescript" in e and "sim" in e for e in sim_ts_errs)
+
+
+def _make_sim_mock(
+    repo: Path,
+    folder_name: str,
+    day: int,
+    sess: str,
+    *,
+    self_pairs: int = 0,
+    include_small_hash: bool = True,
+    makefile_out_dir: str = "OUT_DIR ?= out\n",
+) -> Path:
+    proj = repo / "projects" / "c" / folder_name
+    (proj / "tests").mkdir(parents=True, exist_ok=True)
+    spec_text = "# SPEC\n"
+    (proj / "SPEC.md").write_text(spec_text, encoding="utf-8")
+    (proj / "README.md").write_text("# Mock Sim\n", encoding="utf-8")
+    (proj / "Makefile").write_text(makefile_out_dir + "all:\n\t@true\n", encoding="utf-8")
+    (proj / "tests" / "selftest.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    (proj / "meta.json").write_text(
+        json.dumps(
+            {
+                "day": day,
+                "session": sess,
+                "topic_no": None,
+                "type": "sim",
+                "language": "c",
+                "topic": "Mock sim",
+                "date": "2026-12-05",
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_dir = repo / "outputs" / f"day{day:03d}{sess}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    spec_sha = hashlib.sha256(spec_text.encode("utf-8")).hexdigest()
+    det = {"det_csv_fnv1a": "1111222233334444", "run1_hash": "1111222233334444", "run2_hash": "1111222233334444"}
+    if include_small_hash:
+        det["small_csv_fnv1a"] = "5555666677778888"
+    (out_dir / "results.json").write_text(
+        json.dumps(
+            {
+                "spec_lock_hash": spec_sha,
+                "all_pairs_audit": {"self_pairs": self_pairs, "missing_pairs": 0},
+                "determinism": det,
+                "criteria": [{"id": f"C{i:02d}", "status": "tercapai"} for i in range(1, 16)],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return proj
+
+
+def test_sim_post_15g_rules_and_legacy_exemption(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+
+    # Compliant >= 15g
+    ok_proj = _make_sim_mock(repo, "day015g_ok_c", 15, "g")
+    assert check_project_standard.check_project(ok_proj, "sim", "c", root=repo) == []
+
+    # (a) self_pairs=1020 rejected by SIM-11
+    bad_sp = _make_sim_mock(repo, "day015h_badsp_c", 15, "h", self_pairs=1020)
+    errs_sp = check_project_standard.check_project(bad_sp, "sim", "c", root=repo)
+    assert any("SIM-11" in e for e in errs_sp)
+
+    # (b) missing small_csv_fnv1a rejected by SIM-12
+    bad_hash = _make_sim_mock(repo, "day015i_badhash_c", 15, "i", include_small_hash=False)
+    errs_hash = check_project_standard.check_project(bad_hash, "sim", "c", root=repo)
+    assert any("SIM-12" in e for e in errs_hash)
+
+    # (c) hardcoded OUT_DIR rejected by SIM-15
+    bad_mk = _make_sim_mock(repo, "day015j_badmk_c", 15, "j", makefile_out_dir="OUT_DIR := ../../../outputs/day015j\n")
+    errs_mk = check_project_standard.check_project(bad_mk, "sim", "c", root=repo)
+    assert any("SIM-15" in e for e in errs_mk)
+
+    # (d) LEGACY_SIM_PROJECTS exempt from SIM-11/12/15
+    legacy_proj = _make_sim_mock(
+        repo,
+        "day016a_cursus_c",
+        16,
+        "a",
+        self_pairs=1020,
+        include_small_hash=False,
+        makefile_out_dir="OUT_DIR := ../../../outputs/day016a\n",
+    )
+    assert check_project_standard.check_project(legacy_proj, "sim", "c", root=repo) == []
+
+
+def test_compare_sim_code(tmp_path: Path) -> None:
+    pa = tmp_path / "proj_a"
+    pb = tmp_path / "proj_b"
+    (pa / "src").mkdir(parents=True)
+    (pb / "src").mkdir(parents=True)
+    (pa / "src" / "main.c").write_text(
+        "// comment\nint hs_step(int x) {\n    return x + 1;\n}\nint hs_unique_a(void) { return 42; }\n",
+        encoding="utf-8",
+    )
+    (pb / "src" / "main.c").write_text(
+        "/* block */\nint bc_step(int x) {\n    return x + 1;\n}\nint bc_unique_b(void) { return 99; }\n",
+        encoding="utf-8",
+    )
+    res = compare_sim_code.compare_projects(pa, pb)
+    assert res["total_lines_a"] == 3
+    assert res["identical_lines"] == 2
+    assert 60.0 < float(res["identical_pct"]) < 70.0
+    assert 30.0 < float(res["domain_specific_pct"]) < 40.0

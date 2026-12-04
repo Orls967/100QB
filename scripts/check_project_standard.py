@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import gzip
 import hashlib
 import json
 import re
@@ -16,6 +18,15 @@ VALID_STATUSES = {"tercapai", "sebagian", "belum tercapai", "hampa", "belum dike
 FORBIDDEN_VAGUE = ("sebaiknya", "idealnya", "kira-kira", "wajar")
 RULE_LINE_RE = re.compile(r"^\s*-\s+\*\*([A-Z]+-\d+)\*\*\s+\[(wajib|opsional)\]:\s+(.+)$")
 MAX_TRACKED_FILE_BYTES = 1048576
+LEGACY_SIM_PROJECTS = {
+    "day015a_hanse_c",
+    "day015b_bocage_c",
+    "day015c_limes_c",
+    "day015d_terroir_c",
+    "day015e_epidosis_c",
+    "day015f_kleroterion_c",
+    "day016a_cursus_c",
+}
 
 
 def lint_standard(root: Path = ROOT_DEFAULT) -> list[str]:
@@ -132,6 +143,32 @@ def _tracked_files(project_dir: Path, root: Path) -> list[Path]:
     return files
 
 
+def _is_sim_post_15g(project_dir: Path, meta: dict) -> bool:
+    """True untuk proyek sim sesi >= 15g di luar daftar pengecualian proyek lama."""
+    if project_dir.name in LEGACY_SIM_PROJECTS:
+        return False
+    day = meta.get("day")
+    sess = str(meta.get("session", ""))
+    if isinstance(day, int) and sess:
+        return (day, sess) >= (15, "g")
+    m = re.match(r"^day(\d{3})([a-z])_", project_dir.name)
+    if m:
+        return (int(m.group(1)), m.group(2)) >= (15, "g")
+    return False
+
+
+def _read_csv_header(out_dir: Path) -> list[str] | None:
+    csv_plain = out_dir / "scenarios_all.csv"
+    csv_gz = out_dir / "scenarios_all.csv.gz"
+    if csv_plain.exists():
+        with csv_plain.open("r", encoding="utf-8", errors="ignore") as f:
+            return next(csv.reader(f), None)
+    if csv_gz.exists():
+        with gzip.open(csv_gz, "rt", encoding="utf-8", errors="ignore") as f:
+            return next(csv.reader(f), None)
+    return None
+
+
 def check_project(
     project_dir: Path,
     kind: str,
@@ -245,6 +282,36 @@ def check_project(
             st = c.get("status") if isinstance(c, dict) else None
             if st not in VALID_STATUSES:
                 errors.append(f"UMM-02: kriteria {cid} memakai status tidak sah '{st}'")
+
+    # SIM-11, SIM-12, SIM-15 (khusus sesi >= 15g)
+    if kind == "sim" and _is_sim_post_15g(project_dir, meta):
+        if res_data is not None:
+            apa = res_data.get("all_pairs_audit", {})
+            if not isinstance(apa, dict) or apa.get("self_pairs") != 0:
+                errors.append(f"SIM-11: all_pairs_audit.self_pairs = {apa.get('self_pairs') if isinstance(apa, dict) else None} (wajib 0)")
+            if res_file is not None:
+                hdr = _read_csv_header(res_file.parent)
+                if hdr is not None:
+                    missing_cols = [col for col in ("observed_pairs", "missing_pairs", "self_pairs") if col not in hdr]
+                    if missing_cols:
+                        errors.append(f"SIM-11: scenarios_all.csv kehilangan kolom pasangan {missing_cols}")
+
+            det = res_data.get("determinism", {})
+            if not isinstance(det, dict):
+                errors.append("SIM-12: results.json kehilangan objek determinism")
+            else:
+                for dk in ("det_csv_fnv1a", "run1_hash", "run2_hash", "small_csv_fnv1a"):
+                    if not det.get(dk):
+                        errors.append(f"SIM-12: determinism kehilangan kunci wajib '{dk}'")
+                if det.get("run1_hash") and det.get("det_csv_fnv1a") and det["run1_hash"] != det["det_csv_fnv1a"]:
+                    if not (det.get("run_hash_definition") or res_data.get("run_hash_definition")):
+                        errors.append("SIM-12: run1_hash != det_csv_fnv1a tanpa bidang 'run_hash_definition'")
+
+        mk = project_dir / "Makefile"
+        if mk.exists():
+            mk_txt = mk.read_text(encoding="utf-8", errors="ignore")
+            if not re.search(r"^\s*OUT_DIR\s*\?=\s*out\b", mk_txt, flags=re.M):
+                errors.append("SIM-15: Makefile wajib memakai 'OUT_DIR ?= out'")
 
     return errors
 
