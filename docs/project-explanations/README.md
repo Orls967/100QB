@@ -108,6 +108,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `16a` (`day016a`) | `konsep S07` | `sim` | `c` | [Cursus: Simulasi Federasi Pos dan Kurir Jarak Terakhir Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day016a_sim_cursus-c.md) |
 | `16b` (`day016b`) | `konsep S08` | `sim` | `cpp` | [Stoa: Simulasi Federasi Pinjam-Antar Perpustakaan Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day016b_sim_stoa-cpp.md) |
 | `16c` (`day016c`) | `konsep S09` | `sim` | `go` | [Dugnad: Simulasi Federasi Brigade Relawan Darurat Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day016c_sim_dugnad-go.md) |
+| `16d` (`day016d`) | `konsep S10` | `sim` | `python` | [Logos: Simulasi Federasi Kapasitas Bahasa, Pelatihan, dan Tinjauan Mutu Sintetis (Python 3.11+ + NumPy, Skala 11e15r, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 9.720 Skenario & CRN](day016d_sim_logos-py.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

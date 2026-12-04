@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 111/200 sesi (56%)** · quant: 50 · sim: 61
+**Progres: 112/200 sesi (56%)** · quant: 50 · sim: 62
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -179,6 +179,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 16a | 109 | `sim` | `c` | Cursus: Simulasi Federasi Pos dan Kurir Jarak Terakhir Sintetis (C11, Konsep S07) | 2026-12-05 | [day016a_cursus_c](projects/c/day016a_cursus_c) |
 | 16b | 110 | `sim` | `cpp` | stoa_interlibrary_loan_federation | 2026-12-05 | [day016b_stoa_cpp](projects/cpp/day016b_stoa_cpp) |
 | 16c | 111 | `sim` | `go` | Dugnad: Simulasi Federasi Brigade Relawan Darurat Sintetis | 2026-12-05 | [day016c_dugnad_go](projects/go/day016c_dugnad_go) |
+| 16d | 112 | `sim` | `python` | Logos: Federasi Kapasitas Bahasa, Pelatihan, dan Tinjauan Mutu Sintetis | 2026-12-05 | [day016d_logos_py](projects/python/day016d_logos_py) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

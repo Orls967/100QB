@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 016d] — 2026-12-05 · Logos: Simulasi Federasi Kapasitas Bahasa, Pelatihan, dan Tinjauan Mutu Sintetis (Python 3.11+ + NumPy, Sim S10, Skala 11e15r)
+
+### Ditambahkan (`day016d`)
+- Proyek Python 3.11+ + NumPy murni (`projects/python/day016d_logos_py/`, `2.784` baris logika / `3.283` total, `OMP_NUM_THREADS=1`, `OPENBLAS_NUM_THREADS=1`, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` `spawn` & uji `/tmp` bit-identik, plus `report.ipynb` baca-saja `SLB-06`):
+  - **Skala 11e15r & Model Kapasitas Bahasa/Pelatihan/Review**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`E00_CourtInterpreters`, `E01_HealthInterpreters`, `E02_SchoolLiaison`, `E03_DocumentOffices` + `26` kategori sintetis), `9.720` skenario (`10×6×3×2×3×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` langkah, `165` tahap (`19.687` entri manifest), dua ledger independen (`ledger_failures=0`), `8/8` tuas kebijakan hidup termasuk *trade-off* non-monoton `POL_2` & `POL_5`, uji interaksi `POL_8` (`t=-5.90`), dan plasebo bit-identik (`t=0.00`).
+  - **Output & Verifikasi (`outputs/day016d/`)**: dual *full run* (`78,65 s` & `80,95 s`, `8` worker, `rss=115,05 MB` / `115,25 MB`, `hash=362cff89ad13d01f`, `small_csv_fnv1a=c589eb31fbf684a3`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=998 B`, `med=1.638 B`, `max=4.697 B`), `scenarios_all.csv.gz` (`363 KB`) & `svgs_all.tar.gz` (`577 KB`) lolos `verify 016d`, **`15/15 tercapai`**, `0 hampa`, serta [day016d_sim_logos-py.md](project-explanations/day016d_sim_logos-py.md).
+
 ## [Hari 016c] — 2026-12-05 · Dugnad: Simulasi Federasi Brigade Relawan Darurat Sintetis (Go 1.22+, Sim S09, Skala 11e15)
 
 ### Ditambahkan (`day016c`)
