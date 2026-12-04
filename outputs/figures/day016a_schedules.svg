@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440">
+<rect width="800" height="440" fill="#064e3b"/>
+<text x="32" y="34" fill="#f8fafc" font-size="16" font-weight="bold">Cursus S07: Relay Schedule Regimes (SCH_0..SCH_8) & Capacity Levels</text>
+<line x1="64" y1="56" x2="64" y2="380" stroke="#64748b" stroke-width="1.5"/>
+<line x1="64" y1="380" x2="760" y2="380" stroke="#64748b" stroke-width="1.5"/>
+<polyline fill="none" stroke="#a7f3d0" stroke-width="2.5" points="90,258 168,256 246,258 324,216 402,256 480,289 558,288 636,260 714,213 "/>
+<circle cx="90" cy="258" r="5" fill="#34d399"/>
+<text x="74" y="400" fill="#d1fae5" font-size="10">SCH_0</text>
+<circle cx="168" cy="256" r="5" fill="#34d399"/>
+<text x="152" y="400" fill="#d1fae5" font-size="10">SCH_1</text>
+<circle cx="246" cy="258" r="5" fill="#34d399"/>
+<text x="230" y="400" fill="#d1fae5" font-size="10">SCH_2</text>
+<circle cx="324" cy="216" r="5" fill="#34d399"/>
+<text x="308" y="400" fill="#d1fae5" font-size="10">SCH_3</text>
+<circle cx="402" cy="256" r="5" fill="#34d399"/>
+<text x="386" y="400" fill="#d1fae5" font-size="10">SCH_4</text>
+<circle cx="480" cy="289" r="5" fill="#34d399"/>
+<text x="464" y="400" fill="#d1fae5" font-size="10">SCH_5</text>
+<circle cx="558" cy="288" r="5" fill="#34d399"/>
+<text x="542" y="400" fill="#d1fae5" font-size="10">SCH_6</text>
+<circle cx="636" cy="260" r="5" fill="#34d399"/>
+<text x="620" y="400" fill="#d1fae5" font-size="10">SCH_7</text>
+<circle cx="714" cy="213" r="5" fill="#34d399"/>
+<text x="698" y="400" fill="#d1fae5" font-size="10">SCH_8</text>
+</svg>

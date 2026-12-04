@@ -1,0 +1,2 @@
+scenario_id,dis,sch,dem,cap,rule,pol,parcels_entered,parcels_delivered,parcels_on_time,parcels_missed_relay,parcels_in_transit_wait,parcels_lost_rule,parcels_end_queue,on_time_delivery_pct,missed_handoffs_per_1000,median_delivery_hours,p95_delivery_hours,queue_load_parcel_hours,throughput_per_step,mean_graph_dist_su,cluster_disparity_idx,disrupted_on_time_pct,routed_pairs
+17,0,0,0,0,1,8,3180,3149,1496,263,4436,31,0,47.044025,82.704403,5.995458,10.902148,4436.000000,4.998413,54.857097,0.271257,38.793103,56393

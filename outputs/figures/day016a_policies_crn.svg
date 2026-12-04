@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440">
+<rect width="800" height="440" fill="#0f172a"/>
+<text x="32" y="34" fill="#f8fafc" font-size="16" font-weight="bold">Cursus S07: On-Time Delivery % Across 9 Policies (CRN Mean & CI95)</text>
+<line x1="64" y1="56" x2="64" y2="380" stroke="#64748b" stroke-width="1.5"/>
+<line x1="64" y1="380" x2="760" y2="380" stroke="#64748b" stroke-width="1.5"/>
+<line x1="64" y1="300" x2="760" y2="300" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="18" y="304" fill="#94a3b8" font-size="11">25%</text>
+<line x1="64" y1="220" x2="760" y2="220" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="18" y="224" fill="#94a3b8" font-size="11">50%</text>
+<line x1="64" y1="140" x2="760" y2="140" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="18" y="144" fill="#94a3b8" font-size="11">75%</text>
+<line x1="64" y1="60" x2="760" y2="60" stroke="#334155" stroke-dasharray="4,4"/>
+<text x="18" y="64" fill="#94a3b8" font-size="11">100%</text>
+<rect x="84" y="256" width="48" height="124" fill="#60a5fa" rx="3"/>
+<line x1="108" y1="250" x2="108" y2="262" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="90" y="400" fill="#cbd5e1" font-size="11">POL_0</text>
+<text x="88" y="245" fill="#e2e8f0" font-size="10">38.85</text>
+<rect x="158" y="246" width="48" height="134" fill="#34d399" rx="3"/>
+<line x1="182" y1="239" x2="182" y2="253" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="164" y="400" fill="#cbd5e1" font-size="11">POL_1</text>
+<text x="162" y="234" fill="#e2e8f0" font-size="10">42.01</text>
+<rect x="232" y="241" width="48" height="139" fill="#fbbf24" rx="3"/>
+<line x1="256" y1="234" x2="256" y2="248" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="238" y="400" fill="#cbd5e1" font-size="11">POL_2</text>
+<text x="236" y="229" fill="#e2e8f0" font-size="10">43.65</text>
+<rect x="306" y="264" width="48" height="116" fill="#f87171" rx="3"/>
+<line x1="330" y1="258" x2="330" y2="270" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="312" y="400" fill="#cbd5e1" font-size="11">POL_3</text>
+<text x="310" y="253" fill="#e2e8f0" font-size="10">36.37</text>
+<rect x="380" y="259" width="48" height="121" fill="#a78bfa" rx="3"/>
+<line x1="404" y1="254" x2="404" y2="264" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="386" y="400" fill="#cbd5e1" font-size="11">POL_4</text>
+<text x="384" y="249" fill="#e2e8f0" font-size="10">37.81</text>
+<rect x="454" y="254" width="48" height="126" fill="#2dd4bf" rx="3"/>
+<line x1="478" y1="248" x2="478" y2="260" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="460" y="400" fill="#cbd5e1" font-size="11">POL_5</text>
+<text x="458" y="243" fill="#e2e8f0" font-size="10">39.65</text>
+<rect x="528" y="231" width="48" height="149" fill="#fb923c" rx="3"/>
+<line x1="552" y1="226" x2="552" y2="236" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="534" y="400" fill="#cbd5e1" font-size="11">POL_6</text>
+<text x="532" y="221" fill="#e2e8f0" font-size="10">46.86</text>
+<rect x="602" y="252" width="48" height="128" fill="#f472b6" rx="3"/>
+<line x1="626" y1="246" x2="626" y2="258" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="608" y="400" fill="#cbd5e1" font-size="11">POL_7</text>
+<text x="606" y="241" fill="#e2e8f0" font-size="10">40.06</text>
+<rect x="676" y="253" width="48" height="127" fill="#38bdf8" rx="3"/>
+<line x1="700" y1="246" x2="700" y2="260" stroke="#f8fafc" stroke-width="1.5"/>
+<text x="682" y="400" fill="#cbd5e1" font-size="11">POL_8</text>
+<text x="680" y="241" fill="#e2e8f0" font-size="10">39.79</text>
+</svg>
