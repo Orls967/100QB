@@ -1,6 +1,6 @@
 # Standar Bahasa TypeScript 200QB
 
-Standar proyek TypeScript khusus untuk `quant` pada sesi 103–200 (tidak dipakai untuk `sim` karena skala `11e`/`11e15` terlalu berat untuk satu proses Node).
+Standar proyek TypeScript untuk `sim` (dengan `node:worker_threads`, lihat `SIM_BAHASA.md`) dan `quant` pada sesi 103–200.
 
 ## Daftar Aturan
 

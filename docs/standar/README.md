@@ -5,7 +5,8 @@ Kumpulan standar terukur dan gerbang praflight untuk sesi 103–200 (perluasan 1
 ## Daftar Berkas
 
 - [UMUM.md](UMUM.md) — `12` aturan lintas jenis (`UMM-01` s.d. `UMM-12`).
-- [SIM.md](SIM.md) — `15` aturan proyek simulasi skala `11e` atau `11e15` (`SIM-01` s.d. `SIM-15`).
+- [SIM.md](SIM.md) — `17` aturan proyek simulasi skala `11e`, `11e15`, atau `11e15r` (`SIM-01` s.d. `SIM-17`).
+- [SIM_BAHASA.md](SIM_BAHASA.md) — `7` aturan khusus simulasi lintas bahasa (`SLB-01` s.d. `SLB-07`).
 - [QUANT.md](QUANT.md) — `10` aturan proyek kuantitatif (`QNT-01` s.d. `QNT-10`).
 - [BAHASA_C.md](BAHASA_C.md) — `7` aturan C11 (`C-01` s.d. `C-07`).
 - [BAHASA_CPP.md](BAHASA_CPP.md) — `7` aturan C++20 (`CPP-01` s.d. `CPP-07`).

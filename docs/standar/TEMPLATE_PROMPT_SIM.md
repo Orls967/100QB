@@ -6,12 +6,12 @@ Salin seluruh kerangka ini untuk setiap prompt sesi `sim` dan isi nilai di dalam
 ## KARTU STANDAR
 
 jenis: sim
-bahasa: <c|cpp>
+bahasa: <c|cpp|rust|go|typescript|python|ruby>
 kode_konsep: <S01..S48>
 nama_proyek: <satu_kata_dari_reference_md>
-skala: <11e|11e15>
+skala: <11e|11e15|11e15r>
 jumlah_kriteria: 15
-maks_commit: <10 untuk 11e, 15 untuk 11e15>
+maks_commit: <10 untuk 11e, 15 untuk 11e15 atau 11e15r>
 maks_berkas_terlacak: 60
 jumlah_tes: 1
 versi_standar: <hash_gabungan_STANDAR_lock>
@@ -30,10 +30,15 @@ Jika perintah keluar dengan kode selain `0` atau mencetak `GAGAL PRAFLIGHT`, hen
 
 ## Tugas
 
-Ikuti standar `<hash_gabungan_STANDAR_lock>` (`docs/standar/UMUM.md`, `docs/standar/SIM.md` khususnya `SIM-01`–`SIM-15` termasuk `SIM-11`, `SIM-12`, `SIM-13`, `SIM-14`, `SIM-15`, dan `docs/standar/BAHASA_C.md` atau `docs/standar/BAHASA_CPP.md`).
-Bangun proyek simulasi (`c` atau `cpp`) di `projects/<bahasa>/<nomor_hari_sesi>_<nama_proyek>_<bahasa>/` untuk konsep `<kode_konsep>` dengan skala terkunci `<skala>` (`11e`: `680` entitas, `220` peran, `20` ekosistem, `64800` skenario, `461720` pasangan terarah, `420` langkah, `110` tahap; `11e15`: `1020` entitas, `330` peran, `30` ekosistem, `97200` skenario, `1039380` pasangan terarah, `630` langkah, `165` tahap).
+Ikuti standar `<hash_gabungan_STANDAR_lock>` (`docs/standar/UMUM.md`, `docs/standar/SIM.md` `SIM-01`–`SIM-17`, `docs/standar/SIM_BAHASA.md` `SLB-01`–`SLB-07`, dan `docs/standar/BAHASA_<BAHASA>.md`).
+Bangun proyek simulasi (`<bahasa>`) di `projects/<bahasa>/<nomor_hari_sesi>_<nama_proyek>_<akhiran>/` (akhiran `c`, `cpp`, `rs`, `go`, `ts`, `py`, atau `rb`) untuk konsep `<kode_konsep>` dengan skala terkunci `<skala>`.
+Pemetaan bahasa ke tier wajib (`SIM-16`): `c`, `cpp`, `rust`, `go`, `typescript` -> `11e` atau `11e15`; `python`, `ruby` -> hanya `11e15r`.
+Angka skala:
+- `11e`: `680` entitas, `220` peran, `20` ekosistem, `64800` skenario, `461720` pasangan terarah, `420` langkah, `110` tahap, SVG `>=4370`, manifest `>=70313`, baris logika `>=1850`.
+- `11e15`: `1020` entitas, `330` peran, `30` ekosistem, `97200` skenario, `1039380` pasangan terarah, `630` langkah, `165` tahap, SVG `>=6555`, manifest `>=105470`, baris logika `>=2775`.
+- `11e15r`: `1020` entitas, `330` peran, `30` ekosistem, `9720` skenario, `1039380` pasangan terarah, `630` langkah, `165` tahap, SVG `>=6555`, manifest `>=19440`, baris logika `>=2775`.
 Kunci `SPEC.md` dan catat `spec_lock_hash` sebelum eksekusi penuh.
-Pastikan `outputs/<nomor_hari_sesi>/results.json` mencatat `det_csv_fnv1a`, `run1_hash`, `run2_hash`, `small_csv_fnv1a` (dan `run_hash_definition` bila `run1_hash != det_csv_fnv1a`), serta `.gitignore` mengecualikan keluaran mentah (`scenarios_all.csv`, `traces/trace_all_*.csv`, dan `svgs/*.svg` di luar `24` sampel terlacak).
+Pastikan `outputs/<nomor_hari_sesi>/results.json` mencatat `counts.logical_lines`, `counts.total_lines`, `det_csv_fnv1a`, `run1_hash`, `run2_hash`, `small_csv_fnv1a` (dan `run_hash_definition` bila `run1_hash != det_csv_fnv1a`), serta `.gitignore` mengecualikan keluaran mentah (`scenarios_all.csv`, `traces/trace_all_*.csv`, dan `svgs/*.svg` di luar `24` sampel terlacak).
 
 ## Kriteria
 
@@ -42,8 +47,8 @@ Gunakan hanya `5` status sah (`tercapai`, `sebagian`, `belum tercapai`, `hampa`,
 
 ## Batas
 
-- Maksimal `10` commit atas nama `Orls967 <2410817210017@mhs.ulm.ac.id>` tanpa trailer lain; jangan `git push`.
-- Maksimal `60` berkas terlacak pada folder proyek; tepat `1` executable `selftest` di `tests/selftest.c` (atau `tests/selftest.cpp`).
+- Maksimal `10` commit (`11e`) atau `15` commit (`11e15`/`11e15r`) atas nama `Orls967 <2410817210017@mhs.ulm.ac.id>` tanpa trailer lain; jangan `git push`.
+- Maksimal `60` berkas terlacak pada folder proyek; `Makefile` seragam `SIM-17` (`make`, `make selftest`, `make small`, `make run`, `make workers`, `make verify`) dengan tepat `1` fungsi tes sesuai `BAHASA_<BAHASA>.md`.
 - Jangan mencentang `docs/ROADMAP.md`; perbarui penomoran `README.md` per sesi dan tulis dokumen penjelasan `11` bagian di `docs/project-explanations/`.
-- Jalankan `pytest -q`, `python scripts/check_docs.py`, dan `python scripts/check_project_standard.py --kind sim --lang <c|cpp> <folder-proyek>` sebelum commit terakhir.
+- Jalankan `pytest -q`, `python scripts/check_docs.py`, dan `python scripts/check_project_standard.py --kind sim --lang <bahasa> <folder-proyek>` sebelum commit terakhir.
 ````
