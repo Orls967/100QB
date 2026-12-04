@@ -34,10 +34,12 @@ REQUIRED_CARD_FIELDS = (
 )
 LANG_FILES = {
     "c": "BAHASA_C.md",
+    "cpp": "BAHASA_CPP.md",
     "rust": "BAHASA_RUST.md",
     "go": "BAHASA_GO.md",
     "python": "BAHASA_PYTHON.md",
     "ruby": "BAHASA_RUBY.md",
+    "typescript": "BAHASA_TYPESCRIPT.md",
 }
 
 
@@ -239,8 +241,9 @@ def validate_prompt(prompt_path: Path, root: Path = ROOT_DEFAULT) -> list[str]:
     if jenis == "sim":
         if skala not in ("11e", "11e15"):
             errors.append(f"SIM-01/SIM-10: bidang 'skala'='{skala}' wajib '11e' atau '11e15' untuk sim")
+        if bahasa not in {"c", "cpp"}:
+            errors.append(f"SIM-04: bahasa '{bahasa}' tidak sah untuk sim (wajib 'c' atau 'cpp')")
         expected = {
-            "bahasa": "c",
             "jumlah_kriteria": "15",
             "maks_commit": "15" if skala == "11e15" else "10",
             "maks_berkas_terlacak": "60",
@@ -250,7 +253,7 @@ def validate_prompt(prompt_path: Path, root: Path = ROOT_DEFAULT) -> list[str]:
             if card.get(k) != exp:
                 errors.append(f"SIM-01/SIM-02: bidang '{k}'='{card.get(k)}' wajib '{exp}' untuk sim")
     elif jenis == "quant":
-        if bahasa not in {"rust", "go", "python", "ruby"}:
+        if bahasa not in {"rust", "go", "python", "ruby", "cpp", "typescript"}:
             errors.append(f"QNT-07: bahasa '{bahasa}' tidak sah untuk quant")
         if card.get("jumlah_tes") != "1":
             errors.append(f"QNT-08: jumlah_tes='{card.get('jumlah_tes')}' wajib '1'")

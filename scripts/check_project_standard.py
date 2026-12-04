@@ -60,6 +60,15 @@ def _count_test_functions(project_dir: Path, lang: str) -> int:
             text = f.read_text(encoding="utf-8", errors="ignore")
             count += len(re.findall(r"\bint\s+main\s*\(", text))
         return count
+    if lang == "cpp":
+        tests_dir = project_dir / "tests"
+        if not tests_dir.exists():
+            return 0
+        count = 0
+        for f in sorted(tests_dir.glob("*.cpp")):
+            text = f.read_text(encoding="utf-8", errors="ignore")
+            count += len(re.findall(r"\bint\s+main\s*\(", text))
+        return count
     if lang == "rust":
         count = 0
         for sub in ("src", "tests"):
@@ -88,6 +97,14 @@ def _count_test_functions(project_dir: Path, lang: str) -> int:
             for f in test_dir.rglob("*.rb"):
                 text = f.read_text(encoding="utf-8", errors="ignore")
                 count += len(re.findall(r"^\s*def\s+test_\w*", text, flags=re.M))
+        return count
+    if lang == "typescript":
+        count = 0
+        tests_dir = project_dir / "tests"
+        if tests_dir.exists():
+            for f in sorted(tests_dir.rglob("*.ts")):
+                text = f.read_text(encoding="utf-8", errors="ignore")
+                count += len(re.findall(r"^\s*test\s*\(", text, flags=re.M))
         return count
     return 0
 
@@ -124,6 +141,8 @@ def check_project(
 ) -> list[str]:
     """Periksa proyek terhadap aturan terukur standar 200QB."""
     errors: list[str] = []
+    if kind == "sim" and lang == "typescript":
+        return ["SIM-04/TS-01: bahasa 'typescript' tidak sah untuk proyek 'sim' (khusus 'quant')"]
     if not project_dir.is_dir():
         return [f"UMM-00: folder proyek tidak ditemukan: {project_dir}"]
 
@@ -134,10 +153,12 @@ def check_project(
     # Layout per bahasa
     lang_req: dict[str, tuple[str, list[str]]] = {
         "c": ("C-01", ["Makefile", "tests/selftest.c"]),
+        "cpp": ("CPP-01", ["Makefile", "tests/selftest.cpp", "src/main.cpp"]),
         "rust": ("RST-01", ["Cargo.toml", "src/lib.rs", "src/main.rs", "tests/selftest.rs"]),
         "go": ("GO-01", ["go.mod", "selftest_test.go"]),
         "python": ("PY-01", ["run.py", "tests/test_selftest.py"]),
         "ruby": ("RB-01", ["Rakefile", "test/test_selftest.rb"]),
+        "typescript": ("TS-01", ["package.json", "tsconfig.json", "src/main.ts", "tests/selftest.test.ts"]),
     }
     rule_id, reqs = lang_req[lang]
     for r in reqs:
@@ -213,10 +234,16 @@ def check_project(
                     if ck not in cs:
                         errors.append(f"QNT-09: criteria_summary kehilangan kunci '{ck}'")
 
-        for idx, c in enumerate(criteria):
-            st = c.get("status")
+        if isinstance(criteria, dict):
+            criteria_items = list(criteria.items())
+        else:
+            criteria_items = [
+                (c.get("id", f"#{idx}") if isinstance(c, dict) else f"#{idx}", c)
+                for idx, c in enumerate(criteria)
+            ]
+        for cid, c in criteria_items:
+            st = c.get("status") if isinstance(c, dict) else None
             if st not in VALID_STATUSES:
-                cid = c.get("id", f"#{idx}")
                 errors.append(f"UMM-02: kriteria {cid} memakai status tidak sah '{st}'")
 
     return errors
@@ -226,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Pemeriksa standar proyek dan dokumen standar 200QB.")
     p.add_argument("--lint-standard", action="store_true", help="Periksa berkas di docs/standar/")
     p.add_argument("--kind", choices=("sim", "quant"), help="Jenis proyek")
-    p.add_argument("--lang", choices=("c", "rust", "go", "python", "ruby"), help="Bahasa proyek")
+    p.add_argument("--lang", choices=("c", "cpp", "rust", "go", "python", "ruby", "typescript"), help="Bahasa proyek")
     p.add_argument("--root", type=Path, default=ROOT_DEFAULT, help="Root direktori repo")
     p.add_argument("--results", type=Path, default=None, help="Path opsional ke results.json")
     p.add_argument("project_dir", nargs="?", type=Path, help="Folder proyek yang diperiksa")

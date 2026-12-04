@@ -164,3 +164,95 @@ def test_check_project_standard(tmp_path: Path) -> None:
     )
     errs = check_project_standard.check_project(proj, "quant", "python", root=repo)
     assert any("UMM-01" in e for e in errs)
+
+
+def test_preflight_cpp_and_typescript_languages(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+    standar = repo / "docs" / "standar"
+    standar.mkdir(parents=True)
+    files_content = {
+        "UMUM.md": "- **UMM-01** [wajib]: Satu tes. Bukti: `x`. Cek: `y`.\n",
+        "SIM.md": "- **SIM-01** [wajib]: Skala 11e. Bukti: `x`. Cek: `y`.\n",
+        "QUANT.md": "- **QNT-07** [wajib]: Quant. Bukti: `x`. Cek: `y`.\n",
+        "BAHASA_CPP.md": "- **CPP-01** [wajib]: Layout C++. Bukti: `x`. Cek: `y`.\n",
+        "BAHASA_TYPESCRIPT.md": "- **TS-01** [wajib]: Layout TS. Bukti: `x`. Cek: `y`.\n",
+    }
+    entries = []
+    lock_lines = ["# STANDAR.lock", ""]
+    for name in sorted(files_content):
+        (standar / name).write_text(files_content[name], encoding="utf-8")
+        h = hashlib.sha256((standar / name).read_bytes()).hexdigest()
+        entries.append((name, h))
+        lock_lines.append(f"{h}  {name}")
+    combined = hashlib.sha256(
+        ("\n".join(f"{n}  {h}" for n, h in sorted(entries)) + "\n").encode("utf-8")
+    ).hexdigest()
+    lock_lines += ["", f"versi_standar: {combined}"]
+    (standar / "STANDAR.lock").write_text("\n".join(lock_lines) + "\n", encoding="utf-8")
+
+    (repo / "docs" / "PENGEMBANGAN_200QB.md").write_text(
+        "| S01 | Penjadwalan dermaga | slot sandar | ContainerPorts |\n"
+        "| Q01 | Volatility surface | vol | VolSurf |\n",
+        encoding="utf-8",
+    )
+    (repo / "reference.md").write_text("- **Kaizen (改善)** — perbaikan.\n", encoding="utf-8")
+    proj_meta = repo / "projects" / "c" / "day014c_gongsheng_c"
+    proj_meta.mkdir(parents=True)
+    (proj_meta / "meta.json").write_text(
+        json.dumps({"day": 14, "session": "c", "date": "2026-12-03"}), encoding="utf-8"
+    )
+    (repo / "tests").mkdir()
+    (repo / "tests" / "test_ok.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "chore: setup cpp/ts fixture")
+
+    today_wita = datetime.now(ZoneInfo("Asia/Makassar")).strftime("%Y-%m-%d")
+
+    def _write_card(name: str, jenis: str, bahasa: str, kode: str, skala: str, k: int, mc: int) -> Path:
+        p = tmp_path / name
+        p.write_text(
+            f"## KARTU STANDAR\n\n"
+            f"jenis: {jenis}\nbahasa: {bahasa}\nkode_konsep: {kode}\nnama_proyek: Kaizen\n"
+            f"skala: {skala}\njumlah_kriteria: {k}\nmaks_commit: {mc}\nmaks_berkas_terlacak: 60\n"
+            f"jumlah_tes: 1\nversi_standar: {combined}\ntanggal_wita: {today_wita}\n"
+            f"nomor_hari_sesi: day015a\n\n## Tugas\n\nIkuti standar {combined}.\n",
+            encoding="utf-8",
+        )
+        return p
+
+    sim_cpp = _write_card("sim_cpp.md", "sim", "cpp", "S01", "11e", 15, 10)
+    assert preflight.validate_prompt(sim_cpp, root=repo) == []
+
+    sim_ts = _write_card("sim_ts.md", "sim", "typescript", "S01", "11e", 15, 10)
+    sim_ts_errs = preflight.validate_prompt(sim_ts, root=repo)
+    assert any("SIM-04" in e and "typescript" in e for e in sim_ts_errs)
+
+    quant_ts = _write_card("quant_ts.md", "quant", "typescript", "Q01", "penuh", 14, 5)
+    assert preflight.validate_prompt(quant_ts, root=repo) == []
+
+    quant_cpp = _write_card("quant_cpp.md", "quant", "cpp", "Q01", "penuh", 14, 5)
+    assert preflight.validate_prompt(quant_cpp, root=repo) == []
+
+
+def test_count_test_functions_cpp_and_typescript(tmp_path: Path) -> None:
+    cpp_proj = tmp_path / "cpp_proj"
+    (cpp_proj / "tests").mkdir(parents=True)
+    (cpp_proj / "tests" / "selftest.cpp").write_text("int main(void) { return 0; }\n", encoding="utf-8")
+    assert check_project_standard._count_test_functions(cpp_proj, "cpp") == 1
+
+    ts_proj = tmp_path / "ts_proj"
+    (ts_proj / "tests").mkdir(parents=True)
+    (ts_proj / "tests" / "selftest.test.ts").write_text(
+        'import test from "node:test";\ntest("selftest", () => {});\n',
+        encoding="utf-8",
+    )
+    assert check_project_standard._count_test_functions(ts_proj, "typescript") == 1
+
+    (ts_proj / "tests" / "selftest.test.ts").write_text(
+        'import test from "node:test";\ntest("one", () => {});\n  test("two", () => {});\n',
+        encoding="utf-8",
+    )
+    assert check_project_standard._count_test_functions(ts_proj, "typescript") == 2
+
+    sim_ts_errs = check_project_standard.check_project(ts_proj, "sim", "typescript", root=tmp_path)
+    assert any("typescript" in e and "sim" in e for e in sim_ts_errs)
