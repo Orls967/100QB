@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Logos Policy Quality #0012</text>
+<rect x="28" y="77.8" width="34" height="172.2" fill="#475569"/>
+<text x="37" y="268" font-family="monospace" font-size="9" fill="#334155">P0</text>
+<rect x="76" y="70.9" width="34" height="179.1" fill="#2563eb"/>
+<text x="85" y="268" font-family="monospace" font-size="9" fill="#334155">P1</text>
+<rect x="124" y="77.8" width="34" height="172.2" fill="#059669"/>
+<text x="133" y="268" font-family="monospace" font-size="9" fill="#334155">P2</text>
+<rect x="172" y="131.6" width="34" height="118.4" fill="#d97706"/>
+<text x="181" y="268" font-family="monospace" font-size="9" fill="#334155">P3</text>
+<rect x="220" y="76.5" width="34" height="173.5" fill="#7c3aed"/>
+<text x="229" y="268" font-family="monospace" font-size="9" fill="#334155">P4</text>
+<rect x="268" y="77.8" width="34" height="172.2" fill="#db2777"/>
+<text x="277" y="268" font-family="monospace" font-size="9" fill="#334155">P5</text>
+<rect x="316" y="67.5" width="34" height="182.5" fill="#0891b2"/>
+<text x="325" y="268" font-family="monospace" font-size="9" fill="#334155">P6</text>
+<rect x="364" y="77.8" width="34" height="172.2" fill="#dc2626"/>
+<text x="373" y="268" font-family="monospace" font-size="9" fill="#334155">P7</text>
+<rect x="412" y="72.8" width="34" height="177.2" fill="#0f766e"/>
+<text x="421" y="268" font-family="monospace" font-size="9" fill="#334155">P8</text>
+<text x="16" y="288" font-family="monospace" font-size="10" fill="#475569">sc=00012 D0_Nominal</text>
+</svg>

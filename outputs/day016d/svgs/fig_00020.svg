@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Logos Defect vs Review Wait #0020</text>
+<line x1="36" y1="250" x2="452" y2="250" stroke="#475569" stroke-width="1"/>
+<line x1="36" y1="44" x2="36" y2="250" stroke="#475569" stroke-width="1"/>
+<circle cx="76.0" cy="193.9" r="3.0" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="186.7" r="3.8" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="186.3" r="4.6" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="208.8" r="5.4" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="76.7" cy="205.2" r="3.0" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="95.1" cy="218.8" r="3.8" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="82.8" cy="200.6" r="4.6" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="185.7" r="5.4" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="86.9" cy="217.1" r="3.0" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="76.0" cy="193.6" r="3.8" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="188.0" r="4.6" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="188.0" r="5.4" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="210.7" r="3.0" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="76.7" cy="202.6" r="3.8" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="103.9" cy="213.9" r="4.6" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="82.8" cy="202.0" r="5.4" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="188.2" r="3.0" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="86.9" cy="218.6" r="3.8" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="76.0" cy="195.1" r="4.6" fill="#7c3aed" fill-opacity="0.72"/>
+<circle cx="73.2" cy="188.1" r="5.4" fill="#7c3aed" fill-opacity="0.72"/>
+</svg>

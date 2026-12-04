@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Logos Competency Curve #0019</text>
+<polygon points="30,245 30.0,157.3 58.0,155.6 86.0,153.9 114.0,152.2 142.0,150.5 170.0,136.2 198.0,134.5 226.0,132.7 254.0,131.0 282.0,129.3 310.0,127.6 338.0,113.3 366.0,111.6 394.0,109.9 422.0,108.2 450.0,106.5 450,245" fill="#bbf7d0" fill-opacity="0.45"/>
+<polyline points="30.0,157.3 58.0,155.6 86.0,153.9 114.0,152.2 142.0,150.5 170.0,136.2 198.0,134.5 226.0,132.7 254.0,131.0 282.0,129.3 310.0,127.6 338.0,113.3 366.0,111.6 394.0,109.9 422.0,108.2 450.0,106.5" fill="none" stroke="#15803d" stroke-width="2.2"/>
+<line x1="30" y1="245" x2="450" y2="245" stroke="#334155" stroke-width="1"/>
+<text x="16" y="284" font-family="monospace" font-size="10" fill="#475569">fpq=0.8461 def=0.0893</text>
+</svg>
