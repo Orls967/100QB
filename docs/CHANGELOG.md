@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 016a] — 2026-12-05 · Cursus: Simulasi Federasi Pos dan Kurir Jarak Terakhir Sintetis (C11, Sim S07, Skala 11e15)
+
+### Ditambahkan (`day016a`)
+- Proyek C11 murni (`projects/c/day016a_cursus_c/`, `-std=c11 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `2.777` baris logika / `3.092` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e15 & Model Hub-Spoke/Relai**: `1.020` entitas, `330` peran, `30` ekosistem (`UrbanHubs`, `RuralRoutes`, `IslandLinks`, `ParcelLockers` + `26` kategori sintetis), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan terarah/skenario, `630` langkah, `165` tahap (`106.530` entri manifest), `0` alokasi hot-loop, neraca paket independen (`unbalanced=0`).
+  - **Output & Verifikasi (`outputs/day016a/`)**: dual *full run* (`40,8570 s` & `39,7299 s`, `workers=8`, `rss=22,22 MB`, `hash=9266656f2908ed25`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=1.365 B`, `med=2.825 B`, `max=6.948 B`), `scenarios_all.csv.gz` (`4,8 MB`) & `svgs_all.tar.gz` (`966 KB`) lolos `verify 016a`, **`14/15 tercapai`** (`C13` `belum tercapai` dilaporkan apa adanya), `0 hampa`, serta [day016a_sim_cursus-c.md](project-explanations/day016a_sim_cursus-c.md).
+
 ## [Hari 015f] — 2026-12-04 · Kleroterion: Simulasi Federasi Alokasi Donor Darah dan Organ Sintetis (C11, Sim S06, Skala 11e15)
 
 ### Ditambahkan (`day015f`)
