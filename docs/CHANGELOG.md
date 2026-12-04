@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 016b] — 2026-12-05 · Stoa: Simulasi Federasi Pinjam-Antar Perpustakaan Sintetis (C++20, Sim S08, Skala 11e15)
+
+### Ditambahkan (`day016b`)
+- Proyek C++20 murni (`projects/cpp/day016b_stoa_cpp/`, `-std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, `2.789` baris logika / `3.236` total, `make selftest` tunggal lulus, paritas `workers 1/2/4/8` & `-O0` bit-identik):
+  - **Skala 11e15 & Model Antrean Tahanan/Keausan/Drift**: `1.020` entitas, `330` peran, `30` ekosistem (`PublicLibraries`, `SchoolShelves`, `ArchiveRooms`, `MobileLibraries` + `26` kategori sintetis), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` langkah, `165` tahap (`105.555` entri manifest), `0` alokasi hot-loop, neraca independen (`ledger_failures=0`), `8/8` tuas kebijakan hidup termasuk *trade-off* non-monoton `POL_2`.
+  - **Output & Verifikasi (`outputs/day016b/`)**: dual *full run* (`57,3229 s` & `54,1832 s`, `workers=8`, `rss=23,97 MB`, `hash=5845aefc4e74f563`, `small_csv_fnv1a=b4b21409391d10e4`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=1.392 B`, `med=1.810 B`, `max=5.179 B`), `scenarios_all.csv.gz` (`5,4 MB`) & `svgs_all.tar.gz` (`1,1 MB`) lolos `verify 016b`, **`15/15 tercapai`**, `0 hampa`, serta [day016b_sim_stoa-cpp.md](project-explanations/day016b_sim_stoa-cpp.md).
+
 ## [Hari 016a] — 2026-12-05 · Cursus: Simulasi Federasi Pos dan Kurir Jarak Terakhir Sintetis (C11, Sim S07, Skala 11e15)
 
 ### Ditambahkan (`day016a`)

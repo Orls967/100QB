@@ -106,6 +106,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `15e` (`day015e`) | `konsep S05` | `sim` | `c` | [Epidosis: Federasi Bank Benih dan Pertukaran Varietas Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day015e_sim_epidosis-c.md) |
 | `15f` (`day015f`) | `konsep S06` | `sim` | `c` | [Kleroterion: Simulasi Federasi Alokasi Donor Darah dan Organ Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day015f_sim_kleroterion-c.md) |
 | `16a` (`day016a`) | `konsep S07` | `sim` | `c` | [Cursus: Simulasi Federasi Pos dan Kurir Jarak Terakhir Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day016a_sim_cursus-c.md) |
+| `16b` (`day016b`) | `konsep S08` | `sim` | `cpp` | [Stoa: Simulasi Federasi Pinjam-Antar Perpustakaan Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day016b_sim_stoa-cpp.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
