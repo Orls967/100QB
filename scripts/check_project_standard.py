@@ -27,6 +27,10 @@ LEGACY_SIM_PROJECTS = {
     "day015f_kleroterion_c",
     "day016a_cursus_c",
 }
+PRE_SIM17_PROJECTS = {
+    "day016b_stoa_cpp",
+}
+SIM_MAKEFILE_TARGETS = ("all", "selftest", "small", "run", "workers", "verify")
 
 
 def lint_standard(root: Path = ROOT_DEFAULT) -> list[str]:
@@ -178,8 +182,6 @@ def check_project(
 ) -> list[str]:
     """Periksa proyek terhadap aturan terukur standar 200QB."""
     errors: list[str] = []
-    if kind == "sim" and lang == "typescript":
-        return ["SIM-04/TS-01: bahasa 'typescript' tidak sah untuk proyek 'sim' (khusus 'quant')"]
     if not project_dir.is_dir():
         return [f"UMM-00: folder proyek tidak ditemukan: {project_dir}"]
 
@@ -283,8 +285,9 @@ def check_project(
             if st not in VALID_STATUSES:
                 errors.append(f"UMM-02: kriteria {cid} memakai status tidak sah '{st}'")
 
-    # SIM-11, SIM-12, SIM-15 (khusus sesi >= 15g)
+    # SIM-11, SIM-12, SIM-15, SIM-17 (khusus sesi >= 15g; SIM-17 dikecualikan untuk PRE_SIM17_PROJECTS)
     if kind == "sim" and _is_sim_post_15g(project_dir, meta):
+        enforce_sim17 = project_dir.name not in PRE_SIM17_PROJECTS
         if res_data is not None:
             apa = res_data.get("all_pairs_audit", {})
             if not isinstance(apa, dict) or apa.get("self_pairs") != 0:
@@ -307,11 +310,27 @@ def check_project(
                     if not (det.get("run_hash_definition") or res_data.get("run_hash_definition")):
                         errors.append("SIM-12: run1_hash != det_csv_fnv1a tanpa bidang 'run_hash_definition'")
 
+            if enforce_sim17:
+                counts = res_data.get("counts", {})
+                if not isinstance(counts, dict) or not isinstance(counts.get("logical_lines"), int) or counts["logical_lines"] <= 0:
+                    errors.append("SIM-17: results.json.counts wajib memuat 'logical_lines' > 0")
+                if not isinstance(counts, dict) or not isinstance(counts.get("total_lines"), int) or counts["total_lines"] <= 0:
+                    errors.append("SIM-17: results.json.counts wajib memuat 'total_lines' > 0")
+
         mk = project_dir / "Makefile"
-        if mk.exists():
+        if not mk.exists():
+            if enforce_sim17:
+                errors.append("SIM-17: proyek sim wajib memiliki Makefile dengan 6 target seragam")
+        else:
             mk_txt = mk.read_text(encoding="utf-8", errors="ignore")
             if not re.search(r"^\s*OUT_DIR\s*\?=\s*out\b", mk_txt, flags=re.M):
                 errors.append("SIM-15: Makefile wajib memakai 'OUT_DIR ?= out'")
+            if enforce_sim17:
+                missing_targets = [
+                    t for t in SIM_MAKEFILE_TARGETS if not re.search(rf"^\s*{t}\s*:", mk_txt, flags=re.M)
+                ]
+                if missing_targets:
+                    errors.append(f"SIM-17: Makefile kehilangan target wajib {missing_targets}")
 
     return errors
 

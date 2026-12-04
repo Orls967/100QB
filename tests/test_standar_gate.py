@@ -225,8 +225,7 @@ def test_preflight_cpp_and_typescript_languages(tmp_path: Path) -> None:
     assert preflight.validate_prompt(sim_cpp, root=repo) == []
 
     sim_ts = _write_card("sim_ts.md", "sim", "typescript", "S01", "11e", 15, 10)
-    sim_ts_errs = preflight.validate_prompt(sim_ts, root=repo)
-    assert any("SIM-04" in e and "typescript" in e for e in sim_ts_errs)
+    assert preflight.validate_prompt(sim_ts, root=repo) == []
 
     quant_ts = _write_card("quant_ts.md", "quant", "typescript", "Q01", "penuh", 14, 5)
     assert preflight.validate_prompt(quant_ts, root=repo) == []
@@ -255,9 +254,6 @@ def test_count_test_functions_cpp_and_typescript(tmp_path: Path) -> None:
     )
     assert check_project_standard._count_test_functions(ts_proj, "typescript") == 2
 
-    sim_ts_errs = check_project_standard.check_project(ts_proj, "sim", "typescript", root=tmp_path)
-    assert any("typescript" in e and "sim" in e for e in sim_ts_errs)
-
 
 def _make_sim_mock(
     repo: Path,
@@ -274,7 +270,11 @@ def _make_sim_mock(
     spec_text = "# SPEC\n"
     (proj / "SPEC.md").write_text(spec_text, encoding="utf-8")
     (proj / "README.md").write_text("# Mock Sim\n", encoding="utf-8")
-    (proj / "Makefile").write_text(makefile_out_dir + "all:\n\t@true\n", encoding="utf-8")
+    (proj / "Makefile").write_text(
+        makefile_out_dir
+        + "all:\n\t@true\nselftest:\n\t@true\nsmall:\n\t@true\nrun:\n\t@true\nworkers:\n\t@true\nverify:\n\t@true\n",
+        encoding="utf-8",
+    )
     (proj / "tests" / "selftest.c").write_text("int main(void) { return 0; }\n", encoding="utf-8")
     (proj / "meta.json").write_text(
         json.dumps(
@@ -300,6 +300,7 @@ def _make_sim_mock(
         json.dumps(
             {
                 "spec_lock_hash": spec_sha,
+                "counts": {"logical_lines": 2800, "total_lines": 3200},
                 "all_pairs_audit": {"self_pairs": self_pairs, "missing_pairs": 0},
                 "determinism": det,
                 "criteria": [{"id": f"C{i:02d}", "status": "tercapai"} for i in range(1, 16)],
@@ -363,3 +364,123 @@ def test_compare_sim_code(tmp_path: Path) -> None:
     assert res["identical_lines"] == 2
     assert 60.0 < float(res["identical_pct"]) < 70.0
     assert 30.0 < float(res["domain_specific_pct"]) < 40.0
+
+
+def test_preflight_multilang_sim_tiers(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+    standar = repo / "docs" / "standar"
+    standar.mkdir(parents=True)
+    files_content = {
+        "UMUM.md": "- **UMM-01** [wajib]: Satu tes. Bukti: `x`. Cek: `y`.\n",
+        "SIM.md": "- **SIM-16** [wajib]: Tier 11e15r. Bukti: `x`. Cek: `y`.\n",
+        "SIM_BAHASA.md": "- **SLB-01** [wajib]: Rust sim. Bukti: `x`. Cek: `y`.\n",
+        "BAHASA_RUST.md": "- **RST-01** [wajib]: Layout Rust. Bukti: `x`. Cek: `y`.\n",
+        "BAHASA_PYTHON.md": "- **PY-01** [wajib]: Layout Python. Bukti: `x`. Cek: `y`.\n",
+        "BAHASA_RUBY.md": "- **RB-01** [wajib]: Layout Ruby. Bukti: `x`. Cek: `y`.\n",
+    }
+    entries = []
+    lock_lines = ["# STANDAR.lock", ""]
+    for name in sorted(files_content):
+        (standar / name).write_text(files_content[name], encoding="utf-8")
+        h = hashlib.sha256((standar / name).read_bytes()).hexdigest()
+        entries.append((name, h))
+        lock_lines.append(f"{h}  {name}")
+    combined = hashlib.sha256(
+        ("\n".join(f"{n}  {h}" for n, h in sorted(entries)) + "\n").encode("utf-8")
+    ).hexdigest()
+    lock_lines += ["", f"versi_standar: {combined}"]
+    (standar / "STANDAR.lock").write_text("\n".join(lock_lines) + "\n", encoding="utf-8")
+
+    (repo / "docs" / "PENGEMBANGAN_200QB.md").write_text(
+        "| S01 | Penjadwalan dermaga | slot sandar | ContainerPorts |\n", encoding="utf-8"
+    )
+    (repo / "reference.md").write_text("- **Kaizen (改善)** — perbaikan.\n", encoding="utf-8")
+    proj_meta = repo / "projects" / "c" / "day014c_gongsheng_c"
+    proj_meta.mkdir(parents=True)
+    (proj_meta / "meta.json").write_text(
+        json.dumps({"day": 14, "session": "c", "date": "2026-12-03"}), encoding="utf-8"
+    )
+    (repo / "tests").mkdir()
+    (repo / "tests" / "test_ok.py").write_text("def test_ok():\n    assert True\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-m", "chore: setup multilang sim fixture")
+
+    today_wita = datetime.now(ZoneInfo("Asia/Makassar")).strftime("%Y-%m-%d")
+
+    def _card(name: str, bahasa: str, skala: str, body_extra: str = "") -> Path:
+        p = tmp_path / name
+        p.write_text(
+            f"## KARTU STANDAR\n\n"
+            f"jenis: sim\nbahasa: {bahasa}\nkode_konsep: S01\nnama_proyek: Kaizen\n"
+            f"skala: {skala}\njumlah_kriteria: 15\nmaks_commit: 15\nmaks_berkas_terlacak: 60\n"
+            f"jumlah_tes: 1\nversi_standar: {combined}\ntanggal_wita: {today_wita}\n"
+            f"nomor_hari_sesi: day015a\n\n## Tugas\n\nIkuti standar {combined}.\n{body_extra}\n",
+            encoding="utf-8",
+        )
+        return p
+
+    assert preflight.validate_prompt(_card("sim_rs.md", "rust", "11e15"), root=repo) == []
+
+    py_11e15_errs = preflight.validate_prompt(_card("sim_py_bad.md", "python", "11e15"), root=repo)
+    assert any("SIM-16" in e for e in py_11e15_errs)
+
+    assert preflight.validate_prompt(_card("sim_rb.md", "ruby", "11e15r"), root=repo) == []
+
+    bad_97200 = preflight.validate_prompt(
+        _card("sim_rb_97200.md", "ruby", "11e15r", "Grid total 97.200 skenario."), root=repo
+    )
+    assert any("SIM-16" in e and "97.200" in e for e in bad_97200)
+
+
+def test_sim_makefile_and_multilang_test_counts(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+
+    # Sim Rust tanpa Makefile ditolak SIM-17
+    rs_proj = repo / "projects" / "rust" / "day017a_kaizen_rs"
+    (rs_proj / "src").mkdir(parents=True)
+    (rs_proj / "tests").mkdir(parents=True)
+    (rs_proj / "SPEC.md").write_text("# SPEC\n", encoding="utf-8")
+    (rs_proj / "README.md").write_text("# Kaizen\n", encoding="utf-8")
+    (rs_proj / "Cargo.toml").write_text('[package]\nname = "kaizen"\nversion = "0.1.0"\n', encoding="utf-8")
+    (rs_proj / "src" / "lib.rs").write_text("pub fn run() {}\n", encoding="utf-8")
+    (rs_proj / "src" / "main.rs").write_text("fn main() {}\n", encoding="utf-8")
+    (rs_proj / "tests" / "selftest.rs").write_text("#[test]\nfn test_all() {}\n", encoding="utf-8")
+    (rs_proj / "meta.json").write_text(
+        json.dumps(
+            {
+                "day": 17,
+                "session": "a",
+                "topic_no": None,
+                "type": "sim",
+                "language": "rust",
+                "topic": "Kaizen",
+                "date": "2026-12-06",
+            }
+        ),
+        encoding="utf-8",
+    )
+    errs_no_mk = check_project_standard.check_project(rs_proj, "sim", "rust", root=repo)
+    assert any("SIM-17" in e and "Makefile" in e for e in errs_no_mk)
+
+    # Penghitungan tes = 1 untuk Rust, Go, Python, Ruby, TypeScript
+    assert check_project_standard._count_test_functions(rs_proj, "rust") == 1
+
+    go_proj = tmp_path / "go_sim"
+    go_proj.mkdir()
+    (go_proj / "selftest_test.go").write_text("package sim\nimport \"testing\"\nfunc TestSelftest(t *testing.T) {}\n", encoding="utf-8")
+    assert check_project_standard._count_test_functions(go_proj, "go") == 1
+
+    py_proj = tmp_path / "py_sim"
+    (py_proj / "tests").mkdir(parents=True)
+    (py_proj / "tests" / "test_selftest.py").write_text("def test_selftest():\n    assert True\n", encoding="utf-8")
+    assert check_project_standard._count_test_functions(py_proj, "python") == 1
+
+    rb_proj = tmp_path / "rb_sim"
+    (rb_proj / "test").mkdir(parents=True)
+    (rb_proj / "test" / "test_selftest.rb").write_text("class T\n  def test_selftest\n  end\nend\n", encoding="utf-8")
+    assert check_project_standard._count_test_functions(rb_proj, "ruby") == 1
+
+    ts_proj = tmp_path / "ts_sim"
+    (ts_proj / "tests").mkdir(parents=True)
+    (ts_proj / "tests" / "selftest.test.ts").write_text('import test from "node:test";\ntest("selftest", () => {});\n', encoding="utf-8")
+    assert check_project_standard._count_test_functions(ts_proj, "typescript") == 1

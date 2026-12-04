@@ -203,6 +203,8 @@ def _expected_day_session(root: Path, today_wita: str) -> str | None:
 
 def _required_rule_ids(root: Path, kind: str, lang: str) -> set[str]:
     files = ["UMUM.md", "SIM.md" if kind == "sim" else "QUANT.md"]
+    if kind == "sim":
+        files.append("SIM_BAHASA.md")
     if lang in LANG_FILES:
         files.append(LANG_FILES[lang])
     ids: set[str] = set()
@@ -239,19 +241,31 @@ def validate_prompt(prompt_path: Path, root: Path = ROOT_DEFAULT) -> list[str]:
     skala = card.get("skala", "")
 
     if jenis == "sim":
-        if skala not in ("11e", "11e15"):
-            errors.append(f"SIM-01/SIM-10: bidang 'skala'='{skala}' wajib '11e' atau '11e15' untuk sim")
-        if bahasa not in {"c", "cpp"}:
-            errors.append(f"SIM-04: bahasa '{bahasa}' tidak sah untuk sim (wajib 'c' atau 'cpp')")
+        sim_full_langs = {"c", "cpp", "rust", "go", "typescript"}
+        sim_light_langs = {"python", "ruby"}
+        sim_all_langs = sim_full_langs | sim_light_langs
+        if bahasa not in sim_all_langs:
+            errors.append(
+                f"SIM-04: bahasa '{bahasa}' tidak sah untuk sim "
+                "(wajib salah satu dari c, cpp, rust, go, typescript, python, ruby)"
+            )
+            if skala not in ("11e", "11e15", "11e15r"):
+                errors.append(f"SIM-01/SIM-10/SIM-16: bidang 'skala'='{skala}' wajib '11e', '11e15', atau '11e15r' untuk sim")
+        elif bahasa in sim_light_langs:
+            if skala != "11e15r":
+                errors.append(f"SIM-16: bahasa '{bahasa}' wajib memakai skala '11e15r', bukan '{skala}'")
+        else:
+            if skala not in ("11e", "11e15"):
+                errors.append(f"SIM-01/SIM-10/SIM-16: bahasa '{bahasa}' wajib memakai skala '11e' atau '11e15', bukan '{skala}'")
         expected = {
             "jumlah_kriteria": "15",
-            "maks_commit": "15" if skala == "11e15" else "10",
+            "maks_commit": "15" if skala in ("11e15", "11e15r") else "10",
             "maks_berkas_terlacak": "60",
             "jumlah_tes": "1",
         }
         for k, exp in expected.items():
             if card.get(k) != exp:
-                errors.append(f"SIM-01/SIM-02: bidang '{k}'='{card.get(k)}' wajib '{exp}' untuk sim")
+                errors.append(f"SIM-01/SIM-02/SIM-16: bidang '{k}'='{card.get(k)}' wajib '{exp}' untuk sim")
     elif jenis == "quant":
         if bahasa not in {"rust", "go", "python", "ruby", "cpp", "typescript"}:
             errors.append(f"QNT-07: bahasa '{bahasa}' tidak sah untuk quant")
@@ -306,7 +320,11 @@ def validate_prompt(prompt_path: Path, root: Path = ROOT_DEFAULT) -> list[str]:
             errors.append(f"PRE-04: prompt tidak menyebut 'ikuti standar {lock_hash}' atau ID wajib: {missing_ids[:5]}")
 
     if jenis == "sim" and re.search(r"\bskala\s*[:=]?\s*13a\b", text, re.IGNORECASE):
-        errors.append("SIM-01: isi prompt menyebut skala '13a' yang bertentangan dengan '11e'/'11e15'")
+        errors.append("SIM-01: isi prompt menyebut skala '13a' yang bertentangan dengan '11e'/'11e15'/'11e15r'")
+    if jenis == "sim" and skala == "11e15r" and re.search(r"(?<!\d)97[.,]?200(?!\d)", text):
+        errors.append("SIM-16: isi prompt menyebut skenario 97.200 yang bertentangan dengan skala '11e15r' (9.720)")
+    if jenis == "sim" and skala == "11e15" and re.search(r"(?<!\d)9[.,]?720(?!\d)", text):
+        errors.append("SIM-16: isi prompt menyebut skenario 9.720 yang bertentangan dengan skala '11e15' (97.200)")
     if re.search(r"\bjumlah_tes\s*[:=]\s*[2-9]\d*\b", text, re.IGNORECASE):
         errors.append("UMM-01: isi prompt menyebut jumlah_tes > 1")
 
