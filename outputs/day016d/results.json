@@ -1,0 +1,311 @@
+{
+  "project_id": "day016d_logos_py",
+  "project_title": "Logos: Federasi Kapasitas Bahasa, Pelatihan, dan Tinjauan Mutu Sintetis",
+  "day": 16,
+  "session": "d",
+  "spec_lock_hash": "5a83c9dd65502f90fe80fce4b58cc133f8aa8fd23ef67cb4dfd68d28ee21a7ae",
+  "synthetic_scope_disclaimer": "100% synthetic Logos language-pair capacity, training, and blind review federation model. Not real-world translation standards or institutions.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "Python",
+    "python_version": "3.11.18",
+    "os": "darwin",
+    "target_arch": "arm64",
+    "workers": 8,
+    "small_mode": false,
+    "elapsed_sec": 73.38079033303075,
+    "peak_rss_mb": 117.53125
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 9720,
+    "directed_pairs": 1039380,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 998,
+    "med_svg_bytes": 1638,
+    "max_svg_bytes": 4697,
+    "logical_manifest_entries": 19687,
+    "logical_lines": 2784,
+    "total_lines": 3283
+  },
+  "determinism": {
+    "det_csv_fnv1a": "362cff89ad13d01f",
+    "det_svg_fnv1a": "6956a65369731782",
+    "worker_parity_fnv1a": "c589eb31fbf684a3",
+    "run1_hash": "362cff89ad13d01f",
+    "run2_hash": "362cff89ad13d01f",
+    "small_csv_fnv1a": "c589eb31fbf684a3"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true,
+    "constant_columns": 0,
+    "loop_allocs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "valid_schema": true,
+    "archive_verified": true,
+    "csv_columns": 30,
+    "criteria_count": 15
+  },
+  "criteria": [
+    {
+      "id": "C01_ExactDimensions",
+      "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 9720 scenarios",
+      "status": "tercapai",
+      "measured": "ent=1020 role=330 eco=30 steps=630 stages=165 sc=9720",
+      "threshold": "exact match"
+    },
+    {
+      "id": "C02_RoleCoverage",
+      "description": "All 330 roles used >=3x with unique jobdesks; 1 role & 1 eco/entity",
+      "status": "tercapai",
+      "measured": "unused=0 min_role=3 dup=0 eco_mis=0",
+      "threshold": "unused=0, min>=3, dup=0"
+    },
+    {
+      "id": "C03_AllPairsBitmap",
+      "description": "Every scenario observed_pairs=1039380, missing=0, self_pairs=0",
+      "status": "tercapai",
+      "measured": "pair_fail=0 self=0",
+      "threshold": "fail=0, self=0"
+    },
+    {
+      "id": "C04_ReferenceTrace",
+      "description": "Reference & sentinel trace valid and auditable",
+      "status": "tercapai",
+      "measured": "trace_valid=True",
+      "threshold": "valid trace"
+    },
+    {
+      "id": "C05_IndependentLedgers",
+      "description": "Independent integer request and review ledgers (residual=0)",
+      "status": "tercapai",
+      "measured": "ledger_fail=0",
+      "threshold": "unbalanced=0"
+    },
+    {
+      "id": "C06_FiniteBounds",
+      "description": "All scenario metrics finite and within locked bounds",
+      "status": "tercapai",
+      "measured": "non_finite=0 oob=0",
+      "threshold": "non_finite=0, oob=0"
+    },
+    {
+      "id": "C07_HandFixtures",
+      "description": "Hand-calculated saturating competency, review queue, bipartite fixtures",
+      "status": "tercapai",
+      "measured": "fixtures=True",
+      "threshold": "all pass"
+    },
+    {
+      "id": "C08_EcosystemDistinct",
+      "description": "Control benchmarks across 30 ecosystems substantively distinct",
+      "status": "tercapai",
+      "measured": "distinct=30/30",
+      "threshold": ">=20/30 distinct"
+    },
+    {
+      "id": "C09_DeterminismParity",
+      "description": "Two full runs and workers 1/2/4/8 identical FNV-1a hashes",
+      "status": "tercapai",
+      "measured": "run1=362cff89ad13d01f run2=362cff89ad13d01f w1=c589eb31fbf684a3 w8=c589eb31fbf684a3",
+      "threshold": "all equal"
+    },
+    {
+      "id": "C10_OutputVolumes",
+      "description": "9720 rows, >=6555 SVGs <=15360B (>=6 types), >=19440 manifest entries",
+      "status": "tercapai",
+      "measured": "svgs=6555 types=6 max_b=4697 manifest=19687",
+      "threshold": "all >= target"
+    },
+    {
+      "id": "C11_NoConstantColumns",
+      "description": "Zero constant metric columns in scenarios_all.csv",
+      "status": "tercapai",
+      "measured": "const_cols=0",
+      "threshold": "const_cols=0"
+    },
+    {
+      "id": "C12_AntiVacuous",
+      "description": "vacuous_flags empty; SE>=1e-6, |t|<=1e3, |d|<=50",
+      "status": "tercapai",
+      "measured": "vacuous=0",
+      "threshold": "vacuous=0"
+    },
+    {
+      "id": "C13_CRNAndHypotheses",
+      "description": "CRN 9-policy + 3 hypotheses + 2 trade-offs + POL_8 interaction + placebo",
+      "status": "tercapai",
+      "measured": "live=8/8 h1_t=3.70 h2_t=-18.03 h3_t=7.14 int_t=-5.90 plac_t=0.00",
+      "threshold": "all hyp, live=8/8 & placebo pass",
+      "se": 0.007647232939296352,
+      "effect_size": 0.8273691232023299
+    },
+    {
+      "id": "C14_ArchiveAndSchema",
+      "description": "scenarios_all.csv.gz & svgs_all.tar.gz verified; spec_lock_hash matches",
+      "status": "tercapai",
+      "measured": "archive_verified=True",
+      "threshold": "verify OK"
+    },
+    {
+      "id": "C15_ScopePortabilityDocs",
+      "description": "Synthetic scope, Python 3.11+ NumPy, OMP=1, >=2775 logical lines",
+      "status": "tercapai",
+      "measured": "logical=2784 total=3283",
+      "threshold": "logical>=2775"
+    }
+  ],
+  "policy_crn_summary": [
+    {
+      "policy": "POL_0_Control",
+      "mean_first_pass_quality": 0.8609052111079387,
+      "mean_postreview_defect": 0.07689700614818419,
+      "mean_completed_per_tick": 19.6057671957672,
+      "mean_request_wait_median": 3.7669444444444435,
+      "mean_review_wait_p95": 1.5583333333333333,
+      "ci95": 0.019358127008472368,
+      "diff_vs_ctrl": 0.0,
+      "se": 0.009876595412485902,
+      "t_stat": 0.0,
+      "effect_size": 0.0,
+      "ge_3se": false,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_1_TargetedRareTraining",
+      "mean_first_pass_quality": 0.8952733022902614,
+      "mean_postreview_defect": 0.05763523332687339,
+      "mean_completed_per_tick": 18.670052910052913,
+      "mean_request_wait_median": 5.201388888888889,
+      "mean_review_wait_p95": 1.554,
+      "ci95": 0.014019829768351201,
+      "diff_vs_ctrl": 0.03436809118232273,
+      "se": 0.007152974371607756,
+      "t_stat": 4.804727292011519,
+      "effect_size": 0.8772191734984734,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_2_BlindRiskReview",
+      "mean_first_pass_quality": 0.8609335340584713,
+      "mean_postreview_defect": 0.03699534805353251,
+      "mean_completed_per_tick": 18.784444444444446,
+      "mean_request_wait_median": 5.501388888888891,
+      "mean_review_wait_p95": 2.5885027777777774,
+      "ci95": 0.00433800640665069,
+      "diff_vs_ctrl": -0.039901658094651675,
+      "se": 0.0022132685748217805,
+      "t_stat": -18.028385053930783,
+      "effect_size": -3.291517723142294,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_3_FlexibleCrossPairPool",
+      "mean_first_pass_quality": 0.8607957144240803,
+      "mean_postreview_defect": 0.0774404564564569,
+      "mean_completed_per_tick": 21.233015873015873,
+      "mean_request_wait_median": 4.7006712962962975,
+      "mean_review_wait_p95": 1.5762083333333334,
+      "ci95": 0.454845194945101,
+      "diff_vs_ctrl": 1.6272486772486774,
+      "se": 0.23206387497199032,
+      "t_stat": 7.012072333296525,
+      "effect_size": 1.28022339726813,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_4_SpecialistFirst",
+      "mean_first_pass_quality": 0.8675243533683875,
+      "mean_postreview_defect": 0.06756597610122465,
+      "mean_completed_per_tick": 18.784444444444446,
+      "mean_request_wait_median": 5.901388888888888,
+      "mean_review_wait_p95": 1.6660000000000001,
+      "ci95": 0.0017864750886631394,
+      "diff_vs_ctrl": 0.0066191422604490215,
+      "se": 0.0009114668819709895,
+      "t_stat": 7.26207653989089,
+      "effect_size": 1.3258677117424351,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_5_DocumentBatching",
+      "mean_first_pass_quality": 0.8607918675860099,
+      "mean_postreview_defect": 0.07760403907057606,
+      "mean_completed_per_tick": 21.44603174603175,
+      "mean_request_wait_median": 4.895162037037037,
+      "mean_review_wait_p95": 1.5847408730158732,
+      "ci95": 0.504845707003116,
+      "diff_vs_ctrl": 1.8402645502645505,
+      "se": 0.25757434030771226,
+      "t_stat": 7.144595801220226,
+      "effect_size": 1.3044187615283378,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_6_TerminologyMemory",
+      "mean_first_pass_quality": 0.9127042335723903,
+      "mean_postreview_defect": 0.04369065780411769,
+      "mean_completed_per_tick": 19.778730158730163,
+      "mean_request_wait_median": 3.963703703703703,
+      "mean_review_wait_p95": 1.6940000000000002,
+      "ci95": 0.003652826214282595,
+      "diff_vs_ctrl": 0.05179902246445169,
+      "se": 0.0018636868440217323,
+      "t_stat": 27.79384456707989,
+      "effect_size": 5.074438543060688,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_7_ReviewerReserve",
+      "mean_first_pass_quality": 0.8609335340584713,
+      "mean_postreview_defect": 0.05701725103602862,
+      "mean_completed_per_tick": 18.784444444444446,
+      "mean_request_wait_median": 5.001388888888888,
+      "mean_review_wait_p95": 1.946,
+      "ci95": 0.00292188542862298,
+      "diff_vs_ctrl": -0.019879755112155572,
+      "se": 0.0014907578717464184,
+      "t_stat": -13.335334656906086,
+      "effect_size": -2.434687867822626,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_8_BalancedPackage",
+      "mean_first_pass_quality": 0.8857828418369634,
+      "mean_postreview_defect": 0.040930479163948146,
+      "mean_completed_per_tick": 18.784444444444446,
+      "mean_request_wait_median": 5.501388888888891,
+      "mean_review_wait_p95": 2.1185488095238094,
+      "ci95": 0.01087392402893255,
+      "diff_vs_ctrl": 0.024877630729024856,
+      "se": 0.00554792042292477,
+      "t_stat": 4.484136186637981,
+      "effect_size": 0.8186875134489393,
+      "ge_3se": true,
+      "is_hampa": false
+    }
+  ]
+}
