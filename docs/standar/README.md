@@ -5,7 +5,7 @@ Kumpulan standar terukur dan gerbang praflight untuk sesi 103–200 (perluasan 1
 ## Daftar Berkas
 
 - [UMUM.md](UMUM.md) — `12` aturan lintas jenis (`UMM-01` s.d. `UMM-12`).
-- [SIM.md](SIM.md) — `10` aturan proyek simulasi skala `11e` atau `11e15` (`SIM-01` s.d. `SIM-10`).
+- [SIM.md](SIM.md) — `15` aturan proyek simulasi skala `11e` atau `11e15` (`SIM-01` s.d. `SIM-15`).
 - [QUANT.md](QUANT.md) — `10` aturan proyek kuantitatif (`QNT-01` s.d. `QNT-10`).
 - [BAHASA_C.md](BAHASA_C.md) — `7` aturan C11 (`C-01` s.d. `C-07`).
 - [BAHASA_CPP.md](BAHASA_CPP.md) — `7` aturan C++20 (`CPP-01` s.d. `CPP-07`).
@@ -41,3 +41,9 @@ Hasil pemeriksaan `scripts/check_project_standard.py` terhadap `7` proyek terakh
 | `day011a_software_security_federation_cpp` | sim / cpp | 4 | `CPP-01` (tanpa `tests/selftest.cpp`), `UMM-06` (`68` berkas terlacak > `60`), `UMM-04` (`results.json` tanpa `spec_sha256`/`spec_lock_hash`), `SIM-02` (`7` kriteria, wajib `15`) |
 | `day010i_archipelago_ecosystems_cpp` | sim / cpp | 3 | `UMM-04`/`UMM-11` (tanpa `SPEC.md`), `CPP-01` (tanpa `tests/selftest.cpp`), `SIM-02` (`17` kriteria, wajib `15`) |
 | `day003d_tail_risk` | quant / typescript | 5 | `UMM-04`/`UMM-11` (tanpa `SPEC.md`), `TS-01` (tanpa `tests/selftest.test.ts`), `UMM-01` (`0` fungsi tes `test(`), `QNT-07` (`0` kriteria), `QNT-09` (tanpa `criteria_summary`) |
+| `day015a_hanse_c` | sim / c | 0 | Catatan audit: tuas hidup `4/8`, `C13` `sebagian`, SVG `1` jenis (`<rect>`), `POL_8` dominan tanpa trade-off antar-metrik |
+| `day015b_bocage_c` | sim / c | 0 | Catatan audit: SVG `1` jenis (`<line>,<rect>`), kerangka kode `~53%` identik dengan `15a`/`15c` |
+| `day015d_terroir_c` | sim / c | 0 | Catatan audit: `run1_hash != det_csv_fnv1a` (`c724dfa2fdcdc2d5` vs `76cfbe09361578a3`) |
+| `day015e_epidosis_c` | sim / c | 0 | Catatan audit: `run1_hash != det_csv_fnv1a` (`c2aa41bf68eff804` vs `7f70c9204d4a7043`) |
+| `day015f_kleroterion_c` | sim / c | 0 | Catatan audit: `run1_hash != det_csv_fnv1a` (`1da9b4fd9ce08c8e` vs `838ab59b77b8c93a`), CSV tanpa kolom pasangan |
+| `day016a_cursus_c` | sim / c | 0 | Catatan audit: plasebo gagal (`t=6.70`, `C13` `belum tercapai`), `self_pairs=1020`, tuas hidup `6/8` |

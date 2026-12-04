@@ -30,9 +30,10 @@ Jika perintah keluar dengan kode selain `0` atau mencetak `GAGAL PRAFLIGHT`, hen
 
 ## Tugas
 
-Ikuti standar `<hash_gabungan_STANDAR_lock>` (`docs/standar/UMUM.md`, `docs/standar/SIM.md`, dan `docs/standar/BAHASA_C.md` atau `docs/standar/BAHASA_CPP.md`).
+Ikuti standar `<hash_gabungan_STANDAR_lock>` (`docs/standar/UMUM.md`, `docs/standar/SIM.md` khususnya `SIM-01`–`SIM-15` termasuk `SIM-11`, `SIM-12`, `SIM-13`, `SIM-14`, `SIM-15`, dan `docs/standar/BAHASA_C.md` atau `docs/standar/BAHASA_CPP.md`).
 Bangun proyek simulasi (`c` atau `cpp`) di `projects/<bahasa>/<nomor_hari_sesi>_<nama_proyek>_<bahasa>/` untuk konsep `<kode_konsep>` dengan skala terkunci `<skala>` (`11e`: `680` entitas, `220` peran, `20` ekosistem, `64800` skenario, `461720` pasangan terarah, `420` langkah, `110` tahap; `11e15`: `1020` entitas, `330` peran, `30` ekosistem, `97200` skenario, `1039380` pasangan terarah, `630` langkah, `165` tahap).
 Kunci `SPEC.md` dan catat `spec_lock_hash` sebelum eksekusi penuh.
+Pastikan `outputs/<nomor_hari_sesi>/results.json` mencatat `det_csv_fnv1a`, `run1_hash`, `run2_hash`, `small_csv_fnv1a` (dan `run_hash_definition` bila `run1_hash != det_csv_fnv1a`), serta `.gitignore` mengecualikan keluaran mentah (`scenarios_all.csv`, `traces/trace_all_*.csv`, dan `svgs/*.svg` di luar `24` sampel terlacak).
 
 ## Kriteria
 
