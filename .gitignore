@@ -186,6 +186,35 @@ outputs/day015e/svgs/*.svg
 !outputs/day015e/svgs/svg_000[0-9].svg
 !outputs/day015e/svgs/svg_001[0-9].svg
 !outputs/day015e/svgs/svg_002[0-3].svg
+
+# Keluaran mentah sesi 15f, 16a, dan sesi berikutnya (hanya 24 SVG sampel, samples/, dan arsip .gz/.tar.gz yang dilacak)
+outputs/day015[f-z]/scenarios_all.csv
+outputs/day015[f-z]/traces/trace_all_*.csv
+outputs/day015[f-z]/svgs/*.svg
+!outputs/day015[f-z]/svgs/fig_000[0-9].svg
+!outputs/day015[f-z]/svgs/fig_001[0-9].svg
+!outputs/day015[f-z]/svgs/fig_002[0-3].svg
+!outputs/day015[f-z]/svgs/svg_000[0-9].svg
+!outputs/day015[f-z]/svgs/svg_001[0-9].svg
+!outputs/day015[f-z]/svgs/svg_002[0-3].svg
+outputs/day01[6-9]*/scenarios_all.csv
+outputs/day01[6-9]*/traces/trace_all_*.csv
+outputs/day01[6-9]*/svgs/*.svg
+!outputs/day01[6-9]*/svgs/fig_000[0-9].svg
+!outputs/day01[6-9]*/svgs/fig_001[0-9].svg
+!outputs/day01[6-9]*/svgs/fig_002[0-3].svg
+!outputs/day01[6-9]*/svgs/svg_000[0-9].svg
+!outputs/day01[6-9]*/svgs/svg_001[0-9].svg
+!outputs/day01[6-9]*/svgs/svg_002[0-3].svg
+outputs/day0[2-9]*/scenarios_all.csv
+outputs/day0[2-9]*/traces/trace_all_*.csv
+outputs/day0[2-9]*/svgs/*.svg
+!outputs/day0[2-9]*/svgs/fig_000[0-9].svg
+!outputs/day0[2-9]*/svgs/fig_001[0-9].svg
+!outputs/day0[2-9]*/svgs/fig_002[0-3].svg
+!outputs/day0[2-9]*/svgs/svg_000[0-9].svg
+!outputs/day0[2-9]*/svgs/svg_001[0-9].svg
+!outputs/day0[2-9]*/svgs/svg_002[0-3].svg
 outputs/day010[ij]/figures/*.svg
 outputs/figures/day010[a-h]_*.svg
 
