@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 016f] — 2026-12-05 · Alpage: Simulasi Federasi Air Lelehan Gletser, Penyimpanan Hulu, dan Alokasi Hilir Sintetis (TypeScript, Sim S12, Skala 11e15)
+
+### Ditambahkan (`day016f`)
+- Proyek TypeScript murni tanpa dependensi runtime (`projects/typescript/day016f_alpage_ts/`, `3.219` baris logika / `3.721` total, Node `v24.21.0`, `make selftest` tunggal `node:test` lulus, paritas `workers 1/2/4/8` `node:worker_threads`, dan uji portabilitas `/tmp` `npm ci` lulus):
+  - **Skala 11e15 & Model Lelehan Gletser/Kaskade/Alokasi**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`AlpineBasins`, `ReservoirChains`, `ValleyFarms`, `TownIntakes` + `26` kategori sintetis), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`105.470` entri manifest), *WaterLedger* integer independen (`max_ledger_residual=5.0683e-9`), `8/8` tuas hidup, `3/3` hipotesis CRN (`H1` `t=17.92`, `H2` `t=22.90`, `H3` `t=-44.88`), interaksi `POL_1×POL_3` (`-0.01120`), dan plasebo bit-identik.
+  - **Output & Verifikasi (`outputs/day016f/`)**: dual *full run* (`543,76 s` & `555,76 s`, `WORKERS=10`, `run1_hash=run2_hash=det_csv_fnv1a=361521f2008410f4`, `small_csv_fnv1a=8540d88e8af6c0ac`), `6.555` SVG valid XML dalam `6` jenis grafik (`max=6.623 B`), `scenarios_all.csv.gz` & `svgs.tar.gz` lolos `verify 016f` (`sample_mismatch=0`), **`15/15` kriteria lulus**, serta [day016f_sim_alpage-ts.md](project-explanations/day016f_sim_alpage-ts.md).
+
 ## [Hari 016e] — 2026-12-05 · Hydria: Simulasi Federasi Energi Pasang Surut, Gelombang, Korosi, dan Integrasi Jaringan Sintetis (Go 1.22+, Sim S11, Skala 11e15)
 
 ### Ditambahkan (`day016e`)

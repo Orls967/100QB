@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 113/200 sesi (56%)** · quant: 50 · sim: 63
+**Progres: 114/200 sesi (57%)** · quant: 50 · sim: 64
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -181,6 +181,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 16c | 111 | `sim` | `go` | Dugnad: Simulasi Federasi Brigade Relawan Darurat Sintetis | 2026-12-05 | [day016c_dugnad_go](projects/go/day016c_dugnad_go) |
 | 16d | 112 | `sim` | `python` | Logos: Federasi Kapasitas Bahasa, Pelatihan, dan Tinjauan Mutu Sintetis | 2026-12-05 | [day016d_logos_py](projects/python/day016d_logos_py) |
 | 16e | 113 | `sim` | `go` | Hydria: Federasi Energi Pasang Surut, Gelombang, Korosi, dan Integrasi Jaringan Sintetis | 2026-12-05 | [day016e_hydria_go](projects/go/day016e_hydria_go) |
+| 16f | 114 | `sim` | `typescript` | Alpage: Federasi Air Lelehan Gletser, Penyimpanan Hulu, dan Alokasi Hilir Sintetis | 2026-12-05 | [day016f_alpage_ts](projects/typescript/day016f_alpage_ts) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
