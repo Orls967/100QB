@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Polder Disturbance-Sediment Heatmap #0015</title>
+<rect x="0" y="0" width="640" height="360" fill="#0f172a"/>
+<text x="20" y="24" font-family="monospace" font-size="13" fill="#e2e8f0">Matrix Heatmap #0015 bed=204595</text>
+<rect x="60" y="48" width="78" height="32" fill="rgb(20,121,160)"/>
+<rect x="145" y="48" width="78" height="32" fill="rgb(20,154,160)"/>
+<rect x="230" y="48" width="78" height="32" fill="rgb(20,55,160)"/>
+<rect x="315" y="48" width="78" height="32" fill="rgb(20,233,160)"/>
+<rect x="400" y="48" width="78" height="32" fill="rgb(20,105,160)"/>
+<rect x="485" y="48" width="78" height="32" fill="rgb(20,115,160)"/>
+<rect x="60" y="86" width="78" height="32" fill="rgb(20,214,160)"/>
+<rect x="145" y="86" width="78" height="32" fill="rgb(20,185,160)"/>
+<rect x="230" y="86" width="78" height="32" fill="rgb(20,208,160)"/>
+<rect x="315" y="86" width="78" height="32" fill="rgb(20,174,160)"/>
+<rect x="400" y="86" width="78" height="32" fill="rgb(20,110,160)"/>
+<rect x="485" y="86" width="78" height="32" fill="rgb(20,84,160)"/>
+<rect x="60" y="124" width="78" height="32" fill="rgb(20,208,160)"/>
+<rect x="145" y="124" width="78" height="32" fill="rgb(20,99,160)"/>
+<rect x="230" y="124" width="78" height="32" fill="rgb(20,143,160)"/>
+<rect x="315" y="124" width="78" height="32" fill="rgb(20,74,160)"/>
+<rect x="400" y="124" width="78" height="32" fill="rgb(20,209,160)"/>
+<rect x="485" y="124" width="78" height="32" fill="rgb(20,212,160)"/>
+<rect x="60" y="162" width="78" height="32" fill="rgb(20,85,160)"/>
+<rect x="145" y="162" width="78" height="32" fill="rgb(20,204,160)"/>
+<rect x="230" y="162" width="78" height="32" fill="rgb(20,48,160)"/>
+<rect x="315" y="162" width="78" height="32" fill="rgb(20,178,160)"/>
+<rect x="400" y="162" width="78" height="32" fill="rgb(20,49,160)"/>
+<rect x="485" y="162" width="78" height="32" fill="rgb(20,172,160)"/>
+<rect x="60" y="200" width="78" height="32" fill="rgb(20,225,160)"/>
+<rect x="145" y="200" width="78" height="32" fill="rgb(20,65,160)"/>
+<rect x="230" y="200" width="78" height="32" fill="rgb(20,171,160)"/>
+<rect x="315" y="200" width="78" height="32" fill="rgb(20,136,160)"/>
+<rect x="400" y="200" width="78" height="32" fill="rgb(20,52,160)"/>
+<rect x="485" y="200" width="78" height="32" fill="rgb(20,116,160)"/>
+</svg>

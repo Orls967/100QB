@@ -1,0 +1,96 @@
+{
+  "project_id": "day017a_polder_rs",
+  "project_title": "Polder: Federasi Rawa dan Mangrove Penyangga Pesisir Sintetis",
+  "day": 17,
+  "session": "a",
+  "spec_lock_hash": "6966a26d94fc6daa39cd890620b39036afa64d5fa53326a8d27f088d6d893e58",
+  "synthetic_scope_disclaimer": "100% synthetic coastal marsh & mangrove sediment-trapping, clustered surge attenuation, and land conversion model. Not real-world coastal engineering or policy guidance.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 311.894304,
+    "rust_version": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "language": "Rust 2021",
+    "os": "macos",
+    "target_arch": "aarch64",
+    "workers": 8,
+    "peak_rss_mb": 98.4535,
+    "small_mode": false
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 954,
+    "med_svg_bytes": 1759,
+    "max_svg_bytes": 3023,
+    "logical_manifest_entries": 105660,
+    "logical_lines": 3621,
+    "total_lines": 4045
+  },
+  "determinism": {
+    "det_csv_fnv1a": "50f7dc3c62973aa6",
+    "det_svg_fnv1a": "2d1ed483c421ce09",
+    "worker_parity_fnv1a": "386b315bc9f0ead2",
+    "run1_hash": "50f7dc3c62973aa6",
+    "run2_hash": "50f7dc3c62973aa6",
+    "small_csv_fnv1a": "386b315bc9f0ead2"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "constant_columns": 0,
+    "loop_allocs": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [
+    "H2_POL3_SedimentTradeoff: final_bed t=-1171.03 (|t|>1000)",
+    "H3_POL4_NeighborReflection: neighbor_surge t=2523.83 (|t|>1000)"
+  ],
+  "schema_audit": {
+    "archive_verified": true,
+    "criteria_count": 15,
+    "csv_columns": 29,
+    "valid_schema": true
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_IndependentLedgers", "description": "Independent mobile/bed/cover ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated sediment, surge, and conversion fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=28/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs identical and worker 1/2/4/8 parity verified", "status": "tercapai", "measured": "run1==run2 parity=true", "threshold": "exact hash match"},
+    {"id": "C10_OutputVolumes", "description": "97200 rows, >=6555 SVGs (>=6 types, <=15360B, unique), >=105470 manifest", "status": "tercapai", "measured": "svg=6555 types=6 manifest=105660", "threshold": "tier 11e15"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns (audit columns excluded)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant=0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "sebagian", "measured": "loop_allocs=0 vacuous_flags=2", "threshold": "vacuous=0 allocs=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_2, and placebo negative control", "status": "sebagian", "measured": "H1=pass H2=fail(+1.93%) H3=pass placebo_sig=false", "threshold": "H1..H3 pass, placebo ns"},
+    {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure Rust 2021, clippy clean, >=2775 logical lines, >=35 theory points", "status": "tercapai", "measured": "logical_lines=3621", "threshold": ">=2775 lines"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_code": "POL_0_Control", "n_rep": 10800, "mean_cover_unit": 100700.5036, "mean_trapped_unit": 5890977.4960, "mean_exported_unit": 12598532.0202, "mean_bed_unit": 350632.4920, "mean_peak_surge": 189.4609, "mean_fishpond_exchange": 3073735.1827, "delta_cover_vs_ctrl": 0.0000, "se_cover_diff": 0.000001, "t_stat_cover": 0.0000, "cohen_d_cover": 0.0000, "vacuous": false},
+    {"policy_id": 1, "policy_code": "POL_1_ProtectionZoning", "n_rep": 10800, "mean_cover_unit": 112697.7486, "mean_trapped_unit": 6104918.8396, "mean_exported_unit": 12579311.8904, "mean_bed_unit": 369799.9356, "mean_peak_surge": 187.0004, "mean_fishpond_exchange": 2400743.1455, "delta_cover_vs_ctrl": 11997.2450, "se_cover_diff": 102.705402, "t_stat_cover": 116.8122, "cohen_d_cover": 1.1240, "vacuous": false},
+    {"policy_id": 2, "policy_code": "POL_2_PhasedRestoration", "n_rep": 10800, "mean_cover_unit": 562798.2340, "mean_trapped_unit": 10201817.4704, "mean_exported_unit": 12037682.8437, "mean_bed_unit": 910805.1649, "mean_peak_surge": 122.6454, "mean_fishpond_exchange": 3153163.9772, "delta_cover_vs_ctrl": 462097.7304, "se_cover_diff": 769.429515, "t_stat_cover": 600.5719, "cohen_d_cover": 5.7790, "vacuous": false},
+    {"policy_id": 3, "policy_code": "POL_3_SedimentBypass", "n_rep": 10800, "mean_cover_unit": 76251.8778, "mean_trapped_unit": 2540659.9294, "mean_exported_unit": 12825669.8294, "mean_bed_unit": 139081.8682, "mean_peak_surge": 195.8400, "mean_fishpond_exchange": 3068346.2634, "delta_cover_vs_ctrl": -24448.6258, "se_cover_diff": 247.880810, "t_stat_cover": -98.6306, "cohen_d_cover": -0.9491, "vacuous": false},
+    {"policy_id": 4, "policy_code": "POL_4_SurgeBarriers", "n_rep": 10800, "mean_cover_unit": 105926.3768, "mean_trapped_unit": 6007326.9043, "mean_exported_unit": 12582182.9342, "mean_bed_unit": 366492.8759, "mean_peak_surge": 191.5367, "mean_fishpond_exchange": 3094946.3521, "delta_cover_vs_ctrl": 5225.8731, "se_cover_diff": 25.801396, "t_stat_cover": 202.5423, "cohen_d_cover": 1.9490, "vacuous": false},
+    {"policy_id": 5, "policy_code": "POL_5_AdaptiveRetentionGates", "n_rep": 10800, "mean_cover_unit": 124596.8442, "mean_trapped_unit": 9176844.4459, "mean_exported_unit": 12357381.0845, "mean_bed_unit": 586250.0233, "mean_peak_surge": 184.5294, "mean_fishpond_exchange": 2279645.2829, "delta_cover_vs_ctrl": 23896.3406, "se_cover_diff": 139.489016, "t_stat_cover": 171.3134, "cohen_d_cover": 1.6485, "vacuous": false},
+    {"policy_id": 6, "policy_code": "POL_6_SetbackFloodStorage", "n_rep": 10800, "mean_cover_unit": 127552.9008, "mean_trapped_unit": 6463443.6993, "mean_exported_unit": 12517992.8192, "mean_bed_unit": 429226.5792, "mean_peak_surge": 134.4292, "mean_fishpond_exchange": 2752731.4274, "delta_cover_vs_ctrl": 26852.3972, "se_cover_diff": 109.287405, "t_stat_cover": 245.7044, "cohen_d_cover": 2.3643, "vacuous": false},
+    {"policy_id": 7, "policy_code": "POL_7_PropaguleCorridors", "n_rep": 10800, "mean_cover_unit": 411726.8310, "mean_trapped_unit": 8968063.4059, "mean_exported_unit": 12199947.3760, "mean_bed_unit": 747976.0262, "mean_peak_surge": 132.7595, "mean_fishpond_exchange": 2879518.5990, "delta_cover_vs_ctrl": 311026.3274, "se_cover_diff": 328.967814, "t_stat_cover": 945.4613, "cohen_d_cover": 9.0977, "vacuous": false},
+    {"policy_id": 8, "policy_code": "POL_8_ZoningPlusRestoration", "n_rep": 10800, "mean_cover_unit": 420610.4338, "mean_trapped_unit": 9103905.3169, "mean_exported_unit": 12182140.4181, "mean_bed_unit": 765669.7960, "mean_peak_surge": 130.3712, "mean_fishpond_exchange": 2343706.7276, "delta_cover_vs_ctrl": 319909.9302, "se_cover_diff": 326.484031, "t_stat_cover": 979.8639, "cohen_d_cover": 9.4287, "vacuous": false}
+  ]
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Polder Ecosystem Distribution #0011</title>
+<rect x="0" y="0" width="640" height="360" fill="#f0fdf4"/>
+<text x="20" y="24" font-family="monospace" font-size="13" fill="#14532d">Ecosystem Boxplot #0011 sc_00011</text>
+<line x1="60" y1="63" x2="60" y2="127" stroke="#166534" stroke-width="1.5"/>
+<rect x="50" y="77" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="60,90 65,95 60,100 55,95" fill="#14532d"/>
+<line x1="104" y1="63" x2="104" y2="127" stroke="#166534" stroke-width="1.5"/>
+<rect x="94" y="77" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="104,90 109,95 104,100 99,95" fill="#14532d"/>
+<line x1="148" y1="87" x2="148" y2="151" stroke="#166534" stroke-width="1.5"/>
+<rect x="138" y="101" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="148,114 153,119 148,124 143,119" fill="#14532d"/>
+<line x1="192" y1="63" x2="192" y2="127" stroke="#166534" stroke-width="1.5"/>
+<rect x="182" y="77" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="192,90 197,95 192,100 187,95" fill="#14532d"/>
+<line x1="236" y1="72" x2="236" y2="136" stroke="#166534" stroke-width="1.5"/>
+<rect x="226" y="86" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="236,99 241,104 236,109 231,104" fill="#14532d"/>
+<line x1="280" y1="101" x2="280" y2="165" stroke="#166534" stroke-width="1.5"/>
+<rect x="270" y="115" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="280,128 285,133 280,138 275,133" fill="#14532d"/>
+<line x1="324" y1="83" x2="324" y2="147" stroke="#166534" stroke-width="1.5"/>
+<rect x="314" y="97" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="324,110 329,115 324,120 319,115" fill="#14532d"/>
+<line x1="368" y1="85" x2="368" y2="149" stroke="#166534" stroke-width="1.5"/>
+<rect x="358" y="99" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="368,112 373,117 368,122 363,117" fill="#14532d"/>
+<line x1="412" y1="63" x2="412" y2="127" stroke="#166534" stroke-width="1.5"/>
+<rect x="402" y="77" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="412,90 417,95 412,100 407,95" fill="#14532d"/>
+</svg>

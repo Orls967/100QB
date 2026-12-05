@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Polder Cycle Trajectory #0006 (sc_00006)</title>
+<rect x="0" y="0" width="640" height="360" fill="#f8fafc"/>
+<text x="24" y="28" font-family="monospace" font-size="14" fill="#0f172a">Cycle Trajectory #0006 sc_00006 pol=6</text>
+<circle cx="50" cy="175" r="3" fill="#0d9488"/>
+<circle cx="72" cy="181" r="3" fill="#0d9488"/>
+<circle cx="94" cy="187" r="3" fill="#0d9488"/>
+<circle cx="116" cy="192" r="3" fill="#0d9488"/>
+<circle cx="138" cy="196" r="3" fill="#0d9488"/>
+<circle cx="160" cy="202" r="3" fill="#0d9488"/>
+<circle cx="182" cy="205" r="3" fill="#0d9488"/>
+<circle cx="204" cy="207" r="3" fill="#0d9488"/>
+<circle cx="226" cy="209" r="3" fill="#0d9488"/>
+<circle cx="248" cy="211" r="3" fill="#0d9488"/>
+<circle cx="270" cy="213" r="3" fill="#0d9488"/>
+<circle cx="292" cy="216" r="3" fill="#0d9488"/>
+<circle cx="314" cy="217" r="3" fill="#0d9488"/>
+<circle cx="336" cy="220" r="3" fill="#0d9488"/>
+<circle cx="358" cy="222" r="3" fill="#0d9488"/>
+<circle cx="380" cy="224" r="3" fill="#0d9488"/>
+<circle cx="402" cy="227" r="3" fill="#0d9488"/>
+<circle cx="424" cy="229" r="3" fill="#0d9488"/>
+<circle cx="446" cy="230" r="3" fill="#0d9488"/>
+<circle cx="468" cy="232" r="3" fill="#0d9488"/>
+<circle cx="490" cy="233" r="3" fill="#0d9488"/>
+<circle cx="512" cy="235" r="3" fill="#0d9488"/>
+<circle cx="534" cy="236" r="3" fill="#0d9488"/>
+<circle cx="556" cy="237" r="3" fill="#0d9488"/>
+<polyline fill="none" stroke="#0f766e" stroke-width="2" points="50,175 72,181 94,187 116,192 138,196 160,202 182,205 204,207 226,209 248,211 270,213 292,216 314,217 336,220 358,222 380,224 402,227 424,229 446,230 468,232 490,233 512,235 534,236 556,237"/>
+</svg>

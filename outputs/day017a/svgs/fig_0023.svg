@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Polder Ecosystem Distribution #0023</title>
+<rect x="0" y="0" width="640" height="360" fill="#f0fdf4"/>
+<text x="20" y="24" font-family="monospace" font-size="13" fill="#14532d">Ecosystem Boxplot #0023 sc_00023</text>
+<line x1="60" y1="206" x2="60" y2="270" stroke="#166534" stroke-width="1.5"/>
+<rect x="50" y="220" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="60,233 65,238 60,243 55,238" fill="#14532d"/>
+<line x1="104" y1="202" x2="104" y2="266" stroke="#166534" stroke-width="1.5"/>
+<rect x="94" y="216" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="104,229 109,234 104,239 99,234" fill="#14532d"/>
+<line x1="148" y1="205" x2="148" y2="269" stroke="#166534" stroke-width="1.5"/>
+<rect x="138" y="219" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="148,232 153,237 148,242 143,237" fill="#14532d"/>
+<line x1="192" y1="206" x2="192" y2="270" stroke="#166534" stroke-width="1.5"/>
+<rect x="182" y="220" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="192,233 197,238 192,243 187,238" fill="#14532d"/>
+<line x1="236" y1="195" x2="236" y2="259" stroke="#166534" stroke-width="1.5"/>
+<rect x="226" y="209" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="236,222 241,227 236,232 231,227" fill="#14532d"/>
+<line x1="280" y1="195" x2="280" y2="259" stroke="#166534" stroke-width="1.5"/>
+<rect x="270" y="209" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="280,222 285,227 280,232 275,227" fill="#14532d"/>
+<line x1="324" y1="173" x2="324" y2="237" stroke="#166534" stroke-width="1.5"/>
+<rect x="314" y="187" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="324,200 329,205 324,210 319,205" fill="#14532d"/>
+<line x1="368" y1="188" x2="368" y2="252" stroke="#166534" stroke-width="1.5"/>
+<rect x="358" y="202" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="368,215 373,220 368,225 363,220" fill="#14532d"/>
+<line x1="412" y1="183" x2="412" y2="247" stroke="#166534" stroke-width="1.5"/>
+<rect x="402" y="197" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="412,210 417,215 412,220 407,215" fill="#14532d"/>
+<line x1="456" y1="206" x2="456" y2="270" stroke="#166534" stroke-width="1.5"/>
+<rect x="446" y="220" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="456,233 461,238 456,243 451,238" fill="#14532d"/>
+<line x1="500" y1="201" x2="500" y2="265" stroke="#166534" stroke-width="1.5"/>
+<rect x="490" y="215" width="20" height="36" fill="#86efac" stroke="#15803d"/>
+<polygon points="500,228 505,233 500,238 495,233" fill="#14532d"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Polder Cluster Topology #0002</title>
+<rect x="0" y="0" width="640" height="360" fill="#f1f5f9"/>
+<text x="20" y="24" font-family="monospace" font-size="13" fill="#0f172a">Cluster Graph #0002 sc_00002</text>
+<path d="M 500 185 Q 320 185 466 250" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 500 185 Q 320 185 264 290" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 466 250 Q 320 185 376 290" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 466 250 Q 320 185 174 250" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 376 290 Q 320 185 264 290" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 376 290 Q 320 185 140 185" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 264 290 Q 320 185 174 250" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 264 290 Q 320 185 174 120" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 174 250 Q 320 185 140 185" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 174 250 Q 320 185 264 80" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 140 185 Q 320 185 174 120" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 140 185 Q 320 185 376 80" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 174 120 Q 320 185 264 80" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 174 120 Q 320 185 466 120" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 264 80 Q 320 185 376 80" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<path d="M 376 80 Q 320 185 466 120" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+<circle cx="500" cy="185" r="12" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="466" cy="250" r="13" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="376" cy="290" r="14" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="264" cy="290" r="15" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="174" cy="250" r="10" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="140" cy="185" r="11" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="174" cy="120" r="12" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="264" cy="80" r="13" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="376" cy="80" r="14" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+<circle cx="466" cy="120" r="15" fill="#0284c7" stroke="#0f172a" stroke-width="1"/>
+</svg>

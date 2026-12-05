@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Polder Policy CRN Bars #0001</title>
+<rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+<line x1="48" y1="300" x2="608" y2="300" stroke="#334155" stroke-width="2"/>
+<text x="24" y="26" font-family="monospace" font-size="13" fill="#1e293b">Policy CRN Summary #0001 trap=3965910</text>
+<rect x="64" y="260" width="36" height="40" fill="#64748b"/>
+<rect x="124" y="255" width="36" height="45" fill="#2563eb"/>
+<rect x="184" y="79" width="36" height="221" fill="#2563eb"/>
+<rect x="244" y="270" width="36" height="30" fill="#2563eb"/>
+<rect x="304" y="258" width="36" height="42" fill="#2563eb"/>
+<rect x="364" y="251" width="36" height="49" fill="#2563eb"/>
+<rect x="424" y="250" width="36" height="50" fill="#2563eb"/>
+<rect x="484" y="139" width="36" height="161" fill="#2563eb"/>
+<rect x="544" y="135" width="36" height="165" fill="#2563eb"/>
+</svg>
