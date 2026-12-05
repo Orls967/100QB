@@ -1,0 +1,125 @@
+{
+  "mode": "small",
+  "scenarios": 540,
+  "small_csv_fnv1a": "8540d88e8af6c0ac",
+  "live_levers": 8,
+  "levers": [
+    {
+      "lever": "disruption_D0_to_D8",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.15001916556376638,
+      "deltaDelivery": -0.0463914085553562,
+      "deltaLateDelivery": -0.004655132819013842,
+      "deltaCritReliability": -0.04499111752490026,
+      "deltaPairs": 216607,
+      "live": true
+    },
+    {
+      "lever": "melt_MELT0_to_MELT5",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.14900818278514064,
+      "deltaDelivery": -0.04740239133398194,
+      "deltaLateDelivery": -0.007618604591894556,
+      "deltaCritReliability": -0.04586566493462885,
+      "deltaPairs": -642,
+      "live": true
+    },
+    {
+      "lever": "demand_DEM0_to_DEM4",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.14265441562957387,
+      "deltaDelivery": -0.053756158489548705,
+      "deltaLateDelivery": -0.0037681914462113445,
+      "deltaCritReliability": -0.05803287724246253,
+      "deltaPairs": 57707,
+      "live": true
+    },
+    {
+      "lever": "cap_CAP1_to_CAP3",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.18315891289075412,
+      "deltaDelivery": -0.013251661228368461,
+      "deltaLateDelivery": -0.004774698944046889,
+      "deltaCritReliability": -0.012368707361474773,
+      "deltaPairs": 1,
+      "live": true
+    },
+    {
+      "lever": "rule_RULE0_to_RULE3",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.1964727697901014,
+      "deltaDelivery": 0.00006219567097881518,
+      "deltaLateDelivery": 0.0001456281308945661,
+      "deltaCritReliability": 0.0002796813716258173,
+      "deltaPairs": 0,
+      "live": true
+    },
+    {
+      "lever": "policy_POL0_to_POL1",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.17417989355423805,
+      "deltaDelivery": -0.02223068056488453,
+      "deltaLateDelivery": 0.21863174317307416,
+      "deltaCritReliability": -0.03006122019265034,
+      "deltaPairs": -22019,
+      "live": true
+    },
+    {
+      "lever": "policy_POL0_to_POL8",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.1785564007204433,
+      "deltaDelivery": -0.017854173398679285,
+      "deltaLateDelivery": 0.23354289027917408,
+      "deltaCritReliability": -0.0312033012760643,
+      "deltaPairs": -31921,
+      "live": true
+    },
+    {
+      "lever": "seed_perturbation",
+      "baselineVal": 0.19641057411912258,
+      "perturbedVal": 0.19444629920371917,
+      "deltaDelivery": -0.001964274915403408,
+      "deltaLateDelivery": -0.00008171584744606601,
+      "deltaCritReliability": -0.0018949148168667662,
+      "deltaPairs": -2230,
+      "live": true
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_POL1_LateCarryover",
+      "description": "POL_1 (Late Carryover) raises late-season delivery ratio vs POL_0",
+      "metricDiff": 0.09137360896262069,
+      "tStat": 17.919482336833195,
+      "pValue": 3.712368929396534e-12,
+      "passed": true
+    },
+    {
+      "id": "H2_POL3_ReserveTradeoff",
+      "description": "POL_3 (Downstream Priority) raises critical reliability vs POL_0",
+      "metricDiff": 0.022993732971705753,
+      "tStat": 22.89815242718014,
+      "pValue": 7.875898936860464e-13,
+      "passed": true
+    },
+    {
+      "id": "H3_POL2_ForecastError",
+      "description": "POL_2 under Rain-on-Snow (MELT_7) shifts delivery vs balanced MELT_0",
+      "metricDiff": -0.021639754169512974,
+      "tStat": -44.87721067132852,
+      "pValue": 9.869662116432541e-14,
+      "passed": true
+    }
+  ],
+  "placebo_bit_identical": true,
+  "interaction_synergy": -0.0112044356420624,
+  "mean_delivery": 0.1469258763387687,
+  "mean_late_delivery": 0.051890227117376043,
+  "mean_crit_reliability": 0.13521715693200206,
+  "max_ledger_residual": 4.2313130705039e-9,
+  "self_pairs": 0,
+  "ecosystem_bench_count": 30,
+  "logical_lines": 3219,
+  "total_lines": 3721,
+  "elapsed_ms": 26435.96
+}

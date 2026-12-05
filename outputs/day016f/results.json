@@ -1,0 +1,197 @@
+{
+  "project": "Alpage",
+  "session": "day016f",
+  "concept": "S12",
+  "language": "typescript",
+  "node_version": "v24.21.0",
+  "spec_sha256": "875b5e1864b346741916e9b00dcb9b18811a019d733240a37f8e1d5685f108aa",
+  "entities": 1020,
+  "ecosystems": 30,
+  "locked_ecosystems": [
+    "AlpineBasins",
+    "ReservoirChains",
+    "ValleyFarms",
+    "TownIntakes"
+  ],
+  "roles": 330,
+  "scenarios": 97200,
+  "directed_pairs_per_scenario": 1039380,
+  "self_pairs": 0,
+  "all_pairs_audit": {
+    "self_pairs": 0,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0
+  },
+  "supply_cycles": 3,
+  "ticks_per_cycle": 210,
+  "total_ticks": 630,
+  "det_csv_fnv1a": "361521f2008410f4",
+  "run1_hash": "361521f2008410f4",
+  "run2_hash": "361521f2008410f4",
+  "small_csv_fnv1a": "8540d88e8af6c0ac",
+  "determinism": {
+    "det_csv_fnv1a": "361521f2008410f4",
+    "run1_hash": "361521f2008410f4",
+    "run2_hash": "361521f2008410f4",
+    "small_csv_fnv1a": "8540d88e8af6c0ac"
+  },
+  "logical_lines": 3240,
+  "total_lines": 3742,
+  "counts": {
+    "logical_lines": 3240,
+    "total_lines": 3742
+  },
+  "svg_count": 6555,
+  "svg_max_bytes": 6623,
+  "svg_chart_types": 6,
+  "stage_count": 165,
+  "manifest_count": 105470,
+  "live_levers": 8,
+  "placebo_bit_identical": true,
+  "interaction_synergy": -0.0112044356420624,
+  "mean_delivery_ratio": 0.14693741347736236,
+  "mean_late_season_delivery": 0.05089084352880677,
+  "mean_critical_reliability": 0.13527837155349667,
+  "mean_spill_ratio": 9.156378600823045e-10,
+  "mean_fairness_gini": 0.23909626020576377,
+  "mean_active_pairs": 170574.26757201646,
+  "max_ledger_residual": 5.0683e-9,
+  "ecosystem_rules_count": 30,
+  "ecosystem_vulnerability_count": 30,
+  "policy_rule_matrix_count": 54,
+  "hypotheses": [
+    {
+      "id": "H1_POL1_LateCarryover",
+      "description": "POL_1 (Late Carryover) raises late-season delivery ratio vs POL_0",
+      "metricDiff": 0.09137360896262069,
+      "tStat": 17.919482336833195,
+      "pValue": 3.712368929396534e-12,
+      "passed": true
+    },
+    {
+      "id": "H2_POL3_ReserveTradeoff",
+      "description": "POL_3 (Downstream Priority) raises critical reliability vs POL_0",
+      "metricDiff": 0.022993732971705753,
+      "tStat": 22.89815242718014,
+      "pValue": 7.875898936860464e-13,
+      "passed": true
+    },
+    {
+      "id": "H3_POL2_ForecastError",
+      "description": "POL_2 under Rain-on-Snow (MELT_7) shifts delivery vs balanced MELT_0",
+      "metricDiff": -0.021639754169512974,
+      "tStat": -44.87721067132852,
+      "pValue": 9.869662116432541e-14,
+      "passed": true
+    }
+  ],
+  "criteria_passed": 15,
+  "criteria_total": 15,
+  "criteria": [
+    {
+      "id": "C01_RegistryScale",
+      "label": "1,020 entities, 30 ecosystems, 330 roles, 10 clusters",
+      "passed": true,
+      "detail": "entities=1020, ecosystems=30, roles=330",
+      "status": "tercapai"
+    },
+    {
+      "id": "C02_ScenarioGrid",
+      "label": "97,200 full scenarios (10x9x5x4x6x9)",
+      "passed": true,
+      "detail": "scenarios=97200",
+      "status": "tercapai"
+    },
+    {
+      "id": "C03_AllPairsZeroSelf",
+      "label": "1,039,380 directed pairs/scenario with self_pairs == 0",
+      "passed": true,
+      "detail": "total_self_pairs=0, mean_active_pairs=170574.3",
+      "status": "tercapai"
+    },
+    {
+      "id": "C04_ThreeSupplyCycles",
+      "label": "630 ticks = 3 supply cycles x 210 ticks",
+      "passed": true,
+      "detail": "total_ticks=630",
+      "status": "tercapai"
+    },
+    {
+      "id": "C05_WaterLedgerBalance",
+      "label": "Independent integer WaterLedger mass-balance residual < 1e-4",
+      "passed": true,
+      "detail": "max_ledger_residual=5.068e-9",
+      "status": "tercapai"
+    },
+    {
+      "id": "C06_DeterminismTwoRuns",
+      "label": "Bit-exact determinism across run1 and run2",
+      "passed": true,
+      "detail": "run1=361521f2008410f4, run2=361521f2008410f4",
+      "status": "tercapai"
+    },
+    {
+      "id": "C07_LiveLevers8of8",
+      "label": "8/8 live levers verified on simulation output",
+      "passed": true,
+      "detail": "live_levers=8/8",
+      "status": "tercapai"
+    },
+    {
+      "id": "C08_HypothesisH1",
+      "label": "H1 (POL_1 Late Carryover) statistically significant",
+      "passed": true,
+      "detail": "diff=0.0914, p=3.71e-12",
+      "status": "tercapai"
+    },
+    {
+      "id": "C09_HypothesisH2",
+      "label": "H2 (POL_3 Reserve Tradeoff) statistically significant",
+      "passed": true,
+      "detail": "diff=0.0230, p=7.88e-13",
+      "status": "tercapai"
+    },
+    {
+      "id": "C10_HypothesisH3",
+      "label": "H3 (POL_2 Forecast Error under Rain-on-Snow) verified",
+      "passed": true,
+      "detail": "diff=-0.0216, p=9.87e-14",
+      "status": "tercapai"
+    },
+    {
+      "id": "C11_PlaceboCheck",
+      "label": "Placebo tag produces bit-identical output",
+      "passed": true,
+      "detail": "placebo_bit_identical=true",
+      "status": "tercapai"
+    },
+    {
+      "id": "C12_SvgArtifacts",
+      "label": ">= 6,555 SVG charts across 6 chart types",
+      "passed": true,
+      "detail": "svg_count=6555",
+      "status": "tercapai"
+    },
+    {
+      "id": "C13_StagesManifest",
+      "label": ">= 105,470 logical manifest entries across S001..S165",
+      "passed": true,
+      "detail": "manifest_count=105470",
+      "status": "tercapai"
+    },
+    {
+      "id": "C14_LogicalLinesBudget",
+      "label": ">= 2,775 logical TypeScript lines",
+      "passed": true,
+      "detail": "logical_lines=3240",
+      "status": "tercapai"
+    },
+    {
+      "id": "C15_FiniteBounds",
+      "label": "All scenario metrics finite and within [0, 1] / physical bounds",
+      "passed": true,
+      "detail": "mean_delivery=0.1469, mean_gini=0.2391",
+      "status": "tercapai"
+    }
+  ]
+}
