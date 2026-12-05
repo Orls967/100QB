@@ -1,0 +1,9 @@
+build/
+*.exe
+*.test
+*.out
+out/
+*.csv
+*.gz
+.DS_Store
+*.log
