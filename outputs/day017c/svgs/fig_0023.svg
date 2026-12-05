@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Tatara Ecosystem Tailings #0023</title>
+<rect x="0" y="0" width="640" height="360" fill="#f0fdf4"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#14532d">Ecosystem Tailings #0023 sc_00023</text>
+<line x1="60" y1="170" x2="60" y2="234" stroke="#15803d" stroke-width="1.5"/>
+<rect x="50" y="184" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="60,197 65,202 60,207 55,202" fill="#14532d"/>
+<line x1="104" y1="193" x2="104" y2="257" stroke="#15803d" stroke-width="1.5"/>
+<rect x="94" y="207" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="104,220 109,225 104,230 99,225" fill="#14532d"/>
+<line x1="148" y1="189" x2="148" y2="253" stroke="#15803d" stroke-width="1.5"/>
+<rect x="138" y="203" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="148,216 153,221 148,226 143,221" fill="#14532d"/>
+<line x1="192" y1="202" x2="192" y2="266" stroke="#15803d" stroke-width="1.5"/>
+<rect x="182" y="216" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="192,229 197,234 192,239 187,234" fill="#14532d"/>
+<line x1="236" y1="206" x2="236" y2="270" stroke="#15803d" stroke-width="1.5"/>
+<rect x="226" y="220" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="236,233 241,238 236,243 231,238" fill="#14532d"/>
+<line x1="280" y1="164" x2="280" y2="228" stroke="#15803d" stroke-width="1.5"/>
+<rect x="270" y="178" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="280,191 285,196 280,201 275,196" fill="#14532d"/>
+<line x1="324" y1="174" x2="324" y2="238" stroke="#15803d" stroke-width="1.5"/>
+<rect x="314" y="188" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="324,201 329,206 324,211 319,206" fill="#14532d"/>
+<line x1="368" y1="196" x2="368" y2="260" stroke="#15803d" stroke-width="1.5"/>
+<rect x="358" y="210" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="368,223 373,228 368,233 363,228" fill="#14532d"/>
+<line x1="412" y1="206" x2="412" y2="270" stroke="#15803d" stroke-width="1.5"/>
+<rect x="402" y="220" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="412,233 417,238 412,243 407,238" fill="#14532d"/>
+<line x1="456" y1="182" x2="456" y2="246" stroke="#15803d" stroke-width="1.5"/>
+<rect x="446" y="196" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="456,209 461,214 456,219 451,214" fill="#14532d"/>
+<line x1="500" y1="171" x2="500" y2="235" stroke="#15803d" stroke-width="1.5"/>
+<rect x="490" y="185" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="500,198 505,203 500,208 495,203" fill="#14532d"/>
+</svg>

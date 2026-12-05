@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Tatara Policy Leakage #0013</title>
+<rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+<line x1="48" y1="300" x2="608" y2="300" stroke="#334155" stroke-width="2"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#1e293b">Policy Leakage #0013 leak=528206</text>
+<rect x="64" y="84" width="36" height="216" fill="#64748b"/>
+<rect x="124" y="84" width="36" height="216" fill="#dc2626"/>
+<rect x="184" y="199" width="36" height="101" fill="#dc2626"/>
+<rect x="244" y="92" width="36" height="208" fill="#dc2626"/>
+<rect x="304" y="107" width="36" height="193" fill="#dc2626"/>
+<rect x="364" y="84" width="36" height="216" fill="#dc2626"/>
+<rect x="424" y="84" width="36" height="216" fill="#dc2626"/>
+<rect x="484" y="84" width="36" height="216" fill="#dc2626"/>
+<rect x="544" y="166" width="36" height="134" fill="#dc2626"/>
+</svg>

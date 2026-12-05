@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Tatara Ecosystem Tailings #0011</title>
+<rect x="0" y="0" width="640" height="360" fill="#f0fdf4"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#14532d">Ecosystem Tailings #0011 sc_00011</text>
+<line x1="60" y1="195" x2="60" y2="259" stroke="#15803d" stroke-width="1.5"/>
+<rect x="50" y="209" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="60,222 65,227 60,232 55,227" fill="#14532d"/>
+<line x1="104" y1="199" x2="104" y2="263" stroke="#15803d" stroke-width="1.5"/>
+<rect x="94" y="213" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="104,226 109,231 104,236 99,231" fill="#14532d"/>
+<line x1="148" y1="184" x2="148" y2="248" stroke="#15803d" stroke-width="1.5"/>
+<rect x="138" y="198" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="148,211 153,216 148,221 143,216" fill="#14532d"/>
+<line x1="192" y1="206" x2="192" y2="270" stroke="#15803d" stroke-width="1.5"/>
+<rect x="182" y="220" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="192,233 197,238 192,243 187,238" fill="#14532d"/>
+<line x1="236" y1="171" x2="236" y2="235" stroke="#15803d" stroke-width="1.5"/>
+<rect x="226" y="185" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="236,198 241,203 236,208 231,203" fill="#14532d"/>
+<line x1="280" y1="193" x2="280" y2="257" stroke="#15803d" stroke-width="1.5"/>
+<rect x="270" y="207" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="280,220 285,225 280,230 275,225" fill="#14532d"/>
+<line x1="324" y1="153" x2="324" y2="217" stroke="#15803d" stroke-width="1.5"/>
+<rect x="314" y="167" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="324,180 329,185 324,190 319,185" fill="#14532d"/>
+<line x1="368" y1="187" x2="368" y2="251" stroke="#15803d" stroke-width="1.5"/>
+<rect x="358" y="201" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="368,214 373,219 368,224 363,219" fill="#14532d"/>
+<line x1="412" y1="155" x2="412" y2="219" stroke="#15803d" stroke-width="1.5"/>
+<rect x="402" y="169" width="20" height="36" fill="#86efac" stroke="#166534"/>
+<polygon points="412,182 417,187 412,192 407,187" fill="#14532d"/>
+</svg>

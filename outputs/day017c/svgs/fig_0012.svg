@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Tatara Tailings Trajectory #0012 (sc_00012)</title>
+<rect x="0" y="0" width="640" height="360" fill="#f8fafc"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#0f172a">Tailings Trajectory #0012 sc_00012 pol=3</text>
+<circle cx="48" cy="191" r="3" fill="#0284c7"/>
+<circle cx="70" cy="207" r="3" fill="#0284c7"/>
+<circle cx="92" cy="221" r="3" fill="#0284c7"/>
+<circle cx="114" cy="231" r="3" fill="#0284c7"/>
+<circle cx="136" cy="239" r="3" fill="#0284c7"/>
+<circle cx="158" cy="245" r="3" fill="#0284c7"/>
+<circle cx="180" cy="250" r="3" fill="#0284c7"/>
+<circle cx="202" cy="254" r="3" fill="#0284c7"/>
+<circle cx="224" cy="257" r="3" fill="#0284c7"/>
+<circle cx="246" cy="259" r="3" fill="#0284c7"/>
+<circle cx="268" cy="261" r="3" fill="#0284c7"/>
+<circle cx="290" cy="263" r="3" fill="#0284c7"/>
+<circle cx="312" cy="264" r="3" fill="#0284c7"/>
+<circle cx="334" cy="265" r="3" fill="#0284c7"/>
+<circle cx="356" cy="266" r="3" fill="#0284c7"/>
+<circle cx="378" cy="266" r="3" fill="#0284c7"/>
+<circle cx="400" cy="267" r="3" fill="#0284c7"/>
+<circle cx="422" cy="267" r="3" fill="#0284c7"/>
+<circle cx="444" cy="268" r="3" fill="#0284c7"/>
+<circle cx="466" cy="268" r="3" fill="#0284c7"/>
+<circle cx="488" cy="268" r="3" fill="#0284c7"/>
+<circle cx="510" cy="268" r="3" fill="#0284c7"/>
+<circle cx="532" cy="268" r="3" fill="#0284c7"/>
+<circle cx="554" cy="269" r="3" fill="#0284c7"/>
+<polyline fill="none" stroke="#0369a1" stroke-width="2" points="48,191 70,207 92,221 114,231 136,239 158,245 180,250 202,254 224,257 246,259 268,261 290,263 312,264 334,265 356,266 378,266 400,267 422,267 444,268 466,268 488,268 510,268 532,268 554,269"/>
+</svg>

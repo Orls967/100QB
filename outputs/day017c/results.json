@@ -1,0 +1,324 @@
+{
+  "project_id": "day017c_tatara_go",
+  "project_title": "Tatara: Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis",
+  "day": 17,
+  "session": "c",
+  "spec_lock_hash": "1ee82e7dafeebd53cfe8aea67ab71996f42408dfa7c01c2a79e92d6a3dde573d",
+  "synthetic_scope_disclaimer": "100% synthetic mine closure, tailings routing, seepage treatment, and financial assurance model. Not real-world engineering or financial advice.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 812.636148083,
+    "go_version": "go1.27.4",
+    "language": "Go",
+    "os": "darwin",
+    "peak_rss_mb": 109.6094,
+    "small_mode": false,
+    "target_arch": "arm64",
+    "workers": 8
+  },
+  "counts": {
+    "directed_pairs": 1039380,
+    "ecosystems": 30,
+    "entities": 1020,
+    "entities_per_eco": 34,
+    "logical_lines": 3054,
+    "logical_manifest_entries": 105660,
+    "max_svg_bytes": 3020,
+    "med_svg_bytes": 1765,
+    "min_svg_bytes": 949,
+    "roles": 330,
+    "scenario_rows": 97200,
+    "stages_completed": 165,
+    "steps": 630,
+    "svg_chart_types": 6,
+    "svg_files": 6555,
+    "svg_unique_hashes": 6555,
+    "total_lines": 3405
+  },
+  "determinism": {
+    "det_csv_fnv1a": "ed31efde8cbde363",
+    "det_svg_fnv1a": "a9ad65494064efe0",
+    "run1_hash": "ed31efde8cbde363",
+    "run2_hash": "ed31efde8cbde363",
+    "small_csv_fnv1a": "771d0a84688a0b29",
+    "worker_parity_fnv1a": "771d0a84688a0b29"
+  },
+  "all_pairs_audit": {
+    "constant_columns": 0,
+    "expected_pairs": 1039380,
+    "hole_neg_ctrl_ok": true,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 1039380,
+    "pair_failures": 0,
+    "self_pairs": 0,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [
+    "POL_2_leak_t=-1884.50_d=-344.06",
+    "POL_3_leak_t=-2096.32_d=-382.73",
+    "POL_8_leak_t=-1320.72_d=-241.13",
+    "H1_POL2_SeepageCapacity: ta=-68.41 tb=292.53",
+    "H3_POL6_VerificationDelay: ta=-36.39 tb=443520000.01"
+  ],
+  "schema_audit": {
+    "archive_verified": true,
+    "criteria_count": 15,
+    "csv_columns": 29,
+    "valid_schema": true
+  },
+  "criteria": [
+    {
+      "id": "C01_ExactDimensions",
+      "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios",
+      "status": "tercapai",
+      "measured": "ent=1020 role=330 eco=30 sc=97200",
+      "threshold": "exact match"
+    },
+    {
+      "id": "C02_RoleCoverage",
+      "description": "All 330 roles used \u003e=3x; 1 role \u0026 1 eco/entity",
+      "status": "tercapai",
+      "measured": "unused=0 min_role=3",
+      "threshold": "unused=0 min\u003e=3"
+    },
+    {
+      "id": "C03_AllPairsBitmap",
+      "description": "Every scenario observed=1039380, missing=0, self_pairs=0",
+      "status": "tercapai",
+      "measured": "pair_fail=0 self=0",
+      "threshold": "fail=0 self=0"
+    },
+    {
+      "id": "C04_ReferenceTrace",
+      "description": "Reference \u0026 sentinel trace valid",
+      "status": "tercapai",
+      "measured": "trace_valid=true",
+      "threshold": "valid trace"
+    },
+    {
+      "id": "C05_IndependentLedgers",
+      "description": "Independent tailings, seepage, and assurance ledgers residual=0",
+      "status": "tercapai",
+      "measured": "ledger_fail=0",
+      "threshold": "unbalanced=0"
+    },
+    {
+      "id": "C06_FiniteBounds",
+      "description": "All scenario metrics finite and within locked bounds",
+      "status": "tercapai",
+      "measured": "non_finite=0 oob=0",
+      "threshold": "non_finite=0 oob=0"
+    },
+    {
+      "id": "C07_HandFixtures",
+      "description": "Hand-calculated tailings, seepage, closure, and assurance fixtures",
+      "status": "tercapai",
+      "measured": "fixtures=true",
+      "threshold": "all pass"
+    },
+    {
+      "id": "C08_EcosystemDistinct",
+      "description": "Control benchmarks across 30 ecosystems substantively distinct",
+      "status": "tercapai",
+      "measured": "distinct=30/30",
+      "threshold": "\u003e=20/30 distinct"
+    },
+    {
+      "id": "C09_DeterminismParity",
+      "description": "Two full runs identical and worker 1/2/4/8 parity verified",
+      "status": "tercapai",
+      "measured": "run1==run2 parity=true",
+      "threshold": "exact hash match"
+    },
+    {
+      "id": "C10_OutputVolumes",
+      "description": "97200 rows, \u003e=6555 SVGs (\u003e=6 types, \u003c=15360B, unique), \u003e=105470 manifest",
+      "status": "tercapai",
+      "measured": "svg=6555 types=6 manifest=105660",
+      "threshold": "tier 11e15"
+    },
+    {
+      "id": "C11_NoConstantColumns",
+      "description": "Zero constant metric columns (audit columns excluded)",
+      "status": "tercapai",
+      "measured": "constant_columns=0",
+      "threshold": "constant=0"
+    },
+    {
+      "id": "C12_AntiVacuous",
+      "description": "Zero vacuous flags and zero hot-loop allocations",
+      "status": "sebagian",
+      "measured": "loop_allocs=0 vacuous_flags=5",
+      "threshold": "vacuous=0 allocs=0"
+    },
+    {
+      "id": "C13_CRNAndHypotheses",
+      "description": "CRN 9 policies, H1..H3, POL_2xPOL_3, and placebo negative control",
+      "status": "sebagian",
+      "measured": "H1=true H2=false H3=true placebo_sig=false",
+      "threshold": "H1..H3 pass, placebo ns"
+    },
+    {
+      "id": "C14_ArchiveAndSchema",
+      "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded",
+      "status": "tercapai",
+      "measured": "archive_verified=true",
+      "threshold": "verified=true"
+    },
+    {
+      "id": "C15_ScopePortabilityDocs",
+      "description": "Pure Go 1.22+, vet/race clean, \u003e=2775 logical lines, \u003e=35 theory points",
+      "status": "tercapai",
+      "measured": "logical_lines=3054",
+      "threshold": "\u003e=2775 lines"
+    }
+  ],
+  "policy_crn_summary": [
+    {
+      "PolicyID": 0,
+      "PolicyCode": "POL_0_Control",
+      "NRep": 10800,
+      "MeanTailingsStock": 259714.82046296296,
+      "MeanUnctrlLeakage": 1240306.351851852,
+      "MeanTreatedSeepage": 2199210.897685185,
+      "MeanReleasedBond": 4918059.984537037,
+      "MeanUnfundedOblig": 1307925.2541666667,
+      "MeanWorkWaitTick": 139.87814161220135,
+      "DeltaLeakVsCtrl": 0,
+      "SESentinelDiff": 0.000001,
+      "TStatSentinel": 0,
+      "CohenDSentinel": 0,
+      "Vacuous": false
+    },
+    {
+      "PolicyID": 1,
+      "PolicyCode": "POL_1_PriorityClosure",
+      "NRep": 10800,
+      "MeanTailingsStock": 188858.10296296296,
+      "MeanUnctrlLeakage": 1240306.351851852,
+      "MeanTreatedSeepage": 2199210.897685185,
+      "MeanReleasedBond": 4601969.8202777775,
+      "MeanUnfundedOblig": 1336170.8836111112,
+      "MeanWorkWaitTick": 88.55182098765457,
+      "DeltaLeakVsCtrl": 0,
+      "SESentinelDiff": 0.000001,
+      "TStatSentinel": 0,
+      "CohenDSentinel": 0,
+      "Vacuous": false
+    },
+    {
+      "PolicyID": 2,
+      "PolicyCode": "POL_2_SeepageCollection",
+      "NRep": 10800,
+      "MeanTailingsStock": 259714.82046296296,
+      "MeanUnctrlLeakage": 577661.6930555556,
+      "MeanTreatedSeepage": 2654222.594351852,
+      "MeanReleasedBond": 4918059.984537037,
+      "MeanUnfundedOblig": 1307925.2541666667,
+      "MeanWorkWaitTick": 139.87814161220135,
+      "DeltaLeakVsCtrl": -591451.9666666667,
+      "SESentinelDiff": 313.850222288676,
+      "TStatSentinel": -1884.5038960101665,
+      "CohenDSentinel": -344.06176451704596,
+      "Vacuous": true
+    },
+    {
+      "PolicyID": 3,
+      "PolicyCode": "POL_3_TreatmentRedundancy",
+      "NRep": 10800,
+      "MeanTailingsStock": 259714.82046296296,
+      "MeanUnctrlLeakage": 1194292.1426851852,
+      "MeanTreatedSeepage": 2229320.131851852,
+      "MeanReleasedBond": 5156840.98712963,
+      "MeanUnfundedOblig": 1347777.2806481482,
+      "MeanWorkWaitTick": 139.87814161220135,
+      "DeltaLeakVsCtrl": -20297.366666666665,
+      "SESentinelDiff": 9.682367352455323,
+      "TStatSentinel": -2096.3227202404705,
+      "CohenDSentinel": -382.73441389543245,
+      "Vacuous": true
+    },
+    {
+      "PolicyID": 4,
+      "PolicyCode": "POL_4_CapBeforeReveg",
+      "NRep": 10800,
+      "MeanTailingsStock": 259714.82046296296,
+      "MeanUnctrlLeakage": 1111889.846111111,
+      "MeanTreatedSeepage": 2262563.1401851852,
+      "MeanReleasedBond": 4917949.940555556,
+      "MeanUnfundedOblig": 1308201.6874074074,
+      "MeanWorkWaitTick": 139.87814161220135,
+      "DeltaLeakVsCtrl": -63763.833333333336,
+      "SESentinelDiff": 3817.8077271610837,
+      "TStatSentinel": -16.70168795555035,
+      "CohenDSentinel": -3.049297080555756,
+      "Vacuous": false
+    },
+    {
+      "PolicyID": 5,
+      "PolicyCode": "POL_5_UpfrontAssurance",
+      "NRep": 10800,
+      "MeanTailingsStock": 258472.94768518518,
+      "MeanUnctrlLeakage": 1240306.351851852,
+      "MeanTreatedSeepage": 2199210.897685185,
+      "MeanReleasedBond": 8672497.571574073,
+      "MeanUnfundedOblig": 1003697.6047222222,
+      "MeanWorkWaitTick": 133.80454266521426,
+      "DeltaLeakVsCtrl": 0,
+      "SESentinelDiff": 0.000001,
+      "TStatSentinel": 0,
+      "CohenDSentinel": 0,
+      "Vacuous": false
+    },
+    {
+      "PolicyID": 6,
+      "PolicyCode": "POL_6_FrequentVerify",
+      "NRep": 10800,
+      "MeanTailingsStock": 258811.0637037037,
+      "MeanUnctrlLeakage": 1240306.351851852,
+      "MeanTreatedSeepage": 2199210.897685185,
+      "MeanReleasedBond": 3959707.383425926,
+      "MeanUnfundedOblig": 1219109.2753703704,
+      "MeanWorkWaitTick": 580.3334284758189,
+      "DeltaLeakVsCtrl": 0,
+      "SESentinelDiff": 0.000001,
+      "TStatSentinel": 0,
+      "CohenDSentinel": 0,
+      "Vacuous": false
+    },
+    {
+      "PolicyID": 7,
+      "PolicyCode": "POL_7_ScheduledReclaim",
+      "NRep": 10800,
+      "MeanTailingsStock": 160155.87740740742,
+      "MeanUnctrlLeakage": 1240306.351851852,
+      "MeanTreatedSeepage": 2199210.897685185,
+      "MeanReleasedBond": 4920337.292777778,
+      "MeanUnfundedOblig": 1307865.072962963,
+      "MeanWorkWaitTick": 71.07408487654354,
+      "DeltaLeakVsCtrl": 0,
+      "SESentinelDiff": 0.000001,
+      "TStatSentinel": 0,
+      "CohenDSentinel": 0,
+      "Vacuous": false
+    },
+    {
+      "PolicyID": 8,
+      "PolicyCode": "POL_8_CollectPlusAssurePkg",
+      "NRep": 10800,
+      "MeanTailingsStock": 258386.30055555556,
+      "MeanUnctrlLeakage": 770900.9521296297,
+      "MeanTreatedSeepage": 2521744.7607407407,
+      "MeanReleasedBond": 7488940.173981481,
+      "MeanUnfundedOblig": 1110017.2212037037,
+      "MeanWorkWaitTick": 132.78765368554883,
+      "DeltaLeakVsCtrl": -434455.76666666666,
+      "SESentinelDiff": 328.95413397696706,
+      "TStatSentinel": -1320.7183670690295,
+      "CohenDSentinel": -241.12908058503186,
+      "Vacuous": true
+    }
+  ]
+}
