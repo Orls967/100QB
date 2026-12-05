@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Mezzadria District Graph #0020</title>
+<rect x="0" y="0" width="640" height="360" fill="#f5f5f4"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#1c1917">District Haul &amp; Leach #0020 sc_00020</text>
+<path d="M 505 185 Q 320 185 470 251" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 505 185 Q 320 185 377 292" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 470 251 Q 320 185 377 292" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 470 251 Q 320 185 263 292" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 377 292 Q 320 185 263 292" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 377 292 Q 320 185 170 251" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 263 292 Q 320 185 170 251" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 263 292 Q 320 185 135 185" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 170 251 Q 320 185 135 185" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 170 251 Q 320 185 170 119" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 135 185 Q 320 185 170 119" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 135 185 Q 320 185 263 78" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 170 119 Q 320 185 263 78" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 170 119 Q 320 185 377 78" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 263 78 Q 320 185 377 78" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 263 78 Q 320 185 470 119" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<path d="M 377 78 Q 320 185 470 119" fill="none" stroke="#a8a29e" stroke-width="1.5"/>
+<circle cx="505" cy="185" r="12" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="470" cy="251" r="13" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="377" cy="292" r="14" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="263" cy="292" r="15" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="170" cy="251" r="10" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="135" cy="185" r="11" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="170" cy="119" r="12" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="263" cy="78" r="13" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="377" cy="78" r="14" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+<circle cx="470" cy="119" r="15" fill="#65a30d" stroke="#1c1917" stroke-width="1"/>
+</svg>

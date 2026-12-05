@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Mezzadria Transfer vs Soil N #0016</title>
+<rect x="0" y="0" width="640" height="360" fill="#fefce8"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#713f12">Transfer vs Source N #0016 trans=2112394</text>
+<circle cx="81" cy="256" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="73" cy="244" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="73" cy="260" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="81" cy="257" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="76" cy="245" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="76" cy="260" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="86" cy="257" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="70" cy="248" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="70" cy="262" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="77" cy="260" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="74" cy="245" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="74" cy="261" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="82" cy="258" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="71" cy="250" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="71" cy="263" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="79" cy="261" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="72" cy="242" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="72" cy="258" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<circle cx="80" cy="255" r="4" fill="#ca8a04" fill-opacity="0.78"/>
+<polyline fill="none" stroke="#854d0e" points="70,110 290,180 520,260" stroke-dasharray="4 4"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Mezzadria Policy Leaching #0007</title>
+<rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#292524">Policy Leaching #0007 leach=3669234</text>
+<line x1="48" y1="300" x2="608" y2="300" stroke="#44403c" stroke-width="2"/>
+<rect x="64" y="117" width="36" height="183" fill="#78716c"/>
+<rect x="124" y="84" width="36" height="216" fill="#b45309"/>
+<rect x="184" y="124" width="36" height="176" fill="#b45309"/>
+<rect x="244" y="117" width="36" height="183" fill="#b45309"/>
+<rect x="304" y="118" width="36" height="182" fill="#b45309"/>
+<rect x="364" y="122" width="36" height="178" fill="#b45309"/>
+<rect x="424" y="119" width="36" height="181" fill="#b45309"/>
+<rect x="484" y="114" width="36" height="186" fill="#b45309"/>
+<rect x="544" y="87" width="36" height="213" fill="#b45309"/>
+</svg>

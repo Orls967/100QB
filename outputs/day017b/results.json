@@ -1,0 +1,96 @@
+{
+  "project_id": "day017b_mezzadria_rs",
+  "project_title": "Mezzadria: Federasi Siklus Hara Tanah Antarpertanian Sintetis",
+  "day": 17,
+  "session": "b",
+  "spec_lock_hash": "5fe45d723295c55192f938d262b76443d6cf44afb2bb88440b2e1fded8117b78",
+  "synthetic_scope_disclaimer": "100% synthetic inter-farm nitrogen cycling, manure/compost application, crop rotation, and rain-driven leaching model. Not real-world agronomy guidance.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 524.570769,
+    "rust_version": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "language": "Rust 2021",
+    "os": "macos",
+    "target_arch": "aarch64",
+    "workers": 8,
+    "peak_rss_mb": 95.6563,
+    "small_mode": false
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 960,
+    "med_svg_bytes": 1764,
+    "max_svg_bytes": 3014,
+    "logical_manifest_entries": 105660,
+    "logical_lines": 3555,
+    "total_lines": 3938
+  },
+  "determinism": {
+    "det_csv_fnv1a": "4b78c9594ca895b4",
+    "det_svg_fnv1a": "c90bbd34c886a391",
+    "worker_parity_fnv1a": "12f301465df8142b",
+    "run1_hash": "4b78c9594ca895b4",
+    "run2_hash": "4b78c9594ca895b4",
+    "small_csv_fnv1a": "12f301465df8142b"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "constant_columns": 0,
+    "loop_allocs": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [
+    "H2_POL3_ManureExportTradeoff: ta=330.34, tb=-43.51",
+    "H3_POL4_NeighborReflection: ta=-26000000.00, tb=16000000.00"
+  ],
+  "schema_audit": {
+    "archive_verified": true,
+    "criteria_count": 15,
+    "csv_columns": 27,
+    "valid_schema": true
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_IndependentLedgers", "description": "Independent soil N, amendment stock, and SOC ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated amendment, rotation, and leaching fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs identical and worker 1/2/4/8 parity verified", "status": "tercapai", "measured": "run1==run2 parity=true", "threshold": "exact hash match"},
+    {"id": "C10_OutputVolumes", "description": "97200 rows, >=6555 SVGs (>=6 types, <=15360B, unique), >=105470 manifest", "status": "tercapai", "measured": "svg=6555 types=6 manifest=105660", "threshold": "tier 11e15"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns (audit columns excluded)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant=0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "sebagian", "measured": "loop_allocs=0 has_vacuous=true", "threshold": "vacuous=0 allocs=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_2, and placebo negative control", "status": "sebagian", "measured": "H1=false H2=true H3=true placebo_sig=false", "threshold": "H1..H3 pass, placebo ns"},
+    {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure Rust 2021, clippy clean, >=2775 logical lines, >=35 theory points", "status": "tercapai", "measured": "logical_lines=3555", "threshold": ">=2775 lines"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_code": "POL_0_Control", "n_rep": 10800, "mean_soil_n_unit": 722409.4376, "mean_leached_unit": 6547917.9579, "mean_soc_unit": 412441.5524, "mean_transferred_unit": 2517324.2009, "mean_peak_leach_exp": 193.1717, "mean_compost_thru": 3135630.1532, "delta_soil_n_vs_ctrl": 0.0000, "se_sentinel_diff": 0.000001, "t_stat_sentinel": 0.0000, "cohen_d_sentinel": 0.0000, "vacuous": false},
+    {"policy_id": 1, "policy_code": "POL_1_LegumeMandate", "n_rep": 10800, "mean_soil_n_unit": 904541.0974, "mean_leached_unit": 7723984.5300, "mean_soc_unit": 412441.5524, "mean_transferred_unit": 2517324.2009, "mean_peak_leach_exp": 193.1717, "mean_compost_thru": 3135630.1532, "delta_soil_n_vs_ctrl": 138564.4333, "se_sentinel_diff": 5805.686119, "t_stat_sentinel": 23.8670, "cohen_d_sentinel": 4.3575, "vacuous": false},
+    {"policy_id": 2, "policy_code": "POL_2_PhasedCoverCrops", "n_rep": 10800, "mean_soil_n_unit": 792472.8427, "mean_leached_unit": 6314893.5626, "mean_soc_unit": 758672.1369, "mean_transferred_unit": 2517324.2009, "mean_peak_leach_exp": 160.7752, "mean_compost_thru": 3135630.1532, "delta_soil_n_vs_ctrl": 35713.0333, "se_sentinel_diff": 527.245016, "t_stat_sentinel": 67.7352, "cohen_d_sentinel": 12.3667, "vacuous": false},
+    {"policy_id": 3, "policy_code": "POL_3_DirectedManureExport", "n_rep": 10800, "mean_soil_n_unit": 726518.3436, "mean_leached_unit": 6573003.0035, "mean_soc_unit": 417726.7803, "mean_transferred_unit": 5041935.9489, "mean_peak_leach_exp": 193.1717, "mean_compost_thru": 3482779.5886, "delta_soil_n_vs_ctrl": 953.0667, "se_sentinel_diff": 130.990277, "t_stat_sentinel": 7.2759, "cohen_d_sentinel": 1.3284, "vacuous": false},
+    {"policy_id": 4, "policy_code": "POL_4_RiparianDrainage", "n_rep": 10800, "mean_soil_n_unit": 729171.2858, "mean_leached_unit": 6516612.3434, "mean_soc_unit": 412441.5524, "mean_transferred_unit": 2517324.2009, "mean_peak_leach_exp": 198.5198, "mean_compost_thru": 3135630.1532, "delta_soil_n_vs_ctrl": 3093.1000, "se_sentinel_diff": 52.367915, "t_stat_sentinel": 59.0648, "cohen_d_sentinel": 10.7837, "vacuous": false},
+    {"policy_id": 5, "policy_code": "POL_5_AdaptiveSplitApp", "n_rep": 10800, "mean_soil_n_unit": 758003.7562, "mean_leached_unit": 6394643.3211, "mean_soc_unit": 411415.7112, "mean_transferred_unit": 2670360.4648, "mean_peak_leach_exp": 193.1717, "mean_compost_thru": 3155582.3178, "delta_soil_n_vs_ctrl": 16523.8000, "se_sentinel_diff": 251.805866, "t_stat_sentinel": 65.6212, "cohen_d_sentinel": 11.9807, "vacuous": false},
+    {"policy_id": 6, "policy_code": "POL_6_CentralCompostYards", "n_rep": 10800, "mean_soil_n_unit": 716092.5849, "mean_leached_unit": 6476532.0472, "mean_soc_unit": 457897.1041, "mean_transferred_unit": 3183275.3975, "mean_peak_leach_exp": 193.1717, "mean_compost_thru": 4885171.1841, "delta_soil_n_vs_ctrl": 2527.0667, "se_sentinel_diff": 74.682115, "t_stat_sentinel": 33.8376, "cohen_d_sentinel": 6.1779, "vacuous": false},
+    {"policy_id": 7, "policy_code": "POL_7_CoopTradeCorridors", "n_rep": 10800, "mean_soil_n_unit": 757577.1789, "mean_leached_unit": 6673805.6125, "mean_soc_unit": 420286.8233, "mean_transferred_unit": 4284155.0331, "mean_peak_leach_exp": 187.8212, "mean_compost_thru": 3781051.8686, "delta_soil_n_vs_ctrl": 28392.2000, "se_sentinel_diff": 422.145144, "t_stat_sentinel": 67.2570, "cohen_d_sentinel": 12.2794, "vacuous": false},
+    {"policy_id": 8, "policy_code": "POL_8_LegumePlusCoverPkg", "n_rep": 10800, "mean_soil_n_unit": 938169.1601, "mean_leached_unit": 7628791.4332, "mean_soc_unit": 571719.6103, "mean_transferred_unit": 2668973.2865, "mean_peak_leach_exp": 181.3733, "mean_compost_thru": 3158506.1918, "delta_soil_n_vs_ctrl": 153315.6667, "se_sentinel_diff": 5619.329194, "t_stat_sentinel": 27.2836, "cohen_d_sentinel": 4.9813, "vacuous": false}
+  ]
+}

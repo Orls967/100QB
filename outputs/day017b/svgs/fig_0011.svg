@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Mezzadria Ecosystem Soil N #0011</title>
+<rect x="0" y="0" width="640" height="360" fill="#ecfdf5"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#064e3b">Ecosystem Soil N #0011 sc_00011</text>
+<line x1="60" y1="138" x2="60" y2="202" stroke="#047857" stroke-width="1.5"/>
+<rect x="50" y="152" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="60,165 65,170 60,175 55,170" fill="#064e3b"/>
+<line x1="104" y1="120" x2="104" y2="184" stroke="#047857" stroke-width="1.5"/>
+<rect x="94" y="134" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="104,147 109,152 104,157 99,152" fill="#064e3b"/>
+<line x1="148" y1="178" x2="148" y2="242" stroke="#047857" stroke-width="1.5"/>
+<rect x="138" y="192" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="148,205 153,210 148,215 143,210" fill="#064e3b"/>
+<line x1="192" y1="188" x2="192" y2="252" stroke="#047857" stroke-width="1.5"/>
+<rect x="182" y="202" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="192,215 197,220 192,225 187,220" fill="#064e3b"/>
+<line x1="236" y1="141" x2="236" y2="205" stroke="#047857" stroke-width="1.5"/>
+<rect x="226" y="155" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="236,168 241,173 236,178 231,173" fill="#064e3b"/>
+<line x1="280" y1="148" x2="280" y2="212" stroke="#047857" stroke-width="1.5"/>
+<rect x="270" y="162" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="280,175 285,180 280,185 275,180" fill="#064e3b"/>
+<line x1="324" y1="140" x2="324" y2="204" stroke="#047857" stroke-width="1.5"/>
+<rect x="314" y="154" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="324,167 329,172 324,177 319,172" fill="#064e3b"/>
+<line x1="368" y1="156" x2="368" y2="220" stroke="#047857" stroke-width="1.5"/>
+<rect x="358" y="170" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="368,183 373,188 368,193 363,188" fill="#064e3b"/>
+<line x1="412" y1="163" x2="412" y2="227" stroke="#047857" stroke-width="1.5"/>
+<rect x="402" y="177" width="20" height="36" fill="#6ee7b7" stroke="#065f46"/>
+<polygon points="412,190 417,195 412,200 407,195" fill="#064e3b"/>
+</svg>

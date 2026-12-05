@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<title>Mezzadria Soil N Trajectory #0012 (sc_00012)</title>
+<rect x="0" y="0" width="640" height="360" fill="#fafaf9"/>
+<text x="22" y="26" font-family="monospace" font-size="13" fill="#1c1917">Soil N Trajectory #0012 sc_00012 pol=3</text>
+<circle cx="48" cy="127" r="3" fill="#65a30d"/>
+<circle cx="70" cy="111" r="3" fill="#65a30d"/>
+<circle cx="92" cy="128" r="3" fill="#65a30d"/>
+<circle cx="114" cy="132" r="3" fill="#65a30d"/>
+<circle cx="136" cy="122" r="3" fill="#65a30d"/>
+<circle cx="158" cy="135" r="3" fill="#65a30d"/>
+<circle cx="180" cy="144" r="3" fill="#65a30d"/>
+<circle cx="202" cy="153" r="3" fill="#65a30d"/>
+<circle cx="224" cy="165" r="3" fill="#65a30d"/>
+<circle cx="246" cy="175" r="3" fill="#65a30d"/>
+<circle cx="268" cy="184" r="3" fill="#65a30d"/>
+<circle cx="290" cy="191" r="3" fill="#65a30d"/>
+<circle cx="312" cy="197" r="3" fill="#65a30d"/>
+<circle cx="334" cy="202" r="3" fill="#65a30d"/>
+<circle cx="356" cy="206" r="3" fill="#65a30d"/>
+<circle cx="378" cy="201" r="3" fill="#65a30d"/>
+<circle cx="400" cy="197" r="3" fill="#65a30d"/>
+<circle cx="422" cy="194" r="3" fill="#65a30d"/>
+<circle cx="444" cy="191" r="3" fill="#65a30d"/>
+<circle cx="466" cy="189" r="3" fill="#65a30d"/>
+<circle cx="488" cy="187" r="3" fill="#65a30d"/>
+<circle cx="510" cy="186" r="3" fill="#65a30d"/>
+<circle cx="532" cy="189" r="3" fill="#65a30d"/>
+<circle cx="554" cy="193" r="3" fill="#65a30d"/>
+<polyline fill="none" stroke="#3f6212" points="48,127 70,111 92,128 114,132 136,122 158,135 180,144 202,153 224,165 246,175 268,184 290,191 312,197 334,202 356,206 378,201 400,197 422,194 444,191 466,189 488,187 510,186 532,189 554,193" stroke-width="2"/>
+</svg>
