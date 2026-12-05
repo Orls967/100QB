@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 017b] — 2026-12-06 · Mezzadria: Federasi Siklus Hara Tanah Antarpertanian Sintetis (Rust 2021, Sim S14, Skala 11e15)
+
+### Ditambahkan (`day017b`)
+- Proyek Rust 2021 murni tanpa crate eksternal (`projects/rust/day017b_mezzadria_rs/`, `#![forbid(unsafe_code)]`, `3.555` baris logika / `3.938` total, `cargo clippy --all-targets -- -D warnings` `0` peringatan, `make selftest` tunggal lulus, paritas `workers 1/2/4/8`, kode domain-spesifik `71,54%` vs `day017a_polder_rs`, dan uji `/tmp` serta `dev` vs `release` bit-identik):
+  - **Skala 11e15 & Model Siklus Hara/Rotasi/Lindi**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`MixedFarms`, `Orchards`, `Pastures`, `CompostYards` + `26` kategori sintetis), `10` distrik pertanian eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`105.660` entri manifest), `3` ledger independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`-22.612,90`), dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day017b/`)**: dual *full run* (`524,57 s` & `519,05 s`, `8` worker, `peak_rss=95,66 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=4b78c9594ca895b4`, `small_csv_fnv1a=12f301465df8142b`), `6.555` SVG valid XML dalam `6` jenis grafik (`min=960 B`, `med=1.764 B`, `max=3.014 B`, `6.555` hash unik), `scenarios_all.csv.gz` (`5,5 MB`) & `svgs_all.tar.gz` (`799 KB`) lolos `verify 017b` (`sample_mismatch=0`), `13/15 tercapai` & `2/15 sebagian` (`C12` `2` flag `H2`/`H3`, `C13` `H1` lindi siklus 3 `-1,82%` vs `-5%`), serta [day017b_sim_mezzadria-rs.md](project-explanations/day017b_sim_mezzadria-rs.md).
+
 ## [Hari 017a] — 2026-12-06 · Polder: Federasi Rawa dan Mangrove Penyangga Pesisir Sintetis (Rust 2021, Sim S13, Skala 11e15)
 
 ### Ditambahkan (`day017a`)
