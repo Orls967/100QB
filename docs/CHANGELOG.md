@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 017c] — 2026-12-06 · Tatara: Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis (Go 1.22+, Sim S15, Skala 11e15)
+
+### Ditambahkan (`day017c`)
+- Proyek Go 1.22+ murni tanpa dependensi eksternal (`projects/go/day017c_tatara_go/`, `3.054` baris logika / `3.405` total, `go vet` & `go test -race` bersih, paritas `workers 1/2/4/8`, `-gcflags='all=-N -l'`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Penutupan Tambang/Tailing/Rembesan/Jaminan**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`OpenPits`, `TailingDams`, `WashPlants`, `ReclaimedLands` + `26` kategori sintetis), `10` klaster operasional eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`105.660` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day017c/`)**: dual *full run* (`812,64 s`, `8` worker, `peak_rss=109,61 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=ed31efde8cbde363`, `small_csv_fnv1a=771d0a84688a0b29`), `6.555` SVG valid XML dalam `6` jenis grafik (`min=949 B`, `med=1.765 B`, `max=3.020 B`, `6.555` hash unik), `scenarios_all.csv.gz` & `svgs_all.tar.gz` lolos `verify 017c`, `13/15 tercapai` & `2/15 sebagian` (`C12` `5` flag, `C13` `H2` `+12,05%`), serta [day017c_sim_tatara-go.md](project-explanations/day017c_sim_tatara-go.md).
+
 ## [Hari 017b] — 2026-12-06 · Mezzadria: Federasi Siklus Hara Tanah Antarpertanian Sintetis (Rust 2021, Sim S14, Skala 11e15)
 
 ### Ditambahkan (`day017b`)
