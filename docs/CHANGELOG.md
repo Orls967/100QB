@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 016e] — 2026-12-05 · Hydria: Simulasi Federasi Energi Pasang Surut, Gelombang, Korosi, dan Integrasi Jaringan Sintetis (Go 1.22+, Sim S11, Skala 11e15)
+
+### Ditambahkan (`day016e`)
+- Proyek Go 1.22+ murni tanpa dependensi eksternal (`projects/go/day016e_hydria_go/`, `2.782` baris logika / `3.153` total, `make selftest` tunggal lulus, `go vet` & `go test -race` bersih, paritas `workers 1/2/4/8`, `-gcflags='all=-N -l'`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Energi Pasang/Gelombang/Korosi**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`E00_TidalGates`, `E01_WaveBuoys`, `E02_CableLanding`, `E03_GridBuffers` + `26` kategori sintetis), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` langkah, `165` tahap (`106.405` entri manifest), dua ledger independen (`ledger_failures=0`), `8/8` tuas kebijakan hidup termasuk *trade-off* non-monoton `POL_2` & `POL_5`, dan plasebo bit-identik (`t=0.00`).
+  - **Output & Verifikasi (`outputs/day016e/`)**: dual *full run* (`93,49 s` & `87,13 s`, `8` worker, `rss=50,89 MB` / `52,56 MB`, `hash=18e772e59142d16a`, `small_csv_fnv1a=c78b214b104d602f`), `6.555` SVG valid XML dalam `6` jenis grafik ber-hash unik (`min=1.007 B`, `med=1.727 B`, `max=4.702 B`), `scenarios_all.csv.gz` (`4,0 MB`) & `svgs_all.tar.gz` (`624 KB`) lolos `verify 016e`, **`14/15 tercapai` & `1/15 sebagian`** (`C13` dilaporkan jujur karena `H1` menaikkan ekspor total horizon), `0 hampa`, serta [day016e_sim_hydria-go.md](project-explanations/day016e_sim_hydria-go.md).
+
 ## [Hari 016d] — 2026-12-05 · Logos: Simulasi Federasi Kapasitas Bahasa, Pelatihan, dan Tinjauan Mutu Sintetis (Python 3.11+ + NumPy, Sim S10, Skala 11e15r)
 
 ### Ditambahkan (`day016d`)
