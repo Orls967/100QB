@@ -1,0 +1,311 @@
+{
+  "project_id": "day016e_hydria_go",
+  "project_title": "Hydria: Federasi Energi Pasang Surut, Gelombang, Korosi, dan Integrasi Jaringan Sintetis",
+  "day": 16,
+  "session": "e",
+  "spec_lock_hash": "c010c6100ffcbb3469bca1eed149dbe4fb0a0789c8f1e9bed030cbd2dd3671e5",
+  "synthetic_scope_disclaimer": "100% synthetic Hydria tidal/wave energy, marine corrosion, and grid buffer dispatch model. Not real-world power plant design or operational guidance.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 87.129742542,
+    "go_version": "go1.27.4",
+    "language": "Go",
+    "os": "darwin",
+    "peak_rss_mb": 52.5625,
+    "small_mode": false,
+    "target_arch": "arm64",
+    "workers": 8
+  },
+  "counts": {
+    "directed_pairs": 1039380,
+    "ecosystems": 30,
+    "entities": 1020,
+    "entities_per_eco": 34,
+    "logical_lines": 2782,
+    "logical_manifest_entries": 106405,
+    "max_svg_bytes": 4702,
+    "med_svg_bytes": 1727,
+    "min_svg_bytes": 1007,
+    "roles": 330,
+    "scenario_rows": 97200,
+    "stages_completed": 165,
+    "steps": 630,
+    "svg_chart_types": 6,
+    "svg_files": 6555,
+    "svg_unique_hashes": 6555,
+    "total_lines": 3153
+  },
+  "determinism": {
+    "det_csv_fnv1a": "18e772e59142d16a",
+    "det_svg_fnv1a": "8cdf75d8366ee2f8",
+    "run1_hash": "18e772e59142d16a",
+    "run2_hash": "18e772e59142d16a",
+    "small_csv_fnv1a": "c78b214b104d602f",
+    "worker_parity_fnv1a": "c78b214b104d602f"
+  },
+  "all_pairs_audit": {
+    "constant_columns": 0,
+    "expected_pairs": 1039380,
+    "hole_neg_ctrl_ok": true,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 1039380,
+    "pair_failures": 0,
+    "self_pairs": 0,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "archive_verified": true,
+    "criteria_count": 15,
+    "csv_columns": 32,
+    "valid_schema": true
+  },
+  "criteria": [
+    {
+      "id": "C01_ExactDimensions",
+      "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios",
+      "status": "tercapai",
+      "measured": "ent=1020 role=330 eco=30 steps=630 stages=165 sc=97200",
+      "threshold": "exact match"
+    },
+    {
+      "id": "C02_RoleCoverage",
+      "description": "All 330 roles used \u003e=3x with unique jobdesks; 1 role \u0026 1 eco/entity",
+      "status": "tercapai",
+      "measured": "unused=0 min_role=3 dup=0 eco_mismatch=0",
+      "threshold": "unused=0, min\u003e=3, dup=0"
+    },
+    {
+      "id": "C03_AllPairsBitmap",
+      "description": "Every scenario observed_pairs=1039380, missing=0, self_pairs=0",
+      "status": "tercapai",
+      "measured": "pair_fail=0 self=0",
+      "threshold": "fail=0, self=0"
+    },
+    {
+      "id": "C04_ReferenceTrace",
+      "description": "Reference \u0026 sentinel trace valid and auditable",
+      "status": "tercapai",
+      "measured": "trace_valid=true",
+      "threshold": "valid trace"
+    },
+    {
+      "id": "C05_IndependentLedgers",
+      "description": "Independent integer energy and maintenance ledgers (residual=0)",
+      "status": "tercapai",
+      "measured": "ledger_fail=0",
+      "threshold": "unbalanced=0"
+    },
+    {
+      "id": "C06_FiniteBounds",
+      "description": "All scenario metrics finite and within locked bounds",
+      "status": "tercapai",
+      "measured": "non_finite=0 oob=0",
+      "threshold": "non_finite=0, oob=0"
+    },
+    {
+      "id": "C07_HandFixtures",
+      "description": "Hand-calculated tidal/wave, corrosion, and grid dispatch fixtures",
+      "status": "tercapai",
+      "measured": "fixtures=true",
+      "threshold": "all pass"
+    },
+    {
+      "id": "C08_EcosystemDistinct",
+      "description": "Control benchmarks across 30 ecosystems substantively distinct",
+      "status": "tercapai",
+      "measured": "distinct=30/30",
+      "threshold": "\u003e=20/30 distinct"
+    },
+    {
+      "id": "C09_DeterminismParity",
+      "description": "Two full runs and workers 1/2/4/8 identical FNV-1a hashes",
+      "status": "tercapai",
+      "measured": "run1=18e772e59142d16a run2=18e772e59142d16a w1=c78b214b104d602f w8=c78b214b104d602f",
+      "threshold": "all equal"
+    },
+    {
+      "id": "C10_OutputVolumes",
+      "description": "97200 rows, \u003e=6555 SVGs \u003c=15360B (\u003e=6 types), \u003e=105470 manifest entries",
+      "status": "tercapai",
+      "measured": "svgs=6555 types=6 max_b=4702 manifest=106405",
+      "threshold": "all \u003e= target"
+    },
+    {
+      "id": "C11_NoConstantColumns",
+      "description": "Zero constant metric columns in scenarios_all.csv",
+      "status": "tercapai",
+      "measured": "const_cols=0",
+      "threshold": "const_cols=0"
+    },
+    {
+      "id": "C12_AntiVacuous",
+      "description": "vacuous_flags empty; SE\u003e=1e-6, |t|\u003c=1e3, |d|\u003c=50",
+      "status": "tercapai",
+      "measured": "vacuous=0",
+      "threshold": "vacuous=0"
+    },
+    {
+      "id": "C13_CRNAndHypotheses",
+      "description": "CRN 9-policy + 3 hypotheses + trade-offs + POL_8 interaction + placebo",
+      "status": "sebagian",
+      "measured": "live=8/8 h1_t=-110.21 h2_t=-8.92 h3_t=-3.22 int_t=-1.16 plac_t=0.00",
+      "threshold": "all hyp, live=8/8 \u0026 placebo pass",
+      "se": 1.6335874382055864,
+      "effect_size": -20.12101616832331
+    },
+    {
+      "id": "C14_ArchiveAndSchema",
+      "description": "scenarios_all.csv.gz \u0026 svgs_all.tar.gz verified; spec_lock_hash matches",
+      "status": "tercapai",
+      "measured": "archive_verified=true",
+      "threshold": "verify OK"
+    },
+    {
+      "id": "C15_ScopePortabilityDocs",
+      "description": "Synthetic scope, Go 1.22+ stdlib, 0 loop allocs, \u003e=2775 logical lines",
+      "status": "tercapai",
+      "measured": "logical=2782 total=3153 loop_allocs=0",
+      "threshold": "logical\u003e=2775, allocs=0"
+    }
+  ],
+  "policy_crn_summary": [
+    {
+      "policy": "POL_0_Control",
+      "mean_net_export_energy_unit": 117764.93333333333,
+      "mean_curtailed_energy_unit": 3921.0666666666666,
+      "mean_conversion_loss_energy_unit": 4515.066666666667,
+      "mean_forced_outage_ticks": 180.0333333333333,
+      "mean_grid_ramp_p95": 11.9,
+      "ci95": 5218.306892529546,
+      "diff_vs_ctrl": 0,
+      "se": 2662.4014757803807,
+      "t_stat": 0,
+      "effect_size": 0,
+      "ge_3se": false,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_1_LowTideMaint",
+      "mean_net_export_energy_unit": 161046,
+      "mean_curtailed_energy_unit": 9814.766666666666,
+      "mean_conversion_loss_energy_unit": 7973.366666666667,
+      "mean_forced_outage_ticks": 0,
+      "mean_grid_ramp_p95": 12.766666666666667,
+      "ci95": 2125.5341775643687,
+      "diff_vs_ctrl": 43281.066666666666,
+      "se": 1084.4562130430454,
+      "t_stat": 39.910386556980065,
+      "effect_size": 7.2866063320029735,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_2_AdaptiveBuffer",
+      "mean_net_export_energy_unit": 111395.73333333334,
+      "mean_curtailed_energy_unit": 3509.7,
+      "mean_conversion_loss_energy_unit": 11327.766666666666,
+      "mean_forced_outage_ticks": 180.0333333333333,
+      "mean_grid_ramp_p95": 6.666666666666667,
+      "ci95": 1.1497360949898918,
+      "diff_vs_ctrl": -5.233333333333333,
+      "se": 0.5866000484642305,
+      "t_stat": -8.921467611594393,
+      "effect_size": -1.628829685640662,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_3_TargetedCorrInspect",
+      "mean_net_export_energy_unit": 157379.06666666668,
+      "mean_curtailed_energy_unit": 8805.266666666666,
+      "mean_conversion_loss_energy_unit": 7593.133333333333,
+      "mean_forced_outage_ticks": 0,
+      "mean_grid_ramp_p95": 12.933333333333334,
+      "ci95": 3.2018313788829493,
+      "diff_vs_ctrl": -180.0333333333333,
+      "se": 1.6335874382055864,
+      "t_stat": -110.20734435316842,
+      "effect_size": -20.12101616832331,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_4_BackupCableRoute",
+      "mean_net_export_energy_unit": 117051.2,
+      "mean_curtailed_energy_unit": 2333.633333333333,
+      "mean_conversion_loss_energy_unit": 6816.6,
+      "mean_forced_outage_ticks": 180.0333333333333,
+      "mean_grid_ramp_p95": 12.666666666666666,
+      "ci95": 562.1124722655924,
+      "diff_vs_ctrl": -1587.4333333333334,
+      "se": 286.79207768652674,
+      "t_stat": -5.535136626292902,
+      "effect_size": -1.0105730630312217,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_5_ExportRampLimiter",
+      "mean_net_export_energy_unit": 117723.13333333333,
+      "mean_curtailed_energy_unit": 4033.3333333333335,
+      "mean_conversion_loss_energy_unit": 4515.066666666667,
+      "mean_forced_outage_ticks": 180.0333333333333,
+      "mean_grid_ramp_p95": 7.466666666666667,
+      "ci95": 0.7558013077907696,
+      "diff_vs_ctrl": -4.433333333333334,
+      "se": 0.38561291213814775,
+      "t_stat": -11.49684876668515,
+      "effect_size": -2.099027803246302,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_6_ReserveSoC",
+      "mean_net_export_energy_unit": 115694.53333333334,
+      "mean_curtailed_energy_unit": 3850.133333333333,
+      "mean_conversion_loss_energy_unit": 6570.833333333333,
+      "mean_forced_outage_ticks": 180.0333333333333,
+      "mean_grid_ramp_p95": 11.866666666666667,
+      "ci95": 61.262542415435746,
+      "diff_vs_ctrl": 2055.766666666667,
+      "se": 31.25639919154885,
+      "t_stat": 65.7710651207228,
+      "effect_size": 12.008098665920372,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_7_AdaptiveCorrMaint",
+      "mean_net_export_energy_unit": 157386,
+      "mean_curtailed_energy_unit": 8680.933333333332,
+      "mean_conversion_loss_energy_unit": 7575.2,
+      "mean_forced_outage_ticks": 0,
+      "mean_grid_ramp_p95": 12.566666666666666,
+      "ci95": 3.2018313788829493,
+      "diff_vs_ctrl": -180.0333333333333,
+      "se": 1.6335874382055864,
+      "t_stat": -110.20734435316842,
+      "effect_size": -20.12101616832331,
+      "ge_3se": true,
+      "is_hampa": false
+    },
+    {
+      "policy": "POL_8_BalancedPackage",
+      "mean_net_export_energy_unit": 154618.53333333333,
+      "mean_curtailed_energy_unit": 9642.4,
+      "mean_conversion_loss_energy_unit": 14491.366666666667,
+      "mean_forced_outage_ticks": 0,
+      "mean_grid_ramp_p95": 6.866666666666666,
+      "ci95": 1981.8442597207163,
+      "diff_vs_ctrl": 36853.6,
+      "se": 1011.1450304697532,
+      "t_stat": 36.44739269783952,
+      "effect_size": 6.654353047618592,
+      "ge_3se": true,
+      "is_hampa": false
+    }
+  ]
+}
