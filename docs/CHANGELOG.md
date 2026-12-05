@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 017a] — 2026-12-06 · Polder: Federasi Rawa dan Mangrove Penyangga Pesisir Sintetis (Rust 2021, Sim S13, Skala 11e15)
+
+### Ditambahkan (`day017a`)
+- Proyek Rust 2021 murni tanpa crate eksternal (`projects/rust/day017a_polder_rs/`, `#![forbid(unsafe_code)]`, `3.621` baris logika / `4.045` total, `cargo clippy --all-targets -- -D warnings` `0` peringatan, `make selftest` tunggal lulus, paritas `workers 1/2/4/8`, dan uji portabilitas `/tmp` serta `dev` vs `release` bit-identik):
+  - **Skala 11e15 & Model Rawa/Mangrove Penyangga Pesisir**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`MangroveBelts`, `TidalFlats`, `Fishponds`, `SeaWalls` + `26` kategori sintetis), `10` klaster pesisir eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`105.660` entri manifest), `3` ledger independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`-154185.05`), dan plasebo bit-identik (`t=0.00`).
+  - **Output & Verifikasi (`outputs/day017a/`)**: dual *full run* (`311,89 s` & `306,79 s`, `8` worker, `peak_rss=98,45 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=50f7dc3c62973aa6`, `small_csv_fnv1a=386b315bc9f0ead2`), `6.555` SVG valid XML dalam `6` jenis grafik (`min=954 B`, `med=1.759 B`, `max=3.023 B`, `6.555` hash unik), `scenarios_all.csv.gz` (`7,1 MB`) & `svgs_all.tar.gz` (`853 KB`) lolos `verify 017a` (`sample_mismatch=0`), `13/15 tercapai` & `2/15 sebagian` (`C12` `2` flag `|t|>1000`, `C13` `H2` `+1,93% < 5%`), serta [day017a_sim_polder-rs.md](project-explanations/day017a_sim_polder-rs.md).
+
 ## [Hari 016f] — 2026-12-05 · Alpage: Simulasi Federasi Air Lelehan Gletser, Penyimpanan Hulu, dan Alokasi Hilir Sintetis (TypeScript, Sim S12, Skala 11e15)
 
 ### Ditambahkan (`day016f`)
