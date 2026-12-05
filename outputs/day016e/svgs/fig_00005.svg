@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Hydria Curtailment Heatmap #0005</text>
+<rect x="36" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="46" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="36" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="74" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="36" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="102" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="36" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="130" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="36" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="158" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="36" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="186" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="36" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="86" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="136" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="186" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="236" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="286" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="336" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+<rect x="386" y="214" width="44" height="22" fill="#dcfce7" stroke="#cbd5e1"/>
+</svg>

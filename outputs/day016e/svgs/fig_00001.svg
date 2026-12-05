@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+<rect x="0" y="0" width="480" height="300" fill="#f8fafc"/>
+<text x="16" y="24" font-family="monospace" font-size="13" fill="#0f172a">Hydria Tidal & Corrosion #0001</text>
+<polygon points="30,245 30.0,148.5 56.2,137.5 82.5,126.5 108.8,115.5 135.0,157.3 161.2,146.3 187.5,119.9 213.8,108.9 240.0,150.7 266.2,139.7 292.5,128.7 318.8,117.7 345.0,159.5 371.2,133.1 397.5,122.1 423.8,111.1 450.0,152.9 450,245" fill="#bae6fd" fill-opacity="0.45"/>
+<polyline points="30.0,148.5 56.2,137.5 82.5,126.5 108.8,115.5 135.0,157.3 161.2,146.3 187.5,119.9 213.8,108.9 240.0,150.7 266.2,139.7 292.5,128.7 318.8,117.7 345.0,159.5 371.2,133.1 397.5,122.1 423.8,111.1 450.0,152.9 " fill="none" stroke="#0369a1" stroke-width="2.2"/>
+<line x1="30" y1="245" x2="450" y2="245" stroke="#334155" stroke-width="1"/>
+<text x="16" y="284" font-family="monospace" font-size="10" fill="#475569">corr=11.90 avail=0.8716</text>
+</svg>
