@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018g] — 2026-12-07 · Waterschap: Federasi Sedimen Sungai dan Pengerukan Sintetis (Rust 2021, Sim S25, Skala 11e15 7,8×)
+
+### Ditambahkan (`day018g`)
+- Proyek Rust 2021 murni tanpa crate eksternal (`projects/rust/day018g_waterschap_rs/`, `#![forbid(unsafe_code)]`, `835.543` baris logika / `835.854` total, `cargo clippy --all-targets -- -D warnings` `0` peringatan, `grep mul_add` kosong, `loop_allocs=0`, paritas `workers 1/2/4/8`, `release` vs `dev`, dan uji `/tmp` bit-identik):
+  - **Skala 11e15 (7,8× SVG/Manifest/Baris/Teori) & Model Sedimen Sungai dan Pengerukan**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`UpperReaches`, `MidDelta`, `Harbors`, `IrrigationCanals` + `26` komponen sintetis), `10` klaster ruas & graf sungai berarah hilir `river_edges`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`30.885.945` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`interaction_gap=-893,75`), dan plasebo bit-identik.
+  - **Output & Verifikasi (`outputs/day018g/`)**: dual *full run* (`152,83 s` & `86,79 s` hash-only, `8` worker, `peak_rss=87,19 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=36d4a3f0d5461e88`, `small_csv_fnv1a=6449acebd31898e6`), `1.918.800` SVG valid XML dalam `6` jenis grafik (`min=253 B`, `med=283 B`, `max=364 B`, `1.918.800` hash unik), `scenarios_all.csv.gz` (`5,4 MB`) & `40` arsip `outputs/day018g01/svgs_all.tar.gz`–`outputs/day018g40/svgs_all.tar.gz` (`~1,23–1,24 MB` masing-masing) lolos `verify` (`sample_mismatch=0`, `mismatch=0`), `14/15` kriteria `tercapai`, `1/15` `sebagian` (`C13`), serta [day018g_sim_waterschap-rs.md](project-explanations/day018g_sim_waterschap-rs.md) (`10.335` butir teori).
+
 ## [Hari 018f] — 2026-12-07 · Gye: Federasi Pool Asuransi Mutual Petani Sintetis (C++20, Sim S24, Skala 11e15 5×)
 
 ### Ditambahkan (`day018f`)

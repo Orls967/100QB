@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 125/200 sesi (62%)** · quant: 50 · sim: 75
+**Progres: 126/200 sesi (63%)** · quant: 50 · sim: 76
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -193,6 +193,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 18d | 123 | `sim` | `cpp` | Transhumance: Federasi Koridor Satwa dan Perlintasan Jalan Sintetis | 2026-12-07 | [day018d_transhumance_cpp](projects/cpp/day018d_transhumance_cpp) |
 | 18e | 124 | `sim` | `cpp` | Zunft: Federasi Restorasi Warisan Budaya dan Guild Pengrajin Sintetis | 2026-12-07 | [day018e_zunft_cpp](projects/cpp/day018e_zunft_cpp) |
 | 18f | 125 | `sim` | `cpp` | Gye: Federasi Pool Asuransi Mutual Petani Sintetis | 2026-12-07 | [day018f_gye_cpp](projects/cpp/day018f_gye_cpp) |
+| 18g | 126 | `sim` | `rust` | Waterschap: Federasi Sedimen Sungai dan Pengerukan Sintetis | 2026-12-07 | [day018g_waterschap_rs](projects/rust/day018g_waterschap_rs) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
