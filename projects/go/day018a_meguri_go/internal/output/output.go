@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 
 	"github.com/Orls967/100QB/go/day018a_meguri_go/internal/model"
 	"github.com/Orls967/100QB/go/day018a_meguri_go/internal/rng"
@@ -88,7 +89,10 @@ func WriteScenariosCSV(outDir string, results []model.ScenarioResult, writeSampl
 
 		if writeSamples && i < 60 {
 			sp := filepath.Join(samplesDir, fmt.Sprintf("sc_%05d.csv", i))
-			if err := os.WriteFile(sp, []byte(csvHeader+row), 0o644); err != nil {
+			hIdx := strings.IndexByte(csvHeader, ',')
+			rIdx := strings.IndexByte(row, ',')
+			sampleData := csvHeader[hIdx+1:] + row[rIdx+1:]
+			if err := os.WriteFile(sp, []byte(sampleData), 0o644); err != nil {
 				return "", err
 			}
 		}
