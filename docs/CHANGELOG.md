@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018a] — 2026-12-07 · Meguri: Federasi Berbagi Sepeda dan Skuter serta Penyeimbangan Armada Sintetis (Go 1.22+, Sim S19, Skala 11e15)
+
+### Ditambahkan (`day018a`)
+- Proyek Go 1.22+ murni tanpa dependensi eksternal (`projects/go/day018a_meguri_go/`, `2.922` baris logika / `3.385` total, `go vet` & `go test -race` bersih, paritas `workers 1/2/4/8`, `-gcflags="all=-N -l"`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Berbagi Sepeda/Skuter/Truk/Baterai**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`CampusDocks`, `StationDocks`, `RiversideDocks`, `HillDocks` + `26` kategori sintetis), graf operasional eksplisit `EcoGraph`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`105.500` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_2×POL_3` (`gap=8,49`), dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day018a/`)**: dual *full run* (`114,19 s` & `115,21 s`, `8` worker, `peak_rss=69,72 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=187a775d36027f59`, `small_csv_fnv1a=ff9a46b2df655bdf`), `6.555` SVG valid XML dalam `6` jenis grafik (`min=328 B`, `med=486 B`, `max=1.052 B`, `6.555` hash unik), `scenarios_all.csv.gz` (`2,6 MB`) & `svgs_all.tar.gz` (`346 KB`) lolos `verify 018a` (`sample_mismatch=0`), `13/15 tercapai`, `1/15 sebagian` (`C13` `H1` `-0,34%` vs `-5%`), `1/15 belum tercapai` (`C04` reset tick pada trace gabungan), serta [day018a_sim_meguri-go.md](project-explanations/day018a_sim_meguri-go.md).
+
 ## [Hari 017e] — 2026-12-06 · Taxis: Federasi Jadwal Kereta dan Rotasi Rangkaian Sintetis (C++20, Sim S18, Skala 11e15)
 
 ### Ditambahkan (`day017e`)

@@ -116,6 +116,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `17c` (`day017c`) | `konsep S15` | `sim` | `go` | [Tatara: Simulasi Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017c_sim_tatara-go.md) |
 | `17d` (`day017d`) | `konsep S16` | `sim` | `go` | [Antikythera: Simulasi Federasi Pusat Data, Pendinginan, dan Jadwal Komputasi Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017d_sim_antikythera-go.md) |
 | `17e` (`day017e`) | `konsep S18` | `sim` | `cpp` | [Taxis: Simulasi Federasi Jadwal Kereta dan Rotasi Rangkaian Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017e_sim_taxis-cpp.md) |
+| `18a` (`day018a`) | `konsep S19` | `sim` | `go` | [Meguri: Simulasi Federasi Berbagi Sepeda dan Skuter serta Penyeimbangan Armada Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018a_sim_meguri-go.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
