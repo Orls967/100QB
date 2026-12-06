@@ -1,0 +1,15 @@
+[package]
+name = "day018c_meitheal_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Meitheal: Synthetic essential medicine stock, single-supplier disruption, expiry, and emergency order federation (std-only Rust 2021)"
+
+[[bin]]
+name = "meitheal"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
