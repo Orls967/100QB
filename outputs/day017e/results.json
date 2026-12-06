@@ -1,0 +1,102 @@
+{
+  "project_id": "day017e_taxis_cpp",
+  "project_title": "Taxis: Federasi Jadwal Kereta dan Rotasi Rangkaian Sintetis",
+  "day": 17,
+  "session": "e",
+  "spec_lock_hash": "37dfac44f754a14483355282a3db956118703e646d3f0ed08edafedd0ace09bc",
+  "synthetic_scope_disclaimer": "100% synthetic rail timetable, slot allocation, rolling stock/crew rotation, and delay propagation model. Not real-world rail safety or scheduling advice.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "C++",
+    "standard": "C++20",
+    "os": "darwin",
+    "target_arch": "arm64",
+    "workers": 8,
+    "small_mode": false,
+    "elapsed_sec": 60.1045,
+    "peak_rss_mb": 62
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "directed_pairs": 1039380,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 382,
+    "med_svg_bytes": 722,
+    "max_svg_bytes": 2645,
+    "logical_manifest_entries": 105660,
+    "logical_lines": 2785,
+    "total_lines": 3195
+  },
+  "determinism": {
+    "det_csv_fnv1a": "c55764c589f509e3",
+    "det_svg_fnv1a": "8e835e597d5a2d59",
+    "worker_parity_fnv1a": "1628e91bef287ca3",
+    "run1_hash": "c55764c589f509e3",
+    "run2_hash": "c55764c589f509e3",
+    "small_csv_fnv1a": "1628e91bef287ca3"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true,
+    "constant_columns": 0,
+    "loop_allocs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "valid_schema": true,
+    "archive_verified": true,
+    "csv_columns": 28,
+    "criteria_count": 15
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_IndependentLedgers", "description": "Independent load, trainset, and delay ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated slot, rotation, delay, and load fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=28/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs identical and worker 1/2/4/8 parity verified", "status": "tercapai", "measured": "run1==run2 parity=true", "threshold": "exact hash match"},
+    {"id": "C10_OutputVolumes", "description": "97200 rows, >=6555 SVGs (>=6 types, <=15360B, unique), >=105470 manifest", "status": "tercapai", "measured": "svg=6555 types=6 manifest=105660", "threshold": "tier 11e15"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns (audit columns excluded)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant=0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "tercapai", "measured": "loop_allocs=0 vacuous_flags=0", "threshold": "vacuous=0 allocs=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_5, and placebo negative control", "status": "sebagian", "measured": "H1=true H2=true H3=false live=8/8 placebo_sig=false", "threshold": "H1..H3 pass, placebo ns"},
+    {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
+    {"id": "C15_ScopePortabilityDocs", "description": "C++20 stdlib only, 0 warnings, >=2775 logical lines, >=35 theory points", "status": "tercapai", "measured": "logical_lines=2785", "threshold": ">=2775 lines"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_code": "POL_0_Control", "n_rep": 10800, "mean_carried_load": 188374, "mean_abandoned_load": 3222.65, "mean_stranded_load": 0, "mean_prop_delay": 928.988, "mean_on_time_ratio": 0.97686, "mean_conn_ratio": 0.803489, "mean_overtime": 420, "mean_policy_cost": 14707.9, "delta_delay_vs_ctrl": 0, "se_delay_diff": 1e-06, "t_stat_delay": 0, "cohen_d_delay": 0, "vacuous": false},
+    {"policy_id": 1, "policy_code": "POL_1_HubSpareTrainsets", "n_rep": 10800, "mean_carried_load": 188374, "mean_abandoned_load": 3222.6, "mean_stranded_load": 0, "mean_prop_delay": 882.322, "mean_on_time_ratio": 0.990853, "mean_conn_ratio": 0.804437, "mean_overtime": 420, "mean_policy_cost": 27307.8, "delta_delay_vs_ctrl": -46.6658, "se_delay_diff": 0.799322, "t_stat_delay": -58.3818, "cohen_d_delay": -0.561779, "vacuous": false},
+    {"policy_id": 2, "policy_code": "POL_2_ScheduleTimeBuffer", "n_rep": 10800, "mean_carried_load": 178947, "mean_abandoned_load": 12186.5, "mean_stranded_load": 0, "mean_prop_delay": 855.865, "mean_on_time_ratio": 0.995335, "mean_conn_ratio": 0.80491, "mean_overtime": 420, "mean_policy_cost": 41599.4, "delta_delay_vs_ctrl": -73.1227, "se_delay_diff": 1.27269, "t_stat_delay": -57.4553, "cohen_d_delay": -0.552864, "vacuous": false},
+    {"policy_id": 3, "policy_code": "POL_3_HoldForConnections", "n_rep": 10800, "mean_carried_load": 188374, "mean_abandoned_load": 3222.65, "mean_stranded_load": 0, "mean_prop_delay": 3678.01, "mean_on_time_ratio": 0.917835, "mean_conn_ratio": 0.907416, "mean_overtime": 420, "mean_policy_cost": 14707.9, "delta_delay_vs_ctrl": 2749.02, "se_delay_diff": 65.8945, "t_stat_delay": 41.7186, "cohen_d_delay": 0.401437, "vacuous": false},
+    {"policy_id": 4, "policy_code": "POL_4_ExpressPriority", "n_rep": 10800, "mean_carried_load": 189294, "mean_abandoned_load": 2327.02, "mean_stranded_load": 0, "mean_prop_delay": 928.988, "mean_on_time_ratio": 0.97686, "mean_conn_ratio": 0.803489, "mean_overtime": 420, "mean_policy_cost": 12021.1, "delta_delay_vs_ctrl": 0, "se_delay_diff": 1e-06, "t_stat_delay": 0, "cohen_d_delay": 0, "vacuous": false},
+    {"policy_id": 5, "policy_code": "POL_5_ReliefCrewPool", "n_rep": 10800, "mean_carried_load": 188440, "mean_abandoned_load": 3156.99, "mean_stranded_load": 0, "mean_prop_delay": 753.719, "mean_on_time_ratio": 0.991006, "mean_conn_ratio": 0.804451, "mean_overtime": 612, "mean_policy_cost": 16815, "delta_delay_vs_ctrl": -175.269, "se_delay_diff": 3.01669, "t_stat_delay": -58.0997, "cohen_d_delay": -0.559065, "vacuous": false},
+    {"policy_id": 6, "policy_code": "POL_6_FreightSlotWindow", "n_rep": 10800, "mean_carried_load": 185394, "mean_abandoned_load": 5952.01, "mean_stranded_load": 0, "mean_prop_delay": 928.988, "mean_on_time_ratio": 0.97686, "mean_conn_ratio": 0.803489, "mean_overtime": 420, "mean_policy_cost": 22896, "delta_delay_vs_ctrl": 0, "se_delay_diff": 1e-06, "t_stat_delay": 0, "cohen_d_delay": 0, "vacuous": false},
+    {"policy_id": 7, "policy_code": "POL_7_ShortTurnAffected", "n_rep": 10800, "mean_carried_load": 188155, "mean_abandoned_load": 3443.93, "mean_stranded_load": 453.854, "mean_prop_delay": 928.988, "mean_on_time_ratio": 0.97686, "mean_conn_ratio": 0.803489, "mean_overtime": 420, "mean_policy_cost": 15371.8, "delta_delay_vs_ctrl": 0, "se_delay_diff": 1e-06, "t_stat_delay": 0, "cohen_d_delay": 0, "vacuous": false},
+    {"policy_id": 8, "policy_code": "POL_8_SparePlusRelief", "n_rep": 10800, "mean_carried_load": 188440, "mean_abandoned_load": 3156.95, "mean_stranded_load": 0, "mean_prop_delay": 753.671, "mean_on_time_ratio": 0.991006, "mean_conn_ratio": 0.804451, "mean_overtime": 612, "mean_policy_cost": 29414.9, "delta_delay_vs_ctrl": -175.317, "se_delay_diff": 3.01648, "t_stat_delay": -58.1197, "cohen_d_delay": -0.559257, "vacuous": false}
+  ],
+  "hypotheses": [
+    {"id": "H1_POL2_BufferTradeoff", "passed": true, "metric_a_pct": -77.6461, "metric_b_pct": -4.31362, "t_stat_a": -321.447, "t_stat_b": -20.4659, "detail": "D1 prop_delay=-77.65% (t=-321.45), carried=-4.31% (t=-20.47)"},
+    {"id": "H2_POL3_HoldContagion", "passed": true, "metric_a_pct": 12.9319, "metric_b_pct": 1686.26, "t_stat_a": 1039.45, "t_stat_b": 101.568, "detail": "conn_ratio=12.93% (t=1039.45), prop_delay=1686.26% (t=101.57)"},
+    {"id": "H3_POL7_ShortTurnStranding", "passed": false, "metric_a_pct": 2.0351, "metric_b_pct": 80164.1, "t_stat_a": 13.1831, "t_stat_b": 154.721, "detail": "D1 healthy_carried=2.04% (t=13.18), stranded=80164.07% (t=154.72)"}
+  ],
+  "pol1_x_pol5_interaction": 46.6179,
+  "pol1_x_pol5_interaction_se": 0.799412,
+  "placebo_t_stat": 0,
+  "placebo_significant": false
+}
