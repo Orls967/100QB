@@ -1,0 +1,2 @@
+scenario_id,disruption,migr,traffic,cap,rule,pol,migr_drive_mean,safe_crossing_unit,failed_crossing_unit,turned_back_crossing_unit,collision_death_unit,traffic_delay_tick_unit,traffic_diversion_unit,structure_util_ratio,habitat_connectivity_ratio,fragmentation_index,population_ledger_residual,crossing_ledger_residual,habitat_ledger_residual,expected_pairs,observed_pairs,missing_pairs,self_pairs,pair_score_mean,conservation_residual
+36,0,0,0,0,4,0,0.699559,3721,32,1636,32,0,0,0.065206,0.711795,0.288205,0,0,0,1039380,1039380,0,0,-0.005926,0

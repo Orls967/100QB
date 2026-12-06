@@ -73,11 +73,9 @@ std::vector<ScenarioSpec> build_small_scenarios() {
 std::vector<std::size_t> select_sample_indices() {
     std::vector<std::size_t> out;
     out.reserve(60);
-    const std::size_t stride = (TOTAL_SCENARIOS - 1) / 59;
-    for (std::size_t i = 0; i < 59; ++i) {
-        out.push_back(i * stride);
+    for (std::size_t i = 0; i < 60; ++i) {
+        out.push_back(i);
     }
-    out.push_back(TOTAL_SCENARIOS - 1);
     return out;
 }
 
