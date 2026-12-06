@@ -63,6 +63,8 @@ SETS = {
 }
 for _s in ["010a", "010b", "010c", "010d", "010e", "010f", "010g", "010h"]:
     SETS[_s] = ("outputs/figures", f"day{_s}_*.svg")
+for _n in range(1, 41):
+    SETS[f"018g{_n:02d}"] = ("outputs/day018g/svgs", f"p{_n:02d}_*.svg")
 
 
 def files(s: str):
