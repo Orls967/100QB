@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect x="0" y="0" width="640" height="360" fill="#ffffff"/>
+<text x="320" y="26" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1a202c">Buhlmann-Straub vs Unweighted vs CV(w) (F1)</text>
+<line x1="70" y1="44" x2="70" y2="304" stroke="#4a5568" stroke-width="1"/>
+<line x1="70" y1="304" x2="610" y2="304" stroke="#4a5568" stroke-width="1"/>
+<line x1="70" y1="304.0" x2="610" y2="304.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="308.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4a5568">0.464</text>
+<line x1="70" y1="239.0" x2="610" y2="239.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="243.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4a5568">0.889</text>
+<line x1="70" y1="174.0" x2="610" y2="174.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="178.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4a5568">1.31</text>
+<line x1="70" y1="109.0" x2="610" y2="109.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="113.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4a5568">1.74</text>
+<line x1="70" y1="44.0" x2="610" y2="44.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62" y="48.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#4a5568">2.16</text>
+<text x="70.0" y="322" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4a5568">0.0</text>
+<text x="340.0" y="322" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4a5568">0.5</text>
+<text x="610.0" y="322" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4a5568">1.5</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,286.1 340.0,282.7 610.0,255.6"/>
+<circle cx="70.0" cy="286.1" r="3.5" fill="#1f77b4"/>
+<circle cx="340.0" cy="282.7" r="3.5" fill="#1f77b4"/>
+<circle cx="610.0" cy="255.6" r="3.5" fill="#1f77b4"/>
+<rect x="82" y="338" width="10" height="10" fill="#1f77b4"/>
+<text x="97" y="347" font-family="sans-serif" font-size="10" fill="#2d3748">Buhlmann-Straub</text>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,286.1 340.0,264.9 610.0,61.9"/>
+<circle cx="70.0" cy="286.1" r="3.5" fill="#d62728"/>
+<circle cx="340.0" cy="264.9" r="3.5" fill="#d62728"/>
+<circle cx="610.0" cy="61.9" r="3.5" fill="#d62728"/>
+<rect x="237" y="338" width="10" height="10" fill="#d62728"/>
+<text x="252" y="347" font-family="sans-serif" font-size="10" fill="#2d3748">Unweighted</text>
+</svg>

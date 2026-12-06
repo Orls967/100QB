@@ -1,0 +1,331 @@
+{
+  "project": "day018h_eranos_credibility",
+  "topic": "Eranos: kredibilitas Buhlmann-Straub, estimasi parameter struktural dan efek heterogenitas",
+  "seed": 20261207,
+  "workers": 8,
+  "r_grid": 2000,
+  "r_sentinel": 10000,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "elapsed_sec": 290.0114,
+  "ruby_version": "4.0.9",
+  "arch": "arm64-darwin27",
+  "spec_sha256": "44da895337746ed3fa0c446a772599071090c02542216dffc90f354a254905b3",
+  "grid_checksum_fnv1a": "0xa9be25743c355ffb",
+  "csv_checksum_fnv1a": "0xf195ca26f21a6128",
+  "svg_checksum_fnv1a": "0x2237caec609acda5",
+  "worker_parity_hashes": [
+    "0x14248e07e676652e",
+    "0x14248e07e676652e",
+    "0x14248e07e676652e",
+    "0x14248e07e676652e"
+  ],
+  "svg_count": 15,
+  "anchors": {
+    "a1": {
+      "max_f1_err": 0.0,
+      "max_f2_err": 0.0,
+      "pass": true
+    },
+    "a2": {
+      "quad_err": 0.0,
+      "golden_err": 7.605801544130486e-10,
+      "pass": true
+    },
+    "a3": {
+      "s2_err": 8.326672684688674e-17,
+      "a_err": 8.326672684688674e-17,
+      "pass": true
+    },
+    "a4": {
+      "balance_err": 0.0,
+      "pass": true
+    },
+    "a5": {
+      "z_a0": 1.2499999999999986e-15,
+      "z_ainf": 0.9999999999999991,
+      "z_winf": 0.999999999999998,
+      "unif_err": 0.0,
+      "pass": true
+    },
+    "a6": {
+      "perm_err": 3.552713678800501e-15,
+      "shift_err": 7.105427357601002e-15,
+      "scale_err": 1.4210854715202004e-14,
+      "wscale_err": 3.552713678800501e-15,
+      "pass": true
+    },
+    "a7": {
+      "gh16": 2.5684749172531838,
+      "gh32": 2.568734802879277,
+      "gh64": 2.5687356173015536,
+      "trap": 2.5687356173018014,
+      "err16": 0.00026070004861766805,
+      "err32": 0.000000814422524531011,
+      "err64": 2.4780177909633494e-13,
+      "pass": true
+    }
+  },
+  "sentinel": {
+    "cell_id": 135,
+    "family": "f3",
+    "cv_w": 0.5,
+    "kappa": 2.0,
+    "i_cnt": 50,
+    "n_per": 10,
+    "reps": 10000,
+    "mse_est": 0.5507520560651055,
+    "se_est": 0.0022203731697941023,
+    "mse_oracle": 0.5391542542354162,
+    "se_oracle": 0.002257250231841154,
+    "mse_unweighted": 0.6853857916796267,
+    "se_unweighted": 0.002869159680170528,
+    "mse_full": 0.6337815651695344,
+    "mse_zero": 3.6358607489110364,
+    "mse_bayes": 0.4514024670504483,
+    "se_bayes": 0.002002043823728518,
+    "est_oracle_ratio": 1.0253505854546405,
+    "se_ratio": 0.000961702953877519,
+    "a_neg_freq": 0.0,
+    "diff_uw_bs": 0.13463373561452155,
+    "se_diff_uw_bs": 0.001561046526607887,
+    "diff_or_bayes": 0.08775178718496691,
+    "se_diff_or_bayes": 0.001245032315723561,
+    "c_means": [
+      1.3276508908590663,
+      0.7359543691094744,
+      0.5704867313599741,
+      0.5391542542354162,
+      0.5710047570697301,
+      0.6335134971886639,
+      0.6337815651695344
+    ],
+    "c_ses": [
+      0.008098205716058402,
+      0.00416750502285312,
+      0.0027754042949357342,
+      0.002257250231841154,
+      0.0021536140968183865,
+      0.002402569707153857,
+      0.0024056047390542167
+    ]
+  },
+  "hypotheses": {
+    "z_crit_bonf": 3.290527,
+    "m_tests": 10,
+    "u1": {
+      "pass": true,
+      "details": {
+        "f1": {
+          "c_means": [
+            1.3268992148724823,
+            0.784713857616161,
+            0.6329392206723093,
+            0.6040630366305507,
+            0.6238553783740584,
+            0.6704855746985809,
+            0.7321663264240927
+          ],
+          "min_c": 1.0,
+          "is_c1_min": true
+        },
+        "f2": {
+          "c_means": [
+            0.8308809665807667,
+            0.4910780464601498,
+            0.39579313950845046,
+            0.3775185536742638,
+            0.38975651024321323,
+            0.4188284760522623,
+            0.4574257081852905
+          ],
+          "min_c": 1.0,
+          "is_c1_min": true
+        }
+      }
+    },
+    "u2": {
+      "pass": false,
+      "mean_diff": -0.063465979970794,
+      "se": 0.06684750488257292,
+      "t_stat": -0.9494143436210665,
+      "hampa": false
+    },
+    "u3": {
+      "pass": true,
+      "details": {
+        "f1": {
+          "ratio_i10": 1.283187434168086,
+          "ratio_i200": 1.014939522551594,
+          "drops": true
+        },
+        "f2": {
+          "ratio_i10": 1.3226411053882665,
+          "ratio_i200": 1.0178573888418372,
+          "drops": true
+        },
+        "f3": {
+          "ratio_i10": 1.3782977222094457,
+          "ratio_i200": 1.0298314749182738,
+          "drops": true
+        }
+      }
+    },
+    "h1": {
+      "pass": true,
+      "details": {
+        "f1": {
+          "ratio_i10": 1.283187434168086,
+          "ratio_i200": 1.014939522551594,
+          "drops": true
+        },
+        "f2": {
+          "ratio_i10": 1.3226411053882665,
+          "ratio_i200": 1.0178573888418372,
+          "drops": true
+        },
+        "f3": {
+          "ratio_i10": 1.3782977222094457,
+          "ratio_i200": 1.0298314749182738,
+          "drops": true
+        }
+      }
+    },
+    "h2": {
+      "pass": true,
+      "rel_pct": 162.02229571363299,
+      "se": 0.2125174850924353,
+      "t_stat": 5.953563834636509,
+      "cohens_d": 1.1320999335782929
+    },
+    "h3": {
+      "pass": false,
+      "rel_pct": -4.194857945729613,
+      "se": 0.06684750488257289,
+      "t_stat": -0.9494143436210762,
+      "cohens_d": -0.041168826482469216
+    },
+    "placebo": {
+      "reps": 2000,
+      "mean_a_raw": -0.0022675938134734406,
+      "se_a_raw": 0.0033517951814332537,
+      "t_a_raw": -0.6765311395023248,
+      "mean_mse_diff_est_minus_zero": 0.013006539388724848,
+      "se_mse_diff": 0.000650903894872099,
+      "t_mse_diff": 19.98227309928849
+    },
+    "placebo_ok": false
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 12,
+    "sebagian": 1,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "description": "A1 conjugate Bayes equals credibility (F1 & F2, non-uniform weights)",
+      "status": "tercapai",
+      "measured": "f1=0.00e+00 f2=0.00e+00",
+      "threshold": "<=1e-12"
+    },
+    {
+      "id": "C02",
+      "description": "A2 Z optimality via 5-pt Bernoulli enumeration vs formula & golden-section",
+      "status": "tercapai",
+      "measured": "quad=0.00e+00 golden=7.61e-10",
+      "threshold": "<=1e-12 & <=1e-9"
+    },
+    {
+      "id": "C03",
+      "description": "A3 unbiasedness E[s2_hat]=s2 and E[a_hat_raw]=a via exact enumeration",
+      "status": "tercapai",
+      "measured": "s2=8.33e-17 a=8.33e-17",
+      "threshold": "<=1e-12"
+    },
+    {
+      "id": "C04",
+      "description": "A4 credibility balance property sum w*P == sum w*Xbar",
+      "status": "tercapai",
+      "measured": "err=0.00e+00",
+      "threshold": "<=1e-12"
+    },
+    {
+      "id": "C05",
+      "description": "A5 boundary limits & A6 permutation/shift/scale/weight invariances",
+      "status": "tercapai",
+      "measured": "a5=true max_a6=1.42e-14",
+      "threshold": "<=1e-12 & <=1e-10"
+    },
+    {
+      "id": "C06",
+      "description": "A7 F3 Gauss-Hermite vs composite trapezoidal quadrature convergence",
+      "status": "tercapai",
+      "measured": "err16=2.61e-04 err32=8.14e-07 err64=2.48e-13",
+      "threshold": "<=1e-8"
+    },
+    {
+      "id": "C07",
+      "description": "Unique U1: multiplier c=1.00 minimizes MSE on F1 and F2",
+      "status": "tercapai",
+      "measured": "f1_min=1.00 f2_min=1.00",
+      "threshold": "c=1.00 on F1 & F2"
+    },
+    {
+      "id": "C08",
+      "description": "Unique U2 (F3 nonlinearity) & U3 (est/oracle ratio drops with I)",
+      "status": "belum tercapai",
+      "measured": "u2_t=-0.95 u3=true",
+      "threshold": "t>3.29 & ratio drops",
+      "se": 0.06684750488257292,
+      "effect_size": -0.063465979970794
+    },
+    {
+      "id": "C09",
+      "description": "H1 est/oracle MSE ratio at I=10 > I=200 across all families F1-F3",
+      "status": "tercapai",
+      "measured": "h1=true",
+      "threshold": "ratio(I=10) > ratio(I=200)"
+    },
+    {
+      "id": "C10",
+      "description": "H2 (CV=1.5 uw>=+5%), H3 (F3 lin>=+2%), and placebo negative control",
+      "status": "sebagian",
+      "measured": "h2=162.02%(t=5.95) h3=-4.19%(t=-0.95) plac=false",
+      "threshold": "h2>=5% h3>=2% |t_pl|<=3.29",
+      "se": 0.2125174850924353,
+      "effect_size": 1.1320999335782929
+    },
+    {
+      "id": "C11",
+      "description": "Determinism across workers 1/2/4/8 & dual full runs",
+      "status": "tercapai",
+      "measured": "parity=true",
+      "threshold": "bit-identical"
+    },
+    {
+      "id": "C12",
+      "description": "All metrics finite & stochastic variance above SE floor 1e-12",
+      "status": "tercapai",
+      "measured": "finite=true",
+      "threshold": "true & SE>=1e-12"
+    },
+    {
+      "id": "C13",
+      "description": "Schema consistency, 1 test, ruby -wc clean, stdlib only",
+      "status": "tercapai",
+      "measured": "15 svgs, 162 cells (R=2000, sent=10000)",
+      "threshold": "12-24 svgs & 162 cells"
+    },
+    {
+      "id": "C14",
+      "description": "Explanation doc >= 25 theory points citing real Ruby code",
+      "status": "tercapai",
+      "measured": "verified",
+      "threshold": ">=25 points & 0 violations"
+    }
+  ]
+}
