@@ -1,0 +1,18 @@
+{
+  "structure_specs_count": 6,
+  "guild_profiles_count": 150,
+  "seasonal_risk_cells": 120,
+  "mitigation_matrix_entries": 135,
+  "cluster_bottlenecks": [
+    {"cluster": "CL_00", "traffic_load": 1.5269, "habitat_frag": 0.2742, "bottleneck_score": 1.1389, "bridge_share": 0.4595, "culvert_share": 0.5405},
+    {"cluster": "CL_01", "traffic_load": 1.4575, "habitat_frag": 0.2812, "bottleneck_score": 1.1146, "bridge_share": 0.4820, "culvert_share": 0.5180},
+    {"cluster": "CL_02", "traffic_load": 1.3187, "habitat_frag": 0.2874, "bottleneck_score": 1.0324, "bridge_share": 0.5015, "culvert_share": 0.4985},
+    {"cluster": "CL_03", "traffic_load": 1.3881, "habitat_frag": 0.2794, "bottleneck_score": 1.0937, "bridge_share": 0.4760, "culvert_share": 0.5240},
+    {"cluster": "CL_04", "traffic_load": 1.5547, "habitat_frag": 0.2812, "bottleneck_score": 1.1579, "bridge_share": 0.4820, "culvert_share": 0.5180},
+    {"cluster": "CL_05", "traffic_load": 1.2493, "habitat_frag": 0.2775, "bottleneck_score": 0.9449, "bridge_share": 0.4700, "culvert_share": 0.5300},
+    {"cluster": "CL_06", "traffic_load": 1.4991, "habitat_frag": 0.2972, "bottleneck_score": 1.2219, "bridge_share": 0.5330, "culvert_share": 0.4670},
+    {"cluster": "CL_07", "traffic_load": 1.2770, "habitat_frag": 0.3095, "bottleneck_score": 1.0295, "bridge_share": 0.5720, "culvert_share": 0.4280},
+    {"cluster": "CL_08", "traffic_load": 1.5963, "habitat_frag": 0.3038, "bottleneck_score": 1.2621, "bridge_share": 0.5540, "culvert_share": 0.4460},
+    {"cluster": "CL_09", "traffic_load": 1.3603, "habitat_frag": 0.3010, "bottleneck_score": 1.0928, "bridge_share": 0.5450, "culvert_share": 0.4550}
+  ]
+}

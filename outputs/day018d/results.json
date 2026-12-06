@@ -1,0 +1,135 @@
+{
+  "project": "day018d_transhumance_cpp",
+  "concept": "S22",
+  "scale": "11e15",
+  "scenario_count": 97200,
+  "workers": 8,
+  "elapsed_ms": 65871.707,
+  "results_hash": "30fd7d2b46fc7228",
+  "registry_audit": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "unused_roles": 0,
+    "min_role_usage": 3,
+    "invalid_entities": 0,
+    "ok": true
+  },
+  "trace_audit_ok": true,
+  "aggregates": {
+    "max_conservation_residual": 0.000000,
+    "mean_observed_pairs": 1039380.000000,
+    "mean_missing_pairs": 0.000000,
+    "mean_self_pairs": 0.000000,
+    "mean_habitat_connectivity": 0.717810
+  },
+  "hypotheses": [
+    {
+      "id": "H1_POL2_FenceBarrier",
+      "scope": "D1_SeasonalMigrationPulse: POL_2 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "collision_death_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 1401.237963,
+        "mean_treat": 99.748148,
+        "abs_diff": -1301.489815,
+        "rel_pct": -92.881427,
+        "ci95_low_pct": -96.184381,
+        "ci95_high_pct": -89.578473,
+        "welch_t": -55.116602,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "turned_back_crossing_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 3512.352778,
+        "mean_treat": 6505.142593,
+        "abs_diff": 2992.789815,
+        "rel_pct": 85.207552,
+        "ci95_low_pct": 82.439690,
+        "ci95_high_pct": 87.975414,
+        "welch_t": 60.337834,
+        "passed_threshold": true
+      }
+    },
+    {
+      "id": "H2_POL3_SpeedDelay",
+      "scope": "All_Scenarios: POL_3 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "collision_death_unit",
+        "n_ctrl": 10800,
+        "n_treat": 10800,
+        "mean_ctrl": 1364.751667,
+        "mean_treat": 444.968333,
+        "abs_diff": -919.783333,
+        "rel_pct": -67.395656,
+        "ci95_low_pct": -68.536611,
+        "ci95_high_pct": -66.254701,
+        "welch_t": -115.776255,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "traffic_delay_tick_unit",
+        "n_ctrl": 10800,
+        "n_treat": 10800,
+        "mean_ctrl": 3385.411204,
+        "mean_treat": 204362.952963,
+        "abs_diff": 200977.541759,
+        "rel_pct": 5936.576967,
+        "ci95_low_pct": 5897.004824,
+        "ci95_high_pct": 5976.149110,
+        "welch_t": 294.037418,
+        "passed_threshold": true
+      }
+    },
+    {
+      "id": "H3_POL5_ClosureDiversion",
+      "scope": "D1_SeasonalMigrationPulse: POL_5 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "safe_crossing_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 5587.079630,
+        "mean_treat": 7242.084259,
+        "abs_diff": 1655.004630,
+        "rel_pct": 29.621998,
+        "ci95_low_pct": 27.246945,
+        "ci95_high_pct": 31.997051,
+        "welch_t": 24.445398,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "traffic_diversion_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 0.000000,
+        "mean_treat": 49990.836111,
+        "abs_diff": 49990.836111,
+        "rel_pct": 100.000000,
+        "ci95_low_pct": 100.000000,
+        "ci95_high_pct": 100.000000,
+        "welch_t": 95.699125,
+        "passed_threshold": true
+      }
+    }
+  ],
+  "interaction_pol1_pol2": {
+    "pol0_collision": 1364.751667,
+    "pol1_collision": 374.073148,
+    "pol2_collision": 95.198333,
+    "pol8_collision": 80.249444,
+    "expected_additive_collision": -895.480185,
+    "interaction_delta_collision": 975.729630,
+    "pol0_safe": 5470.132963,
+    "pol1_safe": 7487.608056,
+    "pol2_safe": 3438.534815,
+    "pol8_safe": 8657.370000,
+    "expected_additive_safe": 5456.009907,
+    "interaction_delta_safe": 3201.360093
+  }
+}
