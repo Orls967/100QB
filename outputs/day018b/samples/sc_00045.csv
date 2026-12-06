@@ -1,0 +1,2 @@
+disruption,need,donation,cap_level,rule,policy,served_meal_unit,unmet_meal_demand_unit,spoiled_food_unit,distributed_food_unit,handling_cost_credit_unit,logistics_cost_credit_unit,need_match_ratio,lost_donation_offer_unit,delivery_wait_tick,equity_gap_ratio,cold_storage_utilization_ratio,median_recovery_tick,pair_interaction_score,stock_residual,meal_residual,budget_residual,observed_pairs,missing_pairs,self_pairs
+0,0,0,0,5,0,21963,46293,43,21963,0,4302,0.500161,6475,1.640076,0.749349,0.035384,3.5000,0.222952,0,0,0,1039380,0,0
