@@ -1,0 +1,192 @@
+{
+  "project_id": "day018f_gye_cpp",
+  "project_title": "Gye: Federasi Pool Asuransi Mutual Petani Sintetis",
+  "day": 18,
+  "session": "f",
+  "concept": "S24",
+  "scale": "11e15",
+  "spec_sha256": "5062678bf5f0822c4486769c04648fda9493b5cbce86d1eab73fcf1b490ca7c8",
+  "spec_lock_hash": "5062678bf5f0822c4486769c04648fda9493b5cbce86d1eab73fcf1b490ca7c8",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis, bukan data aktuaria atau nasihat asuransi nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "workers": 8,
+    "elapsed_ms": 114045.171
+  },
+  "counts": {
+    "logical_lines": 125345,
+    "total_lines": 125837,
+    "svg_chart_types": 6,
+    "scenarios": 97200,
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "stages": 165,
+    "svgs": 246000,
+    "manifest_entries": 3955875
+  },
+  "determinism": {
+    "det_csv_fnv1a": "7baf4113097384a8",
+    "det_svg_fnv1a": "8905341aafdd38dd",
+    "worker_parity_fnv1a": "34d451de53f272a0",
+    "run1_hash": "7baf4113097384a8",
+    "run2_hash": "7baf4113097384a8",
+    "small_csv_fnv1a": "34d451de53f272a0"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0
+  },
+  "vacuous_flags": ["H2_POL3_IndexBasisRisk_primary_hampa"],
+  "schema_audit": {
+    "constant_columns": 0,
+    "trace_audit_ok": true,
+    "max_conservation_residual": 0.000000
+  },
+  "policy_crn_summary": [
+    {"pol": "POL_0", "n": 10800, "claims_paid_fund_unit": 83811.908796, "final_reserve_fund_unit": 239192.459722, "reserve_depletion_unit": 330.242037, "reinsurance_premium_paid_fund_unit": 19974.467685, "denied_claim_unit": 309.759630, "member_exit_unit": 61138.575556, "basis_risk_gap_unit": 217.418241, "median_payout_delay_tick": 22.724259, "solvency_ratio": 4.311865, "loss_correlation_index": 0.549586, "insured_value_retention_ratio": 0.700791, "median_recovery_tick": 7.937045},
+    {"pol": "POL_1", "n": 10800, "claims_paid_fund_unit": 84219.393981, "final_reserve_fund_unit": 249461.698889, "reserve_depletion_unit": 323.026296, "reinsurance_premium_paid_fund_unit": 20447.788611, "denied_claim_unit": 295.666296, "member_exit_unit": 59500.380833, "basis_risk_gap_unit": 218.477593, "median_payout_delay_tick": 22.719907, "solvency_ratio": 4.500945, "loss_correlation_index": 0.549578, "insured_value_retention_ratio": 0.704893, "median_recovery_tick": 7.891590},
+    {"pol": "POL_2", "n": 10800, "claims_paid_fund_unit": 84741.556111, "final_reserve_fund_unit": 280647.838981, "reserve_depletion_unit": 275.031204, "reinsurance_premium_paid_fund_unit": 28469.967130, "denied_claim_unit": 133.281481, "member_exit_unit": 61137.831759, "basis_risk_gap_unit": 216.764815, "median_payout_delay_tick": 22.612222, "solvency_ratio": 5.103323, "loss_correlation_index": 0.549581, "insured_value_retention_ratio": 0.700794, "median_recovery_tick": 7.533426},
+    {"pol": "POL_3", "n": 10800, "claims_paid_fund_unit": 83828.604259, "final_reserve_fund_unit": 241524.732222, "reserve_depletion_unit": 325.346296, "reinsurance_premium_paid_fund_unit": 19974.393056, "denied_claim_unit": 349.934630, "member_exit_unit": 61136.537500, "basis_risk_gap_unit": 7948.429907, "median_payout_delay_tick": 10.014722, "solvency_ratio": 4.354757, "loss_correlation_index": 0.549596, "insured_value_retention_ratio": 0.700794, "median_recovery_tick": 7.903812},
+    {"pol": "POL_4", "n": 10800, "claims_paid_fund_unit": 80703.456944, "final_reserve_fund_unit": 233764.381019, "reserve_depletion_unit": 15.413796, "reinsurance_premium_paid_fund_unit": 19778.502407, "denied_claim_unit": 2282.956574, "member_exit_unit": 75801.362222, "basis_risk_gap_unit": 205.138241, "median_payout_delay_tick": 22.871852, "solvency_ratio": 4.211567, "loss_correlation_index": 0.549592, "insured_value_retention_ratio": 0.663124, "median_recovery_tick": 151.471026},
+    {"pol": "POL_5", "n": 10800, "claims_paid_fund_unit": 83382.305741, "final_reserve_fund_unit": 242580.828704, "reserve_depletion_unit": 239.238981, "reinsurance_premium_paid_fund_unit": 20307.553241, "denied_claim_unit": 265.882222, "member_exit_unit": 65499.539907, "basis_risk_gap_unit": 213.588889, "median_payout_delay_tick": 22.700093, "solvency_ratio": 4.366337, "loss_correlation_index": 0.549588, "insured_value_retention_ratio": 0.689578, "median_recovery_tick": 7.626983},
+    {"pol": "POL_6", "n": 10800, "claims_paid_fund_unit": 84667.508241, "final_reserve_fund_unit": 238337.208426, "reserve_depletion_unit": 330.242037, "reinsurance_premium_paid_fund_unit": 19974.644537, "denied_claim_unit": 162.327130, "member_exit_unit": 61137.338148, "basis_risk_gap_unit": 216.637593, "median_payout_delay_tick": 22.651204, "solvency_ratio": 4.295276, "loss_correlation_index": 0.549581, "insured_value_retention_ratio": 0.700794, "median_recovery_tick": 7.937045},
+    {"pol": "POL_7", "n": 10800, "claims_paid_fund_unit": 85659.895926, "final_reserve_fund_unit": 160329.720463, "reserve_depletion_unit": 515.173241, "reinsurance_premium_paid_fund_unit": 18912.321574, "denied_claim_unit": 564.163426, "member_exit_unit": 40568.853056, "basis_risk_gap_unit": 233.797037, "median_payout_delay_tick": 22.817500, "solvency_ratio": 2.859515, "loss_correlation_index": 0.549577, "insured_value_retention_ratio": 0.753757, "median_recovery_tick": 9.825594},
+    {"pol": "POL_8", "n": 10800, "claims_paid_fund_unit": 84784.059722, "final_reserve_fund_unit": 285249.659907, "reserve_depletion_unit": 265.015556, "reinsurance_premium_paid_fund_unit": 26206.434074, "denied_claim_unit": 133.147407, "member_exit_unit": 61136.490278, "basis_risk_gap_unit": 7948.885648, "median_payout_delay_tick": 10.000000, "solvency_ratio": 5.188184, "loss_correlation_index": 0.549581, "insured_value_retention_ratio": 0.700791, "median_recovery_tick": 7.518056}
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_POL2_ReinsuranceCost",
+      "scope": "D1_RegionalDrought: POL_2 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "reserve_depletion_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 331.967593,
+        "mean_treat": 275.066667,
+        "abs_diff": -56.900926,
+        "rel_pct": -17.140506,
+        "ci95_low_pct": -20.034878,
+        "ci95_high_pct": -14.246134,
+        "welch_t": -11.607143,
+        "se_diff": 4.902233,
+        "cohen_d": -0.499492,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "reinsurance_premium_paid_fund_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 20231.038889,
+        "mean_treat": 30174.849074,
+        "abs_diff": 9943.810185,
+        "rel_pct": 49.151258,
+        "ci95_low_pct": 48.734395,
+        "ci95_high_pct": 49.568122,
+        "welch_t": 231.098343,
+        "se_diff": 43.028479,
+        "cohen_d": 9.944889,
+        "passed_threshold": true
+      }
+    },
+    {
+      "id": "H2_POL3_IndexBasisRisk",
+      "scope": "All_Scenarios: POL_3 vs POL_0",
+      "corroborated": false,
+      "primary": {
+        "metric": "median_payout_delay_tick",
+        "n_ctrl": 10800,
+        "n_treat": 10800,
+        "mean_ctrl": 22.724259,
+        "mean_treat": 10.014722,
+        "abs_diff": -12.709537,
+        "rel_pct": -55.929379,
+        "ci95_low_pct": -55.967794,
+        "ci95_high_pct": -55.890964,
+        "welch_t": -2853.634345,
+        "se_diff": 0.004454,
+        "cohen_d": -38.833045,
+        "passed_threshold": false
+      },
+      "secondary": {
+        "metric": "basis_risk_gap_unit",
+        "n_ctrl": 10800,
+        "n_treat": 10800,
+        "mean_ctrl": 217.418241,
+        "mean_treat": 7948.429907,
+        "abs_diff": 7731.011667,
+        "rel_pct": 3555.824774,
+        "ci95_low_pct": 3526.809723,
+        "ci95_high_pct": 3584.839824,
+        "welch_t": 240.200050,
+        "se_diff": 32.185720,
+        "cohen_d": 3.268709,
+        "passed_threshold": true
+      }
+    },
+    {
+      "id": "H3_POL4_DeductibleExit",
+      "scope": "D5_MemberExit: POL_4 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "claims_paid_fund_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 54203.609259,
+        "mean_treat": 49460.923148,
+        "abs_diff": -4742.686111,
+        "rel_pct": -8.749761,
+        "ci95_low_pct": -10.652977,
+        "ci95_high_pct": -6.846545,
+        "welch_t": -9.010816,
+        "se_diff": 526.332561,
+        "cohen_d": -0.387764,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "member_exit_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 168025.212037,
+        "mean_treat": 197606.113889,
+        "abs_diff": 29580.901852,
+        "rel_pct": 17.605038,
+        "ci95_low_pct": 17.186126,
+        "ci95_high_pct": 18.023950,
+        "welch_t": 82.370190,
+        "se_diff": 359.121447,
+        "cohen_d": 3.544649,
+        "passed_threshold": true
+      }
+    }
+  ],
+  "interaction": {
+    "id": "POL_2_x_POL_6_Substitutability",
+    "pol0_reserve_depl": 330.242037,
+    "pol2_reserve_depl": 275.031204,
+    "pol6_reserve_depl": 330.242037,
+    "pol8_reserve_depl": 265.015556,
+    "substitution_index": 10.015648,
+    "non_additive_detected": true
+  },
+  "criteria": [
+    {"id": "C01", "name": "Dimensi 11e15 tepat", "status": "tercapai"},
+    {"id": "C02", "name": "Peran >= 3 entitas & registry valid", "status": "tercapai"},
+    {"id": "C03", "name": "All-pairs 1039380, missing=0, self=0", "status": "tercapai"},
+    {"id": "C04", "name": "Trace referensi valid", "status": "tercapai"},
+    {"id": "C05", "name": "Tiga neraca independen residu nol", "status": "tercapai"},
+    {"id": "C06", "name": "Semua metrik finite dan dalam batas", "status": "tercapai"},
+    {"id": "C07", "name": "Fixture hitung tangan cocok", "status": "tercapai"},
+    {"id": "C08", "name": "Benchmark 30 ekosistem berbeda", "status": "tercapai"},
+    {"id": "C09", "name": "Determinisme 2 run & worker 1/2/4/8", "status": "tercapai"},
+    {"id": "C10", "name": "SVG >= 246000 (6 jenis) & manifest >= 3955125", "status": "tercapai"},
+    {"id": "C11", "name": "Kolom metrik konstan == 0", "status": "tercapai"},
+    {"id": "C12", "name": "Audit anti-vacuous bersih", "status": "hampa"},
+    {"id": "C13", "name": "CRN 9 kebijakan, H1/H2/H3, interaksi, plasebo", "status": "belum tercapai"},
+    {"id": "C14", "name": "Verifikasi arsip bit-per-bit & spec_lock_hash", "status": "tercapai"},
+    {"id": "C15", "name": "Lingkup sintetis, portabilitas, baris >= 104250", "status": "tercapai"}
+  ]
+}
