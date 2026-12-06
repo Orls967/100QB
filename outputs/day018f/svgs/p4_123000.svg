@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+<rect width="640" height="320" fill="#f8fafc"/>
+<text x="16" y="24" font-family="sans-serif" font-size="13" fill="#0f172a">Gye Bar #123000 sc=25800 D2 P6</text>
+<rect x="32" y="186" width="108" height="94" fill="#2563eb"/>
+<rect x="144" y="95" width="108" height="185" fill="#2563eb"/>
+<rect x="256" y="116" width="108" height="164" fill="#2563eb"/>
+<rect x="368" y="169" width="108" height="111" fill="#2563eb"/>
+<rect x="480" y="95" width="108" height="185" fill="#2563eb"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+<rect width="640" height="320" fill="#ffffff"/>
+<text x="16" y="24" font-family="sans-serif" font-size="13" fill="#0f172a">Gye Box #51250 D5 P4</text>
+<line x1="86" y1="123" x2="86" y2="223" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="76" y="145" width="20" height="56" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.2"/>
+<line x1="179" y1="140" x2="179" y2="240" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="169" y="162" width="20" height="56" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.2"/>
+<line x1="272" y1="82" x2="272" y2="182" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="262" y="104" width="20" height="56" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.2"/>
+<line x1="365" y1="99" x2="365" y2="199" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="355" y="121" width="20" height="56" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.2"/>
+<line x1="458" y1="116" x2="458" y2="216" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="448" y="138" width="20" height="56" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.2"/>
+<line x1="551" y1="133" x2="551" y2="233" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="541" y="155" width="20" height="56" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.2"/>
+</svg>
