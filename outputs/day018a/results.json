@@ -1,0 +1,388 @@
+{
+  "all_pairs_audit": {
+    "constant_columns": 0,
+    "expected_pairs": 1039380,
+    "hole_neg_ctrl_ok": true,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 1039380,
+    "pair_failures": 0,
+    "self_pairs": 0,
+    "sensitivity_pair_ok": true
+  },
+  "counts": {
+    "directed_pairs": 1039380,
+    "ecosystems": 30,
+    "entities": 1020,
+    "entities_per_eco": 34,
+    "logical_lines": 2922,
+    "logical_manifest_entries": 105500,
+    "max_svg_bytes": 1052,
+    "med_svg_bytes": 486,
+    "min_svg_bytes": 328,
+    "roles": 330,
+    "scenario_rows": 97200,
+    "stages_completed": 165,
+    "steps": 630,
+    "svg_chart_types": 6,
+    "svg_files": 6555,
+    "svg_unique_hashes": 6555,
+    "total_lines": 3385
+  },
+  "criteria": [
+    {
+      "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios",
+      "id": "C01_ExactDimensions",
+      "measured": "ent=1020 role=330 eco=30 sc=97200",
+      "status": "tercapai",
+      "threshold": "exact match"
+    },
+    {
+      "description": "All 330 roles used \u003e=3x; 1 role \u0026 1 eco/entity",
+      "id": "C02_RoleCoverage",
+      "measured": "unused=0 min_role=3",
+      "status": "tercapai",
+      "threshold": "unused=0 min\u003e=3"
+    },
+    {
+      "description": "Every scenario observed=1039380, missing=0, self_pairs=0",
+      "id": "C03_AllPairsBitmap",
+      "measured": "pair_fail=0 self=0",
+      "status": "tercapai",
+      "threshold": "fail=0 self=0"
+    },
+    {
+      "description": "Reference \u0026 sentinel trace valid",
+      "id": "C04_ReferenceTrace",
+      "measured": "trace_valid=false",
+      "status": "belum tercapai",
+      "threshold": "valid trace"
+    },
+    {
+      "description": "Independent demand, vehicle, and battery ledgers residual=0",
+      "id": "C05_IndependentLedgers",
+      "measured": "ledger_fail=0",
+      "status": "tercapai",
+      "threshold": "unbalanced=0"
+    },
+    {
+      "description": "All scenario metrics finite and within locked bounds",
+      "id": "C06_FiniteBounds",
+      "measured": "non_finite=0 oob=0",
+      "status": "tercapai",
+      "threshold": "non_finite=0 oob=0"
+    },
+    {
+      "description": "Hand-calculated demand, truck rebalance, battery charge, and vehicle balance fixtures",
+      "id": "C07_HandFixtures",
+      "measured": "fixtures=true",
+      "status": "tercapai",
+      "threshold": "all pass"
+    },
+    {
+      "description": "Control benchmarks across 30 ecosystems substantively distinct",
+      "id": "C08_EcosystemDistinct",
+      "measured": "distinct=30/30",
+      "status": "tercapai",
+      "threshold": "\u003e=20/30 distinct"
+    },
+    {
+      "description": "Two full runs identical and worker 1/2/4/8 parity verified",
+      "id": "C09_DeterminismParity",
+      "measured": "run1==run2:true parity=true",
+      "status": "tercapai",
+      "threshold": "exact hash match"
+    },
+    {
+      "description": "97200 rows, \u003e=6555 SVGs (\u003e=6 types, \u003c=15360B, unique), \u003e=105470 manifest",
+      "id": "C10_OutputVolumes",
+      "measured": "svg=6555 types=6 manifest=105500",
+      "status": "tercapai",
+      "threshold": "tier 11e15"
+    },
+    {
+      "description": "Zero constant metric columns (audit columns excluded)",
+      "id": "C11_NoConstantColumns",
+      "measured": "constant_columns=0",
+      "status": "tercapai",
+      "threshold": "constant=0"
+    },
+    {
+      "description": "Zero vacuous flags and zero hot-loop allocations",
+      "id": "C12_AntiVacuous",
+      "measured": "loop_allocs=0 vacuous_flags=0",
+      "status": "tercapai",
+      "threshold": "vacuous=0 allocs=0"
+    },
+    {
+      "description": "CRN 9 policies, H1..H3, POL_2xPOL_3, and placebo negative control",
+      "id": "C13_CRNAndHypotheses",
+      "measured": "h_all=false placebo_sig=false",
+      "status": "sebagian",
+      "threshold": "H1..H3 pass, placebo ns"
+    },
+    {
+      "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded",
+      "id": "C14_ArchiveAndSchema",
+      "measured": "archive_verified=true",
+      "status": "tercapai",
+      "threshold": "verified=true"
+    },
+    {
+      "description": "Pure Go 1.22+, vet/race clean, \u003e=2775 logical lines, \u003e=35 theory points",
+      "id": "C15_ScopePortabilityDocs",
+      "measured": "logical_lines=2922",
+      "status": "tercapai",
+      "threshold": "\u003e=2775 lines"
+    }
+  ],
+  "day": 18,
+  "determinism": {
+    "det_csv_fnv1a": "187a775d36027f59",
+    "det_svg_fnv1a": "fc9af88f8a7055aa",
+    "run1_hash": "187a775d36027f59",
+    "run2_hash": "187a775d36027f59",
+    "small_csv_fnv1a": "ff9a46b2df655bdf",
+    "worker_parity_fnv1a": "d27e9432a5f7c85a"
+  },
+  "hypotheses": [
+    {
+      "id": "H1_POL2_ProactiveRebalancing",
+      "description": "On D1, POL_2 reduces lost_demand_unit \u003e= 5% and increases truck_distance_unit \u003e= 3%",
+      "passed": false,
+      "metric_a_pct_change": -0.340705772668365,
+      "metric_b_pct_change": 10.560541527228477,
+      "falsifier": "lost_demand_pct \u003e -5.0 or truck_distance_pct \u003c 3.0"
+    },
+    {
+      "id": "H2_POL1_PricingTradeoff",
+      "description": "POL_1 reduces dock_imbalance_ratio \u003e= 5% and increases price_induced_loss_unit \u003e= 3%",
+      "passed": true,
+      "metric_a_pct_change": -10.301008856467615,
+      "metric_b_pct_change": 100,
+      "falsifier": "imbalance_pct \u003e -5.0 or price_loss_pct \u003c 3.0"
+    },
+    {
+      "id": "H3_POL5_CorralAccess",
+      "description": "On D5, POL_5 reduces parking_violation_unit \u003e= 5% and increases average_walk_distance_unit \u003e= 3%",
+      "passed": true,
+      "metric_a_pct_change": -69.92428266642835,
+      "metric_b_pct_change": 41.99924558936447,
+      "falsifier": "parking_violation_pct \u003e -5.0 or walk_distance_pct \u003c 3.0"
+    }
+  ],
+  "interaction": {
+    "name": "POL_2_x_POL_3_CrewSharing",
+    "pol2_lost_diff": -56.57805555555556,
+    "pol3_lost_diff": 467.4682407407407,
+    "expected_additive": 410.89018518518515,
+    "interaction_gap": 8.486708333333333
+  },
+  "placebo": {
+    "mean_diff": 0,
+    "se": 0.000001,
+    "t_stat": 0,
+    "significant": false,
+    "zero_label_bitwise_equal": true
+  },
+  "policy_crn_summary": [
+    {
+      "policy_id": 0,
+      "policy_name": "POL_0_Control",
+      "n": 10800,
+      "mean_lost_demand": 16446.123148148148,
+      "mean_served_demand": 69786.1350925926,
+      "mean_dock_imbalance": 0.28488802398395807,
+      "mean_truck_distance": 24.488888888888887,
+      "mean_parking_violation": 19038.531574074073,
+      "mean_walk_distance": 1.2152040373479291,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 0.000001,
+      "ci95_low_lost_demand": 16446.123146188147,
+      "ci95_high_lost_demand": 16446.12315010815,
+      "t_stat_vs_control": 0,
+      "cohens_d_vs_control": 0,
+      "vacuous": false
+    },
+    {
+      "policy_id": 1,
+      "policy_name": "POL_1_DynamicPricing",
+      "n": 10800,
+      "mean_lost_demand": 8611.768055555556,
+      "mean_served_demand": 70171.30101851851,
+      "mean_dock_imbalance": 0.25554168340235495,
+      "mean_truck_distance": 25.238611111111112,
+      "mean_parking_violation": 14732.672037037037,
+      "mean_walk_distance": 1.2152227531931903,
+      "mean_price_induced_loss": 7449.99287037037,
+      "se_lost_demand": 58.48878565307961,
+      "ci95_low_lost_demand": 8497.13003567552,
+      "ci95_high_lost_demand": 8726.406075435592,
+      "t_stat_vs_control": -133.94627713868582,
+      "cohens_d_vs_control": -1.2888986527161412,
+      "vacuous": false
+    },
+    {
+      "policy_id": 2,
+      "policy_name": "POL_2_ProactiveTruck",
+      "n": 10800,
+      "mean_lost_demand": 16389.545092592594,
+      "mean_served_demand": 69842.71314814815,
+      "mean_dock_imbalance": 0.28507613962912703,
+      "mean_truck_distance": 27.07324074074074,
+      "mean_parking_violation": 19038.531574074073,
+      "mean_walk_distance": 1.2152040373479291,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 1.065389574318542,
+      "ci95_low_lost_demand": 16387.45692902693,
+      "ci95_high_lost_demand": 16391.63325615826,
+      "t_stat_vs_control": -53.10550893249048,
+      "cohens_d_vs_control": -0.5110079979604242,
+      "vacuous": false
+    },
+    {
+      "policy_id": 3,
+      "policy_name": "POL_3_BatterySwapVan",
+      "n": 10800,
+      "mean_lost_demand": 16913.59138888889,
+      "mean_served_demand": 69318.66685185186,
+      "mean_dock_imbalance": 0.2845950088240918,
+      "mean_truck_distance": 22.274444444444445,
+      "mean_parking_violation": 19038.531574074073,
+      "mean_walk_distance": 1.2152040373479291,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 7.180881584975015,
+      "ci95_low_lost_demand": 16899.516860982338,
+      "ci95_high_lost_demand": 16927.665916795442,
+      "t_stat_vs_control": 65.0990042390968,
+      "cohens_d_vs_control": 0.6264154603569855,
+      "vacuous": false
+    },
+    {
+      "policy_id": 4,
+      "policy_name": "POL_4_HotspotDockExpand",
+      "n": 10800,
+      "mean_lost_demand": 19981.416018518517,
+      "mean_served_demand": 66250.84222222223,
+      "mean_dock_imbalance": 0.32112987594772047,
+      "mean_truck_distance": 10.665833333333333,
+      "mean_parking_violation": 19038.531574074073,
+      "mean_walk_distance": 1.2152040373479291,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 17.11696076668075,
+      "ci95_low_lost_demand": 19947.866775415823,
+      "ci95_high_lost_demand": 20014.96526162121,
+      "t_stat_vs_control": 206.53741739316493,
+      "cohens_d_vs_control": 1.9874072254945643,
+      "vacuous": false
+    },
+    {
+      "policy_id": 5,
+      "policy_name": "POL_5_GeofenceCorral",
+      "n": 10800,
+      "mean_lost_demand": 13739.516944444444,
+      "mean_served_demand": 67320.495,
+      "mean_dock_imbalance": 0.2766572190585908,
+      "mean_truck_distance": 26.61638888888889,
+      "mean_parking_violation": 5726.853240740741,
+      "mean_walk_distance": 1.7255954436197127,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 18.311539340498648,
+      "ci95_low_lost_demand": 13703.626327337066,
+      "ci95_high_lost_demand": 13775.407561551821,
+      "t_stat_vs_control": -147.8087752960041,
+      "cohens_d_vs_control": -1.4222906034289478,
+      "vacuous": false
+    },
+    {
+      "policy_id": 6,
+      "policy_name": "POL_6_HillElectricPriority",
+      "n": 10800,
+      "mean_lost_demand": 16269.520833333334,
+      "mean_served_demand": 69962.7374074074,
+      "mean_dock_imbalance": 0.2849951774109301,
+      "mean_truck_distance": 24.10712962962963,
+      "mean_parking_violation": 19038.531574074073,
+      "mean_walk_distance": 1.2152040373479291,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 1.2066774467178638,
+      "ci95_low_lost_demand": 16267.155745537766,
+      "ci95_high_lost_demand": 16271.885921128902,
+      "t_stat_vs_control": -146.35420202405308,
+      "cohens_d_vs_control": -1.4082939655936655,
+      "vacuous": false
+    },
+    {
+      "policy_id": 7,
+      "policy_name": "POL_7_UserCreditMove",
+      "n": 10800,
+      "mean_lost_demand": 16441.891203703704,
+      "mean_served_demand": 69784.56398148148,
+      "mean_dock_imbalance": 0.2848878299830885,
+      "mean_truck_distance": 24.48611111111111,
+      "mean_parking_violation": 19038.045462962964,
+      "mean_walk_distance": 1.215197875443525,
+      "mean_price_induced_loss": 0,
+      "se_lost_demand": 2.641079216420623,
+      "ci95_low_lost_demand": 16436.71468843952,
+      "ci95_high_lost_demand": 16447.06771896789,
+      "t_stat_vs_control": -1.6023542263074841,
+      "cohens_d_vs_control": -0.015418660731596008,
+      "vacuous": false
+    },
+    {
+      "policy_id": 8,
+      "policy_name": "POL_8_ComboPricingProactive",
+      "n": 10800,
+      "mean_lost_demand": 9378.241296296297,
+      "mean_served_demand": 70903.1375,
+      "mean_dock_imbalance": 0.2570281737777772,
+      "mean_truck_distance": 26.939351851851853,
+      "mean_parking_violation": 15012.54675925926,
+      "mean_walk_distance": 1.2152255249094057,
+      "mean_price_induced_loss": 5947.842962962963,
+      "se_lost_demand": 51.78252746098317,
+      "ci95_low_lost_demand": 9276.74754247277,
+      "ci95_high_lost_demand": 9479.735050119823,
+      "t_stat_vs_control": -136.4916352755729,
+      "cohens_d_vs_control": -1.3133913728080704,
+      "vacuous": false
+    }
+  ],
+  "project_id": "day018a_meguri_go",
+  "project_title": "Meguri: Federasi Berbagi Sepeda dan Skuter serta Penyeimbangan Armada Sintetis",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 114.193775209,
+    "go_version": "go1.27.4",
+    "language": "Go",
+    "os": "darwin",
+    "peak_rss_mb": 69.71875,
+    "small_mode": false,
+    "target_arch": "arm64",
+    "workers": 8
+  },
+  "schema_audit": {
+    "audit_columns_excluded": [
+      "_scenario",
+      "disruption",
+      "flow",
+      "weather",
+      "cap_level",
+      "rule",
+      "policy",
+      "demand_residual",
+      "vehicle_residual",
+      "battery_residual",
+      "observed_pairs",
+      "missing_pairs",
+      "self_pairs"
+    ],
+    "metric_columns_checked": 13
+  },
+  "session": "a",
+  "spec_lock_hash": "2f500068d21704df30504c650f11da6a928f095caed907d14a09f695052e36ac",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis; bukan data empiris atau nasihat operasional dunia nyata.",
+  "vacuous_flags": []
+}
