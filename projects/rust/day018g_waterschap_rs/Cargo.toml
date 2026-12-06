@@ -1,0 +1,15 @@
+[package]
+name = "day018g_waterschap_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Waterschap: Federasi Sedimen Sungai dan Pengerukan Sintetis (std-only Rust 2021)"
+
+[[bin]]
+name = "waterschap"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
