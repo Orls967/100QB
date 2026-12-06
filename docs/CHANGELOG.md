@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018c] — 2026-12-07 · Meitheal: Federasi Stok Obat Esensial dan Kekosongan Apotek Sintetis (Rust 2021, Sim S21, Skala 11e15 1,5×)
+
+### Ditambahkan (`day018c`)
+- Proyek Rust 2021 murni tanpa crate eksternal (`projects/rust/day018c_meitheal_rs/`, `#![forbid(unsafe_code)]`, `4.181` baris logika / `4.493` total, `cargo clippy --all-targets -- -D warnings` `0` peringatan, `grep mul_add` kosong, paritas `workers 1/2/4/8`, `release` vs `dev`, dan `/tmp` bit-identik):
+  - **Skala 11e15 (1,5× Keluaran/Manifest/Baris/Teori) & Model Stok Obat/Pemasok Tunggal**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`RuralPharmacies`, `ClinicStores`, `HospitalWards`, `DistributorHubs` + `26` kategori sintetis), `10` klaster pasokan & graf `eco_graph`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`159.935` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`gap=+962,21`), dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day018c/`)**: dual *full run* (`63,97 s` & `62,81 s`, `8` worker, `peak_rss=58,84 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=40a7d43b270ff7a1`, `small_csv_fnv1a=5476dc98424c649d`), `9.840` SVG valid XML dalam `6` jenis grafik (`min=319 B`, `med=485 B`, `max=1.054 B`, `9.840` hash unik), `scenarios_all.csv.gz` (`2,8 MB`) & `svgs_all.tar.gz` (`492 KB`) lolos `verify 018c` (`sample_mismatch=0`), `14/15 tercapai` & `1/15 sebagian` (`C13` `H1` lulus, `H2`/`H3` terfalsifikasi), serta [day018c_sim_meitheal-rs.md](project-explanations/day018c_sim_meitheal-rs.md).
+
 ## [Hari 018b] — 2026-12-07 · Kimjang: Federasi Makanan Sekolah dan Bank Pangan Sintetis (Go 1.22+, Sim S20, Skala 11e15 1,5×)
 
 ### Ditambahkan (`day018b`)
