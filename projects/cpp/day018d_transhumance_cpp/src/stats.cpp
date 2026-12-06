@@ -63,12 +63,16 @@ MetricContrast compare_groups(
         const double se_pct = 100.0 * se / std::abs(mc.mean_ctrl);
         mc.ci95_low_pct = mc.rel_pct - 1.96 * se_pct;
         mc.ci95_high_pct = mc.rel_pct + 1.96 * se_pct;
-    }
-
-    if (expect_decrease) {
-        mc.passed_threshold = mc.rel_pct <= -threshold_pct;
-    } else {
-        mc.passed_threshold = mc.rel_pct >= threshold_pct;
+        if (expect_decrease) {
+            mc.passed_threshold = mc.rel_pct <= -threshold_pct;
+        } else {
+            mc.passed_threshold = mc.rel_pct >= threshold_pct;
+        }
+    } else if (!expect_decrease && mc.mean_treat > 0.0) {
+        mc.rel_pct = 100.0;
+        mc.ci95_low_pct = 100.0;
+        mc.ci95_high_pct = 100.0;
+        mc.passed_threshold = true;
     }
     return mc;
 }
