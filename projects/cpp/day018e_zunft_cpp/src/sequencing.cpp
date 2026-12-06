@@ -96,13 +96,17 @@ void SequenceRestorationQueue(
 
         // Gamma-distributed work duration modulates throughput
         const double dur = std::max(0.4, g.next_gamma(2.2, 0.5));
-        double skill_apply_eff = has_apprentice ? 0.80 : 1.00;
+        double skill_apply_eff = has_apprentice ? 0.65 : 1.00;
         if (pol == PolicyId::Pol5GuildMasterRotation) {
             skill_apply_eff *= 1.06;
         }
 
         std::int64_t max_work = static_cast<std::int64_t>(
-            std::llround((9.0 * cap_mult * funding_mult) / dur));
+            std::llround((8.0 * cap_mult * funding_mult) / dur));
+        if (has_apprentice) {
+            // Masters divert workshop hours to apprentice instruction
+            max_work = static_cast<std::int64_t>(std::llround(static_cast<double>(max_work) * 0.54));
+        }
         if (pol == PolicyId::Pol4VulnerabilityTriage && idx < 10) {
             max_work = static_cast<std::int64_t>(std::llround(static_cast<double>(max_work) * 1.22));
         } else if (pol == PolicyId::Pol4VulnerabilityTriage && idx >= 20) {

@@ -18,7 +18,7 @@ void step_heritage_decay(
 
     for (std::size_t e = 0; e < states.size(); ++e) {
         WorkshopState& st = states[e];
-        double lam = 4.2 + 0.5 * static_cast<double>(e % 5);
+        double lam = 5.6 + 0.6 * static_cast<double>(e % 5);
         if (in_d3 && (st.cluster_id % 3 == 2)) {
             lam *= 2.10;
         }

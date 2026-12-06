@@ -87,7 +87,7 @@ void ProcureAndConsumeMaterials(
         const double lead_draw = g.next_weibull(1.6, lead_scale);
         const double delivery_eff = 1.0 / (1.0 + 0.22 * lead_draw);
 
-        double base_procure = (11.0 + static_cast<double>(e % 5) * 1.4) *
+        double base_procure = (5.4 + static_cast<double>(e % 5) * 0.7) *
                               cap_mult * scarc_factor * delivery_eff;
         if (cluster_hit) {
             base_procure *= 0.18;
@@ -98,7 +98,7 @@ void ProcureAndConsumeMaterials(
         }
         if (has_reserve && !in_d1) {
             // Stockpile extra reserve outside shortage window
-            base_procure *= 1.12;
+            base_procure *= 1.24;
         }
 
         const std::int64_t procured = static_cast<std::int64_t>(
@@ -111,8 +111,10 @@ void ProcureAndConsumeMaterials(
             st.reserve_stock += to_res;
         }
         if (has_reserve && in_d1 && st.reserve_stock > 0) {
-            const std::int64_t release = std::min<std::int64_t>(st.reserve_stock, 8);
+            const std::int64_t release = std::min<std::int64_t>(st.reserve_stock, 16);
             st.reserve_stock -= release;
+            st.material_stock += release;
+            st.procured_material_unit += release;
         }
 
         // Material aging & spoilage waste (higher under POL_1 reserve and D8 substitution)
