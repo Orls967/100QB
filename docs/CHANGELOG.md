@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018d] — 2026-12-07 · Transhumance: Federasi Koridor Satwa dan Perlintasan Jalan Sintetis (C++20, Sim S22, Skala 11e15 1,5×)
+
+### Ditambahkan (`day018d`)
+- Proyek C++20 murni tanpa dependensi eksternal (`projects/cpp/day018d_transhumance_cpp/`, `4.985` baris logika / `5.439` total, `0` peringatan `-Wall -Wextra -Wpedantic -ffp-contract=off`, grep terlarang bersih, `loop_allocs=0` lewat override `operator new`, paritas `workers 1/2/4/8`, `-O0` vs `-O2`, dan `/tmp` bit-identik):
+  - **Skala 11e15 (1,5× Keluaran/Manifest/Baris/Teori) & Model Koridor Satwa**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`ForestCorridors`, `RiverBanks`, `RoadCrossings`, `FarmEdges` + `26` kategori sintetis), `10` klaster koridor & graf `eco_graph`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`159.935` entri manifest), `3` neraca independen (`max_conservation_residual=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`delta_safe=+3.201,36`), dan plasebo bit-identik.
+  - **Output & Verifikasi (`outputs/day018d/`)**: dual *full run* (`65,99 s` & `65,87 s`, `8` worker, `run1_hash=run2_hash=30fd7d2b46fc7228`, `small_hash=8ca071733f67262c`), `9.840` SVG valid XML dalam `6` jenis grafik (`min=585 B`, `med=1.504 B`, `max=4.204 B`, `9.840` hash unik), `scenarios_all.csv.gz` (`2,3 MB`) & `svgs_all.tar.gz` (`1,7 MB`) lolos `verify 018d` (`sample_mismatch=0`), `15/15` kriteria terpenuhi, serta [day018d_sim_transhumance-cpp.md](project-explanations/day018d_sim_transhumance-cpp.md).
+
 ## [Hari 018c] — 2026-12-07 · Meitheal: Federasi Stok Obat Esensial dan Kekosongan Apotek Sintetis (Rust 2021, Sim S21, Skala 11e15 1,5×)
 
 ### Ditambahkan (`day018c`)

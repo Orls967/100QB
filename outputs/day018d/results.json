@@ -17,11 +17,11 @@
   },
   "trace_audit_ok": true,
   "aggregates": {
-    "max_conservation_residual": 0.000000,
-    "mean_observed_pairs": 1039380.000000,
-    "mean_missing_pairs": 0.000000,
-    "mean_self_pairs": 0.000000,
-    "mean_habitat_connectivity": 0.717810
+    "max_conservation_residual": 0.0,
+    "mean_observed_pairs": 1039380.0,
+    "mean_missing_pairs": 0.0,
+    "mean_self_pairs": 0.0,
+    "mean_habitat_connectivity": 0.71781
   },
   "hypotheses": [
     {
@@ -49,7 +49,7 @@
         "mean_treat": 6505.142593,
         "abs_diff": 2992.789815,
         "rel_pct": 85.207552,
-        "ci95_low_pct": 82.439690,
+        "ci95_low_pct": 82.43969,
         "ci95_high_pct": 87.975414,
         "welch_t": 60.337834,
         "passed_threshold": true
@@ -81,7 +81,7 @@
         "abs_diff": 200977.541759,
         "rel_pct": 5936.576967,
         "ci95_low_pct": 5897.004824,
-        "ci95_high_pct": 5976.149110,
+        "ci95_high_pct": 5976.14911,
         "welch_t": 294.037418,
         "passed_threshold": true
       }
@@ -94,9 +94,9 @@
         "metric": "safe_crossing_unit",
         "n_ctrl": 1080,
         "n_treat": 1080,
-        "mean_ctrl": 5587.079630,
+        "mean_ctrl": 5587.07963,
         "mean_treat": 7242.084259,
-        "abs_diff": 1655.004630,
+        "abs_diff": 1655.00463,
         "rel_pct": 29.621998,
         "ci95_low_pct": 27.246945,
         "ci95_high_pct": 31.997051,
@@ -107,12 +107,12 @@
         "metric": "traffic_diversion_unit",
         "n_ctrl": 1080,
         "n_treat": 1080,
-        "mean_ctrl": 0.000000,
+        "mean_ctrl": 0.0,
         "mean_treat": 49990.836111,
         "abs_diff": 49990.836111,
-        "rel_pct": 100.000000,
-        "ci95_low_pct": 100.000000,
-        "ci95_high_pct": 100.000000,
+        "rel_pct": 100.0,
+        "ci95_low_pct": 100.0,
+        "ci95_high_pct": 100.0,
         "welch_t": 95.699125,
         "passed_threshold": true
       }
@@ -124,12 +124,98 @@
     "pol2_collision": 95.198333,
     "pol8_collision": 80.249444,
     "expected_additive_collision": -895.480185,
-    "interaction_delta_collision": 975.729630,
+    "interaction_delta_collision": 975.72963,
     "pol0_safe": 5470.132963,
     "pol1_safe": 7487.608056,
     "pol2_safe": 3438.534815,
-    "pol8_safe": 8657.370000,
+    "pol8_safe": 8657.37,
     "expected_additive_safe": 5456.009907,
     "interaction_delta_safe": 3201.360093
-  }
+  },
+  "spec_sha256": "4a78e85365a6b510e3ee66fec632216162c43beb7504b61755bd7cd5ec363499",
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0
+  },
+  "determinism": {
+    "det_csv_fnv1a": "30fd7d2b46fc7228",
+    "run1_hash": "30fd7d2b46fc7228",
+    "run2_hash": "30fd7d2b46fc7228",
+    "small_csv_fnv1a": "8ca071733f67262c"
+  },
+  "counts": {
+    "logical_lines": 4985,
+    "total_lines": 5439,
+    "scenarios": 97200,
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "stages": 165,
+    "svgs": 9840,
+    "manifest_entries": 159935
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "status": "tercapai"
+    },
+    {
+      "id": "C02",
+      "status": "tercapai"
+    },
+    {
+      "id": "C03",
+      "status": "tercapai"
+    },
+    {
+      "id": "C04",
+      "status": "tercapai"
+    },
+    {
+      "id": "C05",
+      "status": "tercapai"
+    },
+    {
+      "id": "C06",
+      "status": "tercapai"
+    },
+    {
+      "id": "C07",
+      "status": "tercapai"
+    },
+    {
+      "id": "C08",
+      "status": "tercapai"
+    },
+    {
+      "id": "C09",
+      "status": "tercapai"
+    },
+    {
+      "id": "C10",
+      "status": "tercapai"
+    },
+    {
+      "id": "C11",
+      "status": "tercapai"
+    },
+    {
+      "id": "C12",
+      "status": "tercapai"
+    },
+    {
+      "id": "C13",
+      "status": "tercapai"
+    },
+    {
+      "id": "C14",
+      "status": "tercapai"
+    },
+    {
+      "id": "C15",
+      "status": "tercapai"
+    }
+  ]
 }

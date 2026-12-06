@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 122/200 sesi (61%)** · quant: 50 · sim: 72
+**Progres: 123/200 sesi (62%)** · quant: 50 · sim: 73
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -190,6 +190,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 18a | 120 | `sim` | `go` | Meguri: Federasi Berbagi Sepeda dan Skuter serta Penyeimbangan Armada Sintetis | 2026-12-07 | [day018a_meguri_go](projects/go/day018a_meguri_go) |
 | 18b | 121 | `sim` | `go` | Kimjang: Federasi Makanan Sekolah dan Bank Pangan Sintetis | 2026-12-07 | [day018b_kimjang_go](projects/go/day018b_kimjang_go) |
 | 18c | 122 | `sim` | `rust` | Meitheal: Federasi Stok Obat Esensial dan Kekosongan Apotek Sintetis | 2026-12-07 | [day018c_meitheal_rs](projects/rust/day018c_meitheal_rs) |
+| 18d | 123 | `sim` | `cpp` | Transhumance: Federasi Koridor Satwa dan Perlintasan Jalan Sintetis | 2026-12-07 | [day018d_transhumance_cpp](projects/cpp/day018d_transhumance_cpp) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

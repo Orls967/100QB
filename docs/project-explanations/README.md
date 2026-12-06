@@ -119,6 +119,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `18a` (`day018a`) | `konsep S19` | `sim` | `go` | [Meguri: Simulasi Federasi Berbagi Sepeda dan Skuter serta Penyeimbangan Armada Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018a_sim_meguri-go.md) |
 | `18b` (`day018b`) | `konsep S20` | `sim` | `go` | [Kimjang: Simulasi Federasi Makanan Sekolah dan Bank Pangan Sintetis (Go 1.22+, Skala 11e15 1,5×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018b_sim_kimjang-go.md) |
 | `18c` (`day018c`) | `konsep S21` | `sim` | `rust` | [Meitheal: Simulasi Federasi Stok Obat Esensial dan Kekosongan Apotek Sintetis (Rust 2021, Skala 11e15 1,5×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018c_sim_meitheal-rs.md) |
+| `18d` (`day018d`) | `konsep S22` | `sim` | `cpp` | [Transhumance: Simulasi Federasi Koridor Satwa dan Perlintasan Jalan Sintetis (C++20, Skala 11e15 1,5×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018d_sim_transhumance-cpp.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
