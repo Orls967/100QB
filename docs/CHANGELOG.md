@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018e] — 2026-12-07 · Zunft: Federasi Restorasi Warisan Budaya dan Guild Pengrajin Sintetis (C++20, Sim S23, Skala 11e15 5×)
+
+### Ditambahkan (`day018e`)
+- Proyek C++20 murni tanpa dependensi eksternal (`projects/cpp/day018e_zunft_cpp/`, `22.163` baris logika / `22.640` total, `0` peringatan `-Wall -Wextra -Wpedantic -ffp-contract=off`, grep terlarang bersih, `loop_allocs=0` lewat override `operator new`, paritas `workers 1/2/4/8`, `-O0` vs `-O2`, dan `/tmp` bit-identik):
+  - **Skala 11e15 (5× SVG/Manifest/Baris/Teori) & Model Restorasi Warisan/Guild**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`StoneWorks`, `TimberWorks`, `TextileRooms`, `ArchiveLabs` + `26` komponen sintetis), `10` klaster guild & graf eksplisit `eco_graph`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`791.645` entri manifest), `3` neraca independen (`max_conservation_residual=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`delta_skill=+2.342,99`), dan plasebo bit-identik.
+  - **Output & Verifikasi (`outputs/day018e/`)**: dual *full run* (`98,94 s` & `104,44 s`, `8` worker, `run1_hash=run2_hash=933a67e20b2fc26c`, `small_hash=4c0412036ff015b5`), `49.200` SVG valid XML dalam `6` jenis grafik (`min=371 B`, `med=938 B`, `max=2.469 B`, `49.200` hash unik), `scenarios_all.csv.gz` (`3,7 MB`) & `svgs_all.tar.gz` (`5,0 MB`) lolos `verify 018e` (`sample_mismatch=0`), `15/15` kriteria `tercapai`, serta [day018e_sim_zunft-cpp.md](project-explanations/day018e_sim_zunft-cpp.md).
+
 ## [Hari 018d] — 2026-12-07 · Transhumance: Federasi Koridor Satwa dan Perlintasan Jalan Sintetis (C++20, Sim S22, Skala 11e15 1,5×)
 
 ### Ditambahkan (`day018d`)
