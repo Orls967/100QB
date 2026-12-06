@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+<rect width="720" height="400" fill="#fafafa"/>
+<text x="24" y="28" font-family="sans-serif" font-size="15" fill="#18181b">Transhumance Heatmap #15 sc=15</text>
+<rect x="60" y="50" width="148" height="73" fill="#93c5fd"/>
+<rect x="210" y="50" width="148" height="73" fill="#3b82f6"/>
+<rect x="360" y="50" width="148" height="73" fill="#1d4ed8"/>
+<rect x="510" y="50" width="148" height="73" fill="#1e3a8a"/>
+<rect x="60" y="125" width="148" height="73" fill="#1d4ed8"/>
+<rect x="210" y="125" width="148" height="73" fill="#1e3a8a"/>
+<rect x="360" y="125" width="148" height="73" fill="#dbeafe"/>
+<rect x="510" y="125" width="148" height="73" fill="#93c5fd"/>
+<rect x="60" y="200" width="148" height="73" fill="#dbeafe"/>
+<rect x="210" y="200" width="148" height="73" fill="#93c5fd"/>
+<rect x="360" y="200" width="148" height="73" fill="#3b82f6"/>
+<rect x="510" y="200" width="148" height="73" fill="#1d4ed8"/>
+<rect x="60" y="275" width="148" height="73" fill="#3b82f6"/>
+<rect x="210" y="275" width="148" height="73" fill="#1d4ed8"/>
+<rect x="360" y="275" width="148" height="73" fill="#1e3a8a"/>
+<rect x="510" y="275" width="148" height="73" fill="#dbeafe"/>
+</svg>

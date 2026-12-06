@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="24" y="32" font-family="sans-serif" font-size="16" fill="#0f172a">Transhumance Boxplot #16 D0 P7</text>
+<line x1="122" y1="147" x2="122" y2="257" stroke="#475569" stroke-width="1.5"/>
+<rect x="110" y="172" width="24" height="60" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.5"/>
+<line x1="110" y1="202" x2="134" y2="202" stroke="#0f172a" stroke-width="2"/>
+<line x1="246" y1="159" x2="246" y2="281" stroke="#475569" stroke-width="1.5"/>
+<rect x="234" y="184" width="24" height="72" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.5"/>
+<line x1="234" y1="221" x2="258" y2="221" stroke="#0f172a" stroke-width="2"/>
+<line x1="370" y1="171" x2="370" y2="305" stroke="#475569" stroke-width="1.5"/>
+<rect x="358" y="196" width="24" height="84" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.5"/>
+<line x1="358" y1="240" x2="382" y2="240" stroke="#0f172a" stroke-width="2"/>
+<line x1="494" y1="123" x2="494" y2="249" stroke="#475569" stroke-width="1.5"/>
+<rect x="482" y="148" width="24" height="76" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.5"/>
+<line x1="482" y1="179" x2="506" y2="179" stroke="#0f172a" stroke-width="2"/>
+<line x1="618" y1="135" x2="618" y2="253" stroke="#475569" stroke-width="1.5"/>
+<rect x="606" y="160" width="24" height="68" fill="#a5f3fc" stroke="#0e7490" stroke-width="1.5"/>
+<line x1="606" y1="198" x2="630" y2="198" stroke="#0f172a" stroke-width="2"/>
+</svg>

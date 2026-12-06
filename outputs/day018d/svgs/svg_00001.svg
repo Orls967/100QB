@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="24" y="32" font-family="sans-serif" font-size="16" fill="#1e293b">Transhumance Line #1 conn=0.711795 frag=0.288205</text>
+<polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="40,99 146,302 253,265 360,228 466,191 573,154 680,117"/>
+<circle cx="40" cy="99" r="3.5" fill="#0369a1"/>
+<circle cx="146" cy="302" r="3.5" fill="#0369a1"/>
+<circle cx="253" cy="265" r="3.5" fill="#0369a1"/>
+<circle cx="360" cy="228" r="3.5" fill="#0369a1"/>
+<circle cx="466" cy="191" r="3.5" fill="#0369a1"/>
+<circle cx="573" cy="154" r="3.5" fill="#0369a1"/>
+<circle cx="680" cy="117" r="3.5" fill="#0369a1"/>
+</svg>
