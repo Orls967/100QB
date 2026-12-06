@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018b] — 2026-12-07 · Kimjang: Federasi Makanan Sekolah dan Bank Pangan Sintetis (Go 1.22+, Sim S20, Skala 11e15 1,5×)
+
+### Ditambahkan (`day018b`)
+- Proyek Go 1.22+ murni tanpa dependensi eksternal (`projects/go/day018b_kimjang_go/`, `4.172` baris logika / `4.706` total, `go vet` & `go test -race` bersih, paritas `workers 1/2/4/8`, `-gcflags="all=-N -l"`, dan `/tmp` bit-identik):
+  - **Skala 11e15 (1,5× Keluaran/Manifest/Baris/Teori) & Model Pangan Mudah Rusak**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`SchoolKitchens`, `FoodBanks`, `MarketSurplus`, `Pantries` + `26` kategori sintetis), graf operasional eksplisit `EcoGraph`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`159.935` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_2` (`gap=+90,39`), dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day018b/`)**: dual *full run* (`105,70 s` & `101,67 s`, `8` worker, `peak_rss=72,14 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=27f0dc7c749d2714`, `small_csv_fnv1a=47212abcad5cacac`), `9.840` SVG valid XML dalam `6` jenis grafik (`min=329 B`, `med=491 B`, `max=1.053 B`, `9.840` hash unik), `scenarios_all.csv.gz` (`3,5 MB`) & `svgs_all.tar.gz` (`526 KB`) lolos `verify 018b` (`sample_mismatch=0`), `15/15 tercapai`, serta [day018b_sim_kimjang-go.md](project-explanations/day018b_sim_kimjang-go.md).
+
 ## [Hari 018a] — 2026-12-07 · Meguri: Federasi Berbagi Sepeda dan Skuter serta Penyeimbangan Armada Sintetis (Go 1.22+, Sim S19, Skala 11e15)
 
 ### Ditambahkan (`day018a`)
