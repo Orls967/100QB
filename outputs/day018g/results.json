@@ -1,0 +1,100 @@
+{
+  "project_id": "day018g_waterschap_rs",
+  "project_title": "Waterschap: Federasi Sedimen Sungai dan Pengerukan Sintetis",
+  "day": 18,
+  "session": "g",
+  "spec_lock_hash": "27a3650458677785e275aef8d7ec6e0d12b76b28874d4e1f395ad605f37155e0",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis; bukan data hidrologi atau panduan pengerukan dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "Rust",
+    "edition": "2021",
+    "rustc_version": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "os": "macos",
+    "target_arch": "aarch64",
+    "workers": 8,
+    "elapsed_sec": 152.831980,
+    "peak_rss_mb": 87.1875,
+    "small_mode": false
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "scenario_rows": 97200,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "svg_files": 1918800,
+    "svg_chart_types": 6,
+    "min_svg_bytes": 253,
+    "med_svg_bytes": 283,
+    "max_svg_bytes": 364,
+    "svg_unique_hashes": 1918800,
+    "logical_manifest_entries": 30885945,
+    "logical_lines": 835543,
+    "total_lines": 835854
+  },
+  "determinism": {
+    "det_csv_fnv1a": "36d4a3f0d5461e88",
+    "det_svg_fnv1a": "b99419535bceee1b",
+    "worker_parity_fnv1a": "6449acebd31898e6",
+    "run1_hash": "36d4a3f0d5461e88",
+    "run2_hash": "36d4a3f0d5461e88",
+    "small_csv_fnv1a": "6449acebd31898e6"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "constant_columns": 0,
+    "loop_allocs": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "audit_columns_excluded": ["_scenario", "disruption", "sed_regime", "flow_regime", "cap_level", "rule", "policy", "sed_residual", "fund_residual", "spoil_residual", "observed_pairs", "missing_pairs", "self_pairs"],
+    "metric_columns_checked": 14,
+    "archive_verified": true
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_IndependentLedgers", "description": "Independent sediment, dredging fund, and spoil stock ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0", "threshold": "non_finite=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated transport, deposition, dredging, and pair hole/sensitivity fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs identical and worker 1/2/4/8 parity verified", "status": "tercapai", "measured": "run1==run2:true parity=true", "threshold": "exact hash match"},
+    {"id": "C10_OutputVolumes", "description": "97200 rows, >=1918800 SVGs (>=6 types, <=15360B, unique), >=30849975 manifest", "status": "tercapai", "measured": "svg=1918800 types=6 manifest=30885945", "threshold": "tier 11e15 (7.8x 18f)"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns (audit columns excluded)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant=0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "tercapai", "measured": "loop_allocs=0 vacuous_flags=0", "threshold": "vacuous=0 allocs=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_2, and placebo negative control", "status": "sebagian", "measured": "h1=false h2=true h3=true", "threshold": "H1..H3 pass, placebo ns"},
+    {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure Rust 2021, clippy clean, >=813150 logical lines, >=10335 theory points", "status": "tercapai", "measured": "logical_lines=835543", "threshold": ">=813150 lines"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_flood_stage_exceedance_tick": 15273.917130, "mean_channel_depth_deficit_unit": 114923.425277, "mean_deposited_load_unit": 370248.024537, "mean_exported_load_unit": 123002.594630, "mean_downstream_deposition_unit": 65969.796296, "mean_dredged_spoil_unit": 111504.810185, "mean_disposed_spoil_unit": 86143.376204, "mean_habitat_disturbance_unit": 7103.360296, "mean_spoil_handling_cost_unit": 122360.714957, "mean_navigation_delay_tick": 139962.486750, "mean_dredging_fund_ratio": 0.000071, "mean_median_recovery_tick": 3.490571, "mean_levy_burden_index": 1368.360000, "se_flood": 0.000001, "ci95_low": 15273.917128, "ci95_high": 15273.917132, "t_stat_vs_control": 0.000000, "cohens_d_vs_control": 0.000000, "vacuous": false},
+    {"policy_id": 1, "policy_name": "POL_1_UpstreamTraps", "n": 10800, "mean_flood_stage_exceedance_tick": 16437.152315, "mean_channel_depth_deficit_unit": 108414.387628, "mean_deposited_load_unit": 370515.615741, "mean_exported_load_unit": 122820.636111, "mean_downstream_deposition_unit": 62630.855556, "mean_dredged_spoil_unit": 111557.288611, "mean_disposed_spoil_unit": 86184.204352, "mean_habitat_disturbance_unit": 7094.436332, "mean_spoil_handling_cost_unit": 122420.161493, "mean_navigation_delay_tick": 132082.631858, "mean_dredging_fund_ratio": 0.000111, "mean_median_recovery_tick": 3.876776, "mean_levy_burden_index": 1368.360000, "se_flood": 5.992216, "ci95_low": 16425.407572, "ci95_high": 16448.897058, "t_stat_vs_control": 194.124377, "cohens_d_vs_control": 0.888122, "vacuous": false},
+    {"policy_id": 2, "policy_name": "POL_2_ScheduledMaintenance", "n": 10800, "mean_flood_stage_exceedance_tick": 15088.401481, "mean_channel_depth_deficit_unit": 92855.271198, "mean_deposited_load_unit": 370248.024537, "mean_exported_load_unit": 123002.594630, "mean_downstream_deposition_unit": 65626.766852, "mean_dredged_spoil_unit": 160072.953426, "mean_disposed_spoil_unit": 122658.066852, "mean_habitat_disturbance_unit": 14029.758424, "mean_spoil_handling_cost_unit": 175975.210183, "mean_navigation_delay_tick": 112384.565797, "mean_dredging_fund_ratio": 0.004567, "mean_median_recovery_tick": 3.992363, "mean_levy_burden_index": 1368.360000, "se_flood": 6.839900, "ci95_low": 15074.995278, "ci95_high": 15101.807685, "t_stat_vs_control": -27.122568, "cohens_d_vs_control": -0.107506, "vacuous": false},
+    {"policy_id": 3, "policy_name": "POL_3_BankStabilization", "n": 10800, "mean_flood_stage_exceedance_tick": 13929.511111, "mean_channel_depth_deficit_unit": 53521.014762, "mean_deposited_load_unit": 222336.640093, "mean_exported_load_unit": 101584.383426, "mean_downstream_deposition_unit": 37682.093056, "mean_dredged_spoil_unit": 108304.237593, "mean_disposed_spoil_unit": 83815.674259, "mean_habitat_disturbance_unit": 6893.582740, "mean_spoil_handling_cost_unit": 118801.490202, "mean_navigation_delay_tick": 64914.328246, "mean_dredging_fund_ratio": 0.005719, "mean_median_recovery_tick": 4.568839, "mean_levy_burden_index": 1368.360000, "se_flood": 17.059996, "ci95_low": 13896.073519, "ci95_high": 13962.948703, "t_stat_vs_control": -78.804592, "cohens_d_vs_control": -0.611178, "vacuous": false},
+    {"policy_id": 4, "policy_name": "POL_4_BeneficialReuse", "n": 10800, "mean_flood_stage_exceedance_tick": 15273.917130, "mean_channel_depth_deficit_unit": 114923.425277, "mean_deposited_load_unit": 370248.024537, "mean_exported_load_unit": 123002.594630, "mean_downstream_deposition_unit": 65969.796296, "mean_dredged_spoil_unit": 111504.810185, "mean_disposed_spoil_unit": 39039.677963, "mean_habitat_disturbance_unit": 7103.360296, "mean_spoil_handling_cost_unit": 217476.013281, "mean_navigation_delay_tick": 139962.486750, "mean_dredging_fund_ratio": 0.000071, "mean_median_recovery_tick": 3.490571, "mean_levy_burden_index": 1368.360000, "se_flood": 0.000001, "ci95_low": 15273.917128, "ci95_high": 15273.917132, "t_stat_vs_control": 0.000000, "cohens_d_vs_control": 0.000000, "vacuous": false},
+    {"policy_id": 5, "policy_name": "POL_5_ControlledFlushing", "n": 10800, "mean_flood_stage_exceedance_tick": 13244.577963, "mean_channel_depth_deficit_unit": 6715.893453, "mean_deposited_load_unit": 364808.605000, "mean_exported_load_unit": 128441.211481, "mean_downstream_deposition_unit": 173804.552870, "mean_dredged_spoil_unit": 107861.205926, "mean_disposed_spoil_unit": 83398.694259, "mean_habitat_disturbance_unit": 6987.389132, "mean_spoil_handling_cost_unit": 118330.147593, "mean_navigation_delay_tick": 4802.915307, "mean_dredging_fund_ratio": 0.000008, "mean_median_recovery_tick": 5.505530, "mean_levy_burden_index": 1368.360000, "se_flood": 4.897422, "ci95_low": 13234.979016, "ci95_high": 13254.176910, "t_stat_vs_control": -414.368855, "cohens_d_vs_control": -1.478005, "vacuous": false},
+    {"policy_id": 6, "policy_name": "POL_6_EmergencyFloodDredge", "n": 10800, "mean_flood_stage_exceedance_tick": 15236.754537, "mean_channel_depth_deficit_unit": 148691.705938, "mean_deposited_load_unit": 370248.024537, "mean_exported_load_unit": 123002.594630, "mean_downstream_deposition_unit": 66824.632315, "mean_dredged_spoil_unit": 61095.468704, "mean_disposed_spoil_unit": 47655.645463, "mean_habitat_disturbance_unit": 3919.586202, "mean_spoil_handling_cost_unit": 66893.546500, "mean_navigation_delay_tick": 182173.297896, "mean_dredging_fund_ratio": 0.000010, "mean_median_recovery_tick": 3.734346, "mean_levy_burden_index": 1368.360000, "se_flood": 3.696609, "ci95_low": 15229.509184, "ci95_high": 15243.999890, "t_stat_vs_control": -10.053158, "cohens_d_vs_control": -0.026199, "vacuous": false},
+    {"policy_id": 7, "policy_name": "POL_7_LevyIncrease", "n": 10800, "mean_flood_stage_exceedance_tick": 15213.924630, "mean_channel_depth_deficit_unit": 104052.145467, "mean_deposited_load_unit": 370248.024537, "mean_exported_load_unit": 123002.594630, "mean_downstream_deposition_unit": 65904.712963, "mean_dredged_spoil_unit": 142914.296019, "mean_disposed_spoil_unit": 109929.666759, "mean_habitat_disturbance_unit": 9075.022935, "mean_spoil_handling_cost_unit": 156995.939355, "mean_navigation_delay_tick": 126375.635108, "mean_dredging_fund_ratio": 0.023580, "mean_median_recovery_tick": 3.514294, "mean_levy_burden_index": 2531.466000, "se_flood": 4.089145, "ci95_low": 15205.909905, "ci95_high": 15221.939355, "t_stat_vs_control": -14.671158, "cohens_d_vs_control": -0.037442, "vacuous": false},
+    {"policy_id": 8, "policy_name": "POL_8_ComboTrapBank", "n": 10800, "mean_flood_stage_exceedance_tick": 15357.890833, "mean_channel_depth_deficit_unit": 49558.497591, "mean_deposited_load_unit": 222975.615741, "mean_exported_load_unit": 101011.656852, "mean_downstream_deposition_unit": 34140.220370, "mean_dredged_spoil_unit": 108395.453704, "mean_disposed_spoil_unit": 83884.005741, "mean_habitat_disturbance_unit": 6885.588018, "mean_spoil_handling_cost_unit": 118904.093542, "mean_navigation_delay_tick": 60043.257567, "mean_dredging_fund_ratio": 0.005472, "mean_median_recovery_tick": 4.913993, "mean_levy_burden_index": 1368.360000, "se_flood": 20.146806, "ci95_low": 15318.403094, "ci95_high": 15397.378573, "t_stat_vs_control": 4.168090, "cohens_d_vs_control": 0.036800, "vacuous": false}
+  ],
+  "placebo": {
+    "mean_diff": 0.0,
+    "se": 0.000001,
+    "t_stat": 0.0,
+    "significant": false,
+    "zero_label_bitwise_equal": true
+  }
+}
