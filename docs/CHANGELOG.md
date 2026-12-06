@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018f] — 2026-12-07 · Gye: Federasi Pool Asuransi Mutual Petani Sintetis (C++20, Sim S24, Skala 11e15 5×)
+
+### Ditambahkan (`day018f`)
+- Proyek C++20 murni tanpa dependensi eksternal (`projects/cpp/day018f_gye_cpp/`, `125.345` baris logika / `125.837` total, `0` peringatan `-Wall -Wextra -Wpedantic -ffp-contract=off`, grep terlarang bersih, `loop_allocs=0` lewat override `operator new`, paritas `workers 1/2/4/8`, `-O0` vs `-O2`, dan `/tmp` bit-identik):
+  - **Skala 11e15 (5× SVG/Manifest/Baris/Teori) & Model Pool Asuransi Mutual Petani**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`RiceFarms`, `OrchardFarms`, `DairyFarms`, `VegetableFarms` + `26` komponen sintetis), `10` klaster zona & graf eksplisit `pool_graph`, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`3.955.875` entri manifest), `3` neraca independen (`max_conservation_residual=0`), `8/8` tuas hidup, interaksi `POL_2×POL_6` (`substitution_index=+10,02`), dan plasebo bit-identik.
+  - **Output & Verifikasi (`outputs/day018f/`)**: dual *full run* (`112,69 s` & `114,49 s`, `8` worker, `peak_rss=39,86 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=7baf4113097384a8`, `small_hash=34d451de53f272a0`), `246.000` SVG valid XML dalam `6` jenis grafik (`min=387 B`, `med=806 B`, `max=1.311 B`, `246.000` hash unik), `scenarios_all.csv.gz` (`4,9 MB`) & enam arsip `outputs/day018f1/svgs_all.tar.gz`–`outputs/day018f6/svgs_all.tar.gz` (`2,7 MB` masing-masing) lolos `verify` (`sample_mismatch=0`), `13/15` kriteria `tercapai`, `1/15` `hampa` (`C12`), `1/15` `belum tercapai` (`C13`), serta [day018f_sim_gye-cpp.md](project-explanations/day018f_sim_gye-cpp.md).
+
 ## [Hari 018e] — 2026-12-07 · Zunft: Federasi Restorasi Warisan Budaya dan Guild Pengrajin Sintetis (C++20, Sim S23, Skala 11e15 5×)
 
 ### Ditambahkan (`day018e`)
