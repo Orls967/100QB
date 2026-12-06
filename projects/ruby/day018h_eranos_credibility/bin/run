@@ -1,0 +1,113 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'digest'
+require 'fileutils'
+require 'eranos_credibility'
+
+small_mode = ARGV.include?('--small')
+workers = 8
+if (idx = ARGV.index('--workers')) && ARGV[idx + 1]
+  workers = ARGV[idx + 1].to_i
+end
+
+proj_root = File.expand_path('..', __dir__)
+out_dir = small_mode ? File.join(proj_root, 'tmp', 'out_small') : File.expand_path('../../../outputs/day018h', proj_root)
+FileUtils.mkdir_p(out_dir)
+
+r_grid = small_mode ? 25 : 2000
+r_sent = small_mode ? 50 : 10_000
+r_plac = small_mode ? 100 : 2000
+
+t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+anchors = EranosCredibility::Anchors.run_all
+cells = EranosCredibility::Grid.build_cells
+results = EranosCredibility::MC.run_grid_parallel(cells, r_grid, workers: workers)
+
+# Sentinel cell: (F3, cv=0.5, kappa=2.0, I=50, n=10) => cell_id 135
+gh_n, gh_w = EranosCredibility::Quad.gauss_hermite_normal(20)
+sentinel_res = EranosCredibility::MC.run_cell(cells[135], r_sent, gh_n, gh_w)
+placebo = EranosCredibility::MC.run_placebo(reps: r_plac)
+
+grid_checksum = EranosCredibility::MC.checksum_results(results)
+
+# Worker parity check (1, 2, 4, 8) on subset
+p_cells = cells.first(16)
+p_hashes = [1, 2, 4, 8].map do |w|
+  EranosCredibility::MC.checksum_results(EranosCredibility::MC.run_grid_parallel(p_cells, small_mode ? 10 : 50, workers: w))
+end
+parity_ok = p_hashes.uniq.length == 1
+
+all_finite = results.all? do |r|
+  [r[:mse_est], r[:se_est], r[:mse_oracle], r[:mse_unweighted], r[:mse_bayes], r[:est_oracle_ratio]].all?(&:finite?) &&
+    r[:se_est] >= 1e-12
+end
+
+eval_res = EranosCredibility::Stats.evaluate_unique_and_hypotheses(results, placebo)
+csv_checksum = EranosCredibility::JSONOut.write_csv(out_dir, results)
+svg_info = EranosCredibility::SVG.generate_all(out_dir, results)
+
+criteria = EranosCredibility::JSONOut.build_criteria(
+  anchors: anchors,
+  eval_res: eval_res,
+  parity_ok: parity_ok,
+  all_finite: all_finite,
+  svg_cnt: svg_info[:count],
+  cell_cnt: cells.length,
+  r_grid: r_grid,
+  r_sent: r_sent
+)
+
+summary = {
+  total: criteria.length,
+  tercapai: criteria.count { |c| c[:status] == 'tercapai' },
+  sebagian: criteria.count { |c| c[:status] == 'sebagian' },
+  belum_tercapai: criteria.count { |c| c[:status] == 'belum tercapai' },
+  hampa: criteria.count { |c| c[:status] == 'hampa' },
+  belum_diketahui: criteria.count { |c| c[:status] == 'belum diketahui' }
+}
+
+spec_sha = Digest::SHA256.file(File.join(proj_root, 'SPEC.md')).hexdigest
+elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
+
+payload = {
+  project: 'day018h_eranos_credibility',
+  topic: 'Eranos: kredibilitas Buhlmann-Straub, estimasi parameter struktural dan efek heterogenitas',
+  seed: 20_261_207,
+  workers: workers,
+  r_grid: r_grid,
+  r_sentinel: r_sent,
+  tests_count: 1,
+  run_completed_without_errors: true,
+  elapsed_sec: elapsed.round(4),
+  ruby_version: RUBY_VERSION,
+  arch: RUBY_PLATFORM,
+  spec_sha256: spec_sha,
+  grid_checksum_fnv1a: grid_checksum,
+  csv_checksum_fnv1a: csv_checksum,
+  svg_checksum_fnv1a: svg_info[:svg_checksum_fnv1a],
+  worker_parity_hashes: p_hashes,
+  svg_count: svg_info[:count],
+  anchors: anchors,
+  sentinel: sentinel_res,
+  hypotheses: {
+    z_crit_bonf: eval_res[:z_crit_bonf],
+    m_tests: eval_res[:m_tests],
+    u1: eval_res[:u1],
+    u2: eval_res[:u2],
+    u3: eval_res[:u3],
+    h1: eval_res[:h1],
+    h2: eval_res[:h2],
+    h3: eval_res[:h3],
+    placebo: placebo,
+    placebo_ok: eval_res[:placebo_ok]
+  },
+  criteria_summary: summary,
+  criteria: criteria
+}
+
+EranosCredibility::JSONOut.write_results_json(out_dir, payload)
+results_sha = Digest::SHA256.file(File.join(out_dir, 'results.json')).hexdigest
+puts format('run ok (small=%s): cells=%d elapsed=%.2fs grid_checksum=%s csv_hash=%s results_sha=%s',
+            small_mode, cells.length, elapsed, grid_checksum, csv_checksum, results_sha[0, 16])
