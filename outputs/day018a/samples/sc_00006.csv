@@ -1,0 +1,2 @@
+disruption,flow,weather,cap_level,rule,policy,served_demand_unit,lost_demand_unit,dock_imbalance_ratio,empty_dock_tick,full_dock_tick,truck_distance_unit,battery_depleted_vehicle_unit,charge_energy_unit,parking_violation_unit,average_walk_distance_unit,price_induced_loss_unit,median_recovery_tick,pair_interaction_score,demand_residual,vehicle_residual,battery_residual,observed_pairs,missing_pairs,self_pairs
+0,0,0,0,0,6,52192,9785,0.310369,0,0,9,579,58752,13765,1.215562,0,6.0000,0.219028,0,0,0,1039380,0,0
