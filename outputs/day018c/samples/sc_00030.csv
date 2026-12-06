@@ -1,0 +1,2 @@
+disruption,demand,supply,cap_level,rule,policy,filled_prescription_unit,unfilled_prescription_unit,expired_stock_unit,stockout_tick,shortage_duration_tick,emergency_premium_credit_unit,order_lead_time_tick,buffer_stock_utilization_ratio,supplier_dependence_ratio,transfer_handling_unit,fill_rate_equity_gap_ratio,median_recovery_tick,pair_interaction_score,stock_residual,rx_residual,order_residual,observed_pairs,missing_pairs,self_pairs
+0,0,0,0,3,3,19052,37486,2,12950,630,49335,5.424581,0.092714,0.000000,0,0.979631,4.0000,0.532305,0,0,0,1039380,0,0
