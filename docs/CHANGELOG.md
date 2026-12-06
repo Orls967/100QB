@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 017d] — 2026-12-06 · Antikythera: Federasi Pusat Data, Pendinginan, dan Jadwal Komputasi Sintetis (Go 1.22+, Sim S16, Skala 11e15)
+
+### Ditambahkan (`day017d`)
+- Proyek Go 1.22+ murni tanpa dependensi eksternal (`projects/go/day017d_antikythera_go/`, `2.806` baris logika / `3.242` total, `go vet` & `go test -race` bersih, paritas `workers 1/2/4/8`, `-gcflags="all=-N -l"`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Pusat Data/Pendinginan/Tarif/Migrasi**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`HyperscaleHalls`, `EdgeRooms`, `ColdAisles`, `BackupPower` + `26` kategori sintetis), `10` klaster graf operasional eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`105.660` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_4` (`-580,81`), dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day017d/`)**: dual *full run* (`65,42 s` & `68,68 s`, `8` worker, `peak_rss=136,95 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=7bb0703cd7acb1ba`, `small_csv_fnv1a=0048cadfe10f5cc1`), `6.555` SVG valid XML dalam `6` jenis grafik (`min=385 B`, `med=722 B`, `max=2.644 B`, `6.555` hash unik), `scenarios_all.csv.gz` (`3,2 MB`) & `svgs_all.tar.gz` (`636 KB`) lolos `verify 017d` (`sample_mismatch=0`), `15/15 tercapai` (`H1..H3` lulus, `vacuous_flags=0`), serta [day017d_sim_antikythera-go.md](project-explanations/day017d_sim_antikythera-go.md).
+
 ## [Hari 017c] — 2026-12-06 · Tatara: Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis (Go 1.22+, Sim S15, Skala 11e15)
 
 ### Ditambahkan (`day017c`)

@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 117/200 sesi (58%)** · quant: 50 · sim: 67
+**Progres: 118/200 sesi (59%)** · quant: 50 · sim: 68
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -185,6 +185,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 17a | 115 | `sim` | `rust` | Polder: Federasi Rawa dan Mangrove Penyangga Pesisir Sintetis | 2026-12-06 | [day017a_polder_rs](projects/rust/day017a_polder_rs) |
 | 17b | 116 | `sim` | `rust` | Mezzadria: Federasi Siklus Hara Tanah Antarpertanian Sintetis | 2026-12-06 | [day017b_mezzadria_rs](projects/rust/day017b_mezzadria_rs) |
 | 17c | 117 | `sim` | `go` | Tatara: Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis | 2026-12-06 | [day017c_tatara_go](projects/go/day017c_tatara_go) |
+| 17d | 118 | `sim` | `go` | Antikythera: Federasi Pusat Data, Pendinginan, dan Jadwal Komputasi Sintetis | 2026-12-06 | [day017d_antikythera_go](projects/go/day017d_antikythera_go) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

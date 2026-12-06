@@ -114,6 +114,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `17a` (`day017a`) | `konsep S13` | `sim` | `rust` | [Polder: Simulasi Federasi Rawa dan Mangrove Penyangga Pesisir Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017a_sim_polder-rs.md) |
 | `17b` (`day017b`) | `konsep S14` | `sim` | `rust` | [Mezzadria: Simulasi Federasi Siklus Hara Tanah Antarpertanian Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017b_sim_mezzadria-rs.md) |
 | `17c` (`day017c`) | `konsep S15` | `sim` | `go` | [Tatara: Simulasi Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017c_sim_tatara-go.md) |
+| `17d` (`day017d`) | `konsep S16` | `sim` | `go` | [Antikythera: Simulasi Federasi Pusat Data, Pendinginan, dan Jadwal Komputasi Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day017d_sim_antikythera-go.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
