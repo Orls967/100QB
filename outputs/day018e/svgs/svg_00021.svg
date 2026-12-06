@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+<rect width="640" height="320" fill="#fafafa"/>
+<text x="16" y="24" font-family="sans-serif" font-size="13" fill="#18181b">Zunft Heatmap #21 sc=21</text>
+<rect x="40" y="40" width="133" height="58" fill="#dbeafe"/>
+<rect x="175" y="40" width="133" height="58" fill="#60a5fa"/>
+<rect x="310" y="40" width="133" height="58" fill="#2563eb"/>
+<rect x="445" y="40" width="133" height="58" fill="#1e3a8a"/>
+<rect x="40" y="100" width="133" height="58" fill="#60a5fa"/>
+<rect x="175" y="100" width="133" height="58" fill="#2563eb"/>
+<rect x="310" y="100" width="133" height="58" fill="#1e3a8a"/>
+<rect x="445" y="100" width="133" height="58" fill="#dbeafe"/>
+<rect x="40" y="160" width="133" height="58" fill="#2563eb"/>
+<rect x="175" y="160" width="133" height="58" fill="#1e3a8a"/>
+<rect x="310" y="160" width="133" height="58" fill="#dbeafe"/>
+<rect x="445" y="160" width="133" height="58" fill="#60a5fa"/>
+<rect x="40" y="220" width="133" height="58" fill="#1e3a8a"/>
+<rect x="175" y="220" width="133" height="58" fill="#dbeafe"/>
+<rect x="310" y="220" width="133" height="58" fill="#60a5fa"/>
+<rect x="445" y="220" width="133" height="58" fill="#2563eb"/>
+</svg>

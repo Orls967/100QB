@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+<rect width="640" height="320" fill="#ffffff"/>
+<text x="16" y="24" font-family="sans-serif" font-size="13" fill="#1e293b">Zunft Line #7 sc=7 clr=0.784802</text>
+<polyline fill="none" stroke="#059669" stroke-width="2" points="32,177 82,154 133,131 184,108 235,85 286,62 337,239 388,216 439,193 490,170 541,147 592,124"/>
+</svg>

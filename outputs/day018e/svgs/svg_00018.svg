@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+<rect width="640" height="320" fill="#f8fafc"/>
+<text x="16" y="24" font-family="sans-serif" font-size="13" fill="#0f172a">Zunft Bar #18 sc=18 D0 P0</text>
+<rect x="32" y="145" width="76" height="135" fill="#2563eb"/>
+<rect x="112" y="225" width="76" height="55" fill="#2563eb"/>
+<rect x="192" y="156" width="76" height="124" fill="#2563eb"/>
+<rect x="272" y="149" width="76" height="131" fill="#2563eb"/>
+<rect x="352" y="167" width="76" height="113" fill="#2563eb"/>
+<rect x="432" y="87" width="76" height="193" fill="#2563eb"/>
+<rect x="512" y="163" width="76" height="117" fill="#2563eb"/>
+</svg>
