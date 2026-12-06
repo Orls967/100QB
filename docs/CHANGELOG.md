@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 017e] — 2026-12-06 · Taxis: Federasi Jadwal Kereta dan Rotasi Rangkaian Sintetis (C++20, Sim S18, Skala 11e15)
+
+### Ditambahkan (`day017e`)
+- Proyek C++20 murni (`projects/cpp/day017e_taxis_cpp/`, `2.785` baris logika / `3.195` total, `0` peringatan `-Wall -Wextra -Wpedantic -ffp-contract=off`, grep terlarang bersih, `loop_allocs=0` lewat override `operator new`, paritas `workers 1/2/4/8`, `-O0` vs `-O2`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Jadwal Kereta/Rotasi/Keterlambatan**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`CommuterLines`, `FreightLines`, `DepotYards`, `StationHubs` + `26` kategori sintetis), `10` klaster graf operasional eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick (`3` siklus), `165` tahap (`105.660` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, interaksi `POL_1×POL_5` (`+46,62`), dan plasebo bit-identik (`t=0,00`).
+  - **Output & Verifikasi (`outputs/day017e/`)**: *full run* (`60,10 s` / `67,13 s` / `62,46 s`, `8` worker, `peak_rss=62,00 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=c55764c589f509e3`, `small_csv_fnv1a=1628e91bef287ca3`), `6.555` SVG valid XML dalam `6` jenis grafik (`min=382 B`, `med=722 B`, `max=2.645 B`, `6.555` hash unik), `scenarios_all.csv.gz` (`2,5 MB`) & `svgs_all.tar.gz` (`618 KB`) lolos `verify 017e` (`sample_mismatch=0`), `14/15 tercapai` & `1/15 sebagian` (`C13` `H3` `+2,04%` vs `>= +5%`), serta [day017e_sim_taxis-cpp.md](project-explanations/day017e_sim_taxis-cpp.md).
+
 ## [Hari 017d] — 2026-12-06 · Antikythera: Federasi Pusat Data, Pendinginan, dan Jadwal Komputasi Sintetis (Go 1.22+, Sim S16, Skala 11e15)
 
 ### Ditambahkan (`day017d`)

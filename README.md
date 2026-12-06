@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 118/200 sesi (59%)** · quant: 50 · sim: 68
+**Progres: 119/200 sesi (60%)** · quant: 50 · sim: 69
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -186,6 +186,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 17b | 116 | `sim` | `rust` | Mezzadria: Federasi Siklus Hara Tanah Antarpertanian Sintetis | 2026-12-06 | [day017b_mezzadria_rs](projects/rust/day017b_mezzadria_rs) |
 | 17c | 117 | `sim` | `go` | Tatara: Federasi Penutupan Tambang dan Pengelolaan Limbah Tailing Sintetis | 2026-12-06 | [day017c_tatara_go](projects/go/day017c_tatara_go) |
 | 17d | 118 | `sim` | `go` | Antikythera: Federasi Pusat Data, Pendinginan, dan Jadwal Komputasi Sintetis | 2026-12-06 | [day017d_antikythera_go](projects/go/day017d_antikythera_go) |
+| 17e | 119 | `sim` | `cpp` | Taxis: Federasi Jadwal Kereta dan Rotasi Rangkaian Sintetis | 2026-12-06 | [day017e_taxis_cpp](projects/cpp/day017e_taxis_cpp) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
