@@ -1,0 +1,191 @@
+{
+  "project_id": "day018e_zunft_cpp",
+  "project_title": "Zunft: Federasi Restorasi Warisan Budaya dan Guild Pengrajin Sintetis",
+  "day": 18,
+  "session": "e",
+  "concept": "S23",
+  "scale": "11e15",
+  "spec_sha256": "32dea39dcbe2d4dae664fdd686d92e9d860bdef3d9b4e5ecf9c5953050d5be5e",
+  "spec_lock_hash": "32dea39dcbe2d4dae664fdd686d92e9d860bdef3d9b4e5ecf9c5953050d5be5e",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, dan hasil adalah asumsi model sintetis, bukan data konservasi nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "workers": 8,
+    "elapsed_ms": 104441.860
+  },
+  "counts": {
+    "logical_lines": 22163,
+    "total_lines": 22640,
+    "svg_chart_types": 6,
+    "scenarios": 97200,
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "stages": 165,
+    "svgs": 49200,
+    "manifest_entries": 791645
+  },
+  "determinism": {
+    "det_csv_fnv1a": "933a67e20b2fc26c",
+    "det_svg_fnv1a": "bbbc4fcf37387f1c",
+    "worker_parity_fnv1a": "4c0412036ff015b5",
+    "run1_hash": "933a67e20b2fc26c",
+    "run2_hash": "933a67e20b2fc26c",
+    "small_csv_fnv1a": "4c0412036ff015b5"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "constant_columns": 0,
+    "trace_audit_ok": true,
+    "max_conservation_residual": 0.000000
+  },
+  "policy_crn_summary": [
+    {"pol": "POL_0", "n": 10800, "completed_work": 96348.492500, "wasted_material": 10657.904815, "final_skill": 5442.485278, "applied_skill": 96348.492500, "procured_material": 105682.016296, "authenticity_loss": 240.000000},
+    {"pol": "POL_1", "n": 10800, "completed_work": 102139.484907, "wasted_material": 30877.898889, "final_skill": 5034.848704, "applied_skill": 102139.484907, "procured_material": 131630.368056, "authenticity_loss": 240.000000},
+    {"pol": "POL_2", "n": 10800, "completed_work": 92171.060278, "wasted_material": 14706.339815, "final_skill": 11029.976852, "applied_skill": 92171.060278, "procured_material": 105682.302222, "authenticity_loss": 240.000000},
+    {"pol": "POL_3", "n": 10800, "completed_work": 79231.189444, "wasted_material": 2687.043519, "final_skill": 6519.087222, "applied_skill": 79231.189444, "procured_material": 80311.014907, "authenticity_loss": 32895.722593},
+    {"pol": "POL_4", "n": 10800, "completed_work": 96432.440463, "wasted_material": 10574.746204, "final_skill": 5440.854537, "applied_skill": 96432.440463, "procured_material": 105682.196759, "authenticity_loss": 240.000000},
+    {"pol": "POL_5", "n": 10800, "completed_work": 96385.413241, "wasted_material": 10623.869537, "final_skill": 7665.661296, "applied_skill": 96385.413241, "procured_material": 105684.542130, "authenticity_loss": 240.000000},
+    {"pol": "POL_6", "n": 10800, "completed_work": 96791.751852, "wasted_material": 10072.794444, "final_skill": 5429.904722, "applied_skill": 96791.751852, "procured_material": 105682.891296, "authenticity_loss": 240.000000},
+    {"pol": "POL_7", "n": 10800, "completed_work": 96427.039352, "wasted_material": 10579.396204, "final_skill": 5442.370278, "applied_skill": 96427.039352, "procured_material": 105681.218611, "authenticity_loss": 240.000000},
+    {"pol": "POL_8", "n": 10800, "completed_work": 95386.799722, "wasted_material": 37728.736204, "final_skill": 12965.327222, "applied_skill": 95386.799722, "procured_material": 131827.001667, "authenticity_loss": 240.000000}
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_POL1_ReserveWaste",
+      "scope": "D1_MaterialShortage: POL_1 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "completed_work_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 95333.516667,
+        "mean_treat": 101512.264815,
+        "abs_diff": 6178.748148,
+        "rel_pct": 6.481192,
+        "ci95_low_pct": 4.317252,
+        "ci95_high_pct": 8.645132,
+        "welch_t": 5.870374,
+        "se_diff": 1052.530618,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "wasted_material_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 9961.012037,
+        "mean_treat": 31686.504630,
+        "abs_diff": 21725.492593,
+        "rel_pct": 218.105274,
+        "ci95_low_pct": 194.634665,
+        "ci95_high_pct": 241.575883,
+        "welch_t": 18.213688,
+        "se_diff": 1192.811312,
+        "passed_threshold": true
+      }
+    },
+    {
+      "id": "H2_POL2_ApprenticeLag",
+      "scope": "All_Scenarios: POL_2 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "final_skill_hour_unit",
+        "n_ctrl": 10800,
+        "n_treat": 10800,
+        "mean_ctrl": 5442.485278,
+        "mean_treat": 11029.976852,
+        "abs_diff": 5587.491574,
+        "rel_pct": 102.664340,
+        "ci95_low_pct": 100.073602,
+        "ci95_high_pct": 105.255078,
+        "welch_t": 77.669799,
+        "se_diff": 71.939050,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "applied_skill_hour_unit",
+        "n_ctrl": 10800,
+        "n_treat": 10800,
+        "mean_ctrl": 96348.492500,
+        "mean_treat": 92171.060278,
+        "abs_diff": -4177.432222,
+        "rel_pct": -4.335753,
+        "ci95_low_pct": -5.038917,
+        "ci95_high_pct": -3.632588,
+        "welch_t": -12.085476,
+        "se_diff": 345.657224,
+        "passed_threshold": true
+      }
+    },
+    {
+      "id": "H3_POL3_SalvageAuthenticity",
+      "scope": "D1_MaterialShortage: POL_3 vs POL_0",
+      "corroborated": true,
+      "primary": {
+        "metric": "procured_material_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 103969.840741,
+        "mean_treat": 79006.587963,
+        "abs_diff": -24963.252778,
+        "rel_pct": -24.010090,
+        "ci95_low_pct": -26.860416,
+        "ci95_high_pct": -21.159765,
+        "welch_t": -16.510319,
+        "se_diff": 1511.978807,
+        "passed_threshold": true
+      },
+      "secondary": {
+        "metric": "authenticity_loss_unit",
+        "n_ctrl": 1080,
+        "n_treat": 1080,
+        "mean_ctrl": 0.000000,
+        "mean_treat": 32622.072222,
+        "abs_diff": 32622.072222,
+        "rel_pct": 100.000000,
+        "ci95_low_pct": 100.000000,
+        "ci95_high_pct": 100.000000,
+        "welch_t": 109.805217,
+        "se_diff": 297.090367,
+        "passed_threshold": true
+      }
+    }
+  ],
+  "interaction_pol1_pol2": {
+    "pol0_work": 96348.492500,
+    "pol1_work": 102139.484907,
+    "pol2_work": 92171.060278,
+    "pol8_work": 95386.799722,
+    "expected_additive_work": 97962.052685,
+    "interaction_delta_work": -2575.252963,
+    "pol0_skill": 5442.485278,
+    "pol1_skill": 5034.848704,
+    "pol2_skill": 11029.976852,
+    "pol8_skill": 12965.327222,
+    "expected_additive_skill": 10622.340278,
+    "interaction_delta_skill": 2342.986944
+  },
+  "criteria": [
+    {"id": "C01", "status": "tercapai"},
+    {"id": "C02", "status": "tercapai"},
+    {"id": "C03", "status": "tercapai"},
+    {"id": "C04", "status": "tercapai"},
+    {"id": "C05", "status": "tercapai"},
+    {"id": "C06", "status": "tercapai"},
+    {"id": "C07", "status": "tercapai"},
+    {"id": "C08", "status": "tercapai"},
+    {"id": "C09", "status": "tercapai"},
+    {"id": "C10", "status": "tercapai"},
+    {"id": "C11", "status": "tercapai"},
+    {"id": "C12", "status": "tercapai"},
+    {"id": "C13", "status": "tercapai"},
+    {"id": "C14", "status": "tercapai"},
+    {"id": "C15", "status": "tercapai"}
+  ]
+}
