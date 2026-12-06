@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+require_relative 'eranos_credibility/rng'
+require_relative 'eranos_credibility/special'
+require_relative 'eranos_credibility/quad'
+require_relative 'eranos_credibility/model'
+require_relative 'eranos_credibility/estimators'
+require_relative 'eranos_credibility/bayes'
+require_relative 'eranos_credibility/enumerate'
+require_relative 'eranos_credibility/anchors'
+require_relative 'eranos_credibility/grid'
+require_relative 'eranos_credibility/mc'
+require_relative 'eranos_credibility/stats'
+require_relative 'eranos_credibility/svg'
+require_relative 'eranos_credibility/jsonout'
+require_relative 'eranos_credibility/selftest'
