@@ -1,6 +1,7 @@
 use crate::expiry::age_and_expire_stock;
 use crate::ordering::{
-    execute_inter_store_transfers, place_replenishment_orders, OrderLedger, PendingOrder,
+    execute_inter_store_transfers, place_replenishment_orders, OrderLedger, OrderStepCtx,
+    PendingOrder,
 };
 use crate::pairs::{evaluate_all_pairs, WorkerScratch};
 use crate::registry::{EcoTier, Registry, NUM_ECOSYSTEMS, NUM_SUPPLY_CLUSTERS, NUM_TIME_STEPS};
@@ -110,20 +111,23 @@ pub fn run_scenario(
         );
         halted_cluster_ticks += supplier_halted.iter().filter(|&&h| h).count() as i64;
 
+        let order_ctx = OrderStepCtx {
+            tick,
+            total_ticks: NUM_TIME_STEPS,
+            cap_lvl: sc.cap_level,
+            rule: sc.rule,
+            disruption: sc.disruption,
+            pol: active_pol,
+            supplier_halted: &supplier_halted,
+            quota_scale,
+        };
         place_replenishment_orders(
             &mut g,
-            tick,
-            NUM_TIME_STEPS,
             reg,
             &mut states,
             &mut pending,
             &mut order_ledger,
-            sc.cap_level,
-            sc.rule,
-            sc.disruption,
-            active_pol,
-            &supplier_halted,
-            quota_scale,
+            &order_ctx,
         );
 
         execute_inter_store_transfers(reg, &mut states, active_pol);

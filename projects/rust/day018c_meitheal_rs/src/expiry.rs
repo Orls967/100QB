@@ -49,7 +49,7 @@ pub fn age_and_expire_stock(
     st.batches[2] -= exp_near;
 
     let age_period = if cold_fail { 3 } else { 4 };
-    if tick % age_period == 0 {
+    if tick.is_multiple_of(age_period) {
         let m12 = st.batches[1] / 4;
         st.batches[1] -= m12;
         st.batches[2] += m12;

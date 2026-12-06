@@ -26,7 +26,7 @@ fn render_bar(idx: usize, r: &ScenarioResult, buf: &mut String) {
     let w4 = 15 + (r.transfer_handling_unit % 65);
     let _ = write!(
         buf,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><title>Meitheal Bar {idx:04} sc={}</title><rect x="0" y="0" width="320" height="180" fill="#f8fafc"/><rect x="28" y="{}" width="44" height="{w1}" fill="#0f766e"/><rect x="92" y="{}" width="44" height="{w2}" fill="#dc2626"/><rect x="156" y="{}" width="44" height="{w3}" fill="#d97706"/><rect x="220" y="{}" width="44" height="{w4}" fill="#2563eb"/><text x="16" y="20" font-size="11" fill="#0f172a">Bar #{idx:04} {} pol={} d={}</text></svg>"#,
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><title>Meitheal Bar {idx:04} sc={}</title><rect x="0" y="0" width="320" height="180" fill="#f8fafc"/><rect x="28" y="{}" width="44" height="{w1}" fill="#0f766e"/><rect x="92" y="{}" width="44" height="{w2}" fill="#dc2626"/><rect x="156" y="{}" width="44" height="{w3}" fill="#d97706"/><rect x="220" y="{}" width="44" height="{w4}" fill="#2563eb"/><text x="16" y="20" font-size="11" fill="#0f172a">Bar #{idx:04} {} pol={} d={}</text></svg>"##,
         r.code,
         155 - w1,
         155 - w2,
@@ -46,7 +46,7 @@ fn render_polyline(idx: usize, r: &ScenarioResult, buf: &mut String) {
     let y5 = 40 + (r.emergency_premium_credit_unit % 80);
     let _ = write!(
         buf,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="340" height="180" viewBox="0 0 340 180"><title>Meitheal Line {idx:04} sc={}</title><polyline fill="none" stroke="#0369a1" stroke-width="2" points="20,{y1} 90,{y2} 160,{y3} 230,{y4} 300,{y5}"/><circle cx="20" cy="{y1}" r="3" fill="#0c4a6e"/><circle cx="160" cy="{y3}" r="3" fill="#0c4a6e"/><circle cx="300" cy="{y5}" r="3" fill="#0c4a6e"/><text x="16" y="20" font-size="11" fill="#1e293b">Line #{idx:04} {} lead={:.2}</text></svg>"#,
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="340" height="180" viewBox="0 0 340 180"><title>Meitheal Line {idx:04} sc={}</title><polyline fill="none" stroke="#0369a1" stroke-width="2" points="20,{y1} 90,{y2} 160,{y3} 230,{y4} 300,{y5}"/><circle cx="20" cy="{y1}" r="3" fill="#0c4a6e"/><circle cx="160" cy="{y3}" r="3" fill="#0c4a6e"/><circle cx="300" cy="{y5}" r="3" fill="#0c4a6e"/><text x="16" y="20" font-size="11" fill="#1e293b">Line #{idx:04} {} lead={:.2}</text></svg>"##,
         r.code, r.code, r.order_lead_time_tick
     );
 }
@@ -58,7 +58,7 @@ fn render_polygon_radar(idx: usize, r: &ScenarioResult, buf: &mut String) {
     let dy2 = 15 + (r.shortage_duration_tick % 40);
     let _ = write!(
         buf,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="260" height="200" viewBox="0 0 260 200"><title>Meitheal Radar {idx:04} sc={}</title><polygon points="130,{} {},100 130,{} {},100" fill="rgba(22,163,74,0.35)" stroke="#15803d" stroke-width="2"/><line x1="130" y1="30" x2="130" y2="170" stroke="#94a3b8" stroke-width="1"/><line x1="60" y1="100" x2="200" y2="100" stroke="#94a3b8" stroke-width="1"/><text x="14" y="18" font-size="10" fill="#0f172a">Radar #{idx:04} {} sup={}</text></svg>"#,
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="260" height="200" viewBox="0 0 260 200"><title>Meitheal Radar {idx:04} sc={}</title><polygon points="130,{} {},100 130,{} {},100" fill="rgba(22,163,74,0.35)" stroke="#15803d" stroke-width="2"/><line x1="130" y1="30" x2="130" y2="170" stroke="#94a3b8" stroke-width="1"/><line x1="60" y1="100" x2="200" y2="100" stroke="#94a3b8" stroke-width="1"/><text x="14" y="18" font-size="10" fill="#0f172a">Radar #{idx:04} {} sup={}</text></svg>"##,
         r.code,
         100 - dy1,
         130 + dx1,
@@ -75,7 +75,7 @@ fn render_bezier(idx: usize, r: &ScenarioResult, buf: &mut String) {
     let ey = 40 + (r.filled_prescription_unit % 90);
     let _ = write!(
         buf,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="320" height="170" viewBox="0 0 320 170"><title>Meitheal Curve {idx:04} sc={}</title><path d="M 20 130 C 100 {c1y}, 200 {c2y}, 300 {ey}" fill="none" stroke="#7c3aed" stroke-width="2.5"/><text x="16" y="20" font-size="11" fill="#334155">Curve #{idx:04} {} buf={:.3}</text></svg>"#,
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="320" height="170" viewBox="0 0 320 170"><title>Meitheal Curve {idx:04} sc={}</title><path d="M 20 130 C 100 {c1y}, 200 {c2y}, 300 {ey}" fill="none" stroke="#7c3aed" stroke-width="2.5"/><text x="16" y="20" font-size="11" fill="#334155">Curve #{idx:04} {} buf={:.3}</text></svg>"##,
         r.code, r.code, r.buffer_stock_utilization_ratio
     );
 }
@@ -88,7 +88,7 @@ fn render_scatter(idx: usize, r: &ScenarioResult, buf: &mut String) {
     let rad = 4 + (r.cap_level % 5);
     let _ = write!(
         buf,
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="300" height="170" viewBox="0 0 300 170"><title>Meitheal Scatter {idx:04} sc={}</title><circle cx="{x1}" cy="{y1}" r="{rad}" fill="#e11d48" opacity="0.75"/><circle cx="{x2}" cy="{y2}" r="{}" fill="#2563eb" opacity="0.75"/><line x1="20" y1="150" x2="280" y2="150" stroke="#64748b"/><text x="14" y="18" font-size="10" fill="#0f172a">Scatter #{idx:04} {} eq={:.3}</text></svg>"#,
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="300" height="170" viewBox="0 0 300 170"><title>Meitheal Scatter {idx:04} sc={}</title><circle cx="{x1}" cy="{y1}" r="{rad}" fill="#e11d48" opacity="0.75"/><circle cx="{x2}" cy="{y2}" r="{}" fill="#2563eb" opacity="0.75"/><line x1="20" y1="150" x2="280" y2="150" stroke="#64748b"/><text x="14" y="18" font-size="10" fill="#0f172a">Scatter #{idx:04} {} eq={:.3}</text></svg>"##,
         r.code,
         rad + 1,
         r.code,
@@ -120,7 +120,7 @@ fn render_heatmap(idx: usize, r: &ScenarioResult, buf: &mut String) {
     }
     let _ = write!(
         buf,
-        r#"<text x="20" y="20" font-size="10" fill="#0f172a">Matrix #{idx:04} {} pair={:.5}</text></svg>"#,
+        r##"<text x="20" y="20" font-size="10" fill="#0f172a">Matrix #{idx:04} {} pair={:.5}</text></svg>"##,
         r.code, r.pair_interaction_score
     );
 }

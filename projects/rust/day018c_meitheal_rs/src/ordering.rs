@@ -58,22 +58,33 @@ pub fn reorder_priority(
 }
 
 /// Implements SIM-14 core mechanism `place_replenishment_orders`.
-#[allow(clippy::too_many_arguments)]
+pub struct OrderStepCtx<'a> {
+    pub tick: usize,
+    pub total_ticks: usize,
+    pub cap_lvl: CapacityLevel,
+    pub rule: OperationRule,
+    pub disruption: DisruptionProfile,
+    pub pol: PolicyId,
+    pub supplier_halted: &'a [bool; 10],
+    pub quota_scale: f64,
+}
+
 pub fn place_replenishment_orders(
     g: &mut Xoshiro256Pp,
-    tick: usize,
-    total_ticks: usize,
     reg: &Registry,
     states: &mut [EcoMedState],
     pending: &mut [PendingOrder],
     ledger: &mut OrderLedger,
-    cap_lvl: CapacityLevel,
-    rule: OperationRule,
-    disruption: DisruptionProfile,
-    pol: PolicyId,
-    supplier_halted: &[bool; 10],
-    quota_scale: f64,
+    ctx: &OrderStepCtx<'_>,
 ) {
+    let tick = ctx.tick;
+    let total_ticks = ctx.total_ticks;
+    let cap_lvl = ctx.cap_lvl;
+    let rule = ctx.rule;
+    let disruption = ctx.disruption;
+    let pol = ctx.pol;
+    let supplier_halted = ctx.supplier_halted;
+    let quota_scale = ctx.quota_scale;
     // 1. Deliver arriving orders (or cancel if past horizon/recall)
     for slot in pending.iter_mut() {
         if slot.active && slot.arrive_tick == tick {
@@ -98,7 +109,7 @@ pub fn place_replenishment_orders(
     } else {
         4
     };
-    if tick % period != 0 || tick >= total_ticks - 12 {
+    if !tick.is_multiple_of(period) || tick >= total_ticks - 12 {
         return;
     }
 
@@ -112,12 +123,11 @@ pub fn place_replenishment_orders(
         base_lead += 4;
     }
 
-    for e in 0..NUM_ECOSYSTEMS {
+    for (e, st) in states.iter().enumerate() {
         let tier = reg.ecosystems[e].tier;
         if tier != EcoTier::DownstreamDispensing && tier != EcoTier::DistributorHub {
             continue;
         }
-        let st = &states[e];
         let mut target_frac = 0.52;
         if pol == PolicyId::Pol1LargerSafetyStock {
             target_frac = 0.82;

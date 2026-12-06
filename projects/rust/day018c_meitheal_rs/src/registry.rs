@@ -279,9 +279,9 @@ impl Registry {
                 }
                 let tb = ecosystems[b].tier;
                 let cb = ecosystems[b].cluster_id;
-                let rel = if ta == EcoTier::UpstreamSupplier && tb == EcoTier::DistributorHub {
-                    PairRelation::AllocationQuota
-                } else if ta == EcoTier::DistributorHub && tb == EcoTier::DownstreamDispensing {
+                let rel = if (ta == EcoTier::UpstreamSupplier && tb == EcoTier::DistributorHub)
+                    || (ta == EcoTier::DistributorHub && tb == EcoTier::DownstreamDispensing)
+                {
                     PairRelation::AllocationQuota
                 } else if ta == EcoTier::LogisticsEmergency
                     && (tb == EcoTier::DownstreamDispensing || tb == EcoTier::DistributorHub)

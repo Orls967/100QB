@@ -15,7 +15,7 @@ pub fn propagate_supplier_disruption(
         let base_halt = match supply_rel {
             SupplyReliability::Reliable => false,
             SupplyReliability::RareIndependent => g.next_f64() < 0.04,
-            SupplyReliability::ClusteredSupplier => ((tick / 30) + c) % 7 == 0,
+            SupplyReliability::ClusteredSupplier => ((tick / 30) + c).is_multiple_of(7),
             SupplyReliability::LongBatchDelay => (tick % 45) < 10 && c < 4,
             SupplyReliability::QuotaConstrained => c >= 6 && (tick % 20) < 6,
         };
