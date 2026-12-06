@@ -1,0 +1,105 @@
+{
+  "project_id": "day018c_meitheal_rs",
+  "project_title": "Meitheal: Federasi Stok Obat Esensial dan Kekosongan Apotek Sintetis",
+  "day": 18,
+  "session": "c",
+  "spec_lock_hash": "60214de4719e59ae9988ab11cdff90fc627c27fbfbac22d9161d85fd727d9504",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis; bukan data medis atau panduan operasi apotek dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "Rust",
+    "edition": "2021",
+    "rustc_version": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
+    "os": "macos",
+    "target_arch": "aarch64",
+    "workers": 8,
+    "elapsed_sec": 63.965491,
+    "peak_rss_mb": 58.8438,
+    "small_mode": false
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "scenario_rows": 97200,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "svg_files": 9840,
+    "svg_chart_types": 6,
+    "min_svg_bytes": 319,
+    "med_svg_bytes": 485,
+    "max_svg_bytes": 1054,
+    "svg_unique_hashes": 9840,
+    "logical_manifest_entries": 159935,
+    "logical_lines": 4181,
+    "total_lines": 4493
+  },
+  "determinism": {
+    "det_csv_fnv1a": "40a7d43b270ff7a1",
+    "det_svg_fnv1a": "a60240da8e85fc6c",
+    "worker_parity_fnv1a": "bcd30bf7f351c8e6",
+    "run1_hash": "40a7d43b270ff7a1",
+    "run2_hash": "40a7d43b270ff7a1",
+    "small_csv_fnv1a": "5476dc98424c649d"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "constant_columns": 0,
+    "loop_allocs": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "audit_columns_excluded": ["_scenario", "disruption", "demand", "supply", "cap_level", "rule", "policy", "stock_residual", "rx_residual", "order_residual", "observed_pairs", "missing_pairs", "self_pairs"],
+    "metric_columns_checked": 13
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_IndependentLedgers", "description": "Independent medicine stock, prescription, and order ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated reorder, disruption cascade, expiry, and order ledger fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs identical and worker 1/2/4/8 parity verified", "status": "tercapai", "measured": "run1==run2:true parity=true", "threshold": "exact hash match"},
+    {"id": "C10_OutputVolumes", "description": "97200 rows, >=9840 SVGs (>=6 types, <=15360B, unique), >=158205 manifest", "status": "tercapai", "measured": "svg=9840 types=6 manifest=159935", "threshold": "tier 11e15 (1.5x)"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns (audit columns excluded)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant=0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "tercapai", "measured": "loop_allocs=0 vacuous_flags=0", "threshold": "vacuous=0 allocs=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_2, and placebo negative control", "status": "sebagian", "measured": "h_all=false placebo_sig=false", "threshold": "H1..H3 pass, placebo ns"},
+    {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure Rust 2021, clippy clean, >=4170 logical lines, >=53 theory points", "status": "tercapai", "measured": "logical_lines=4181", "threshold": ">=4170 lines"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_filled_rx": 19452.553148, "mean_unfilled_rx": 67228.909537, "mean_expired_stock": 51.314537, "mean_shortage_dur": 629.309907, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 0.000001, "ci95_low": 67228.909535, "ci95_high": 67228.909539, "t_stat_vs_control": 0.000000, "cohens_d_vs_control": 0.000000, "vacuous": false},
+    {"policy_id": 1, "policy_name": "POL_1_LargerSafetyStock", "n": 10800, "mean_filled_rx": 26609.559444, "mean_unfilled_rx": 60071.441852, "mean_expired_stock": 1289.160000, "mean_shortage_dur": 628.368611, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 25.744484, "ci95_low": 60020.982663, "ci95_high": 60121.901041, "t_stat_vs_control": -278.019462, "cohens_d_vs_control": -2.675244, "vacuous": false},
+    {"policy_id": 2, "policy_name": "POL_2_SecondSupplier", "n": 10800, "mean_filled_rx": 20662.362315, "mean_unfilled_rx": 66018.902222, "mean_expired_stock": 54.267222, "mean_shortage_dur": 629.309907, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 9.027135, "ci95_low": 66001.209038, "ci95_high": 66036.595406, "t_stat_vs_control": -134.041128, "cohens_d_vs_control": -1.289811, "vacuous": false},
+    {"policy_id": 3, "policy_name": "POL_3_EmergencyFastTrack", "n": 10800, "mean_filled_rx": 26632.076944, "mean_unfilled_rx": 60048.931296, "mean_expired_stock": 204.541204, "mean_shortage_dur": 629.254907, "mean_emergency_prem": 76727.488889, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 31.265655, "ci95_low": 59987.650612, "ci95_high": 60110.211980, "t_stat_vs_control": -229.644261, "cohens_d_vs_control": -2.209753, "vacuous": false},
+    {"policy_id": 4, "policy_name": "POL_4_InterStoreTransfer", "n": 10800, "mean_filled_rx": 20564.284444, "mean_unfilled_rx": 66116.690093, "mean_expired_stock": 68.261111, "mean_shortage_dur": 629.049815, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 18688.359444, "se_unfilled_rx": 7.997702, "ci95_low": 66101.014597, "ci95_high": 66132.365588, "t_stat_vs_control": -139.067385, "cohens_d_vs_control": -1.338177, "vacuous": false},
+    {"policy_id": 5, "policy_name": "POL_5_FefoRedistribution", "n": 10800, "mean_filled_rx": 20598.321574, "mean_unfilled_rx": 66082.555648, "mean_expired_stock": 0.276296, "mean_shortage_dur": 629.048981, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 18656.676296, "se_unfilled_rx": 8.049374, "ci95_low": 66066.778876, "ci95_high": 66098.332420, "t_stat_vs_control": -142.415292, "cohens_d_vs_control": -1.370392, "vacuous": false},
+    {"policy_id": 6, "policy_name": "POL_6_SubstitutionProtocol", "n": 10800, "mean_filled_rx": 17410.835648, "mean_unfilled_rx": 69269.137130, "mean_expired_stock": 111.187963, "mean_shortage_dur": 628.961667, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 10.523312, "ci95_low": 69248.511438, "ci95_high": 69289.762822, "t_stat_vs_control": 193.876941, "cohens_d_vs_control": 1.865582, "vacuous": false},
+    {"policy_id": 7, "policy_name": "POL_7_ForecastOrdering", "n": 10800, "mean_filled_rx": 22004.579352, "mean_unfilled_rx": 64677.088611, "mean_expired_stock": 145.142593, "mean_shortage_dur": 629.308241, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 8.654835, "ci95_low": 64660.125134, "ci95_high": 64694.052089, "t_stat_vs_control": -294.843378, "cohens_d_vs_control": -2.837132, "vacuous": false},
+    {"policy_id": 8, "policy_name": "POL_8_ComboSafetySecond", "n": 10800, "mean_filled_rx": 26857.361111, "mean_unfilled_rx": 59823.640741, "mean_expired_stock": 969.795741, "mean_shortage_dur": 628.578056, "mean_emergency_prem": 0.000000, "mean_transfer_hand": 0.000000, "se_unfilled_rx": 24.983307, "ci95_low": 59774.673459, "ci95_high": 59872.608022, "t_stat_vs_control": -296.408672, "cohens_d_vs_control": -2.852194, "vacuous": false}
+  ],
+  "hypotheses": [
+    {"id": "H1_POL1_BufferExpiry", "description": "On D1, POL_1 lowers unfilled_prescription_unit >= 5% and raises expired_stock_unit >= 3%", "passed": true, "metric_a_pct_change": -10.435127, "metric_b_pct_change": 2417.526530, "falsifier": "unfilled_pct > -5.0 or expired_pct < 3.0"},
+    {"id": "H2_POL3_EmergencyPremium", "description": "POL_3 lowers shortage_duration_tick >= 10% and raises emergency_premium_credit_unit >= 3%", "passed": false, "metric_a_pct_change": -0.008740, "metric_b_pct_change": 100.000000, "falsifier": "shortage_pct > -10.0 or premium_pct < 3.0"},
+    {"id": "H3_POL4_TransferDepletion", "description": "POL_4 lowers recipient unfilled_prescription_unit >= 5% and raises donor stockout_tick >= 3%", "passed": false, "metric_a_pct_change": -26.080913, "metric_b_pct_change": 0.000000, "falsifier": "recipient_unfilled_pct > -5.0 or donor_stockout_pct < 3.0"}
+  ],
+  "interaction": {"name": "POL_1_x_POL_2_Substitutability", "pol1_effect": -7157.467685, "pol2_effect": -1210.007315, "pol8_effect": -7405.268796, "expected_additive": -8367.475000, "interaction_gap": 962.206204},
+  "placebo": {
+    "mean_diff": 0.000000,
+    "se": 0.000001,
+    "t_stat": 0.000000,
+    "significant": false,
+    "zero_label_bitwise_equal": true
+  }
+}
