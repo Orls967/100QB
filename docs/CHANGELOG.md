@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018h] — 2026-12-07 · Eranos: Kredibilitas Bühlmann–Straub, Estimasi Parameter Struktural, dan Efek Heterogenitas (Ruby, Quant Q36)
+
+### Ditambahkan (`day018h`)
+- Proyek Ruby stdlib murni (`projects/ruby/day018h_eranos_credibility/`, `ruby 4.0.9`, `# frozen_string_literal: true`, `ruby -wc` bersih, tepat `1` tes `test_selftest`, `SplitMix64` → `xoshiro256++` termasker 64-bit, paralel `Process.fork` + pipa):
+  - **Anchor Eksak (`A1`–`A7`)**: kesetaraan Bayes–kredibilitas (`F1`, `F2` galat `0.0`), enumerasi 5-titik Bernoulli (`quad_err=0.0`, `golden_err=7.61e-10`), ketakbiasan `ŝ²` & `â_raw` (`8.33e-17`), sifat saldo (`0.0`), limit & invariansi (`<=1.42e-14`), dan konvergensi Gauss–Hermite `F3` vs trapesium (`err64=2.48e-13`).
+  - **Monte Carlo & Output (`outputs/day018h/`)**: `162` sel (`R=2.000`, sentinel `R=10.000`, dual *full run* `287,57 s` & `290,01 s`, `grid_checksum_fnv1a=0xa9be25743c355ffb`, `csv_checksum_fnv1a=0xf195ca26f21a6128`, paritas `1/2/4/8` `0x14248e07e676652e`), `15` SVG valid XML + `gallery.html`, `12/14` `tercapai`, `1/14` `sebagian` (`C10`), `1/14` `belum tercapai` (`C08`), serta [day018h_quant_eranos-credibility.md](project-explanations/day018h_quant_eranos-credibility.md).
+
 ## [Hari 018g] — 2026-12-07 · Waterschap: Federasi Sedimen Sungai dan Pengerukan Sintetis (Rust 2021, Sim S25, Skala 11e15 7,8×)
 
 ### Ditambahkan (`day018g`)

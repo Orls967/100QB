@@ -123,6 +123,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `18e` (`day018e`) | `konsep S23` | `sim` | `cpp` | [Zunft: Simulasi Federasi Restorasi Warisan Budaya dan Guild Pengrajin Sintetis (C++20, Skala 11e15 5×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018e_sim_zunft-cpp.md) |
 | `18f` (`day018f`) | `konsep S24` | `sim` | `cpp` | [Gye: Simulasi Federasi Pool Asuransi Mutual Petani Sintetis (C++20, Skala 11e15 5×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018f_sim_gye-cpp.md) |
 | `18g` (`day018g`) | `konsep S25` | `sim` | `rust` | [Waterschap: Simulasi Federasi Sedimen Sungai dan Pengerukan Sintetis (Rust 2021, Skala 11e15 7,8×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018g_sim_waterschap-rs.md) |
+| `18h` (`day018h`) | `konsep Q36` | `quant` | `ruby` | [Eranos: Kredibilitas Bühlmann–Straub, Estimasi Parameter Struktural, dan Efek Heterogenitas (Ruby Murni, Q36): Anchor Bayes Konjugat & Enumerasi Eksak, Kuadratur Gauss–Hermite F3, dan Grid 162 Sel](day018h_quant_eranos-credibility.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
