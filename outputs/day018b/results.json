@@ -1,0 +1,398 @@
+{
+  "all_pairs_audit": {
+    "constant_columns": 0,
+    "expected_pairs": 1039380,
+    "hole_neg_ctrl_ok": true,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "missing_pairs": 0,
+    "observed_pairs": 1039380,
+    "pair_failures": 0,
+    "self_pairs": 0,
+    "sensitivity_pair_ok": true
+  },
+  "counts": {
+    "directed_pairs": 1039380,
+    "ecosystems": 30,
+    "entities": 1020,
+    "entities_per_eco": 34,
+    "logical_lines": 4172,
+    "logical_manifest_entries": 159935,
+    "max_svg_bytes": 1053,
+    "med_svg_bytes": 491,
+    "min_svg_bytes": 329,
+    "roles": 330,
+    "scenario_rows": 97200,
+    "stages_completed": 165,
+    "steps": 630,
+    "svg_chart_types": 6,
+    "svg_files": 9840,
+    "svg_unique_hashes": 9840,
+    "total_lines": 4706
+  },
+  "criteria": [
+    {
+      "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios",
+      "id": "C01_ExactDimensions",
+      "measured": "ent=1020 role=330 eco=30 sc=97200",
+      "status": "tercapai",
+      "threshold": "exact match"
+    },
+    {
+      "description": "All 330 roles used \u003e=3x; 1 role \u0026 1 eco/entity",
+      "id": "C02_RoleCoverage",
+      "measured": "unused=0 min_role=3",
+      "status": "tercapai",
+      "threshold": "unused=0 min\u003e=3"
+    },
+    {
+      "description": "Every scenario observed=1039380, missing=0, self_pairs=0",
+      "id": "C03_AllPairsBitmap",
+      "measured": "pair_fail=0 self=0",
+      "status": "tercapai",
+      "threshold": "fail=0 self=0"
+    },
+    {
+      "description": "Reference \u0026 sentinel trace valid",
+      "id": "C04_ReferenceTrace",
+      "measured": "trace_valid=true",
+      "status": "tercapai",
+      "threshold": "valid trace"
+    },
+    {
+      "description": "Independent food stock, meal demand, and budget ledgers residual=0",
+      "id": "C05_IndependentLedgers",
+      "measured": "ledger_fail=0",
+      "status": "tercapai",
+      "threshold": "unbalanced=0"
+    },
+    {
+      "description": "All scenario metrics finite and within locked bounds",
+      "id": "C06_FiniteBounds",
+      "measured": "non_finite=0 oob=0",
+      "status": "tercapai",
+      "threshold": "non_finite=0 oob=0"
+    },
+    {
+      "description": "Hand-calculated stock aging, donation matching, distribution, and stock ledger fixtures",
+      "id": "C07_HandFixtures",
+      "measured": "fixtures=true",
+      "status": "tercapai",
+      "threshold": "all pass"
+    },
+    {
+      "description": "Control benchmarks across 30 ecosystems substantively distinct",
+      "id": "C08_EcosystemDistinct",
+      "measured": "distinct=30/30",
+      "status": "tercapai",
+      "threshold": "\u003e=20/30 distinct"
+    },
+    {
+      "description": "Two full runs identical and worker 1/2/4/8 parity verified",
+      "id": "C09_DeterminismParity",
+      "measured": "run1==run2:true parity=true",
+      "status": "tercapai",
+      "threshold": "exact hash match"
+    },
+    {
+      "description": "97200 rows, \u003e=9840 SVGs (\u003e=6 types, \u003c=15360B, unique), \u003e=158205 manifest",
+      "id": "C10_OutputVolumes",
+      "measured": "svg=9840 types=6 manifest=159935",
+      "status": "tercapai",
+      "threshold": "tier 11e15 (1.5x)"
+    },
+    {
+      "description": "Zero constant metric columns (audit columns excluded)",
+      "id": "C11_NoConstantColumns",
+      "measured": "constant_columns=0",
+      "status": "tercapai",
+      "threshold": "constant=0"
+    },
+    {
+      "description": "Zero vacuous flags and zero hot-loop allocations",
+      "id": "C12_AntiVacuous",
+      "measured": "loop_allocs=0 vacuous_flags=0",
+      "status": "tercapai",
+      "threshold": "vacuous=0 allocs=0"
+    },
+    {
+      "description": "CRN 9 policies, H1..H3, POL_1xPOL_2, and placebo negative control",
+      "id": "C13_CRNAndHypotheses",
+      "measured": "h_all=true placebo_sig=false",
+      "status": "tercapai",
+      "threshold": "H1..H3 pass, placebo ns"
+    },
+    {
+      "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded",
+      "id": "C14_ArchiveAndSchema",
+      "measured": "archive_verified=true",
+      "status": "tercapai",
+      "threshold": "verified=true"
+    },
+    {
+      "description": "Pure Go 1.22+, vet/race clean, \u003e=4170 logical lines, \u003e=53 theory points",
+      "id": "C15_ScopePortabilityDocs",
+      "measured": "logical_lines=4172",
+      "status": "tercapai",
+      "threshold": "\u003e=4170 lines"
+    }
+  ],
+  "day": 18,
+  "determinism": {
+    "det_csv_fnv1a": "27f0dc7c749d2714",
+    "det_svg_fnv1a": "84ea37c57e955ef2",
+    "run1_hash": "27f0dc7c749d2714",
+    "run2_hash": "27f0dc7c749d2714",
+    "small_csv_fnv1a": "47212abcad5cacac",
+    "worker_parity_fnv1a": "7ab827eef26d8460"
+  },
+  "hypotheses": [
+    {
+      "id": "H1_POL1_RotationHandling",
+      "description": "On D1, POL_1 reduces spoiled_food_unit \u003e= 5% and increases handling_cost_credit_unit \u003e= 3%",
+      "passed": true,
+      "metric_a_pct_change": -99.9772557078734,
+      "metric_b_pct_change": 100,
+      "falsifier": "spoiled_food_pct \u003e -5.0 or handling_cost_pct \u003c 3.0"
+    },
+    {
+      "id": "H2_POL3_MatchingLoss",
+      "description": "POL_3 increases need_match_ratio \u003e= 5% and increases lost_donation_offer_unit \u003e= 3%",
+      "passed": true,
+      "metric_a_pct_change": 6.533147240720814,
+      "metric_b_pct_change": 80.53012553092121,
+      "falsifier": "need_match_pct \u003c 5.0 or lost_offer_pct \u003c 3.0"
+    },
+    {
+      "id": "H3_POL5_RouteConsolidation",
+      "description": "POL_5 reduces logistics_cost_credit_unit \u003e= 5% and increases delivery_wait_tick \u003e= 3%",
+      "passed": true,
+      "metric_a_pct_change": -60.0007928642889,
+      "metric_b_pct_change": 61.24672258693177,
+      "falsifier": "logistics_cost_pct \u003e -5.0 or delivery_wait_pct \u003c 3.0"
+    }
+  ],
+  "interaction": {
+    "name": "POL_1_x_POL_2_Substitutability",
+    "pol1_spoil_diff": -995.1081481481482,
+    "pol2_spoil_diff": -90.49212962962963,
+    "pol8_combo_spoil_diff": -995.2089814814815,
+    "expected_additive": -1085.6002777777778,
+    "interaction_gap": 90.39129629629633
+  },
+  "placebo": {
+    "mean_diff": 0,
+    "se": 0.000001,
+    "t_stat": 0,
+    "significant": false,
+    "zero_label_bitwise_equal": true
+  },
+  "policy_crn_summary": [
+    {
+      "policy_id": 0,
+      "policy_name": "POL_0_Control",
+      "n": 10800,
+      "mean_served_meals": 34811.08314814815,
+      "mean_unmet_meals": 69708.11212962963,
+      "mean_spoiled_food": 996.9978703703704,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 12070.628611111111,
+      "mean_need_match_ratio": 0.5537265098905277,
+      "mean_lost_donation_offers": 7455.72537037037,
+      "mean_delivery_wait_tick": 1.7741770963444348,
+      "se_spoiled_food": 0.000001,
+      "ci95_low_spoiled_food": 996.9978684103704,
+      "ci95_high_spoiled_food": 996.9978723303703,
+      "t_stat_vs_control": 0,
+      "cohens_d_vs_control": 0,
+      "vacuous": false
+    },
+    {
+      "policy_id": 1,
+      "policy_name": "POL_1_FEFORotation",
+      "n": 10800,
+      "mean_served_meals": 36190.27212962963,
+      "mean_unmet_meals": 68328.92314814815,
+      "mean_spoiled_food": 1.8897222222222223,
+      "mean_handling_cost": 5789.14,
+      "mean_logistics_cost": 17624.79,
+      "mean_need_match_ratio": 0.5491479476659301,
+      "mean_lost_donation_offers": 7690.736666666667,
+      "mean_delivery_wait_tick": 1.4302813694031773,
+      "se_spoiled_food": 12.926279290379426,
+      "ci95_low_spoiled_food": -23.44578518692145,
+      "ci95_high_spoiled_food": 27.2252296313659,
+      "t_stat_vs_control": -76.98333958239415,
+      "cohens_d_vs_control": -0.7407725305168605,
+      "vacuous": false
+    },
+    {
+      "policy_id": 2,
+      "policy_name": "POL_2_ColdStorageExpand",
+      "n": 10800,
+      "mean_served_meals": 34964.04481481481,
+      "mean_unmet_meals": 69555.15046296296,
+      "mean_spoiled_food": 906.5057407407407,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 12073.724444444444,
+      "mean_need_match_ratio": 0.5535082154202239,
+      "mean_lost_donation_offers": 7466.657962962963,
+      "mean_delivery_wait_tick": 1.7663893864902986,
+      "se_spoiled_food": 0.9375599785711903,
+      "ci95_low_spoiled_food": 904.6681231827412,
+      "ci95_high_spoiled_food": 908.3433582987403,
+      "t_stat_vs_control": -96.51876327692291,
+      "cohens_d_vs_control": -0.9287522326630201,
+      "vacuous": false
+    },
+    {
+      "policy_id": 3,
+      "policy_name": "POL_3_DonationMatching",
+      "n": 10800,
+      "mean_served_meals": 30377.915,
+      "mean_unmet_meals": 74141.28027777778,
+      "mean_spoiled_food": 414.23768518518517,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 8439.493611111111,
+      "mean_need_match_ratio": 0.5899022780925804,
+      "mean_lost_donation_offers": 13459.83037037037,
+      "mean_delivery_wait_tick": 1.9301055966232636,
+      "se_spoiled_food": 7.390739885615876,
+      "ci95_low_spoiled_food": 399.75183500937806,
+      "ci95_high_spoiled_food": 428.7235353609923,
+      "t_stat_vs_control": -78.8500467076881,
+      "cohens_d_vs_control": -0.7587349282049715,
+      "vacuous": false
+    },
+    {
+      "policy_id": 4,
+      "policy_name": "POL_4_WeekendHolidayPacks",
+      "n": 10800,
+      "mean_served_meals": 35500.95916666667,
+      "mean_unmet_meals": 80280.67833333333,
+      "mean_spoiled_food": 738.4069444444444,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 11387.9275,
+      "mean_need_match_ratio": 0.5546503961228066,
+      "mean_lost_donation_offers": 7410.766296296296,
+      "mean_delivery_wait_tick": 1.890556582198744,
+      "se_spoiled_food": 3.321263863281322,
+      "ci95_low_spoiled_food": 731.897267272413,
+      "ci95_high_spoiled_food": 744.9166216164758,
+      "t_stat_vs_control": -77.85919353918626,
+      "cohens_d_vs_control": -0.7492004391456061,
+      "vacuous": false
+    },
+    {
+      "policy_id": 5,
+      "policy_name": "POL_5_RouteConsolidation",
+      "n": 10800,
+      "mean_served_meals": 34822.51851851852,
+      "mean_unmet_meals": 69696.67675925927,
+      "mean_spoiled_food": 746.8523148148148,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 4828.155740740741,
+      "mean_need_match_ratio": 0.5500825207656403,
+      "mean_lost_donation_offers": 7641.227129629629,
+      "mean_delivery_wait_tick": 2.860802420743392,
+      "se_spoiled_food": 4.033051363114052,
+      "ci95_low_spoiled_food": 738.9475341431113,
+      "ci95_high_spoiled_food": 754.7570954865183,
+      "t_stat_vs_control": -62.0238953174179,
+      "cohens_d_vs_control": -0.5968252109616732,
+      "vacuous": false
+    },
+    {
+      "policy_id": 6,
+      "policy_name": "POL_6_ForecastProcurement",
+      "n": 10800,
+      "mean_served_meals": 37394.54814814815,
+      "mean_unmet_meals": 67124.64712962964,
+      "mean_spoiled_food": 1283.1695370370371,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 13012.900555555556,
+      "mean_need_match_ratio": 0.5532965181666036,
+      "mean_lost_donation_offers": 7477.739074074074,
+      "mean_delivery_wait_tick": 1.6663811748800321,
+      "se_spoiled_food": 3.5034323916981784,
+      "ci95_low_spoiled_food": 1276.3028095493087,
+      "ci95_high_spoiled_food": 1290.0362645247656,
+      "t_stat_vs_control": 81.68322795233219,
+      "cohens_d_vs_control": 0.7859972274426092,
+      "vacuous": false
+    },
+    {
+      "policy_id": 7,
+      "policy_name": "POL_7_CommunityFridges",
+      "n": 10800,
+      "mean_served_meals": 34943.035462962966,
+      "mean_unmet_meals": 70691.37907407408,
+      "mean_spoiled_food": 982.4594444444444,
+      "mean_handling_cost": 0,
+      "mean_logistics_cost": 12128.143333333333,
+      "mean_need_match_ratio": 0.5537788304785903,
+      "mean_lost_donation_offers": 7454.866574074074,
+      "mean_delivery_wait_tick": 1.7854368421164708,
+      "se_spoiled_food": 1.2258415794214559,
+      "ci95_low_spoiled_food": 980.0567949487784,
+      "ci95_high_spoiled_food": 984.8620939401105,
+      "t_stat_vs_control": -11.859954964806654,
+      "cohens_d_vs_control": -0.11412246985846601,
+      "vacuous": false
+    },
+    {
+      "policy_id": 8,
+      "policy_name": "POL_8_ComboRotationCold",
+      "n": 10800,
+      "mean_served_meals": 36190.336388888885,
+      "mean_unmet_meals": 68328.85888888889,
+      "mean_spoiled_food": 1.788888888888889,
+      "mean_handling_cost": 5789.368611111111,
+      "mean_logistics_cost": 17624.652222222223,
+      "mean_need_match_ratio": 0.549147553626634,
+      "mean_lost_donation_offers": 7690.754259259259,
+      "mean_delivery_wait_tick": 1.430276167685065,
+      "se_spoiled_food": 12.927368159246841,
+      "ci95_low_spoiled_food": -23.548752703234918,
+      "ci95_high_spoiled_food": 27.126530481012697,
+      "t_stat_vs_control": -76.98465528496739,
+      "cohens_d_vs_control": -0.7407851908707745,
+      "vacuous": false
+    }
+  ],
+  "project_id": "day018b_kimjang_go",
+  "project_title": "Kimjang: Federasi Makanan Sekolah dan Bank Pangan Sintetis",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "elapsed_sec": 105.695358834,
+    "go_version": "go1.27.4",
+    "language": "Go",
+    "os": "darwin",
+    "peak_rss_mb": 72.140625,
+    "small_mode": false,
+    "target_arch": "arm64",
+    "workers": 8
+  },
+  "schema_audit": {
+    "audit_columns_excluded": [
+      "_scenario",
+      "disruption",
+      "need",
+      "donation",
+      "cap_level",
+      "rule",
+      "policy",
+      "stock_residual",
+      "meal_residual",
+      "budget_residual",
+      "observed_pairs",
+      "missing_pairs",
+      "self_pairs"
+    ],
+    "metric_columns_checked": 13
+  },
+  "session": "b",
+  "spec_lock_hash": "d151af111713dc1928d71dfa3ba39c8f3c1233c1d6e5f743c1e2c04071e750cf",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis; bukan data gizi atau panduan operasi bank pangan dunia nyata.",
+  "vacuous_flags": []
+}
