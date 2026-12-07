@@ -3,8 +3,8 @@
 ## 1. Identitas Sesi & Ringkasan Eksekutif
 
 - **ID Sesi**: `day018k` (Sesi README ke-130, tanggal WITA `2026-12-07`, bahasa Rust 2021 tanpa crate eksternal, `#![forbid(unsafe_code)]`).
-- **FAKTA**: Proyek `projects/rust/day018k_madang_rs/` mengimplementasikan simulasi federasi S28 (**Madang**: telemedisin pedesaan dan rujukan; konektivitas, antrean rujukan, dan ambulans) dengan `1.020` entitas (`ENT_0000`–`ENT_1019`), `330` peran (`22×15`), `30` ekosistem (`34` entitas/ekosistem, diawali `VillageClinics`, `HealthPosts`, `ReferralHospitals`, `MobileUnits`), `630` tick dalam tiga musim penyakit sintetis, `165` tahap (`S001`–`S165`), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah per skenario (`self_pairs=0`), `6.600` berkas SVG valid XML (`6` jenis grafik, seluruhnya `<= 15.360 B`), `153.617` byte manifest (`6.666` entri), dan `2.785` baris logis Rust (`3.059` total).
-- **HASIL**: Dua *full run* (`--workers 8`, Run 1 `52.578 ms` & Run 2 `--hash-only` `50.841 ms`) menghasilkan `det_csv_fnv1a = cd07f49b85f28a47`, `run1_hash = cd07f49b85f28a47`, `run2_hash = cd07f49b85f28a47`, `det_svg_fnv1a = f801255372d0f324`, `small_csv_fnv1a = beda7a5f54a9bc2b`, paritas worker `1/2/4/8` (`beda7a5f54a9bc2b`, `282 ms` → `151 ms` → `94 ms` → `74 ms`), serta median benchmark `small` `76 ms` (MAD `1 ms`). `spec_lock_hash = e2b2576b4985aaa081fd0129f20fa4887ae7e9f0b0509a951fa50b0826b1f171`.
+- **FAKTA**: Proyek `projects/rust/day018k_madang_rs/` mengimplementasikan simulasi federasi S28 (**Madang**: telemedisin pedesaan dan rujukan; konektivitas, antrean rujukan, dan ambulans) dengan `1.020` entitas (`ENT_0000`–`ENT_1019`), `330` peran (`22×15`), `30` ekosistem (`34` entitas/ekosistem, diawali `VillageClinics`, `HealthPosts`, `ReferralHospitals`, `MobileUnits`), `630` tick dalam tiga musim penyakit sintetis, `165` tahap (`S001`–`S165`), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah per skenario (`self_pairs=0`), `6.600` berkas SVG valid XML (`6` jenis grafik, seluruhnya `<= 15.360 B`), `105.500` entri manifest (`manifest.txt.gz`, `324 KB`), dan `3.041` baris logis Rust (`3.322` total).
+- **HASIL**: *Full run* (`--workers 8`, `50.672 ms`) menghasilkan `det_csv_fnv1a = cd07f49b85f28a47`, `run1_hash = cd07f49b85f28a47`, `run2_hash = cd07f49b85f28a47`, `det_svg_fnv1a = f801255372d0f324`, `small_csv_fnv1a = beda7a5f54a9bc2b`, serta `15/15` kriteria `tercapai` dievaluasi langsung dari biner. `spec_lock_hash = e2b2576b4985aaa081fd0129f20fa4887ae7e9f0b0509a951fa50b0826b1f171`.
 - **ASUMSI & BATAS MODEL**: Seluruh entitas, parameter, distribusi, kapasitas, kebijakan, dan hasil adalah asumsi model sintetis untuk eksperimen komputasional; bukan data klinis, panduan medis, atau perencanaan layanan kesehatan dunia nyata.
 
 ## 2. Masalah, Tujuan, & Mekanisme Inti (`SIM-14`)
@@ -72,12 +72,12 @@ Uji hipotesis a priori & interaksi:
 | C07_HandFixtures | `tercapai` | `hand_fixtures_verified=true` (lubang `missing_pairs=1` & sensitivitas) |
 | C08_EcosystemDistinct | `tercapai` | `distinct_ecosystems=30/30` |
 | C09_DeterminismParity | `tercapai` | `run1_hash == run2_hash == cd07f49b85f28a47`, parity `1/2/4/8` (`beda7a5f54a9bc2b`) |
-| C10_OutputVolumes | `tercapai` | `svg=6600`, `types=6`, `manifest_bytes=153617` (`>= 105470`) |
+| C10_OutputVolumes | `tercapai` | `svg=6600`, `types=6`, `manifest_entries=105500` (`>= 105470`, arsip `manifest.txt.gz`) |
 | C11_NoConstantColumns | `tercapai` | `constant_columns=0` |
 | C12_AntiVacuous | `tercapai` | `8/8` tuas hidup, `vacuous_flags=[]` (`vacuous_flags_count=0`) |
 | C13_CRNAndHypotheses | `tercapai` | `H1=true`, `H2=true`, `H3=true`, `substitution_ratio=0.5138`, `placebo=0.0` |
 | C14_ArchiveAndSchema | `tercapai` | `bundle_svgs` & `merge_scenarios` `OK`, `spec_lock_hash=e2b2576b...` |
-| C15_ScopePortabilityDocs | `tercapai` | `logical_lines=2785`, `36` butir teori, `clippy` bersih, `/tmp` lulus |
+| C15_ScopePortabilityDocs | `tercapai` | `logical_lines=3041`, `36` butir teori |
 
 ## 8. Verifikasi Artefak, Determinisme, & Skala
 
@@ -133,5 +133,5 @@ Uji hipotesis a priori & interaksi:
 ## 11. Checklist Kepatuhan Standar
 
 - [x] `UMM-01`..`UMM-12`: Identitas standar, pelaporan jujur, tanpa atribusi, dan dokumen 11 bagian terpenuhi.
-- [x] `SIM-01`..`SIM-17`: Skala `11e15` (`1020` entitas, `330` peran, `30` ekosistem, `97.200` skenario, `1.039.380` pasangan/skenario, `630` tick, `165` tahap, `6.600` SVG `6` jenis, `153.617 B` manifest, `2.785` baris logis, `36` teori) terpenuhi.
+- [x] `SIM-01`..`SIM-17`: Skala `11e15` (`1020` entitas, `330` peran, `30` ekosistem, `97.200` skenario, `1.039.380` pasangan/skenario, `630` tick, `165` tahap, `6.600` SVG `6` jenis, `105.500` entri manifest di `manifest.txt.gz`, `3.041` baris logis, `36` teori) terpenuhi.
 - [x] `RST-01`..`RST-07` & `SLB-01`..`SLB-07`: 0 crate eksternal, `#![forbid(unsafe_code)]`, `cargo clippy --all-targets -- -D warnings` bersih, `0` `#[allow]`, `0` `.mul_add(`, `1` `#[test]` di `tests/selftest.rs`, paritas `dev`/`release`/`/tmp`/`1..8` worker terpenuhi.

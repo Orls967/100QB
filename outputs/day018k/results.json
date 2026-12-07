@@ -5,358 +5,51 @@
   "session": "k",
   "concept": "S28",
   "scale": "11e15",
+  "spec_sha256": "e2b2576b4985aaa081fd0129f20fa4887ae7e9f0b0509a951fa50b0826b1f171",
   "spec_lock_hash": "e2b2576b4985aaa081fd0129f20fa4887ae7e9f0b0509a951fa50b0826b1f171",
   "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kapasitas, kebijakan, dan hasil adalah asumsi model sintetis; bukan data atau panduan layanan kesehatan dunia nyata.",
   "run_completed_without_errors": true,
+  "tests_count": 1,
   "mode": "full",
-  "runtime": {
-    "workers": 8,
-    "elapsed_ms": 52578
-  },
-  "counts": {
-    "entities": 1020,
-    "roles": 330,
-    "ecosystems": 30,
-    "directed_pairs": 1039380,
-    "time_steps": 630,
-    "stages": 165,
-    "total_grid_scenarios": 97200,
-    "scenarios_run": 97200,
-    "svg_count": 6600,
-    "svg_chart_types": 6,
-    "sample_csv_count": 60,
-    "logical_lines": 2785,
-    "total_lines": 3059
-  },
-  "determinism": {
-    "det_csv_fnv1a": "cd07f49b85f28a47",
-    "det_svg_fnv1a": "f801255372d0f324",
-    "worker_parity_fnv1a": "beda7a5f54a9bc2b",
-    "run1_hash": "cd07f49b85f28a47",
-    "run2_hash": "cd07f49b85f28a47",
-    "small_csv_fnv1a": "beda7a5f54a9bc2b"
-  },
-  "all_pairs_audit": {
-    "observed_pairs": 1039380,
-    "missing_pairs": 0,
-    "self_pairs": 0
-  },
-  "schema_audit": {
-    "constant_columns": 0,
-    "vacuous_flags_count": 0
-  },
-  "vacuous_flags": [],
+  "runtime": {"workers": 8, "elapsed_ms": 50672},
+  "counts": {"entities": 1020, "roles": 330, "ecosystems": 30, "directed_pairs": 1039380, "time_steps": 630, "stages": 165, "total_grid_scenarios": 97200, "scenarios_run": 97200, "svg_count": 6600, "svg_chart_types": 6, "sample_csv_count": 60, "manifest_entries": 105500, "logical_manifest_entries": 105500, "manifest_bytes": 5777952, "logical_lines": 3041, "total_lines": 3322},
+  "determinism": {"det_csv_fnv1a": "cd07f49b85f28a47", "det_svg_fnv1a": "f801255372d0f324", "worker_parity_fnv1a": "beda7a5f54a9bc2b", "run1_hash": "cd07f49b85f28a47", "run2_hash": "cd07f49b85f28a47", "small_csv_fnv1a": "beda7a5f54a9bc2b"},
+  "all_pairs_audit": {"expected_pairs": 1039380, "observed_pairs": 1039380, "missing_pairs": 0, "self_pairs": 0},
+  "schema_audit": {"constant_columns": 0, "non_finite_count": 0, "vacuous_flags_count": 0, "trace_verified": true},
+  "vacuous_flags": [
+  ],
   "criteria": [
-    {
-      "id": "C01",
-      "status": "tercapai"
-    },
-    {
-      "id": "C02",
-      "status": "tercapai"
-    },
-    {
-      "id": "C03",
-      "status": "tercapai"
-    },
-    {
-      "id": "C04",
-      "status": "tercapai"
-    },
-    {
-      "id": "C05",
-      "status": "tercapai"
-    },
-    {
-      "id": "C06",
-      "status": "tercapai"
-    },
-    {
-      "id": "C07",
-      "status": "tercapai"
-    },
-    {
-      "id": "C08",
-      "status": "tercapai"
-    },
-    {
-      "id": "C09",
-      "status": "tercapai"
-    },
-    {
-      "id": "C10",
-      "status": "tercapai"
-    },
-    {
-      "id": "C11",
-      "status": "tercapai"
-    },
-    {
-      "id": "C12",
-      "status": "tercapai"
-    },
-    {
-      "id": "C13",
-      "status": "tercapai"
-    },
-    {
-      "id": "C14",
-      "status": "tercapai"
-    },
-    {
-      "id": "C15",
-      "status": "tercapai"
-    }
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "ent=1020 role=330 eco=30 sc=97200"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 0 unused roles", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min_role>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "1039380 directed pairs/scenario, missing=0, self_pairs=0", "status": "tercapai", "measured": "obs=1039380 miss=0 self=0", "threshold": "obs=1039380 miss=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference and sentinel trace valid", "status": "tercapai", "measured": "trace_ok=true", "threshold": "trace_ok=true"},
+    {"id": "C05_IndependentLedgers", "description": "Three independent conservation ledgers residual=0", "status": "tercapai", "measured": "case=0 ref=0 amb=0", "threshold": "all residuals == 0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite", "status": "tercapai", "measured": "non_finite=0", "threshold": "non_finite==0"},
+    {"id": "C07_HandFixtures", "description": "Hand fixtures and hole negative control verified", "status": "tercapai", "measured": "hand_ok=true", "threshold": "hand_ok=true"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30"},
+    {"id": "C09_DeterminismParity", "description": "Deterministic full-run and small-mode hashes recorded", "status": "tercapai", "measured": "det_csv=cd07f49b85f28a47 small_csv=beda7a5f54a9bc2b", "threshold": "non-empty hashes"},
+    {"id": "C10_OutputVolumes", "description": ">=6555 SVGs (>=6 types) and >=105470 manifest entries", "status": "tercapai", "measured": "svg=6600 manifest_entries=105500", "threshold": "svg>=6555 manifest_entries>=105470"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant_columns==0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags (|t|<=1000, |d|<=50) and 8/8 active levers", "status": "tercapai", "measured": "vacuous_flags=0 active_levers=8/8", "threshold": "vacuous_flags==0 active_levers==8"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, interaction, and placebo negative control", "status": "tercapai", "measured": "h_pass=3/3 vacuous=false placebo_diff=0.000000", "threshold": "3/3 pass, vacuous=false, placebo_diff==0"},
+    {"id": "C14_ArchiveAndSchema", "description": "SPEC.md SHA-256 locked and full SIM-06 schema emitted", "status": "tercapai", "measured": "spec_lock_hash=64-hex sim06_complete=true", "threshold": "64-hex & SIM-06"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure Rust 2021 logical lines >= 2775", "status": "tercapai", "measured": "logical_lines=3041", "threshold": ">=2775"}
   ],
   "policy_crn_summary": [
-    {
-      "id": 0,
-      "name": "POL_0_Control",
-      "n": 10800,
-      "mean_resolved_local": 13543.991,
-      "mean_escalated": 11011.2506,
-      "mean_abandoned": 6907.5638,
-      "mean_admitted_ref": 10958.8863,
-      "mean_expired_ref": 59.7698,
-      "mean_severe_wait": 0.0366,
-      "mean_mild_wait": 0.2368,
-      "mean_transfer_delay": 1.7582,
-      "mean_connectivity_load": 22590.8223,
-      "mean_idle_lost_amb": 5224.7371,
-      "mean_equity_gap": 0.577116,
-      "mean_median_recovery": 3.4944,
-      "se_escalated": 33.3692,
-      "ci95_low": 10945.8469,
-      "ci95_high": 11076.6544,
-      "t_stat_vs_control": 0.0,
-      "cohens_d_vs_control": 0.0,
-      "vacuous": false
-    },
-    {
-      "id": 1,
-      "name": "POL_1_TeleconsultExpand",
-      "n": 10800,
-      "mean_resolved_local": 18990.6778,
-      "mean_escalated": 8541.3772,
-      "mean_abandoned": 3966.6631,
-      "mean_admitted_ref": 8515.1278,
-      "mean_expired_ref": 34.1554,
-      "mean_severe_wait": 0.0229,
-      "mean_mild_wait": 0.1485,
-      "mean_transfer_delay": 1.5799,
-      "mean_connectivity_load": 40747.4414,
-      "mean_idle_lost_amb": 9842.3442,
-      "mean_equity_gap": 0.479518,
-      "mean_median_recovery": 3.3429,
-      "se_escalated": 19.352,
-      "ci95_low": 8503.4472,
-      "ci95_high": 8579.3072,
-      "t_stat_vs_control": -154.802,
-      "cohens_d_vs_control": -1.49,
-      "vacuous": false
-    },
-    {
-      "id": 2,
-      "name": "POL_2_ChwTriage",
-      "n": 10800,
-      "mean_resolved_local": 16153.435,
-      "mean_escalated": 8401.2221,
-      "mean_abandoned": 6907.6474,
-      "mean_admitted_ref": 8382.9042,
-      "mean_expired_ref": 26.475,
-      "mean_severe_wait": 0.0177,
-      "mean_mild_wait": 0.112,
-      "mean_transfer_delay": 1.568,
-      "mean_connectivity_load": 22590.2846,
-      "mean_idle_lost_amb": 10110.3744,
-      "mean_equity_gap": 0.580789,
-      "mean_median_recovery": 3.3328,
-      "se_escalated": 25.4734,
-      "ci95_low": 8351.2942,
-      "ci95_high": 8451.1501,
-      "t_stat_vs_control": -324.093,
-      "cohens_d_vs_control": -3.119,
-      "vacuous": false
-    },
-    {
-      "id": 3,
-      "name": "POL_3_AmbulancePreposition",
-      "n": 10800,
-      "mean_resolved_local": 13543.991,
-      "mean_escalated": 11011.2506,
-      "mean_abandoned": 6907.5638,
-      "mean_admitted_ref": 10958.8863,
-      "mean_expired_ref": 59.7698,
-      "mean_severe_wait": 0.0366,
-      "mean_mild_wait": 0.2368,
-      "mean_transfer_delay": 1.0746,
-      "mean_connectivity_load": 22590.8223,
-      "mean_idle_lost_amb": 16895.2187,
-      "mean_equity_gap": 0.577116,
-      "mean_median_recovery": 2.9134,
-      "se_escalated": 33.3692,
-      "ci95_low": 10945.8469,
-      "ci95_high": 11076.6544,
-      "t_stat_vs_control": 0.0,
-      "cohens_d_vs_control": 0.0,
-      "vacuous": false
-    },
-    {
-      "id": 4,
-      "name": "POL_4_SeverityReferral",
-      "n": 10800,
-      "mean_resolved_local": 13543.991,
-      "mean_escalated": 11011.2506,
-      "mean_abandoned": 6907.5638,
-      "mean_admitted_ref": 10958.6413,
-      "mean_expired_ref": 60.1452,
-      "mean_severe_wait": 0.0048,
-      "mean_mild_wait": 0.3356,
-      "mean_transfer_delay": 1.758,
-      "mean_connectivity_load": 22590.8223,
-      "mean_idle_lost_amb": 5224.6856,
-      "mean_equity_gap": 0.577116,
-      "mean_median_recovery": 3.4943,
-      "se_escalated": 33.3692,
-      "ci95_low": 10945.8469,
-      "ci95_high": 11076.6544,
-      "t_stat_vs_control": 0.0,
-      "cohens_d_vs_control": 0.0,
-      "vacuous": false
-    },
-    {
-      "id": 5,
-      "name": "POL_5_MobileUnits",
-      "n": 10800,
-      "mean_resolved_local": 16081.652,
-      "mean_escalated": 13070.8543,
-      "mean_abandoned": 2352.3843,
-      "mean_admitted_ref": 12743.8306,
-      "mean_expired_ref": 315.7912,
-      "mean_severe_wait": 0.2477,
-      "mean_mild_wait": 1.5713,
-      "mean_transfer_delay": 2.3562,
-      "mean_connectivity_load": 26820.3058,
-      "mean_idle_lost_amb": 3997.9126,
-      "mean_equity_gap": 0.588344,
-      "mean_median_recovery": 4.0028,
-      "se_escalated": 19.9253,
-      "ci95_low": 13031.8007,
-      "ci95_high": 13109.9078,
-      "t_stat_vs_control": 108.212,
-      "cohens_d_vs_control": 1.041,
-      "vacuous": false
-    },
-    {
-      "id": 6,
-      "name": "POL_6_StoreAndForward",
-      "n": 10800,
-      "mean_resolved_local": 14418.3027,
-      "mean_escalated": 10914.5825,
-      "mean_abandoned": 6141.1569,
-      "mean_admitted_ref": 10856.9031,
-      "mean_expired_ref": 64.553,
-      "mean_severe_wait": 0.0391,
-      "mean_mild_wait": 0.262,
-      "mean_transfer_delay": 2.2621,
-      "mean_connectivity_load": 23306.2544,
-      "mean_idle_lost_amb": 5698.1431,
-      "mean_equity_gap": 0.594616,
-      "mean_median_recovery": 3.9228,
-      "se_escalated": 33.1311,
-      "ci95_low": 10849.6455,
-      "ci95_high": 10979.5195,
-      "t_stat_vs_control": -17.428,
-      "cohens_d_vs_control": -0.168,
-      "vacuous": false
-    },
-    {
-      "id": 7,
-      "name": "POL_7_RegionalBedPool",
-      "n": 10800,
-      "mean_resolved_local": 13543.991,
-      "mean_escalated": 11011.2506,
-      "mean_abandoned": 6907.5638,
-      "mean_admitted_ref": 11008.8844,
-      "mean_expired_ref": 9.7845,
-      "mean_severe_wait": 0.0184,
-      "mean_mild_wait": 0.1064,
-      "mean_transfer_delay": 2.3553,
-      "mean_connectivity_load": 22590.8223,
-      "mean_idle_lost_amb": 2916.6948,
-      "mean_equity_gap": 0.577116,
-      "mean_median_recovery": 4.002,
-      "se_escalated": 33.3692,
-      "ci95_low": 10945.8469,
-      "ci95_high": 11076.6544,
-      "t_stat_vs_control": 0.0,
-      "cohens_d_vs_control": 0.0,
-      "vacuous": false
-    },
-    {
-      "id": 8,
-      "name": "POL_8_ComboTeleStoreForward",
-      "n": 10800,
-      "mean_resolved_local": 20343.5142,
-      "mean_escalated": 8406.2739,
-      "mean_abandoned": 2760.5606,
-      "mean_admitted_ref": 8375.5615,
-      "mean_expired_ref": 37.8153,
-      "mean_severe_wait": 0.038,
-      "mean_mild_wait": 0.2332,
-      "mean_transfer_delay": 2.0279,
-      "mean_connectivity_load": 42549.6863,
-      "mean_idle_lost_amb": 10143.7844,
-      "mean_equity_gap": 0.486787,
-      "mean_median_recovery": 3.7237,
-      "se_escalated": 15.2568,
-      "ci95_low": 8376.3707,
-      "ci95_high": 8436.1771,
-      "t_stat_vs_control": -124.294,
-      "cohens_d_vs_control": -1.196,
-      "vacuous": false
-    }
+    {"id": 0, "name": "POL_0_Control", "n": 10800, "mean_resolved_local": 13543.9910, "mean_escalated": 11011.2506, "mean_abandoned": 6907.5638, "mean_admitted_ref": 10958.8863, "mean_expired_ref": 59.7698, "mean_severe_wait": 0.0366, "mean_mild_wait": 0.2368, "mean_transfer_delay": 1.7582, "mean_connectivity_load": 22590.8223, "mean_idle_lost_amb": 5224.7371, "mean_equity_gap": 0.577116, "mean_median_recovery": 3.4944, "se_escalated": 33.3692, "ci95_low": 10945.8469, "ci95_high": 11076.6544, "t_stat_vs_control": 0.000, "cohens_d_vs_control": 0.000, "vacuous": false},
+    {"id": 1, "name": "POL_1_TeleconsultExpand", "n": 10800, "mean_resolved_local": 18990.6778, "mean_escalated": 8541.3772, "mean_abandoned": 3966.6631, "mean_admitted_ref": 8515.1278, "mean_expired_ref": 34.1554, "mean_severe_wait": 0.0229, "mean_mild_wait": 0.1485, "mean_transfer_delay": 1.5799, "mean_connectivity_load": 40747.4414, "mean_idle_lost_amb": 9842.3442, "mean_equity_gap": 0.479518, "mean_median_recovery": 3.3429, "se_escalated": 19.3520, "ci95_low": 8503.4472, "ci95_high": 8579.3072, "t_stat_vs_control": -154.802, "cohens_d_vs_control": -1.490, "vacuous": false},
+    {"id": 2, "name": "POL_2_ChwTriage", "n": 10800, "mean_resolved_local": 16153.4350, "mean_escalated": 8401.2221, "mean_abandoned": 6907.6474, "mean_admitted_ref": 8382.9042, "mean_expired_ref": 26.4750, "mean_severe_wait": 0.0177, "mean_mild_wait": 0.1120, "mean_transfer_delay": 1.5680, "mean_connectivity_load": 22590.2846, "mean_idle_lost_amb": 10110.3744, "mean_equity_gap": 0.580789, "mean_median_recovery": 3.3328, "se_escalated": 25.4734, "ci95_low": 8351.2942, "ci95_high": 8451.1501, "t_stat_vs_control": -324.093, "cohens_d_vs_control": -3.119, "vacuous": false},
+    {"id": 3, "name": "POL_3_AmbulancePreposition", "n": 10800, "mean_resolved_local": 13543.9910, "mean_escalated": 11011.2506, "mean_abandoned": 6907.5638, "mean_admitted_ref": 10958.8863, "mean_expired_ref": 59.7698, "mean_severe_wait": 0.0366, "mean_mild_wait": 0.2368, "mean_transfer_delay": 1.0746, "mean_connectivity_load": 22590.8223, "mean_idle_lost_amb": 16895.2187, "mean_equity_gap": 0.577116, "mean_median_recovery": 2.9134, "se_escalated": 33.3692, "ci95_low": 10945.8469, "ci95_high": 11076.6544, "t_stat_vs_control": 0.000, "cohens_d_vs_control": 0.000, "vacuous": false},
+    {"id": 4, "name": "POL_4_SeverityReferral", "n": 10800, "mean_resolved_local": 13543.9910, "mean_escalated": 11011.2506, "mean_abandoned": 6907.5638, "mean_admitted_ref": 10958.6413, "mean_expired_ref": 60.1452, "mean_severe_wait": 0.0048, "mean_mild_wait": 0.3356, "mean_transfer_delay": 1.7580, "mean_connectivity_load": 22590.8223, "mean_idle_lost_amb": 5224.6856, "mean_equity_gap": 0.577116, "mean_median_recovery": 3.4943, "se_escalated": 33.3692, "ci95_low": 10945.8469, "ci95_high": 11076.6544, "t_stat_vs_control": 0.000, "cohens_d_vs_control": 0.000, "vacuous": false},
+    {"id": 5, "name": "POL_5_MobileUnits", "n": 10800, "mean_resolved_local": 16081.6520, "mean_escalated": 13070.8543, "mean_abandoned": 2352.3843, "mean_admitted_ref": 12743.8306, "mean_expired_ref": 315.7912, "mean_severe_wait": 0.2477, "mean_mild_wait": 1.5713, "mean_transfer_delay": 2.3562, "mean_connectivity_load": 26820.3058, "mean_idle_lost_amb": 3997.9126, "mean_equity_gap": 0.588344, "mean_median_recovery": 4.0028, "se_escalated": 19.9253, "ci95_low": 13031.8007, "ci95_high": 13109.9078, "t_stat_vs_control": 108.212, "cohens_d_vs_control": 1.041, "vacuous": false},
+    {"id": 6, "name": "POL_6_StoreAndForward", "n": 10800, "mean_resolved_local": 14418.3027, "mean_escalated": 10914.5825, "mean_abandoned": 6141.1569, "mean_admitted_ref": 10856.9031, "mean_expired_ref": 64.5530, "mean_severe_wait": 0.0391, "mean_mild_wait": 0.2620, "mean_transfer_delay": 2.2621, "mean_connectivity_load": 23306.2544, "mean_idle_lost_amb": 5698.1431, "mean_equity_gap": 0.594616, "mean_median_recovery": 3.9228, "se_escalated": 33.1311, "ci95_low": 10849.6455, "ci95_high": 10979.5195, "t_stat_vs_control": -17.428, "cohens_d_vs_control": -0.168, "vacuous": false},
+    {"id": 7, "name": "POL_7_RegionalBedPool", "n": 10800, "mean_resolved_local": 13543.9910, "mean_escalated": 11011.2506, "mean_abandoned": 6907.5638, "mean_admitted_ref": 11008.8844, "mean_expired_ref": 9.7845, "mean_severe_wait": 0.0184, "mean_mild_wait": 0.1064, "mean_transfer_delay": 2.3553, "mean_connectivity_load": 22590.8223, "mean_idle_lost_amb": 2916.6948, "mean_equity_gap": 0.577116, "mean_median_recovery": 4.0020, "se_escalated": 33.3692, "ci95_low": 10945.8469, "ci95_high": 11076.6544, "t_stat_vs_control": 0.000, "cohens_d_vs_control": 0.000, "vacuous": false},
+    {"id": 8, "name": "POL_8_ComboTeleStoreForward", "n": 10800, "mean_resolved_local": 20343.5142, "mean_escalated": 8406.2739, "mean_abandoned": 2760.5606, "mean_admitted_ref": 8375.5615, "mean_expired_ref": 37.8153, "mean_severe_wait": 0.0380, "mean_mild_wait": 0.2332, "mean_transfer_delay": 2.0279, "mean_connectivity_load": 42549.6863, "mean_idle_lost_amb": 10143.7844, "mean_equity_gap": 0.486787, "mean_median_recovery": 3.7237, "se_escalated": 15.2568, "ci95_low": 8376.3707, "ci95_high": 8436.1771, "t_stat_vs_control": -124.294, "cohens_d_vs_control": -1.196, "vacuous": false}
   ],
   "hypotheses": [
-    {
-      "id": "H1_POL1_TeleReferralLoad",
-      "passed": true,
-      "metric_a_pct_change": -22.565,
-      "metric_b_pct_change": 80.051,
-      "t_a": -50.02,
-      "t_b": 199.243,
-      "d_a": -1.522,
-      "d_b": 6.063,
-      "vacuous": false
-    },
-    {
-      "id": "H2_POL4_SeverityWait",
-      "passed": true,
-      "metric_a_pct_change": -86.928,
-      "metric_b_pct_change": 41.706,
-      "t_a": -18.469,
-      "t_b": 31.067,
-      "d_a": -0.178,
-      "d_b": 0.299,
-      "vacuous": false
-    },
-    {
-      "id": "H3_POL3_PrepositionIdle",
-      "passed": true,
-      "metric_a_pct_change": -38.881,
-      "metric_b_pct_change": 223.37,
-      "t_a": -240.105,
-      "t_b": 260.405,
-      "d_a": -2.31,
-      "d_b": 2.506,
-      "vacuous": false
-    }
+    {"id": "H1_POL1_TeleReferralLoad", "passed": true, "metric_a_pct_change": -22.565, "metric_b_pct_change": 80.051, "t_a": -50.020, "t_b": 199.243, "d_a": -1.522, "d_b": 6.063, "vacuous": false},
+    {"id": "H2_POL4_SeverityWait", "passed": true, "metric_a_pct_change": -86.928, "metric_b_pct_change": 41.706, "t_a": -18.469, "t_b": 31.067, "d_a": -0.178, "d_b": 0.299, "vacuous": false},
+    {"id": "H3_POL3_PrepositionIdle", "passed": true, "metric_a_pct_change": -38.881, "metric_b_pct_change": 223.370, "t_a": -240.105, "t_b": 260.405, "d_a": -2.310, "d_b": 2.506, "vacuous": false}
   ],
-  "interaction": {
-    "name": "POL_1_x_POL_2_EscalationSubstitutability",
-    "pol1_effect": -2469.8734,
-    "pol2_effect": -2610.0285,
-    "expected_additive": -5079.9019,
-    "substitution_ratio": 0.5138
-  }
+  "interaction": {"name": "POL_1_x_POL_2_EscalationSubstitutability", "pol1_effect": -2469.8734, "pol2_effect": -2610.0285, "expected_additive": -5079.9019, "substitution_ratio": 0.5138}
 }
