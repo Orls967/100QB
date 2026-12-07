@@ -77,6 +77,7 @@ Dari `outputs/day018g/results.json`, **14/15 kriteria berstatus `tercapai`** (`C
 
 ## 8. Bagian yang Belum Tercapai / Sebagian & Batas Model
 
+- **DEVIASI VOLUME (HITUNG ULANG STATIS, BUKAN RUN ULANG)**: Target volume `7,8×` terpenuhi secara total, tetapi **tidak** secara non-katalog maupun butir teori unik: `logic_lines_total = 835.536` (`835.543` tercatat saat run), `logic_lines_catalog = 832.490` (`99,6%`, berasal dari `34` berkas tabel statis `cat_01.rs`–`cat_34.rs`), `logic_lines_non_catalog = 3.046`, serta `theory_items_total = 10.335` dengan hanya `theory_items_unique = 150` kalimat unik (`25` judul tebal unik yang diulang secara siklik ~`69×`). Generator `src/main.rs` telah diperbarui agar melaporkan rincian ini; `outputs/day018g/results.json` tidak dijalankan ulang.
 - **FAKTA**: `C13_CRNAndHypotheses` berstatus `sebagian` karena H1 (`-1,33%`) tidak melampaui ambang `-5,0%` pada `D1_StormSedimentPulse`. Penyebabnya (hipotesis berbasis kode `src/dredging.rs`): keterbatasan anggaran `levy_per_tick` pada kelas kapasitas rendah menahan volume pengerukan ekstra `POL_2` saat pulsa badai `D1` berlangsung.
 - **BATAS MODEL**: Parameter erosi, kapasitas angkut, efisiensi perangkap, dan biaya keruk bersifat sintetis tanpa kalibrasi sungai nyata; tidak boleh dipakai sebagai dasar rekayasa sipil atau tata air dunia nyata.
 
