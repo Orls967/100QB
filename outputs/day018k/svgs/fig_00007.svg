@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#ffffff"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#1e293b">Madang #00007 [line_series] sc=7 POL_7_RegionalBedPool</text>
+<polyline fill="none" stroke="#0369a1" stroke-width="2.5" points="30,127.1 68,105.4 106,142.6 144,120.9 182,99.2 220,136.4 258,114.7 296,93.0 334,130.2 372,108.5"/>
+<line x1="24" y1="185" x2="396" y2="185" stroke="#475569" stroke-width="1"/>
+</svg>

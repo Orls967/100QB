@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#ffffff"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#1e293b">Madang #00001 [line_series] sc=1 POL_1_TeleconsultExpand</text>
+<polyline fill="none" stroke="#0369a1" stroke-width="2.5" points="30,145.7 68,124.0 106,102.3 144,139.5 182,117.8 220,96.1 258,133.3 296,111.6 334,148.8 372,127.1"/>
+<line x1="24" y1="185" x2="396" y2="185" stroke="#475569" stroke-width="1"/>
+</svg>
