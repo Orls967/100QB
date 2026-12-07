@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day019b] — 2026-12-08
+
+### Ringkasan Sesi 19b — `Komorebi` (`day019b_komorebi_cpp`, Konsep S31, Skala `11e15`)
+
+- **Proyek:** `projects/cpp/day019b_komorebi_cpp` (C++20 tanpa pustaka eksternal, 2.780 baris logika non-katalog, 0 peringatan, `-O0 == -O2`).
+- **Hasil Biner (`outputs/day019b/results.json`):** `97.200` skenario (`64,91 detik`, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = 941acfd431ebbb53`, `worker_parity_fnv1a = small_csv_fnv1a = 5a3bb54a4f0fa9df`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 hampa`; `H1_POL2_PeakFlexWait`, `H2_POL5_ReservationNoShow`, dan `H3_POL4_HighwayIdle` seluruhnya didukung dan non-hampa.
+- **Arsip:** `scenarios_all.csv.gz` (`5,1 MB`), `svgs_all.tar.gz` (`313 KB`, 6.600 SVG, 6 jenis, 6.600 hash unik), `manifest.txt.gz` (`254 KB`, 105.500 entri logis nyata), `traces/trace_sentinel.csv.gz` (`4,5 KB`).
+
+---
+
 ## [day019a] — 2026-12-08
 
 ### Ringkasan Sesi 19a — `Xenia` (`day019a_xenia_rs`, Konsep S30, Skala `11e15`)
