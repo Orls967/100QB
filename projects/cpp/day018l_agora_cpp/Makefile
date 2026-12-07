@@ -1,5 +1,7 @@
 CXX ?= c++
-CXXFLAGS = -std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -Iinclude
+LOGICAL_LINES := $(shell python3 -c 'import glob; files=sorted(glob.glob("include/*.hpp")+glob.glob("src/*.cpp")+glob.glob("tests/*.cpp")); print(sum(1 for f in files for l in open(f) if l.strip() and not l.strip().startswith("//") and not l.strip().startswith("/*") and not l.strip().startswith("*")))')
+TOTAL_LINES := $(shell python3 -c 'import glob; files=sorted(glob.glob("include/*.hpp")+glob.glob("src/*.cpp")+glob.glob("tests/*.cpp")); print(sum(1 for f in files for _ in open(f)))')
+CXXFLAGS = -std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -Iinclude -DAGORA_LOGICAL_LINES=$(LOGICAL_LINES) -DAGORA_TOTAL_LINES=$(TOTAL_LINES)
 LDFLAGS = -lpthread -lm
 
 WORKERS ?= 8
@@ -40,6 +42,7 @@ run: $(BIN)
 	./$(BIN) small --workers $(WORKERS) --out $(OUT_DIR)
 	./$(BIN) run --workers $(WORKERS) --out $(RUN_DIR) --small-out $(OUT_DIR)
 	gzip -n -9 -c $(RUN_DIR)/scenarios_all.csv > $(RUN_DIR)/scenarios_all.csv.gz
+	@if [ -f $(RUN_DIR)/manifest.txt ]; then gzip -n -9 -c $(RUN_DIR)/manifest.txt > $(RUN_DIR)/manifest.txt.gz; fi
 
 workers: $(BIN)
 	@mkdir -p $(RUN_DIR)

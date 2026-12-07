@@ -220,7 +220,7 @@ void EvaluateHypotheses(
             std::snprintf(vbuf, sizeof(vbuf), "%s: ta=%.2f tb=%.2f", id, ta, tb);
             out_vac_flags.emplace_back(vbuf);
         }
-        const bool passed = (pa >= min_a_pct && pb >= min_b_pct && std::abs(ta) >= 3.0 && std::abs(tb) >= 3.0);
+        const bool passed = (!vac && pa >= min_a_pct && pb >= min_b_pct && std::abs(ta) >= 3.0 && std::abs(tb) >= 3.0);
         out_hyps.push_back(HypothesisCheck{id, desc, passed, pa, pb, ta, tb, da, db, vac});
     };
 

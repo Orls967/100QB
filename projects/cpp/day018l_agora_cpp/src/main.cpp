@@ -6,7 +6,15 @@
 #include <cmath>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
+
+#ifndef AGORA_LOGICAL_LINES
+#define AGORA_LOGICAL_LINES 0
+#endif
+#ifndef AGORA_TOTAL_LINES
+#define AGORA_TOTAL_LINES 0
+#endif
 #include <string>
 #include <vector>
 
@@ -117,7 +125,29 @@ int main(int argc, char** argv) {
     const auto [svg_names, det_svg_fnv1a] = agora::GenerateSvgs(
         out_dir, res.rows, policies, res.registry.ecosystems, target_svgs
     );
-    const std::size_t manifest_bytes = agora::WriteManifest(out_dir, svg_names, sample_count);
+    const auto [manifest_entries, manifest_bytes] = agora::WriteManifest(
+        out_dir, svg_names, sample_count, res.rows, res.traces, res.registry.ecosystems
+    );
+
+    if (small_mode) {
+        std::ofstream sf(out_dir + "/small_hash.txt");
+        sf << det_hash << "\n";
+    }
+    std::string small_hash = det_hash;
+    if (!small_mode) {
+        std::ifstream sf(small_out + "/small_hash.txt");
+        if (sf) {
+            std::getline(sf, small_hash);
+        }
+    }
+    std::size_t non_finite_count = 0;
+    for (const auto& r : res.rows) {
+        if (!std::isfinite(r.purchasing_customer_unit) ||
+            !std::isfinite(r.fee_revenue_unit) ||
+            !std::isfinite(r.slot_utilization_ratio)) {
+            ++non_finite_count;
+        }
+    }
 
     const auto elapsed_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now() - t_start
@@ -129,10 +159,17 @@ int main(int argc, char** argv) {
     rmeta.elapsed_ms = elapsed_ms;
     rmeta.det_csv_fnv1a = det_hash;
     rmeta.det_svg_fnv1a = det_svg_fnv1a;
+    rmeta.small_csv_fnv1a = small_hash;
     rmeta.scenarios_run = res.rows.size();
     rmeta.svg_count = svg_names.size();
     rmeta.sample_count = sample_count;
+    rmeta.manifest_entries = manifest_entries;
+    rmeta.manifest_bytes = manifest_bytes;
+    rmeta.logical_lines = AGORA_LOGICAL_LINES;
+    rmeta.total_lines = AGORA_TOTAL_LINES;
     rmeta.constant_cols = constant_cols;
+    rmeta.non_finite_count = non_finite_count;
+    rmeta.audit = &ameta;
     rmeta.vac_flags = vac_flags;
     rmeta.policies = policies;
     rmeta.hypotheses = hypotheses;
@@ -143,6 +180,7 @@ int main(int argc, char** argv) {
               << " workers=" << workers
               << " scenarios=" << res.rows.size()
               << " svgs=" << svg_names.size()
+              << " manifest_entries=" << manifest_entries
               << " manifest_bytes=" << manifest_bytes
               << " elapsed_ms=" << elapsed_ms
               << " det_csv_fnv1a=" << det_hash
