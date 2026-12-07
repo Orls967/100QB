@@ -92,6 +92,7 @@
 
 ## 8. Asumsi & Batas Model
 
+- [DEVIASI / HITUNG ULANG STATIS — BUKAN RUN ULANG] Target volume 5× dari `18e` terpenuhi secara total, tetapi **tidak** secara non-katalog maupun butir teori independen: `logic_lines_total = 125.345`, `logic_lines_catalog = 122.480` (`97,7%`, berasal dari `10` berkas `catalog_*.cpp`), `logic_lines_non_catalog = 2.865`, serta `theory_items_total = 1.350` dan `theory_items_unique = 1.350` (ekspansi `30` ekosistem × `45` judul yang dipasangkan modulo `20` fungsi sehingga sebagian judul dan deskripsi fungsi tidak saling terkait). Generator `src/output.cpp` diperbarui untuk memisahkan rincian ini; `outputs/day018f/results.json` tidak dijalankan ulang.
 - [ASUMSI] Seluruh parameter bahaya, tarif iuran, elastisitas keluar anggota, dan bobot transfer solidaritas merupakan asumsi model sintetis pada unit abstrak (`fund-unit`, `claim-unit`, `insured-value-unit`, `tick`).
 - [BATAS MODEL] Model tidak dikalibrasi pada data aktuaria atau cuaca historis nyata, sehingga tidak dapat digunakan untuk penetapan premi, cadangan solvabilitas regulatori, atau rekomendasi produk asuransi.
 
