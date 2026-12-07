@@ -1,0 +1,15 @@
+[package]
+name = "day018j_pharos_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Pharos: Federasi Jaringan Stasiun Cuaca dan Asimilasi Data Sintetis (std-only Rust 2021)"
+
+[[bin]]
+name = "pharos"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
