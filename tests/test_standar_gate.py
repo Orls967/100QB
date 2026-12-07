@@ -264,6 +264,8 @@ def _make_sim_mock(
     self_pairs: int = 0,
     include_small_hash: bool = True,
     makefile_out_dir: str = "OUT_DIR ?= out\n",
+    include_manifest_entries: bool = True,
+    include_measured_criteria: bool = True,
 ) -> Path:
     proj = repo / "projects" / "c" / folder_name
     (proj / "tests").mkdir(parents=True, exist_ok=True)
@@ -296,14 +298,24 @@ def _make_sim_mock(
     det = {"det_csv_fnv1a": "1111222233334444", "run1_hash": "1111222233334444", "run2_hash": "1111222233334444"}
     if include_small_hash:
         det["small_csv_fnv1a"] = "5555666677778888"
+    counts = {"logical_lines": 2800, "total_lines": 3200}
+    if include_manifest_entries:
+        counts["manifest_entries"] = 105500
+    if include_measured_criteria:
+        criteria = [
+            {"id": f"C{i:02d}", "status": "tercapai" if i < 15 else "sebagian", "value": float(i)}
+            for i in range(1, 16)
+        ]
+    else:
+        criteria = [{"id": f"C{i:02d}", "status": "tercapai"} for i in range(1, 16)]
     (out_dir / "results.json").write_text(
         json.dumps(
             {
                 "spec_lock_hash": spec_sha,
-                "counts": {"logical_lines": 2800, "total_lines": 3200},
+                "counts": counts,
                 "all_pairs_audit": {"self_pairs": self_pairs, "missing_pairs": 0},
                 "determinism": det,
-                "criteria": [{"id": f"C{i:02d}", "status": "tercapai"} for i in range(1, 16)],
+                "criteria": criteria,
             }
         ),
         encoding="utf-8",
@@ -344,6 +356,20 @@ def test_sim_post_15g_rules_and_legacy_exemption(tmp_path: Path) -> None:
         makefile_out_dir="OUT_DIR := ../../../outputs/day016a\n",
     )
     assert check_project_standard.check_project(legacy_proj, "sim", "c", root=repo) == []
+
+
+def test_sim_manifest_entries_guard_sim10(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+    bad_manifest = _make_sim_mock(repo, "day015k_nomanifest_c", 15, "k", include_manifest_entries=False)
+    errs = check_project_standard.check_project(bad_manifest, "sim", "c", root=repo)
+    assert any("SIM-10" in e for e in errs)
+
+
+def test_sim_hardcoded_identical_criteria_guard_umm03(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+    bad_criteria = _make_sim_mock(repo, "day015l_hardcoded_c", 15, "l", include_measured_criteria=False)
+    errs = check_project_standard.check_project(bad_criteria, "sim", "c", root=repo)
+    assert any("UMM-03" in e for e in errs)
 
 
 def test_compare_sim_code(tmp_path: Path) -> None:
