@@ -1,0 +1,2 @@
+disruption,visitor_regime,env_regime,cap_level,rule,policy,admitted_visitor_unit,turned_away_visitor_unit,peak_crowd_unit,hotspot_impact_unit,secondary_impact_unit,habitat_recovery_unit,degraded_habitat_unit,quota_utilization_ratio,parking_overflow_unit,local_income_gap_ratio,median_recovery_tick,visitor_ledger_residual,quota_ledger_residual,habitat_ledger_residual,observed_pairs,missing_pairs,self_pairs,pair_energy_sum
+D0_Nominal,0,0,1,RULE_0_FirstCome,2,5621,15,28.941593,396.229142,231.632954,2102,651,0.705093,102.751862,0.240771,112.486819,0,0,0,1039380,0,0,5013329.794000

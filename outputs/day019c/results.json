@@ -1,0 +1,116 @@
+{
+  "project_id": "day019c_hanami_rs",
+  "project_title": "Hanami: Federasi Daya Dukung Wisata dan Kerumunan Musiman Sintetis",
+  "day": 19,
+  "session": "c",
+  "spec_lock_hash": "9180ab1a65a63625b457e8ea9bd5c2eddd6b157ca8b542e05aa736b4f8e54fa8",
+  "spec_sha256": "9180ab1a65a63625b457e8ea9bd5c2eddd6b157ca8b542e05aa736b4f8e54fa8",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, benchmark, kebijakan, dan hasil adalah asumsi model sintetis abstrak; bukan data wisata, bukan kebijakan kawasan, atau panduan konservasi.",
+  "run_completed_without_errors": true,
+  "tests_count": 1,
+  "runtime": {
+    "language": "Rust",
+    "edition": "2021",
+    "workers": 8,
+    "elapsed_ms": 58982
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "directed_pairs": 1039380,
+    "time_steps": 630,
+    "stages": 165,
+    "scenarios": 97200,
+    "svg_count": 32800,
+    "svg_chart_types": 6,
+    "svg_min_bytes": 232,
+    "svg_median_bytes": 286,
+    "svg_max_bytes": 381,
+    "svg_unique_hashes": 32800,
+    "sample_csv_count": 60,
+    "manifest_entries": 527500,
+    "logical_manifest_entries": 527500,
+    "manifest_bytes": 21647610,
+    "logical_lines": 17897,
+    "logic_lines_total": 17897,
+    "logic_lines_catalog": 15118,
+    "logic_lines_non_catalog": 2779,
+    "total_lines": 18232
+  },
+  "determinism": {
+    "det_csv_fnv1a": "ee1f47d622e793c0",
+    "det_svg_fnv1a": "dc286bb58e8d0051",
+    "worker_parity_fnv1a": "50a1bd3987a4392d",
+    "run1_hash": "ee1f47d622e793c0",
+    "run2_hash": "ee1f47d622e793c0",
+    "small_csv_fnv1a": "50a1bd3987a4392d",
+    "archive_verified": true
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "loop_allocs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "constant_columns": 1,
+    "non_finite_count": 0,
+    "max_ledger_residual": 0,
+    "excluded_audit_columns": ["observed_pairs", "missing_pairs", "self_pairs", "visitor_ledger_residual", "quota_ledger_residual", "habitat_ledger_residual"]
+  },
+  "placebo_control": {
+    "bit_identical_to_control_zero_label": true
+  },
+  "interaction_pol1_pol2": {
+    "peak_crowd_non_additivity": -0.232445
+  },
+  "hypotheses": [
+    {"id": "H1_POL1_QuotaCrowdTurnaway", "supported": true, "vacuous": false, "t_a": 42.296067, "t_b": 55.499920, "d_a": 1.287028, "d_b": 1.688809, "effect_a_pct": 19.053673, "effect_b_pct": 102.820493, "se_min": 0.188377},
+    {"id": "H2_POL3_DispersalSpillover", "supported": true, "vacuous": false, "t_a": 193.502233, "t_b": 181.065705, "d_a": 1.861976, "d_b": 1.742306, "effect_a_pct": 36.006308, "effect_b_pct": 50.393761, "se_min": 1.159217},
+    {"id": "H3_POL5_RotationVisits", "supported": true, "vacuous": false, "t_a": 520.870936, "t_b": 170.349718, "d_a": 5.012083, "d_b": 1.639191, "effect_a_pct": 47.935019, "effect_b_pct": 12.394494, "se_min": 2.230967}
+  ],
+  "policy_crn_summary": [
+    {"policy": "POL_0", "count": 10800, "admitted_mean": 7634.908426, "turned_away_mean": 529.102037, "peak_crowd_mean": 41.790502, "hotspot_impact_mean": 742.317887, "secondary_impact_mean": 416.508822, "habitat_recovery_mean": 2424.210278, "parking_overflow_mean": 571.226321, "local_gap_mean": 0.130001, "peak_crowd_se": 0.081158},
+    {"policy": "POL_1", "count": 10800, "admitted_mean": 6879.608056, "turned_away_mean": 1285.484907, "peak_crowd_mean": 33.988084, "hotspot_impact_mean": 670.448448, "secondary_impact_mean": 376.531931, "habitat_recovery_mean": 2424.365648, "parking_overflow_mean": 231.328491, "local_gap_mean": 0.129994, "peak_crowd_se": 0.065460},
+    {"policy": "POL_2", "count": 10800, "admitted_mean": 7356.813426, "turned_away_mean": 807.236111, "peak_crowd_mean": 41.142664, "hotspot_impact_mean": 724.447892, "secondary_impact_mean": 408.417901, "habitat_recovery_mean": 2424.237685, "parking_overflow_mean": 417.916467, "local_gap_mean": 0.239999, "peak_crowd_se": 0.079794},
+    {"policy": "POL_3", "count": 10800, "admitted_mean": 7633.418241, "turned_away_mean": 530.880556, "peak_crowd_mean": 33.651200, "hotspot_impact_mean": 475.036626, "secondary_impact_mean": 626.403284, "habitat_recovery_mean": 2571.011019, "parking_overflow_mean": 570.482001, "local_gap_mean": 0.130001, "peak_crowd_se": 0.065588},
+    {"policy": "POL_4", "count": 10800, "admitted_mean": 7635.079259, "turned_away_mean": 530.287870, "peak_crowd_mean": 41.816517, "hotspot_impact_mean": 744.239938, "secondary_impact_mean": 417.949173, "habitat_recovery_mean": 2424.451389, "parking_overflow_mean": 199.829022, "local_gap_mean": 0.129999, "peak_crowd_se": 0.081349},
+    {"policy": "POL_5", "count": 10800, "admitted_mean": 6688.600185, "turned_away_mean": 1474.851019, "peak_crowd_mean": 40.045728, "hotspot_impact_mean": 658.502199, "secondary_impact_mean": 371.273773, "habitat_recovery_mean": 3586.255926, "parking_overflow_mean": 182.012909, "local_gap_mean": 0.130004, "peak_crowd_se": 0.077488},
+    {"policy": "POL_6", "count": 10800, "admitted_mean": 7634.211296, "turned_away_mean": 530.038981, "peak_crowd_mean": 41.785852, "hotspot_impact_mean": 742.150409, "secondary_impact_mean": 416.399331, "habitat_recovery_mean": 2424.385648, "parking_overflow_mean": 571.029385, "local_gap_mean": 0.200007, "peak_crowd_se": 0.081173},
+    {"policy": "POL_7", "count": 10800, "admitted_mean": 7634.229167, "turned_away_mean": 530.122963, "peak_crowd_mean": 37.201900, "hotspot_impact_mean": 595.353576, "secondary_impact_mean": 534.907281, "habitat_recovery_mean": 2424.495370, "parking_overflow_mean": 570.316713, "local_gap_mean": 0.130008, "peak_crowd_se": 0.071396},
+    {"policy": "POL_8", "count": 10800, "admitted_mean": 6190.720093, "turned_away_mean": 1973.458981, "peak_crowd_mean": 33.107802, "hotspot_impact_mean": 609.508888, "secondary_impact_mean": 343.639606, "habitat_recovery_mean": 3342.845926, "parking_overflow_mean": 92.544225, "local_gap_mean": 0.130004, "peak_crowd_se": 0.064161}
+  ],
+  "ecosystems_benchmark": [0.811336, 0.721155, 0.748966, 0.681321, 0.771568, 0.731511, 0.640699, 0.758282, 0.764820, 0.636162, 0.772781, 0.744433, 0.788604, 0.844635, 0.838735, 0.825084, 0.731135, 0.841137, 0.900369, 0.822007, 0.822649, 0.769898, 0.751164, 0.812444, 0.818452, 0.826669, 0.750367, 0.712231, 0.876129, 0.763130],
+  "cluster_summary": [
+    {"cluster": "C0", "entities": 102, "capacity_sum": 353.869706, "fragility_sum": 108.843500},
+    {"cluster": "C1", "entities": 102, "capacity_sum": 355.830588, "fragility_sum": 108.640000},
+    {"cluster": "C2", "entities": 102, "capacity_sum": 348.241471, "fragility_sum": 109.351500},
+    {"cluster": "C3", "entities": 102, "capacity_sum": 340.574118, "fragility_sum": 112.386500},
+    {"cluster": "C4", "entities": 102, "capacity_sum": 344.632941, "fragility_sum": 109.036000},
+    {"cluster": "C5", "entities": 102, "capacity_sum": 350.045000, "fragility_sum": 107.584000},
+    {"cluster": "C6", "entities": 102, "capacity_sum": 345.098529, "fragility_sum": 107.368500},
+    {"cluster": "C7", "entities": 102, "capacity_sum": 348.445588, "fragility_sum": 107.159500},
+    {"cluster": "C8", "entities": 102, "capacity_sum": 349.776176, "fragility_sum": 106.152000},
+    {"cluster": "C9", "entities": 102, "capacity_sum": 347.980882, "fragility_sum": 107.968000}
+  ],
+  "criteria": [
+    {"id": "C01_DimensionsExact", "status": "tercapai", "value": 97200.000000, "threshold": 97200.000000, "note": "entitas=1020, peran=330, tahap=165, skenario=97200"},
+    {"id": "C02_RoleCoverageAndAssignment", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "min_entitas_per_peran=3"},
+    {"id": "C03_AllPairsAudit", "status": "tercapai", "value": 1039380.000000, "threshold": 1039380.000000, "note": "missing_pairs=0, self_pairs=0"},
+    {"id": "C04_ReferenceTraceValid", "status": "tercapai", "value": 630.000000, "threshold": 630.000000, "note": "ref_rows=630, sentinel_rows=180"},
+    {"id": "C05_IndependentLedgersZeroResidual", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "max_residual=0"},
+    {"id": "C06_FiniteAndBoundedMetrics", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "non_finite=0"},
+    {"id": "C07_HandComputedFixtures", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "hand_fixtures_ok=true"},
+    {"id": "C08_EcosystemControlSubstantiveDiff", "status": "tercapai", "value": 30.000000, "threshold": 30.000000, "note": "30 ekosistem benchmark kontrol berbeda substantif"},
+    {"id": "C09_DeterminismAndWorkerParity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "run1==run2=true, worker_parity_ok=true"},
+    {"id": "C10_Tier11e15Volumes5x", "status": "tercapai", "value": 527500.000000, "threshold": 527350.000000, "note": "svg=32800 (types=6, max_b=381), manifest_entries=527500"},
+    {"id": "C11_NoConstantMetricColumns", "status": "belum tercapai", "value": 1.000000, "threshold": 0.000000, "note": "constant_columns=1"},
+    {"id": "C12_AntiVacuousAudit", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "0 flag hampa"},
+    {"id": "C13_CRNAndHypotheses", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "policies=9, hyp_didukung=3/3, all_se_ok=true"},
+    {"id": "C14_ArchiveAndSpecLockIntegrity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "archive_verified=true, spec_len=64"},
+    {"id": "C15_RustPortabilityAndTheory5x", "status": "tercapai", "value": 17897.000000, "threshold": 13875.000000, "note": "logic_lines_total=17897, non_catalog=2779"}
+  ]
+}
