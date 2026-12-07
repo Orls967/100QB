@@ -1,11 +1,53 @@
 {
-  "project": "day018d_transhumance_cpp",
+  "project_id": "day018d_transhumance_cpp",
+  "project_title": "Transhumance: Federasi Koridor Satwa dan Perlintasan Jalan Sintetis",
+  "day": 18,
+  "session": "d",
   "concept": "S22",
   "scale": "11e15",
-  "scenario_count": 97200,
-  "workers": 8,
-  "elapsed_ms": 65871.707,
-  "results_hash": "30fd7d2b46fc7228",
+  "spec_sha256": "4a78e85365a6b510e3ee66fec632216162c43beb7504b61755bd7cd5ec363499",
+  "spec_lock_hash": "4a78e85365a6b510e3ee66fec632216162c43beb7504b61755bd7cd5ec363499",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis; bukan data ekologi atau panduan rekayasa jalan dunia nyata.",
+  "run_completed_without_errors": true,
+  "tests_count": 1,
+  "runtime": {
+    "workers": 8,
+    "elapsed_ms": 66411.100
+  },
+  "counts": {
+    "logical_lines": 5369,
+    "total_lines": 5852,
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "directed_pairs": 1039380,
+    "time_steps": 630,
+    "stages": 165,
+    "scenarios": 97200,
+    "svgs": 9840,
+    "svg_chart_types": 6,
+    "manifest_entries": 159935
+  },
+  "determinism": {
+    "det_csv_fnv1a": "30fd7d2b46fc7228",
+    "worker_parity_fnv1a": "8ca071733f67262c",
+    "run1_hash": "30fd7d2b46fc7228",
+    "run2_hash": "30fd7d2b46fc7228",
+    "small_csv_fnv1a": "8ca071733f67262c"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "constant_columns": 1,
+    "non_finite_count": 0,
+    "trace_audit_ok": true,
+    "max_conservation_residual": 0.000000
+  },
   "registry_audit": {
     "entities": 1020,
     "roles": 330,
@@ -15,19 +57,23 @@
     "invalid_entities": 0,
     "ok": true
   },
-  "trace_audit_ok": true,
-  "aggregates": {
-    "max_conservation_residual": 0.0,
-    "mean_observed_pairs": 1039380.0,
-    "mean_missing_pairs": 0.0,
-    "mean_self_pairs": 0.0,
-    "mean_habitat_connectivity": 0.71781
-  },
+  "policy_crn_summary": [
+    {"pol": "POL_0", "n": 10800, "mean_collision_death": 1364.751667, "mean_safe_crossing": 5470.132963, "mean_turned_back": 3453.880741, "mean_traffic_delay": 3385.411204, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.705439},
+    {"pol": "POL_1", "n": 10800, "mean_collision_death": 374.073148, "mean_safe_crossing": 7487.608056, "mean_turned_back": 2571.443704, "mean_traffic_delay": 3385.682593, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.705439},
+    {"pol": "POL_2", "n": 10800, "mean_collision_death": 95.198333, "mean_safe_crossing": 3438.534815, "mean_turned_back": 6392.989352, "mean_traffic_delay": 3386.040741, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.605439},
+    {"pol": "POL_3", "n": 10800, "mean_collision_death": 444.968333, "mean_safe_crossing": 6956.574259, "mean_turned_back": 3029.482593, "mean_traffic_delay": 204362.952963, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.705439},
+    {"pol": "POL_4", "n": 10800, "mean_collision_death": 1505.418056, "mean_safe_crossing": 5808.653056, "mean_turned_back": 3645.349907, "mean_traffic_delay": 3386.032778, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.916781},
+    {"pol": "POL_5", "n": 10800, "mean_collision_death": 599.188426, "mean_safe_crossing": 7080.905741, "mean_turned_back": 2741.922500, "mean_traffic_delay": 2001.985185, "mean_traffic_diversion": 50521.475185, "mean_habitat_connectivity": 0.705439},
+    {"pol": "POL_6", "n": 10800, "mean_collision_death": 981.352037, "mean_safe_crossing": 5319.610556, "mean_turned_back": 4081.319444, "mean_traffic_delay": 3386.643704, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.705439},
+    {"pol": "POL_7", "n": 10800, "mean_collision_death": 1540.258333, "mean_safe_crossing": 5885.832222, "mean_turned_back": 3687.444167, "mean_traffic_delay": 3387.051574, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.705439},
+    {"pol": "POL_8", "n": 10800, "mean_collision_death": 80.249444, "mean_safe_crossing": 8657.370000, "mean_turned_back": 1696.207685, "mean_traffic_delay": 3384.833704, "mean_traffic_diversion": 0.000000, "mean_habitat_connectivity": 0.705439}
+  ],
   "hypotheses": [
     {
       "id": "H1_POL2_FenceBarrier",
       "scope": "D1_SeasonalMigrationPulse: POL_2 vs POL_0",
       "corroborated": true,
+      "vacuous": false,
       "primary": {
         "metric": "collision_death_unit",
         "n_ctrl": 1080,
@@ -39,7 +85,10 @@
         "ci95_low_pct": -96.184381,
         "ci95_high_pct": -89.578473,
         "welch_t": -55.116602,
-        "passed_threshold": true
+        "se_diff": 23.613390,
+        "cohen_d": -2.371841,
+        "passed_threshold": true,
+        "vacuous": false
       },
       "secondary": {
         "metric": "turned_back_crossing_unit",
@@ -49,16 +98,20 @@
         "mean_treat": 6505.142593,
         "abs_diff": 2992.789815,
         "rel_pct": 85.207552,
-        "ci95_low_pct": 82.43969,
+        "ci95_low_pct": 82.439690,
         "ci95_high_pct": 87.975414,
         "welch_t": 60.337834,
-        "passed_threshold": true
+        "se_diff": 49.600551,
+        "cohen_d": 2.596527,
+        "passed_threshold": true,
+        "vacuous": false
       }
     },
     {
       "id": "H2_POL3_SpeedDelay",
       "scope": "All_Scenarios: POL_3 vs POL_0",
       "corroborated": true,
+      "vacuous": false,
       "primary": {
         "metric": "collision_death_unit",
         "n_ctrl": 10800,
@@ -70,7 +123,10 @@
         "ci95_low_pct": -68.536611,
         "ci95_high_pct": -66.254701,
         "welch_t": -115.776255,
-        "passed_threshold": true
+        "se_diff": 7.944490,
+        "cohen_d": -1.575515,
+        "passed_threshold": true,
+        "vacuous": false
       },
       "secondary": {
         "metric": "traffic_delay_tick_unit",
@@ -81,40 +137,50 @@
         "abs_diff": 200977.541759,
         "rel_pct": 5936.576967,
         "ci95_low_pct": 5897.004824,
-        "ci95_high_pct": 5976.14911,
+        "ci95_high_pct": 5976.149110,
         "welch_t": 294.037418,
-        "passed_threshold": true
+        "se_diff": 683.510088,
+        "cohen_d": 4.001342,
+        "passed_threshold": true,
+        "vacuous": false
       }
     },
     {
       "id": "H3_POL5_ClosureDiversion",
       "scope": "D1_SeasonalMigrationPulse: POL_5 vs POL_0",
       "corroborated": true,
+      "vacuous": false,
       "primary": {
         "metric": "safe_crossing_unit",
         "n_ctrl": 1080,
         "n_treat": 1080,
-        "mean_ctrl": 5587.07963,
+        "mean_ctrl": 5587.079630,
         "mean_treat": 7242.084259,
-        "abs_diff": 1655.00463,
+        "abs_diff": 1655.004630,
         "rel_pct": 29.621998,
         "ci95_low_pct": 27.246945,
         "ci95_high_pct": 31.997051,
         "welch_t": 24.445398,
-        "passed_threshold": true
+        "se_diff": 67.702095,
+        "cohen_d": 1.051962,
+        "passed_threshold": true,
+        "vacuous": false
       },
       "secondary": {
         "metric": "traffic_diversion_unit",
         "n_ctrl": 1080,
         "n_treat": 1080,
-        "mean_ctrl": 0.0,
+        "mean_ctrl": 0.000000,
         "mean_treat": 49990.836111,
         "abs_diff": 49990.836111,
-        "rel_pct": 100.0,
-        "ci95_low_pct": 100.0,
-        "ci95_high_pct": 100.0,
+        "rel_pct": 100.000000,
+        "ci95_low_pct": 100.000000,
+        "ci95_high_pct": 100.000000,
         "welch_t": 95.699125,
-        "passed_threshold": true
+        "se_diff": 522.375061,
+        "cohen_d": 4.118235,
+        "passed_threshold": true,
+        "vacuous": false
       }
     }
   ],
@@ -124,98 +190,29 @@
     "pol2_collision": 95.198333,
     "pol8_collision": 80.249444,
     "expected_additive_collision": -895.480185,
-    "interaction_delta_collision": 975.72963,
+    "interaction_delta_collision": 975.729630,
     "pol0_safe": 5470.132963,
     "pol1_safe": 7487.608056,
     "pol2_safe": 3438.534815,
-    "pol8_safe": 8657.37,
+    "pol8_safe": 8657.370000,
     "expected_additive_safe": 5456.009907,
     "interaction_delta_safe": 3201.360093
   },
-  "spec_sha256": "4a78e85365a6b510e3ee66fec632216162c43beb7504b61755bd7cd5ec363499",
-  "all_pairs_audit": {
-    "expected_pairs": 1039380,
-    "observed_pairs": 1039380,
-    "missing_pairs": 0,
-    "self_pairs": 0
-  },
-  "determinism": {
-    "det_csv_fnv1a": "30fd7d2b46fc7228",
-    "run1_hash": "30fd7d2b46fc7228",
-    "run2_hash": "30fd7d2b46fc7228",
-    "small_csv_fnv1a": "8ca071733f67262c"
-  },
-  "counts": {
-    "logical_lines": 4985,
-    "total_lines": 5439,
-    "scenarios": 97200,
-    "entities": 1020,
-    "roles": 330,
-    "ecosystems": 30,
-    "stages": 165,
-    "svgs": 9840,
-    "manifest_entries": 159935
-  },
   "criteria": [
-    {
-      "id": "C01",
-      "status": "tercapai"
-    },
-    {
-      "id": "C02",
-      "status": "tercapai"
-    },
-    {
-      "id": "C03",
-      "status": "tercapai"
-    },
-    {
-      "id": "C04",
-      "status": "tercapai"
-    },
-    {
-      "id": "C05",
-      "status": "tercapai"
-    },
-    {
-      "id": "C06",
-      "status": "tercapai"
-    },
-    {
-      "id": "C07",
-      "status": "tercapai"
-    },
-    {
-      "id": "C08",
-      "status": "tercapai"
-    },
-    {
-      "id": "C09",
-      "status": "tercapai"
-    },
-    {
-      "id": "C10",
-      "status": "tercapai"
-    },
-    {
-      "id": "C11",
-      "status": "tercapai"
-    },
-    {
-      "id": "C12",
-      "status": "tercapai"
-    },
-    {
-      "id": "C13",
-      "status": "tercapai"
-    },
-    {
-      "id": "C14",
-      "status": "tercapai"
-    },
-    {
-      "id": "C15",
-      "status": "tercapai"
-    }
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 97200 scenarios, 630 steps, 165 stages", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "ent=1020 role=330 eco=30 sc=97200"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x and 0 invalid entities", "status": "tercapai", "measured": "unused=0 min_role=3 invalid=0", "threshold": "unused=0 min_role>=3 invalid=0"},
+    {"id": "C03_AllPairsBitmap", "description": "Directed pairs 1039380/scenario, missing=0, self_pairs=0", "status": "tercapai", "measured": "obs=1039380 miss=0 self=0", "threshold": "obs=1039380 miss=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference and sentinel trace monotonic and valid", "status": "tercapai", "measured": "trace_audit_ok=true", "threshold": "trace_audit_ok=true"},
+    {"id": "C05_IndependentLedgers", "description": "Three independent conservation ledgers with zero residual", "status": "tercapai", "measured": "max_residual=0.000000", "threshold": "max_residual==0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite", "status": "tercapai", "measured": "non_finite=0", "threshold": "non_finite==0"},
+    {"id": "C07_PolicyLeversLive", "description": "All 8 intervention policies differ from POL_0 control", "status": "tercapai", "measured": "active_levers=8/8", "threshold": "8/8 active"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30"},
+    {"id": "C09_DeterminismParity", "description": "Deterministic CSV hash and small-mode parity hash recorded", "status": "tercapai", "measured": "det_csv=30fd7d2b46fc7228 small_csv=8ca071733f67262c", "threshold": "non-empty hashes"},
+    {"id": "C10_OutputVolumes", "description": "1.5x tier: >=9840 SVGs (>=6 types) and >=158205 manifest entries", "status": "tercapai", "measured": "svgs=9840 types=6 manifest_entries=159935", "threshold": "svgs>=9840 types>=6 manifest_entries>=158205"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns", "status": "belum tercapai", "measured": "constant_columns=1", "threshold": "constant_columns==0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags (|t|<=1000 and |d|<=50) with SE floor >=1e-6", "status": "tercapai", "measured": "vacuous_flags=0", "threshold": "vacuous_flags==0"},
+    {"id": "C13_CRNAndHypotheses", "description": "H1..H3 corroborated, interaction computed, and placebo bitwise equal", "status": "tercapai", "measured": "h_pass=3/3 placebo_ok=true", "threshold": "3/3 pass & placebo_ok=true"},
+    {"id": "C14_ArchiveAndSchema", "description": "SPEC.md SHA-256 locked and full SIM-06 schema emitted", "status": "tercapai", "measured": "spec_sha256_len=64", "threshold": "64-hex sha256"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure C++20 1.5x logical lines >= 4170", "status": "tercapai", "measured": "logical_lines=5369", "threshold": ">=4170"}
   ]
 }

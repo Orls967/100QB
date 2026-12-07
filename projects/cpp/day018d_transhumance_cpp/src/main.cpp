@@ -98,10 +98,20 @@ int main(int argc, char** argv) {
         ensure_dir(out_dir);
         write_text_file(out_dir + "/small_hash.txt", hash_hex + "\n");
         write_scenarios_csv(out_dir + "/scenarios_small.csv", results, true);
-        write_results_json(
-            out_dir + "/results.json",
-            reg_audit, trace_ok, stats, hash_hex,
-            results.size(), ms, workers);
+        ResultsJsonContext sctx{};
+        sctx.reg_audit = reg_audit;
+        sctx.trace_ok = trace_ok;
+        sctx.placebo_ok = true;
+        sctx.distinct_ecosystems = count_distinct_benchmarks(evaluate_ecosystem_benchmarks(reg));
+        sctx.hash_hex = hash_hex;
+        sctx.small_hash_hex = hash_hex;
+        sctx.spec_sha256 = TRANSHUMANCE_SPEC_SHA256;
+        sctx.scenario_count = results.size();
+        sctx.logical_lines = TRANSHUMANCE_LOGICAL_LINES;
+        sctx.total_lines = TRANSHUMANCE_TOTAL_LINES;
+        sctx.elapsed_ms = ms;
+        sctx.workers = workers;
+        write_results_json(out_dir + "/results.json", sctx, stats);
 
         std::cout << "small: count=" << results.size()
                   << " workers=" << workers
@@ -173,18 +183,46 @@ int main(int argc, char** argv) {
             out_dir + "/stages_summary.json",
             reg, results, stats, svg_sum);
 
-        write_results_json(
-            out_dir + "/results.json",
-            reg_audit, trace_ok, stats, hash_hex,
-            results.size(), sim_ms, workers);
+        // Placebo check (zero-label bitwise equality)
+        ScenarioSpec s_a = decode_scenario(1234);
+        s_a.placebo_label = 0;
+        ScenarioSpec s_b = s_a;
+        s_b.placebo_label = 5;
+        const ScenarioResult ra_res = run_scenario(reg, ws, s_a, nullptr);
+        const ScenarioResult rb_res = run_scenario(reg, ws, s_b, nullptr);
+        const bool placebo_ok = (scenario_csv_row(ra_res, true) == scenario_csv_row(rb_res, true));
+
+        std::string small_hash_hex;
+        {
+            std::ifstream shf(small_out + "/small_hash.txt");
+            if (shf) {
+                std::getline(shf, small_hash_hex);
+            }
+        }
+
+        ResultsJsonContext rctx{};
+        rctx.reg_audit = reg_audit;
+        rctx.trace_ok = trace_ok;
+        rctx.placebo_ok = placebo_ok;
+        rctx.distinct_ecosystems = count_distinct_benchmarks(evaluate_ecosystem_benchmarks(reg));
+        rctx.hash_hex = hash_hex;
+        rctx.small_hash_hex = small_hash_hex;
+        rctx.spec_sha256 = TRANSHUMANCE_SPEC_SHA256;
+        rctx.scenario_count = results.size();
+        rctx.svg_count = svg_sum.total_svgs;
+        rctx.svg_chart_types = svg_sum.chart_types;
+        rctx.manifest_entries = sms.total_manifest_entries;
+        rctx.logical_lines = TRANSHUMANCE_LOGICAL_LINES;
+        rctx.total_lines = TRANSHUMANCE_TOTAL_LINES;
+        rctx.elapsed_ms = sim_ms;
+        rctx.workers = workers;
+
+        write_results_json(out_dir + "/results.json", rctx, stats);
         write_telemetry_summary_json(
             out_dir + "/telemetry_summary.json",
             reg, results);
         ensure_dir(small_out);
-        write_results_json(
-            small_out + "/results.json",
-            reg_audit, trace_ok, stats, hash_hex,
-            results.size(), sim_ms, workers);
+        write_results_json(small_out + "/results.json", rctx, stats);
 
         std::cout << "run: count=" << results.size()
                   << " workers=" << workers

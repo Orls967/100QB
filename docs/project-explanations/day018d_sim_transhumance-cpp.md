@@ -10,8 +10,8 @@
   - `97.200` skenario (`10` gangguan × `9` rezim migrasi × `5` rezim lalu lintas × `4` kapasitas × `6` aturan operasi × `9` kebijakan).
   - `1.039.380` pasangan berarah/skenario (`1.020 × 1.019`, `self_pairs = 0`, `missing_pairs = 0`), `630` tick, `165` tahap (`S001`–`S165`, `51.150` sub-entri), `159.935` entri manifest (`>= 158.205`).
   - `9.840` SVG valid XML dalam `6` jenis grafik (`bar`, `line`, `scatter`, `heatmap`, `box`, `histogram`; `min=585 B`, `med=1.504 B`, `max=4.204 B`, `9.840` hash unik).
-  - `4.985` baris logika / `5.439` total baris C++20 (`>= 4.170`).
-- **Hasil Utama**: `15/15` kriteria `tercapai`; `max_conservation_residual = 0`; `H1_POL2_FenceBarrier`, `H2_POL3_SpeedDelay`, dan `H3_POL5_ClosureDiversion` seluruhnya terkoroborasi (`corroborated = true`), sementara kombinasi `POL_8` (`POL_1 + POL_2`) menunjukkan sinergi super-aditif (`safe_crossing_unit = 8.657,37` vs ekspektasi aditif `5.456,01`, delta `+3.201,36`).
+  - `5.369` baris logika / `5.852` total baris C++20 (`>= 4.170`).
+- **Hasil Utama**: `14/15` kriteria `tercapai` dan `1/15` `belum tercapai` (`C11_NoConstantColumns`: `constant_columns = 1`, yaitu `migr_drive_mean = 0.699559` konstan lintas skenario); `max_conservation_residual = 0`; `H1_POL2_FenceBarrier`, `H2_POL3_SpeedDelay`, dan `H3_POL5_ClosureDiversion` seluruhnya terkoroborasi (`corroborated = true`, `vacuous_flags = []`), sementara kombinasi `POL_8` (`POL_1 + POL_2`) menunjukkan sinergi super-aditif (`safe_crossing_unit = 8.657,37` vs ekspektasi aditif `5.456,01`, delta `+3.201,36`).
 
 ## 2. Arsitektur Domain & Mekanisme Inti (`SIM-14`)
 
@@ -73,25 +73,25 @@ Pada seluruh `97.200` skenario penuh, `max_conservation_residual = 0.000000`.
 
 | Kriteria | Status | Bukti Terukur |
 | --- | --- | --- |
-| C01 Skala `11e15` | `tercapai` | `1.020` entitas, `330` peran, `30` ekosistem, `97.200` skenario, `630` tick, `165` tahap |
-| C02 Registri & Graf | `tercapai` | `unused_roles=0`, `invalid_entities=0`, `eco_graph` eksplisit |
-| C03 Pasangan Berarah | `tercapai` | `1.039.380` pasangan/skenario, `self_pairs=0`, `missing_pairs=0` |
-| C04 Tiga Neraca Eksak | `tercapai` | `max_conservation_residual=0.000000` di seluruh `97.200` skenario |
-| C05 Tuas Kebijakan Hidup | `tercapai` | `8/8` tuas (`POL_1`–`POL_8`) menghasilkan respons berbeda dari `POL_0` |
-| C06 Tiga Hipotesis Utama | `tercapai` | `H1` (`-92,88%`/`+85,21%`), `H2` (`-67,40%`/`+5.936,58%`), `H3` (`+29,62%`/`+49.990,84`) semuanya `corroborated=true` |
-| C07 Interaksi `POL_1×POL_2` | `tercapai` | Delta sinergi `safe_crossing_unit = +3.201,36` pada `POL_8` |
-| C08 Kontrol Plasebo | `tercapai` | `placebo_label=0` vs `5` identik bit-demi-bit pada `selftest` |
-| C09 Determinisme Penuh | `tercapai` | Run 1 & Run 2 identik `30fd7d2b46fc7228` |
-| C10 Paritas Worker `1/2/4/8` | `tercapai` | Seluruhnya menghasilkan `8ca071733f67262c` |
-| C11 Portabilitas `-O0` vs `-O2` | `tercapai` | `/tmp/transhumance_test` `-O0` vs `-O2` identik `8ca071733f67262c` |
-| C12 Zero-Alloc & Audit C++20 | `tercapai` | `loop_allocs=0`, `0` peringatan `-Wall -Wextra -Wpedantic`, grep terlarang kosong |
-| C13 Baris Logika 1,5× | `tercapai` | `4.985` baris logika / `5.439` total (`>= 4.170`) |
-| C14 SVG & Manifest 1,5× | `tercapai` | `9.840` SVG unik dalam `6` tipe; `159.935` entri manifest; `verify 018d` OK |
-| C15 Dokumentasi & Komparasi | `tercapai` | `55` butir teori, `94,7%` domain-spesifik vs `day017e` |
+| `C01_ExactDimensions` | `tercapai` | `ent=1020`, `role=330`, `eco=30`, `sc=97200`, `steps=630`, `stages=165` |
+| `C02_RoleCoverage` | `tercapai` | `unused=0`, `min_role=3`, `invalid=0` |
+| `C03_AllPairsBitmap` | `tercapai` | `obs=1039380`, `miss=0`, `self=0` |
+| `C04_ReferenceTrace` | `tercapai` | `trace_audit_ok=true` |
+| `C05_IndependentLedgers` | `tercapai` | `max_residual=0.000000` di seluruh `97.200` skenario |
+| `C06_FiniteBounds` | `tercapai` | `non_finite=0` |
+| `C07_PolicyLeversLive` | `tercapai` | `active_levers=8/8` (`POL_1`–`POL_8` berbeda dari `POL_0`) |
+| `C08_EcosystemDistinct` | `tercapai` | `distinct=30/30` (`>= 20/30`) |
+| `C09_DeterminismParity` | `tercapai` | `det_csv=30fd7d2b46fc7228`, `small_csv=8ca071733f67262c` |
+| `C10_OutputVolumes` | `tercapai` | `svgs=9840`, `types=6`, `manifest_entries=159935` (`>= 158.205`) |
+| `C11_NoConstantColumns` | `belum tercapai` | `constant_columns=1` (`migr_drive_mean = 0.699559` konstan) |
+| `C12_AntiVacuous` | `tercapai` | `vacuous_flags=0` (`|t| <= 1000`, `|d| <= 50`, `SE >= 1e-6`) |
+| `C13_CRNAndHypotheses` | `tercapai` | `h_pass=3/3`, `placebo_ok=true`, sinergi `POL_8` `+3.201,36` |
+| `C14_ArchiveAndSchema` | `tercapai` | `spec_sha256` & `spec_lock_hash` cocok (`64-hex`), skema `SIM-06` lengkap |
+| `C15_ScopePortabilityDocs` | `tercapai` | `logical_lines=5369` (`>= 4.170`), `55` butir teori, `0` peringatan |
 
 ## 8. Deviasi & Catatan Pengambilan Keputusan
 
-- Tidak ada deviasi terhadap batas standar `SIM-10` (total commit `<= 15`, berkas terlacak `<= 60`, setiap commit `<= 12 MB`, tanpa trailer atribusi).
+- **Evaluasi jujur `C11_NoConstantColumns` (`belum tercapai`)**: Setelah generator `results.json` di `src/output.cpp` diperbaiki agar menghitung seluruh `15` kriteria dan `15` kunci wajib `SIM-06` langsung dari biner (bukan tempelan manual), audit kolom metrik mendeteksi `constant_columns = 1` (`migr_drive_mean = 0.699559` konstan di seluruh `97.200` skenario). Dilaporkan apa adanya sesuai `UMM-03`.
 - Pada `stats.cpp`, saat `mean_ctrl == 0.0` (kasus `traffic_diversion_unit` pada `POL_0` bernilai `0` sedangkan `POL_5` bernilai `49.990,84`), `rel_pct` dicatat sebagai `100.00%` agar tidak membagi nol dan tetap menandai ambang kenaikan terpenuhi.
 
 ## 9. Landasan Teori (55 Butir Terkurasi)

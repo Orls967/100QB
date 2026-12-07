@@ -30,14 +30,39 @@ void write_trace_archive_json(
 
 void write_text_file(const std::string& path, const std::string& content);
 
+struct CriterionEntry {
+    std::string id;
+    std::string description;
+    std::string status;
+    std::string measured;
+    std::string threshold;
+};
+
+struct ResultsJsonContext {
+    RegistryAudit reg_audit;
+    bool trace_ok = false;
+    bool placebo_ok = false;
+    std::size_t distinct_ecosystems = 0;
+    std::string hash_hex;
+    std::string small_hash_hex;
+    std::string spec_sha256;
+    std::size_t scenario_count = 0;
+    std::size_t svg_count = 0;
+    std::size_t svg_chart_types = 6;
+    std::size_t manifest_entries = 0;
+    std::size_t logical_lines = 0;
+    std::size_t total_lines = 0;
+    double elapsed_ms = 0.0;
+    std::size_t workers = 0;
+};
+
+std::vector<CriterionEntry> evaluate_criteria(
+    const ResultsJsonContext& ctx,
+    const AllStatsReport& stats);
+
 void write_results_json(
     const std::string& path,
-    const RegistryAudit& reg_audit,
-    bool trace_ok,
-    const AllStatsReport& stats,
-    const std::string& hash_hex,
-    std::size_t scenario_count,
-    double elapsed_ms,
-    std::size_t workers);
+    const ResultsJsonContext& ctx,
+    const AllStatsReport& stats);
 
 } // namespace transhumance

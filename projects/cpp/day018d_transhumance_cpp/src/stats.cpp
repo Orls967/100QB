@@ -53,10 +53,15 @@ MetricContrast compare_groups(
         var_t /= static_cast<double>(treat.size() - 1);
     }
 
-    const double se = std::sqrt(
+    const double se_raw = std::sqrt(
         var_c / static_cast<double>(ctrl.size()) +
         var_t / static_cast<double>(treat.size()));
-    mc.welch_t = se > 1e-12 ? mc.abs_diff / se : 0.0;
+    const double se = std::max(se_raw, 1e-6);
+    mc.se_diff = se;
+    mc.welch_t = mc.abs_diff / se;
+    const double pooled_sd = std::sqrt(0.5 * (var_c + var_t));
+    mc.cohen_d = pooled_sd > 1e-12 ? mc.abs_diff / pooled_sd : 0.0;
+    mc.vacuous = (std::abs(mc.welch_t) > 1000.0) || (std::abs(mc.cohen_d) > 50.0);
 
     if (std::abs(mc.mean_ctrl) > 1e-12) {
         mc.rel_pct = 100.0 * mc.abs_diff / mc.mean_ctrl;
@@ -64,15 +69,15 @@ MetricContrast compare_groups(
         mc.ci95_low_pct = mc.rel_pct - 1.96 * se_pct;
         mc.ci95_high_pct = mc.rel_pct + 1.96 * se_pct;
         if (expect_decrease) {
-            mc.passed_threshold = mc.rel_pct <= -threshold_pct;
+            mc.passed_threshold = (!mc.vacuous) && (mc.rel_pct <= -threshold_pct);
         } else {
-            mc.passed_threshold = mc.rel_pct >= threshold_pct;
+            mc.passed_threshold = (!mc.vacuous) && (mc.rel_pct >= threshold_pct);
         }
     } else if (!expect_decrease && mc.mean_treat > 0.0) {
         mc.rel_pct = 100.0;
         mc.ci95_low_pct = 100.0;
         mc.ci95_high_pct = 100.0;
-        mc.passed_threshold = true;
+        mc.passed_threshold = !mc.vacuous;
     }
     return mc;
 }
@@ -149,8 +154,11 @@ AllStatsReport compute_stats_report(const std::vector<ScenarioResult>& results) 
         "turned_back_crossing_unit", d1_pol0, d1_pol2,
         [](const ScenarioResult& r) { return static_cast<double>(r.turned_back_crossing_unit); },
         3.0, false);
+    rep.h1.vacuous = rep.h1.primary.vacuous || rep.h1.secondary.vacuous;
     rep.h1.corroborated =
-        rep.h1.primary.passed_threshold && rep.h1.secondary.passed_threshold;
+        (!rep.h1.vacuous) && rep.h1.primary.passed_threshold && rep.h1.secondary.passed_threshold;
+    if (rep.h1.primary.vacuous) rep.vacuous_flags.push_back(rep.h1.id + "_primary_hampa");
+    if (rep.h1.secondary.vacuous) rep.vacuous_flags.push_back(rep.h1.id + "_secondary_hampa");
 
     rep.h2.id = "H2_POL3_SpeedDelay";
     rep.h2.scope = "All_Scenarios: POL_3 vs POL_0";
@@ -162,8 +170,11 @@ AllStatsReport compute_stats_report(const std::vector<ScenarioResult>& results) 
         "traffic_delay_tick_unit", all_pol0, all_pol3,
         [](const ScenarioResult& r) { return static_cast<double>(r.traffic_delay_tick_unit); },
         3.0, false);
+    rep.h2.vacuous = rep.h2.primary.vacuous || rep.h2.secondary.vacuous;
     rep.h2.corroborated =
-        rep.h2.primary.passed_threshold && rep.h2.secondary.passed_threshold;
+        (!rep.h2.vacuous) && rep.h2.primary.passed_threshold && rep.h2.secondary.passed_threshold;
+    if (rep.h2.primary.vacuous) rep.vacuous_flags.push_back(rep.h2.id + "_primary_hampa");
+    if (rep.h2.secondary.vacuous) rep.vacuous_flags.push_back(rep.h2.id + "_secondary_hampa");
 
     rep.h3.id = "H3_POL5_ClosureDiversion";
     rep.h3.scope = "D1_SeasonalMigrationPulse: POL_5 vs POL_0";
@@ -175,8 +186,91 @@ AllStatsReport compute_stats_report(const std::vector<ScenarioResult>& results) 
         "traffic_diversion_unit", d1_pol0, d1_pol5,
         [](const ScenarioResult& r) { return static_cast<double>(r.traffic_diversion_unit); },
         3.0, false);
+    rep.h3.vacuous = rep.h3.primary.vacuous || rep.h3.secondary.vacuous;
     rep.h3.corroborated =
-        rep.h3.primary.passed_threshold && rep.h3.secondary.passed_threshold;
+        (!rep.h3.vacuous) && rep.h3.primary.passed_threshold && rep.h3.secondary.passed_threshold;
+    if (rep.h3.primary.vacuous) rep.vacuous_flags.push_back(rep.h3.id + "_primary_hampa");
+    if (rep.h3.secondary.vacuous) rep.vacuous_flags.push_back(rep.h3.id + "_secondary_hampa");
+
+    // Policy CRN summary across POL_0..POL_8
+    for (int p = 0; p < 9; ++p) {
+        auto& pc = rep.policy_crn[static_cast<std::size_t>(p)];
+        pc.pol_id = p;
+        pc.code = "POL_" + std::to_string(p);
+        for (const auto& r : results) {
+            if (r.pol == p) {
+                ++pc.n;
+                pc.mean_collision_death += static_cast<double>(r.collision_death_unit);
+                pc.mean_safe_crossing += static_cast<double>(r.safe_crossing_unit);
+                pc.mean_turned_back += static_cast<double>(r.turned_back_crossing_unit);
+                pc.mean_traffic_delay += static_cast<double>(r.traffic_delay_tick_unit);
+                pc.mean_traffic_diversion += static_cast<double>(r.traffic_diversion_unit);
+                pc.mean_habitat_connectivity += r.habitat_connectivity_ratio;
+            }
+        }
+        if (pc.n > 0) {
+            const double inv = 1.0 / static_cast<double>(pc.n);
+            pc.mean_collision_death *= inv;
+            pc.mean_safe_crossing *= inv;
+            pc.mean_turned_back *= inv;
+            pc.mean_traffic_delay *= inv;
+            pc.mean_traffic_diversion *= inv;
+            pc.mean_habitat_connectivity *= inv;
+        }
+    }
+    std::size_t active_levers = 0;
+    const auto& p0 = rep.policy_crn[0];
+    for (int p = 1; p < 9; ++p) {
+        const auto& pc = rep.policy_crn[static_cast<std::size_t>(p)];
+        const double delta =
+            std::abs(pc.mean_collision_death - p0.mean_collision_death) +
+            std::abs(pc.mean_safe_crossing - p0.mean_safe_crossing) +
+            std::abs(pc.mean_turned_back - p0.mean_turned_back) +
+            std::abs(pc.mean_traffic_delay - p0.mean_traffic_delay) +
+            std::abs(pc.mean_traffic_diversion - p0.mean_traffic_diversion) +
+            std::abs(pc.mean_habitat_connectivity - p0.mean_habitat_connectivity);
+        if (delta > 1e-6) {
+            ++active_levers;
+        }
+    }
+    rep.active_policy_levers = active_levers;
+
+    // Non-finite and constant metric column audit
+    if (!results.empty()) {
+        std::array<double, 10> mn{};
+        std::array<double, 10> mx{};
+        mn.fill(1e300);
+        mx.fill(-1e300);
+        for (const auto& r : results) {
+            const std::array<double, 10> vals = {
+                r.migr_drive_mean,
+                static_cast<double>(r.safe_crossing_unit),
+                static_cast<double>(r.failed_crossing_unit),
+                static_cast<double>(r.turned_back_crossing_unit),
+                static_cast<double>(r.collision_death_unit),
+                static_cast<double>(r.traffic_delay_tick_unit),
+                static_cast<double>(r.traffic_diversion_unit),
+                r.structure_util_ratio,
+                r.habitat_connectivity_ratio,
+                r.fragmentation_index
+            };
+            for (std::size_t k = 0; k < vals.size(); ++k) {
+                if (!std::isfinite(vals[k])) {
+                    ++rep.non_finite_count;
+                } else {
+                    mn[k] = std::min(mn[k], vals[k]);
+                    mx[k] = std::max(mx[k], vals[k]);
+                }
+            }
+        }
+        std::size_t const_cols = 0;
+        for (std::size_t k = 0; k < mn.size(); ++k) {
+            if (mx[k] - mn[k] <= 1e-12) {
+                ++const_cols;
+            }
+        }
+        rep.constant_metric_columns = const_cols;
+    }
 
     rep.interaction.pol0_collision = group_mean(results, 0, get_collision);
     rep.interaction.pol1_collision = group_mean(results, 1, get_collision);
