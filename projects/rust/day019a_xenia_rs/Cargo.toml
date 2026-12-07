@@ -1,0 +1,14 @@
+[package]
+name = "day019a_xenia_rs"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "xenia"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
