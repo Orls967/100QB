@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 129/200 sesi (64%)** · quant: 51 · sim: 78
+**Progres: 130/200 sesi (65%)** · quant: 51 · sim: 79
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -197,6 +197,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 18h | 127 | `quant` | `ruby` | Eranos: kredibilitas Bühlmann–Straub, estimasi parameter struktural dan efek heterogenitas | 2026-12-07 | [day018h_eranos_credibility](projects/ruby/day018h_eranos_credibility) |
 | 18i | 128 | `sim` | `cpp` | Clepsydra: Federasi Desalinasi dan Daur Ulang Air Sintetis | 2026-12-07 | [day018i_clepsydra_cpp](projects/cpp/day018i_clepsydra_cpp) |
 | 18j | 129 | `sim` | `rust` | Pharos: Federasi Jaringan Stasiun Cuaca dan Asimilasi Data Sintetis | 2026-12-07 | [day018j_pharos_rs](projects/rust/day018j_pharos_rs) |
+| 18k | 130 | `sim` | `rust` | Madang: Federasi Telemedisin Pedesaan dan Rujukan Sintetis | 2026-12-07 | [day018k_madang_rs](projects/rust/day018k_madang_rs) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

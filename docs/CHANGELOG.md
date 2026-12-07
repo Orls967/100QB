@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018k] — 2026-12-07 · Madang: Federasi Telemedisin Pedesaan dan Rujukan Sintetis (Rust 2021, Sim S28, Skala 11e15)
+
+### Ditambahkan (`day018k`)
+- Proyek Rust 2021 murni tanpa crate eksternal (`projects/rust/day018k_madang_rs/`, `#![forbid(unsafe_code)]`, `2.785` baris logika / `3.059` total, `cargo clippy --all-targets -- -D warnings` `0` peringatan, `0` `#[allow]`, `0` `.mul_add(`, `1` `#[test]` di `tests/selftest.rs`, paritas `workers 1/2/4/8`, `dev` vs `release`, dan `/tmp` bit-identik `beda7a5f54a9bc2b`):
+  - **Skala 11e15 & Model Telemedisin Pedesaan & Rujukan**: `1.020` entitas, `330` peran (`22×15`), `30` ekosistem (`VillageClinics`, `HealthPosts`, `ReferralHospitals`, `MobileUnits` + `26` ekosistem sintetis), `10` klaster & graf layanan eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`153.617 B` manifest), `3` neraca independen (`max_abs_residual=0`), `8/8` tuas hidup, `H1..H3` lulus (`vacuous_flags=[]`), substitusi `POL_1×POL_2` (`0,5138`), dan plasebo bit-identik (`0.0`).
+  - **Output & Verifikasi (`outputs/day018k/`)**: dual *full run* (`52,58 s` & `50,84 s` hash-only, `8` worker, `run1_hash=run2_hash=det_csv_fnv1a=cd07f49b85f28a47`, `det_svg_fnv1a=f801255372d0f324`, `small_csv_fnv1a=beda7a5f54a9bc2b`), `6.600` SVG valid XML dalam `6` jenis grafik (`svgs_all.tar.gz` & `scenarios_all.csv.gz` lolos `verify 018k`), `15/15` kriteria `tercapai`, serta [day018k_sim_madang-rs.md](project-explanations/day018k_sim_madang-rs.md) (`36` butir teori).
+
 ## [Hari 018j] — 2026-12-07 · Pharos: Federasi Jaringan Stasiun Cuaca dan Asimilasi Data Sintetis (Rust 2021, Sim S27, Skala 11e15)
 
 ### Ditambahkan (`day018j`)
