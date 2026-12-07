@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#f8fafc"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#0f172a">Pharos #00012 [bar_chart] POL_3_AdaptiveSampling / BatteryPacks</text>
+<rect x="36" y="146.7" width="44" height="48.3" fill="#0284c7"/>
+<rect x="110" y="187.0" width="44" height="8.0" fill="#dc2626"/>
+<rect x="184" y="55.0" width="44" height="140.0" fill="#d97706"/>
+<rect x="258" y="97.6" width="44" height="97.4" fill="#059669"/>
+<rect x="332" y="110.5" width="44" height="84.5" fill="#7c3aed"/>
+<line x1="24" y1="196" x2="396" y2="196" stroke="#334155" stroke-width="1.5"/>
+</svg>

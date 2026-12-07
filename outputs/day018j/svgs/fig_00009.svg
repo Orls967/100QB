@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#fafaf9"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#1c1917">Pharos #00009 [heatmap_grid] DataLoggers</text>
+<rect x="32" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="76" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="120" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="164" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="208" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="252" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="296" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="340" y="46" width="40" height="34" fill="#93c5fd"/>
+<rect x="32" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="76" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="120" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="164" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="208" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="252" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="296" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="340" y="84" width="40" height="34" fill="#1e3a8a"/>
+<rect x="32" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="76" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="120" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="164" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="208" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="252" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="296" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="340" y="122" width="40" height="34" fill="#3b82f6"/>
+<rect x="32" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="76" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="120" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="164" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="208" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="252" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="296" y="160" width="40" height="34" fill="#dbeafe"/>
+<rect x="340" y="160" width="40" height="34" fill="#dbeafe"/>
+</svg>

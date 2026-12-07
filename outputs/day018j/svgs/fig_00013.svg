@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#ffffff"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#1e293b">Pharos #00013 [line_series] sc=13 POL_4_StrictQC</text>
+<polyline fill="none" stroke="#0369a1" stroke-width="2.5" points="30,55.4 68,93.8 106,71.4 144,49.0 182,87.4 220,65.0 258,45.0 296,81.0 334,58.6 372,97.0"/>
+<line x1="24" y1="185" x2="396" y2="185" stroke="#475569" stroke-width="1"/>
+</svg>

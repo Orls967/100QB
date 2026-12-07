@@ -1,0 +1,21 @@
+{
+  "project": "Pharos",
+  "concept": "S27",
+  "entities": 1020,
+  "roles": 330,
+  "ecosystems": 30,
+  "directed_pairs": 1039380,
+  "time_steps": 630,
+  "stages": 165,
+  "audit_unused_roles": 0,
+  "audit_min_entities_per_role": 3,
+  "reference_trace_verified": true,
+  "hand_fixtures_verified": true,
+  "station_catalog_verified": true,
+  "distinct_ecosystems": 30,
+  "constant_columns": 0,
+  "placebo_max_diff": 0.000000000,
+  "max_abs_obs_residual": 0,
+  "max_abs_sensor_residual": 0,
+  "max_abs_bw_residual": 0
+}

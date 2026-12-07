@@ -1,0 +1,352 @@
+{
+  "project": "Pharos",
+  "session": "day018j",
+  "concept": "S27",
+  "scale": "11e15",
+  "mode": "full",
+  "workers": 8,
+  "elapsed_ms": 89819,
+  "det_csv_fnv1a": "c898a0511e703ea6",
+  "total_grid_scenarios": 97200,
+  "scenarios_run": 97200,
+  "entities": 1020,
+  "roles": 330,
+  "ecosystems": 30,
+  "directed_pairs": 1039380,
+  "time_steps": 630,
+  "stages": 165,
+  "svg_count": 6600,
+  "sample_csv_count": 60,
+  "constant_columns": 0,
+  "vacuous_flags_count": 1,
+  "policies": [
+    {
+      "id": 0,
+      "name": "POL_0_Control",
+      "n": 10800,
+      "mean_assimilated": 137998.3384,
+      "mean_rejected": 15370.8019,
+      "mean_spurious_assim": 2999.1673,
+      "mean_rej_valid_ext": 2459.0733,
+      "mean_forecast_error": 11.7437,
+      "mean_forecast_delay": 2.3648,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 530.4151,
+      "mean_coverage_ratio": 0.973966,
+      "mean_transmitted_bw": 135687.5296,
+      "mean_warning_lead": 10.7417,
+      "mean_median_recovery": 2.503,
+      "se_forecast_error": 0.0,
+      "ci95_low": 11.7437,
+      "ci95_high": 11.7437,
+      "t_stat_vs_control": 0.0,
+      "cohens_d_vs_control": 0.0,
+      "vacuous": false
+    },
+    {
+      "id": 1,
+      "name": "POL_1_RedundantSensors",
+      "n": 10800,
+      "mean_assimilated": 149674.9521,
+      "mean_rejected": 16667.1319,
+      "mean_spurious_assim": 4861.5279,
+      "mean_rej_valid_ext": 3201.031,
+      "mean_forecast_error": 12.6102,
+      "mean_forecast_delay": 2.1156,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 4153.9122,
+      "mean_coverage_ratio": 0.969088,
+      "mean_transmitted_bw": 143789.9622,
+      "mean_warning_lead": 10.7828,
+      "mean_median_recovery": 7.3483,
+      "se_forecast_error": 0.0025,
+      "ci95_low": 12.6053,
+      "ci95_high": 12.6152,
+      "t_stat_vs_control": 343.68,
+      "cohens_d_vs_control": 0.95,
+      "vacuous": false
+    },
+    {
+      "id": 2,
+      "name": "POL_2_PreventiveMaintenance",
+      "n": 10800,
+      "mean_assimilated": 140080.3335,
+      "mean_rejected": 15601.5454,
+      "mean_spurious_assim": 3179.7844,
+      "mean_rej_valid_ext": 2539.1225,
+      "mean_forecast_error": 11.8211,
+      "mean_forecast_delay": 2.3139,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 242.6658,
+      "mean_coverage_ratio": 0.974544,
+      "mean_transmitted_bw": 137269.0563,
+      "mean_warning_lead": 10.769,
+      "mean_median_recovery": 2.6249,
+      "se_forecast_error": 0.0012,
+      "ci95_low": 11.8189,
+      "ci95_high": 11.8234,
+      "t_stat_vs_control": 66.136,
+      "cohens_d_vs_control": 0.093,
+      "vacuous": false
+    },
+    {
+      "id": 3,
+      "name": "POL_3_AdaptiveSampling",
+      "n": 10800,
+      "mean_assimilated": 120840.8389,
+      "mean_rejected": 13450.9058,
+      "mean_spurious_assim": 2494.3098,
+      "mean_rej_valid_ext": 2289.458,
+      "mean_forecast_error": 13.5761,
+      "mean_forecast_delay": 2.8165,
+      "mean_missed_event": 3688.4391,
+      "mean_sensor_downtime": 528.2893,
+      "mean_coverage_ratio": 0.973973,
+      "mean_transmitted_bw": 121443.8944,
+      "mean_warning_lead": 10.5611,
+      "mean_median_recovery": 2.4952,
+      "se_forecast_error": 0.0102,
+      "ci95_low": 13.5561,
+      "ci95_high": 13.5961,
+      "t_stat_vs_control": 179.304,
+      "cohens_d_vs_control": 1.535,
+      "vacuous": false
+    },
+    {
+      "id": 4,
+      "name": "POL_4_StrictQC",
+      "n": 10800,
+      "mean_assimilated": 116559.2756,
+      "mean_rejected": 36809.8648,
+      "mean_spurious_assim": 999.6077,
+      "mean_rej_valid_ext": 7394.3527,
+      "mean_forecast_error": 12.2205,
+      "mean_forecast_delay": 2.3648,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 530.4151,
+      "mean_coverage_ratio": 0.973966,
+      "mean_transmitted_bw": 135687.5296,
+      "mean_warning_lead": 10.7417,
+      "mean_median_recovery": 2.503,
+      "se_forecast_error": 0.0043,
+      "ci95_low": 12.212,
+      "ci95_high": 12.229,
+      "t_stat_vs_control": 109.901,
+      "cohens_d_vs_control": 0.606,
+      "vacuous": false
+    },
+    {
+      "id": 5,
+      "name": "POL_5_EnsembleForecast",
+      "n": 10800,
+      "mean_assimilated": 134578.2857,
+      "mean_rejected": 14998.426,
+      "mean_spurious_assim": 2999.1673,
+      "mean_rej_valid_ext": 2459.0733,
+      "mean_forecast_error": 8.6903,
+      "mean_forecast_delay": 3.7082,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 530.4151,
+      "mean_coverage_ratio": 0.973966,
+      "mean_transmitted_bw": 136250.1547,
+      "mean_warning_lead": 10.2043,
+      "mean_median_recovery": 2.503,
+      "se_forecast_error": 0.0021,
+      "ci95_low": 8.6863,
+      "ci95_high": 8.6944,
+      "t_stat_vs_control": -1486.955,
+      "cohens_d_vs_control": -4.229,
+      "vacuous": true
+    },
+    {
+      "id": 6,
+      "name": "POL_6_MeshRelay",
+      "n": 10800,
+      "mean_assimilated": 139515.9695,
+      "mean_rejected": 15452.3511,
+      "mean_spurious_assim": 2999.1673,
+      "mean_rej_valid_ext": 2459.0733,
+      "mean_forecast_error": 11.7437,
+      "mean_forecast_delay": 2.8387,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 530.4151,
+      "mean_coverage_ratio": 0.973966,
+      "mean_transmitted_bw": 157259.7494,
+      "mean_warning_lead": 10.5521,
+      "mean_median_recovery": 2.503,
+      "se_forecast_error": 0.0,
+      "ci95_low": 11.7437,
+      "ci95_high": 11.7437,
+      "t_stat_vs_control": 0.0,
+      "cohens_d_vs_control": 0.0,
+      "vacuous": false
+    },
+    {
+      "id": 7,
+      "name": "POL_7_CommunitySensors",
+      "n": 10800,
+      "mean_assimilated": 147840.5394,
+      "mean_rejected": 16461.9213,
+      "mean_spurious_assim": 16035.709,
+      "mean_rej_valid_ext": 3680.1984,
+      "mean_forecast_error": 16.5869,
+      "mean_forecast_delay": 2.1465,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 530.4151,
+      "mean_coverage_ratio": 0.973966,
+      "mean_transmitted_bw": 142581.6213,
+      "mean_warning_lead": 10.829,
+      "mean_median_recovery": 2.503,
+      "se_forecast_error": 0.0068,
+      "ci95_low": 16.5735,
+      "ci95_high": 16.6003,
+      "t_stat_vs_control": 707.193,
+      "cohens_d_vs_control": 4.329,
+      "vacuous": false
+    },
+    {
+      "id": 8,
+      "name": "POL_8_ComboRedundantMaint",
+      "n": 10800,
+      "mean_assimilated": 146639.0228,
+      "mean_rejected": 16329.4301,
+      "mean_spurious_assim": 4111.4843,
+      "mean_rej_valid_ext": 2892.7527,
+      "mean_forecast_error": 12.2292,
+      "mean_forecast_delay": 2.1687,
+      "mean_missed_event": 0.0,
+      "mean_sensor_downtime": 163.6358,
+      "mean_coverage_ratio": 0.974733,
+      "mean_transmitted_bw": 141845.1631,
+      "mean_warning_lead": 10.8293,
+      "mean_median_recovery": 2.6972,
+      "se_forecast_error": 0.0018,
+      "ci95_low": 12.2256,
+      "ci95_high": 12.2327,
+      "t_stat_vs_control": 267.498,
+      "cohens_d_vs_control": 0.552,
+      "vacuous": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_POL4_QCExtremes",
+      "passed": true,
+      "metric_a_pct_change": -66.792,
+      "metric_b_pct_change": 200.579,
+      "t_a": -75.372,
+      "t_b": 105.891,
+      "d_a": -2.036,
+      "d_b": 2.883,
+      "vacuous": false
+    },
+    {
+      "id": "H2_POL3_AdaptiveMiss",
+      "passed": true,
+      "metric_a_pct_change": -10.497,
+      "metric_b_pct_change": 100.0,
+      "t_a": -125.53,
+      "t_b": 217.571,
+      "d_a": -0.422,
+      "d_b": 2.961,
+      "vacuous": false
+    },
+    {
+      "id": "H3_POL5_EnsembleDelay",
+      "passed": true,
+      "metric_a_pct_change": -26.0,
+      "metric_b_pct_change": 56.81,
+      "t_a": -1486.955,
+      "t_b": 494.677,
+      "d_a": -4.229,
+      "d_b": 2.025,
+      "vacuous": true
+    }
+  ],
+  "interaction": {
+    "name": "POL_1_x_POL_2_SensorSubstitutability",
+    "pol1_effect": 3623.4971,
+    "pol2_effect": -287.7493,
+    "pol8_effect": -366.7793,
+    "expected_additive": 3335.7479,
+    "interaction_gap": -3702.5271
+  },
+  "spec_lock_hash": "f1cffb11c90b89ad650735d8dbf2248ffdc519f112702b5dd0cb7c838fd5ee2b",
+  "determinism": {
+    "det_csv_fnv1a": "c898a0511e703ea6",
+    "run1_hash": "c898a0511e703ea6",
+    "run2_hash": "c898a0511e703ea6",
+    "small_csv_fnv1a": "f899054c895bdb39"
+  },
+  "all_pairs_audit": {
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0
+  },
+  "counts": {
+    "logical_lines": 2981,
+    "total_lines": 3233
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "status": "tercapai"
+    },
+    {
+      "id": "C02",
+      "status": "tercapai"
+    },
+    {
+      "id": "C03",
+      "status": "tercapai"
+    },
+    {
+      "id": "C04",
+      "status": "tercapai"
+    },
+    {
+      "id": "C05",
+      "status": "tercapai"
+    },
+    {
+      "id": "C06",
+      "status": "tercapai"
+    },
+    {
+      "id": "C07",
+      "status": "tercapai"
+    },
+    {
+      "id": "C08",
+      "status": "tercapai"
+    },
+    {
+      "id": "C09",
+      "status": "tercapai"
+    },
+    {
+      "id": "C10",
+      "status": "tercapai"
+    },
+    {
+      "id": "C11",
+      "status": "tercapai"
+    },
+    {
+      "id": "C12",
+      "status": "tercapai"
+    },
+    {
+      "id": "C13",
+      "status": "tercapai"
+    },
+    {
+      "id": "C14",
+      "status": "tercapai"
+    },
+    {
+      "id": "C15",
+      "status": "tercapai"
+    }
+  ]
+}
