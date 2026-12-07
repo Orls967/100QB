@@ -1,0 +1,91 @@
+{
+  "project_id": "day018i_clepsydra_cpp",
+  "project_title": "Clepsydra: Federasi Desalinasi dan Daur Ulang Air Sintetis",
+  "day": 18,
+  "session": "i",
+  "spec_lock_hash": "bf8151d7ef18478f003ab8ad4e738092391f2da84e291373c8a8604cbf36e3f5",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis; bukan data teknik atau panduan desalinasi dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "C++20",
+    "os": "macos",
+    "target_arch": "arm64",
+    "workers": 8,
+    "elapsed_sec": 77.999024,
+    "peak_rss_mb": 58.796875
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "scenario_rows": 97200,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "svg_files": 6600,
+    "svg_chart_types": 6,
+    "min_svg_bytes": 258,
+    "med_svg_bytes": 282,
+    "max_svg_bytes": 364,
+    "svg_unique_hashes": 6600,
+    "logical_manifest_entries": 110345,
+    "logical_lines": 3012,
+    "total_lines": 3407
+  },
+  "determinism": {
+    "det_csv_fnv1a": "f044e7c242df3684",
+    "det_svg_fnv1a": "eaf474b328c75098",
+    "worker_parity_fnv1a": "1cb05157f91c0669",
+    "run1_hash": "f044e7c242df3684",
+    "run2_hash": "f044e7c242df3684",
+    "small_csv_fnv1a": "1cb05157f91c0669"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "constant_columns": 0,
+    "loop_allocs": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "audit_columns_excluded": ["_scenario", "disruption", "demand_regime", "energy_regime", "cap_level", "rule", "policy", "water_residual", "energy_residual", "brine_residual", "observed_pairs", "missing_pairs", "self_pairs"],
+    "metric_columns_checked": 13,
+    "archive_verified": true
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact match"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 eco/entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "Every scenario observed=1039380, missing=0, self_pairs=0", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid", "status": "tercapai", "measured": "trace_valid=true", "threshold": "valid trace"},
+    {"id": "C05_IndependentLedgers", "description": "Independent water, energy, and brine ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "unbalanced=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within bounds", "status": "tercapai", "measured": "non_finite=0", "threshold": "non_finite=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated membrane, energy, demand, and pair fixtures", "status": "tercapai", "measured": "fixtures=true", "threshold": "all pass"},
+    {"id": "C08_EcosystemDistinct", "description": "Control benchmarks across 30 ecosystems substantively distinct", "status": "tercapai", "measured": "distinct=30/30", "threshold": ">=20/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "Two full runs identical and worker 1/2/4/8 parity verified", "status": "tercapai", "measured": "run1==run2:true parity=true", "threshold": "exact hash match"},
+    {"id": "C10_OutputVolumes", "description": "97200 rows, >=6555 SVGs (>=6 types, <=15360B, unique), >=105470 manifest", "status": "tercapai", "measured": "svg=6600 types=6 manifest=110345", "threshold": "tier 11e15"},
+    {"id": "C11_NoConstantColumns", "description": "Zero constant metric columns", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant=0"},
+    {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "tercapai", "measured": "loop_allocs=0 vacuous_flags=0", "threshold": "vacuous=0 allocs=0"},
+    {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_2, and placebo", "status": "tercapai", "measured": "h1=true h2=true h3=true", "threshold": "H1..H3 pass, placebo ns"},
+    {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
+    {"id": "C15_ScopePortabilityDocs", "description": "Pure C++20, 0 warnings, >=2775 logical lines, >=35 theory points", "status": "tercapai", "measured": "logical_lines=3012", "threshold": ">=2775 lines"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_delivered_water_unit": 139174.799815, "mean_unmet_demand_unit": 43898.388704, "mean_desalinated_water_unit": 106103.482407, "mean_recycled_water_unit": 34925.745278, "mean_consumed_energy_unit": 138892.718704, "mean_energy_cost_unit": 60536.182869, "mean_brine_discharge_unit": 103729.290370, "mean_treatment_energy_unit": 15736.950000, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.007966, "mean_median_recovery_tick": 3.966773, "se_unmet": 0.000001, "ci95_low": 43898.388702, "ci95_high": 43898.388706, "t_stat_vs_control": 0.000000, "cohens_d_vs_control": 0.000000, "vacuous": false},
+    {"policy_id": 1, "policy_name": "POL_1_LargerTanks", "n": 10800, "mean_delivered_water_unit": 138891.341296, "mean_unmet_demand_unit": 44181.847222, "mean_desalinated_water_unit": 106103.482407, "mean_recycled_water_unit": 35359.511574, "mean_consumed_energy_unit": 139088.453241, "mean_energy_cost_unit": 60731.420472, "mean_brine_discharge_unit": 103729.290370, "mean_treatment_energy_unit": 15932.684537, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.005223, "mean_median_recovery_tick": 3.973342, "se_unmet": 2.481969, "ci95_low": 44176.982563, "ci95_high": 44186.711881, "t_stat_vs_control": 114.207117, "cohens_d_vs_control": 0.012253, "vacuous": false},
+    {"policy_id": 2, "policy_name": "POL_2_ReuseExpansion", "n": 10800, "mean_delivered_water_unit": 154081.896019, "mean_unmet_demand_unit": 28991.292500, "mean_desalinated_water_unit": 84882.767778, "mean_recycled_water_unit": 72301.284167, "mean_consumed_energy_unit": 128913.757407, "mean_energy_cost_unit": 50349.991627, "mean_brine_discharge_unit": 92059.377685, "mean_treatment_energy_unit": 37593.125463, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.009618, "mean_median_recovery_tick": 2.973696, "se_unmet": 86.338458, "ci95_low": 28822.069123, "ci95_high": 29160.515877, "t_stat_vs_control": -172.658819, "cohens_d_vs_control": -0.757953, "vacuous": false},
+    {"policy_id": 3, "policy_name": "POL_3_RenewableSchedule", "n": 10800, "mean_delivered_water_unit": 128321.989722, "mean_unmet_demand_unit": 54751.198796, "mean_desalinated_water_unit": 93942.842130, "mean_recycled_water_unit": 35429.026389, "mean_consumed_energy_unit": 121719.875000, "mean_energy_cost_unit": 44298.600585, "mean_brine_discharge_unit": 96089.398519, "mean_treatment_energy_unit": 15964.074259, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.006458, "mean_median_recovery_tick": 4.952634, "se_unmet": 40.486389, "ci95_low": 54671.845474, "ci95_high": 54830.552119, "t_stat_vs_control": 268.060707, "cohens_d_vs_control": 0.435799, "vacuous": false},
+    {"policy_id": 4, "policy_name": "POL_4_BrineTreatment", "n": 10800, "mean_delivered_water_unit": 139174.799815, "mean_unmet_demand_unit": 43898.388704, "mean_desalinated_water_unit": 106103.482407, "mean_recycled_water_unit": 34925.745278, "mean_consumed_energy_unit": 142795.858148, "mean_energy_cost_unit": 64803.476066, "mean_brine_discharge_unit": 99979.817222, "mean_treatment_energy_unit": 15736.950000, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.007966, "mean_median_recovery_tick": 3.966773, "se_unmet": 0.000001, "ci95_low": 43898.388702, "ci95_high": 43898.388706, "t_stat_vs_control": 0.000000, "cohens_d_vs_control": 0.000000, "vacuous": false},
+    {"policy_id": 5, "policy_name": "POL_5_TieredTariff", "n": 10800, "mean_delivered_water_unit": 134287.150741, "mean_unmet_demand_unit": 19494.288519, "mean_desalinated_water_unit": 106103.482407, "mean_recycled_water_unit": 32960.023241, "mean_consumed_energy_unit": 138005.886296, "mean_energy_cost_unit": 59649.830277, "mean_brine_discharge_unit": 103729.290370, "mean_treatment_energy_unit": 14850.117593, "mean_peak_demand_unit": 931.395370, "mean_equity_gap_ratio": 0.245440, "mean_storage_utilization_ratio": 0.013402, "mean_median_recovery_tick": 2.780309, "se_unmet": 117.215887, "ci95_low": 19264.545381, "ci95_high": 19724.031656, "t_stat_vs_control": -208.197889, "cohens_d_vs_control": -1.311729, "vacuous": false},
+    {"policy_id": 6, "policy_name": "POL_6_PreventiveMaintenance", "n": 10800, "mean_delivered_water_unit": 140286.327130, "mean_unmet_demand_unit": 42786.861389, "mean_desalinated_water_unit": 107459.453241, "mean_recycled_water_unit": 34819.934907, "mean_consumed_energy_unit": 137543.625833, "mean_energy_cost_unit": 59143.884973, "mean_brine_discharge_unit": 99534.255185, "mean_treatment_energy_unit": 15689.208611, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.008136, "mean_median_recovery_tick": 3.846828, "se_unmet": 5.128955, "ci95_low": 42776.808637, "ci95_high": 42796.914141, "t_stat_vs_control": -216.716126, "cohens_d_vs_control": -0.048659, "vacuous": false},
+    {"policy_id": 7, "policy_name": "POL_7_TankerEmergency", "n": 10800, "mean_delivered_water_unit": 141782.214630, "mean_unmet_demand_unit": 41290.973889, "mean_desalinated_water_unit": 106103.482407, "mean_recycled_water_unit": 34925.745278, "mean_consumed_energy_unit": 138892.718704, "mean_energy_cost_unit": 70444.359166, "mean_brine_discharge_unit": 103729.290370, "mean_treatment_energy_unit": 15736.950000, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.007966, "mean_median_recovery_tick": 3.637737, "se_unmet": 10.615883, "ci95_low": 41270.166758, "ci95_high": 41311.781020, "t_stat_vs_control": -245.614499, "cohens_d_vs_control": -0.115371, "vacuous": false},
+    {"policy_id": 8, "policy_name": "POL_8_ComboTankReuse", "n": 10800, "mean_delivered_water_unit": 148522.283426, "mean_unmet_demand_unit": 34550.905093, "mean_desalinated_water_unit": 84882.767778, "mean_recycled_water_unit": 67442.340556, "mean_consumed_energy_unit": 126399.087037, "mean_energy_cost_unit": 48005.921247, "mean_brine_discharge_unit": 92059.377685, "mean_treatment_energy_unit": 35078.455093, "mean_peak_demand_unit": 1108.801204, "mean_equity_gap_ratio": 0.125867, "mean_storage_utilization_ratio": 0.005284, "mean_median_recovery_tick": 3.278071, "se_unmet": 56.548175, "ci95_low": 34440.070669, "ci95_high": 34661.739517, "t_stat_vs_control": -165.301242, "cohens_d_vs_control": -0.452688, "vacuous": false}
+  ],
+  "placebo": {"mean_diff": 0.0, "se": 0.000001, "t_stat": 0.0, "significant": false, "zero_label_bitwise_equal": true}
+}
