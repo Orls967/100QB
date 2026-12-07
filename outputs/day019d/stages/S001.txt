@@ -1,0 +1,4 @@
+stage=S001
+group=A
+desc=Fondasi dan Registry S33
+ref_hash=c550f7c293bac128

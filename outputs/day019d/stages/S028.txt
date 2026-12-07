@@ -1,0 +1,4 @@
+stage=S028
+group=B
+desc=Proses Triase, Dispatch, dan Serah Terima IGD
+ref_hash=c550f7c293bac128

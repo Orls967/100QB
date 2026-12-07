@@ -1,0 +1,4 @@
+stage=S141
+group=G
+desc=Visualisasi 6.600 SVG dan Audit Bitmap
+ref_hash=c550f7c293bac128

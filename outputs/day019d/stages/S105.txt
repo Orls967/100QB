@@ -1,0 +1,4 @@
+stage=S105
+group=E
+desc=Grid 97.200 Skenario dan 9 Kebijakan
+ref_hash=c550f7c293bac128

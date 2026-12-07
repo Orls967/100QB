@@ -1,0 +1,4 @@
+stage=S132
+group=F
+desc=CRN, Hipotesis, Trade-off, dan Plasebo
+ref_hash=c550f7c293bac128

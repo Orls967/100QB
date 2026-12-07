@@ -1,0 +1,5 @@
+workers=8
+elapsed_ms=64088
+run1_hash=c550f7c293bac128
+svg_count=6600
+manifest_entries=105500

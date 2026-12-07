@@ -1,0 +1,117 @@
+{
+  "project_id": "day019d_kairos_rs",
+  "project_title": "Kairos: Federasi Gawat Darurat dan Dispatch Ambulans Sintetis",
+  "day": 19,
+  "session": "d",
+  "spec_lock_hash": "cde98ebcf2ffb4a9d3c8916a56ba12a94749508060c484b0ebb381a5f60fdc69",
+  "spec_sha256": "cde98ebcf2ffb4a9d3c8916a56ba12a94749508060c484b0ebb381a5f60fdc69",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, benchmark, kebijakan, dan hasil adalah asumsi model sintetis abstrak; bukan data klinis, bukan protokol medis, dan bukan perencanaan layanan darurat.",
+  "run_completed_without_errors": true,
+  "tests_count": 1,
+  "runtime": {
+    "language": "Rust",
+    "edition": "2021",
+    "workers": 8,
+    "elapsed_ms": 64088
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "directed_pairs": 1039380,
+    "time_steps": 630,
+    "stages": 165,
+    "scenarios": 97200,
+    "svg_count": 6600,
+    "svg_chart_types": 6,
+    "svg_min_bytes": 284,
+    "svg_median_bytes": 334,
+    "svg_max_bytes": 436,
+    "svg_unique_hashes": 6600,
+    "sample_csv_count": 60,
+    "manifest_entries": 105500,
+    "logical_manifest_entries": 105500,
+    "manifest_bytes": 3957824,
+    "logical_lines": 2801,
+    "logic_lines_total": 2801,
+    "logic_lines_catalog": 0,
+    "logic_lines_non_catalog": 2801,
+    "total_lines": 3126
+  },
+  "determinism": {
+    "det_csv_fnv1a": "c550f7c293bac128",
+    "det_svg_fnv1a": "034fc639322cccaa",
+    "worker_parity_fnv1a": "affe946cb1f29b91",
+    "run1_hash": "c550f7c293bac128",
+    "run2_hash": "c550f7c293bac128",
+    "small_csv_fnv1a": "affe946cb1f29b91",
+    "archive_verified": true
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "loop_allocs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "constant_columns": 0,
+    "non_finite_count": 0,
+    "max_ledger_residual": 0,
+    "excluded_audit_columns": ["observed_pairs", "missing_pairs", "self_pairs", "patient_ledger_residual", "call_ledger_residual", "ambulance_ledger_residual"]
+  },
+  "placebo_control": {
+    "bit_identical_to_control_zero_label": true
+  },
+  "interaction_pol1_pol2": {
+    "er_crowding_non_additivity": 20.540123
+  },
+  "hypotheses": [
+    {"id": "H1_POL5_CriticalReserveLowWait", "supported": true, "vacuous": false, "t_a": 189.212474, "t_b": 96.281215, "d_a": 5.757552, "d_b": 2.929744, "effect_a_pct": 24.009882, "effect_b_pct": 290.419491, "se_min": 0.006319},
+    {"id": "H2_POL2_DiversionTransport", "supported": true, "vacuous": false, "t_a": 147.724300, "t_b": 594.000373, "d_a": 1.421478, "d_b": 5.715771, "effect_a_pct": 92.597726, "effect_b_pct": 27.999883, "se_min": 0.003053},
+    {"id": "H3_POL3_NurseTriageUnder", "supported": true, "vacuous": false, "t_a": 805.121104, "t_b": 828.107695, "d_a": 7.747281, "d_b": 7.968470, "effect_a_pct": 55.581785, "effect_b_pct": 165.640025, "se_min": 0.472370}
+  ],
+  "policy_crn_summary": [
+    {"policy": "POL_0", "count": 10800, "treated_mean": 6457.683889, "dispatched_mean": 6797.703981, "crit_resp_mean": 5.037825, "low_wait_mean": 1.929848, "er_crowd_mean": 18.838789, "trans_time_mean": 6.477642, "unnec_disp_mean": 1567.433474, "under_triage_mean": 236.158806, "idle_hours_mean": 2565.221204, "crit_resp_se": 0.008427},
+    {"policy": "POL_1", "count": 10800, "treated_mean": 6447.967500, "dispatched_mean": 6618.819907, "crit_resp_mean": 4.131109, "low_wait_mean": 1.357043, "er_crowd_mean": 13.320757, "trans_time_mean": 6.477437, "unnec_disp_mean": 1525.484280, "under_triage_mean": 236.200148, "idle_hours_mean": 2768.269074, "crit_resp_se": 0.006912},
+    {"policy": "POL_2", "count": 10800, "treated_mean": 6865.495370, "dispatched_mean": 6857.508611, "crit_resp_mean": 5.037849, "low_wait_mean": 0.173061, "er_crowd_mean": 1.394499, "trans_time_mean": 8.291375, "unnec_disp_mean": 1581.496109, "under_triage_mean": 236.230096, "idle_hours_mean": 2497.282222, "crit_resp_se": 0.008429},
+    {"policy": "POL_3", "count": 10800, "treated_mean": 6294.176852, "dispatched_mean": 6309.851481, "crit_resp_mean": 5.037895, "low_wait_mean": 0.402356, "er_crowd_mean": 3.929015, "trans_time_mean": 6.477572, "unnec_disp_mean": 696.225971, "under_triage_mean": 627.332310, "idle_hours_mean": 3028.352407, "crit_resp_se": 0.008429},
+    {"policy": "POL_4", "count": 10800, "treated_mean": 6468.906667, "dispatched_mean": 6782.768148, "crit_resp_mean": 5.037957, "low_wait_mean": 0.956891, "er_crowd_mean": 28.603491, "trans_time_mean": 6.477184, "unnec_disp_mean": 1563.957283, "under_triage_mean": 236.135151, "idle_hours_mean": 2579.745556, "crit_resp_se": 0.008429},
+    {"policy": "POL_5", "count": 10800, "treated_mean": 5266.242315, "dispatched_mean": 6767.826389, "crit_resp_mean": 3.828811, "low_wait_mean": 7.461745, "er_crowd_mean": 58.904066, "trans_time_mean": 6.477298, "unnec_disp_mean": 1560.429267, "under_triage_mean": 236.161325, "idle_hours_mean": 2609.502593, "crit_resp_se": 0.006406},
+    {"policy": "POL_6", "count": 10800, "treated_mean": 6457.637315, "dispatched_mean": 6797.402593, "crit_resp_mean": 5.038174, "low_wait_mean": 1.928072, "er_crowd_mean": 18.822210, "trans_time_mean": 5.311332, "unnec_disp_mean": 1567.473381, "under_triage_mean": 236.173673, "idle_hours_mean": 2565.047963, "crit_resp_se": 0.008428},
+    {"policy": "POL_7", "count": 10800, "treated_mean": 6464.225741, "dispatched_mean": 6855.066389, "crit_resp_mean": 5.037729, "low_wait_mean": 2.144239, "er_crowd_mean": 20.808382, "trans_time_mean": 6.477412, "unnec_disp_mean": 1580.894160, "under_triage_mean": 236.172228, "idle_hours_mean": 2471.927870, "crit_resp_se": 0.008426},
+    {"policy": "POL_8", "count": 10800, "treated_mean": 6453.228981, "dispatched_mean": 6733.132963, "crit_resp_mean": 4.030258, "low_wait_mean": 1.672566, "er_crowd_mean": 16.416590, "trans_time_mean": 6.477541, "unnec_disp_mean": 1552.220153, "under_triage_mean": 236.136148, "idle_hours_mean": 2643.280556, "crit_resp_se": 0.006744}
+  ],
+  "ecosystems_benchmark": [0.721074, 0.836914, 0.754384, 0.756185, 0.787309, 0.671491, 0.730184, 0.696602, 0.818146, 0.752776, 0.729438, 0.684322, 0.856876, 0.722925, 0.784365, 0.873083, 0.832693, 0.705690, 0.781534, 0.803570, 0.750452, 0.746642, 0.833958, 0.760592, 0.711799, 0.733930, 0.736823, 0.771130, 0.774906, 0.744409],
+  "cluster_summary": [
+    {"cluster": "C0", "entities": 102, "cap_sum": 342.961765, "road_w_sum": 91.767500, "er_w_sum": 112.207200},
+    {"cluster": "C1", "entities": 102, "cap_sum": 340.639118, "road_w_sum": 91.584000, "er_w_sum": 114.504500},
+    {"cluster": "C2", "entities": 102, "cap_sum": 334.046471, "road_w_sum": 90.620500, "er_w_sum": 119.643800},
+    {"cluster": "C3", "entities": 102, "cap_sum": 326.433235, "road_w_sum": 90.324000, "er_w_sum": 116.868100},
+    {"cluster": "C4", "entities": 102, "cap_sum": 328.054412, "road_w_sum": 92.598000, "er_w_sum": 113.934900},
+    {"cluster": "C5", "entities": 102, "cap_sum": 335.966471, "road_w_sum": 95.450500, "er_w_sum": 113.043000},
+    {"cluster": "C6", "entities": 102, "cap_sum": 339.347941, "road_w_sum": 95.461500, "er_w_sum": 110.254500},
+    {"cluster": "C7", "entities": 102, "cap_sum": 338.799412, "road_w_sum": 95.375000, "er_w_sum": 112.003300},
+    {"cluster": "C8", "entities": 102, "cap_sum": 335.585882, "road_w_sum": 96.254500, "er_w_sum": 110.664100},
+    {"cluster": "C9", "entities": 102, "cap_sum": 336.800294, "road_w_sum": 96.593000, "er_w_sum": 109.525400}
+  ],
+  "group_entity_counts": [136, 136, 102, 238, 170, 102, 136],
+  "criteria": [
+    {"id": "C01_DimensionsExact", "status": "tercapai", "value": 97200.000000, "threshold": 97200.000000, "note": "entitas=1020, peran=330, tahap=165, skenario=97200"},
+    {"id": "C02_RoleCoverageAndAssignment", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "min_entitas_per_peran=3"},
+    {"id": "C03_AllPairsAudit", "status": "tercapai", "value": 1039380.000000, "threshold": 1039380.000000, "note": "missing_pairs=0, self_pairs=0"},
+    {"id": "C04_ReferenceTraceValid", "status": "tercapai", "value": 630.000000, "threshold": 630.000000, "note": "ref_rows=630, sentinel_rows=180"},
+    {"id": "C05_IndependentLedgersZeroResidual", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "max_residual=0"},
+    {"id": "C06_FiniteAndBoundedMetrics", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "non_finite=0"},
+    {"id": "C07_HandComputedFixtures", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "hand_fixtures_ok=true"},
+    {"id": "C08_EcosystemControlSubstantiveDiff", "status": "tercapai", "value": 30.000000, "threshold": 30.000000, "note": "30 ekosistem gawat darurat berbeda substantif"},
+    {"id": "C09_DeterminismAndWorkerParity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "run1==run2=true, worker_parity_ok=true"},
+    {"id": "C10_Tier11e15Volumes", "status": "tercapai", "value": 105500.000000, "threshold": 105470.000000, "note": "svg=6600 (types=6, max_b=436), manifest_entries=105500"},
+    {"id": "C11_NoConstantMetricColumns", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "0 flag hampa"},
+    {"id": "C13_CRNAndHypotheses", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "policies=9, hyp_didukung=3/3, all_se_ok=true"},
+    {"id": "C14_ArchiveAndSpecLockIntegrity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "archive_verified=true, spec_len=64"},
+    {"id": "C15_RustPortabilityAndTheory", "status": "tercapai", "value": 2801.000000, "threshold": 2775.000000, "note": "logic_lines_non_catalog=2801"}
+  ]
+}
