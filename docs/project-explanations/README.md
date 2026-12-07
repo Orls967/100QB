@@ -128,6 +128,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `18j` (`day018j`) | `konsep S27` | `sim` | `rust` | [Pharos: Simulasi Federasi Jaringan Stasiun Cuaca dan Asimilasi Data Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018j_sim_pharos-rs.md) |
 | `18k` (`day018k`) | `konsep S28` | `sim` | `rust` | [Madang: Simulasi Federasi Telemedisin Pedesaan dan Rujukan Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018k_sim_madang-rs.md) |
 | `18l` (`day018l`) | `konsep S29` | `sim` | `cpp` | [Agora: Simulasi Federasi Pasar Terbuka dan Pedagang Kaki Lima Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018l_sim_agora-cpp.md) |
+| `19a` (`day019a`) | `konsep S30` | `sim` | `rust` | [Xenia: Simulasi Federasi Penerimaan Pengungsi dan Sponsor Komunitas Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day019a_sim_xenia-rs.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
