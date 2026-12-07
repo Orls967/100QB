@@ -1,0 +1,7 @@
+target/
+Cargo.lock
+out/
+*.csv
+*.gz
+.DS_Store
+*.log
