@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018l] — 2026-12-07 · Agora: Federasi Pasar Terbuka dan Pedagang Kaki Lima Sintetis (C++20, Sim S29, Skala 11e15)
+
+### Ditambahkan (`day018l`)
+- Proyek C++20 murni tanpa dependensi eksternal (`projects/cpp/day018l_agora_cpp/`, `2.782` baris logika / `3.110` total, `0` peringatan `-std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, grep terlarang bersih, `loop_allocs=0` lewat override `operator new`, paritas `workers 1/2/4/8`, `-O0` vs `-O2`, dan `/tmp` bit-identik `15982d767da4b5e3`):
+  - **Skala 11e15 & Model Pasar Terbuka & PKL**: `1.020` entitas (SoA), `330` peran (`22×15`), `30` ekosistem (`DayMarkets`, `NightMarkets`, `FoodStalls`, `FleaGrounds` + `26` komponen sintetis), `10` klaster & graf lorong eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`153.617 B` manifest), `3` neraca independen (`max_abs_residual=0`), `8/8` tuas hidup, `H1..H3` lulus (`vacuous_flags_count=2` karena `n=10.800` CRN), dan plasebo bit-identik (`0`).
+  - **Output & Verifikasi (`outputs/day018l/`)**: dual *full run* (`71,57 s` & `68,08 s` hash-only, `8` worker, `run1_hash=run2_hash=det_csv_fnv1a=2cc89da14ecdc9c5`, `det_svg_fnv1a=020b656cdedebef0`, `small_csv_fnv1a=15982d767da4b5e3`), `6.600` SVG valid XML dalam `6` jenis grafik (`svgs_all.tar.gz` & `scenarios_all.csv.gz` lolos `verify 018l`), `14/15` `tercapai`, `1/15` `sebagian` (`C12_AntiVacuous`), serta [day018l_sim_agora-cpp.md](project-explanations/day018l_sim_agora-cpp.md) (`36` butir teori).
+
 ## [Hari 018k] — 2026-12-07 · Madang: Federasi Telemedisin Pedesaan dan Rujukan Sintetis (Rust 2021, Sim S28, Skala 11e15)
 
 ### Ditambahkan (`day018k`)
