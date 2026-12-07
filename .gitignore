@@ -227,3 +227,7 @@ projects/c/day008f_supply_chain_octalingual/out/rust/kit_assembly.csv
 projects/c/day008f_supply_chain_octalingual/out/cpp/transshipments.csv
 projects/c/day008f_supply_chain_octalingual/out/go/transshipments.csv
 projects/c/day008f_supply_chain_octalingual/out/rust/transshipments.csv
+
+# Buku Arsip 100QB (dibangkitkan ulang saat build)
+site/public/data/
+site/public/fig/
