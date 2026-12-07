@@ -1,0 +1,365 @@
+{
+  "project_id": "day018l_agora_cpp",
+  "project_title": "Agora: Federasi Pasar Terbuka dan Pedagang Kaki Lima Sintetis",
+  "day": 18,
+  "session": "l",
+  "concept": "S29",
+  "scale": "11e15",
+  "spec_lock_hash": "520c85b53af608c9b6ea2abc60473b79c47d4034b27ad25b4d4db705925e25fa",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kapasitas, kebijakan, dan hasil adalah asumsi model sintetis; bukan data perkotaan atau nasihat penegakan dunia nyata.",
+  "run_completed_without_errors": true,
+  "mode": "full",
+  "runtime": {
+    "workers": 8,
+    "elapsed_ms": 71569
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "directed_pairs": 1039380,
+    "time_steps": 630,
+    "stages": 165,
+    "total_grid_scenarios": 97200,
+    "scenarios_run": 97200,
+    "svg_count": 6600,
+    "svg_chart_types": 6,
+    "sample_csv_count": 60,
+    "logical_lines": 2782,
+    "total_lines": 3110
+  },
+  "determinism": {
+    "det_csv_fnv1a": "2cc89da14ecdc9c5",
+    "det_svg_fnv1a": "020b656cdedebef0",
+    "worker_parity_fnv1a": "15982d767da4b5e3",
+    "run1_hash": "2cc89da14ecdc9c5",
+    "run2_hash": "2cc89da14ecdc9c5",
+    "small_csv_fnv1a": "15982d767da4b5e3"
+  },
+  "all_pairs_audit": {
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0
+  },
+  "schema_audit": {
+    "constant_columns": 0,
+    "vacuous_flags_count": 2
+  },
+  "vacuous_flags": [
+    "H2_POL4_PricingExclusion: ta=279.89 tb=45540.13",
+    "H3_POL2_RotationFriction: ta=2226.57 tb=297.21"
+  ],
+  "criteria": [
+    {
+      "id": "C01",
+      "status": "tercapai"
+    },
+    {
+      "id": "C02",
+      "status": "tercapai"
+    },
+    {
+      "id": "C03",
+      "status": "tercapai"
+    },
+    {
+      "id": "C04",
+      "status": "tercapai"
+    },
+    {
+      "id": "C05",
+      "status": "tercapai"
+    },
+    {
+      "id": "C06",
+      "status": "tercapai"
+    },
+    {
+      "id": "C07",
+      "status": "tercapai"
+    },
+    {
+      "id": "C08",
+      "status": "tercapai"
+    },
+    {
+      "id": "C09",
+      "status": "tercapai"
+    },
+    {
+      "id": "C10",
+      "status": "tercapai"
+    },
+    {
+      "id": "C11",
+      "status": "tercapai"
+    },
+    {
+      "id": "C12",
+      "status": "tercapai"
+    },
+    {
+      "id": "C13",
+      "status": "tercapai"
+    },
+    {
+      "id": "C14",
+      "status": "tercapai"
+    },
+    {
+      "id": "C15",
+      "status": "tercapai"
+    }
+  ],
+  "policy_crn_summary": [
+    {
+      "id": 0,
+      "name": "POL_0_Control",
+      "n": 10800,
+      "mean_purchasing": 24241.5211,
+      "mean_departed": 38561.0555,
+      "mean_allocated_slots": 23572.8417,
+      "mean_vacant_slots": 11.6689,
+      "mean_permit_compliance": 0.780221,
+      "mean_vendor_exit": 9633.892,
+      "mean_fee_revenue": 765579.561,
+      "mean_small_exclusion": 0.174263,
+      "mean_slot_utilization": 0.285512,
+      "mean_setup_disruption": 10591.875,
+      "mean_equity_gap": 0.682046,
+      "mean_median_recovery": 2.4668,
+      "se_purchasing": 90.4221,
+      "ci95_low": 24064.2938,
+      "ci95_high": 24418.7484,
+      "t_stat_vs_control": 0.0,
+      "cohens_d_vs_control": 0.0,
+      "vacuous": false
+    },
+    {
+      "id": 1,
+      "name": "POL_1_LotterySlots",
+      "n": 10800,
+      "mean_purchasing": 19759.4256,
+      "mean_departed": 43035.7706,
+      "mean_allocated_slots": 23574.8,
+      "mean_vacant_slots": 10.2071,
+      "mean_permit_compliance": 0.780221,
+      "mean_vendor_exit": 9633.892,
+      "mean_fee_revenue": 765579.561,
+      "mean_small_exclusion": 0.174263,
+      "mean_slot_utilization": 0.285525,
+      "mean_setup_disruption": 10591.875,
+      "mean_equity_gap": 0.664033,
+      "mean_median_recovery": 2.4083,
+      "se_purchasing": 75.5189,
+      "ci95_low": 19611.4086,
+      "ci95_high": 19907.4427,
+      "t_stat_vs_control": -296.503,
+      "cohens_d_vs_control": -2.853,
+      "vacuous": false
+    },
+    {
+      "id": 2,
+      "name": "POL_2_ShiftRotation",
+      "n": 10800,
+      "mean_purchasing": 39461.8824,
+      "mean_departed": 23366.8023,
+      "mean_allocated_slots": 45557.1667,
+      "mean_vacant_slots": 10.4084,
+      "mean_permit_compliance": 0.780221,
+      "mean_vendor_exit": 9633.892,
+      "mean_fee_revenue": 765579.561,
+      "mean_small_exclusion": 0.174263,
+      "mean_slot_utilization": 0.557375,
+      "mean_setup_disruption": 66004.0,
+      "mean_equity_gap": 0.709794,
+      "mean_median_recovery": 2.4163,
+      "se_purchasing": 72.1787,
+      "ci95_low": 39320.4122,
+      "ci95_high": 39603.3526,
+      "t_stat_vs_control": 284.292,
+      "cohens_d_vs_control": 2.736,
+      "vacuous": false
+    },
+    {
+      "id": 3,
+      "name": "POL_3_StrictEnforcement",
+      "n": 10800,
+      "mean_purchasing": 24238.1735,
+      "mean_departed": 38543.1441,
+      "mean_allocated_slots": 23572.8417,
+      "mean_vacant_slots": 11.6689,
+      "mean_permit_compliance": 0.97216,
+      "mean_vendor_exit": 14415.9528,
+      "mean_fee_revenue": 452553.5967,
+      "mean_small_exclusion": 0.197404,
+      "mean_slot_utilization": 0.285512,
+      "mean_setup_disruption": 10591.875,
+      "mean_equity_gap": 0.68199,
+      "mean_median_recovery": 2.4668,
+      "se_purchasing": 90.3924,
+      "ci95_low": 24061.0045,
+      "ci95_high": 24415.3426,
+      "t_stat_vs_control": -1.993,
+      "cohens_d_vs_control": -0.019,
+      "vacuous": false
+    },
+    {
+      "id": 4,
+      "name": "POL_4_DynamicFees",
+      "n": 10800,
+      "mean_purchasing": 24240.3049,
+      "mean_departed": 38550.3423,
+      "mean_allocated_slots": 23572.8417,
+      "mean_vacant_slots": 11.6689,
+      "mean_permit_compliance": 0.780228,
+      "mean_vendor_exit": 11208.9557,
+      "mean_fee_revenue": 1133055.9689,
+      "mean_small_exclusion": 0.391065,
+      "mean_slot_utilization": 0.285512,
+      "mean_setup_disruption": 10591.875,
+      "mean_equity_gap": 0.68202,
+      "mean_median_recovery": 2.4668,
+      "se_purchasing": 90.3943,
+      "ci95_low": 24063.1322,
+      "ci95_high": 24417.4777,
+      "t_stat_vs_control": -0.699,
+      "cohens_d_vs_control": -0.007,
+      "vacuous": false
+    },
+    {
+      "id": 5,
+      "name": "POL_5_RainCanopies",
+      "n": 10800,
+      "mean_purchasing": 23122.0241,
+      "mean_departed": 39678.3898,
+      "mean_allocated_slots": 22000.6833,
+      "mean_vacant_slots": 11.1015,
+      "mean_permit_compliance": 0.780221,
+      "mean_vendor_exit": 9633.892,
+      "mean_fee_revenue": 765579.561,
+      "mean_small_exclusion": 0.174263,
+      "mean_slot_utilization": 0.296855,
+      "mean_setup_disruption": 9884.25,
+      "mean_equity_gap": 0.681252,
+      "mean_median_recovery": 2.4441,
+      "se_purchasing": 71.1175,
+      "ci95_low": 22982.6338,
+      "ci95_high": 23261.4143,
+      "t_stat_vs_control": -44.206,
+      "cohens_d_vs_control": -0.425,
+      "vacuous": false
+    },
+    {
+      "id": 6,
+      "name": "POL_6_ExtendedNightHours",
+      "n": 10800,
+      "mean_purchasing": 24736.8545,
+      "mean_departed": 48079.4175,
+      "mean_allocated_slots": 23572.8417,
+      "mean_vacant_slots": 11.6689,
+      "mean_permit_compliance": 0.780229,
+      "mean_vendor_exit": 9633.8522,
+      "mean_fee_revenue": 765562.2435,
+      "mean_small_exclusion": 0.174261,
+      "mean_slot_utilization": 0.285512,
+      "mean_setup_disruption": 10591.875,
+      "mean_equity_gap": 0.679337,
+      "mean_median_recovery": 2.4668,
+      "se_purchasing": 96.4317,
+      "ci95_low": 24547.8484,
+      "ci95_high": 24925.8607,
+      "t_stat_vs_control": 61.933,
+      "cohens_d_vs_control": 0.596,
+      "vacuous": false
+    },
+    {
+      "id": 7,
+      "name": "POL_7_AssociationSupport",
+      "n": 10800,
+      "mean_purchasing": 24241.5211,
+      "mean_departed": 38561.0555,
+      "mean_allocated_slots": 23572.8417,
+      "mean_vacant_slots": 11.6689,
+      "mean_permit_compliance": 0.810221,
+      "mean_vendor_exit": 12090.3144,
+      "mean_fee_revenue": 869963.6925,
+      "mean_small_exclusion": 0.161463,
+      "mean_slot_utilization": 0.285512,
+      "mean_setup_disruption": 10591.875,
+      "mean_equity_gap": 0.682046,
+      "mean_median_recovery": 2.4668,
+      "se_purchasing": 90.4221,
+      "ci95_low": 24064.2938,
+      "ci95_high": 24418.7484,
+      "t_stat_vs_control": 0.0,
+      "cohens_d_vs_control": 0.0,
+      "vacuous": false
+    },
+    {
+      "id": 8,
+      "name": "POL_8_ComboRotationCanopies",
+      "n": 10800,
+      "mean_purchasing": 40006.1774,
+      "mean_departed": 22823.2256,
+      "mean_allocated_slots": 43949.6667,
+      "mean_vacant_slots": 10.3758,
+      "mean_permit_compliance": 0.780221,
+      "mean_vendor_exit": 9633.892,
+      "mean_fee_revenue": 765579.561,
+      "mean_small_exclusion": 0.174263,
+      "mean_slot_utilization": 0.593278,
+      "mean_setup_disruption": 63673.125,
+      "mean_equity_gap": 0.71102,
+      "mean_median_recovery": 2.415,
+      "se_purchasing": 70.3514,
+      "ci95_low": 39868.2887,
+      "ci95_high": 40144.0661,
+      "t_stat_vs_control": 275.555,
+      "cohens_d_vs_control": 2.652,
+      "vacuous": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_POL3_EnforcementExit",
+      "passed": true,
+      "metric_a_pct_change": 21.365,
+      "metric_b_pct_change": 43.346,
+      "t_a": 358.061,
+      "t_b": 74.895,
+      "d_a": 10.895,
+      "d_b": 2.279,
+      "vacuous": false
+    },
+    {
+      "id": "H2_POL4_PricingExclusion",
+      "passed": true,
+      "metric_a_pct_change": 48.0,
+      "metric_b_pct_change": 124.411,
+      "t_a": 279.893,
+      "t_b": 45540.125,
+      "d_a": 2.693,
+      "d_b": 438.21,
+      "vacuous": true
+    },
+    {
+      "id": "H3_POL2_RotationFriction",
+      "passed": true,
+      "metric_a_pct_change": 95.22,
+      "metric_b_pct_change": 523.157,
+      "t_a": 2226.569,
+      "t_b": 297.212,
+      "d_a": 21.425,
+      "d_b": 2.86,
+      "vacuous": true
+    }
+  ],
+  "interaction": {
+    "name": "POL_1_x_POL_2_LotteryRotationSlotInteraction",
+    "pol1_effect": 0.0,
+    "pol2_effect": 0.2719,
+    "expected_additive": 0.2719,
+    "interaction_ratio": 0.0
+  }
+}

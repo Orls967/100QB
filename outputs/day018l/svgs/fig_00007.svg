@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#ffffff"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#1e293b">Agora #00007 [line_series] sc=7 POL_7_AssociationSupport</text>
+<polyline fill="none" stroke="#0369a1" stroke-width="2.5" points="30,132.0 68,110.3 106,147.5 144,125.8 182,104.1 220,141.3 258,119.6 296,97.9 334,135.1 372,113.4"/>
+<line x1="24" y1="185" x2="396" y2="185" stroke="#475569" stroke-width="1"/>
+</svg>

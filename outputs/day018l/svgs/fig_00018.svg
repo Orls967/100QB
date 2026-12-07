@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
+<rect width="420" height="240" fill="#f8fafc"/>
+<text x="16" y="24" font-size="13" font-family="monospace" fill="#0f172a">Agora #00018 [bar_chart] POL_0_Control / SecurityPatrols</text>
+<rect x="36" y="55.0" width="44" height="140.0" fill="#0284c7"/>
+<rect x="110" y="127.6" width="44" height="67.4" fill="#dc2626"/>
+<rect x="184" y="109.2" width="44" height="85.8" fill="#d97706"/>
+<rect x="258" y="163.6" width="44" height="31.4" fill="#059669"/>
+<rect x="332" y="55.0" width="44" height="140.0" fill="#7c3aed"/>
+<line x1="24" y1="196" x2="396" y2="196" stroke="#334155" stroke-width="1.5"/>
+</svg>
