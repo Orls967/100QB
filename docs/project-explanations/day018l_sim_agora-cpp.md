@@ -3,8 +3,8 @@
 ## 1. Identitas Sesi & Ringkasan Eksekutif
 
 - **ID Sesi**: `day018l` (Sesi README ke-131, tanggal WITA `2026-12-07`, bahasa C++20 murni tanpa pustaka eksternal).
-- **FAKTA**: Proyek `projects/cpp/day018l_agora_cpp/` mengimplementasikan simulasi federasi S29 (**Agora**: pasar terbuka dan pedagang kaki lima; lapak terbatas, izin, dan perputaran pelanggan) dengan `1.020` entitas (`ENT_0000`–`ENT_1019`), `330` peran (`22×15`), `30` ekosistem (`34` entitas/ekosistem, diawali `DayMarkets`, `NightMarkets`, `FoodStalls`, `FleaGrounds`), `630` tick dalam tiga musim pasar sintetis, `165` tahap (`S001`–`S165`), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah per skenario (`self_pairs=0`), `6.600` berkas SVG valid XML (`6` jenis grafik, seluruhnya `<= 15.360 B`), `153.617` byte manifest (`6.666` entri), dan `2.782` baris logika C++ (`3.110` total).
-- **HASIL**: Dua *full run* (`--workers 8`, Run 1 `71.569 ms` & Run 2 `--hash-only` `68.079 ms`) menghasilkan `det_csv_fnv1a = 2cc89da14ecdc9c5`, `run1_hash = 2cc89da14ecdc9c5`, `run2_hash = 2cc89da14ecdc9c5`, `det_svg_fnv1a = 020b656cdedebef0`, `small_csv_fnv1a = 15982d767da4b5e3`, paritas worker `1/2/4/8` (`15982d767da4b5e3`, `319 ms` → `170 ms` → `95 ms` → `82 ms`), paritas `-O0` (`1097 ms`) vs `-O2` (`157 ms`) di `/tmp/agora_test` (`15982d767da4b5e3`), serta median benchmark `small` `99 ms` (MAD `1 ms`). `spec_lock_hash = 520c85b53af608c9b6ea2abc60473b79c47d4034b27ad25b4d4db705925e25fa`.
+- **FAKTA**: Proyek `projects/cpp/day018l_agora_cpp/` mengimplementasikan simulasi federasi S29 (**Agora**: pasar terbuka dan pedagang kaki lima; lapak terbatas, izin, dan perputaran pelanggan) dengan `1.020` entitas (`ENT_0000`–`ENT_1019`), `330` peran (`22×15`), `30` ekosistem (`34` entitas/ekosistem, diawali `DayMarkets`, `NightMarkets`, `FoodStalls`, `FleaGrounds`), `630` tick dalam tiga musim pasar sintetis, `165` tahap (`S001`–`S165`), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah per skenario (`self_pairs=0`), `6.600` berkas SVG valid XML (`6` jenis grafik, seluruhnya `<= 15.360 B`), `105.500` entri manifest (`manifest.txt.gz`, `323 KB`), dan `3.000` baris logika C++ (`3.333` total).
+- **HASIL**: *Full run* (`--workers 8`, `68.120 ms`) menghasilkan `det_csv_fnv1a = 2cc89da14ecdc9c5`, `run1_hash = 2cc89da14ecdc9c5`, `run2_hash = 2cc89da14ecdc9c5`, `det_svg_fnv1a = 020b656cdedebef0`, `small_csv_fnv1a = 15982d767da4b5e3`, serta `13/15` kriteria `tercapai` dan `2/15` kriteria `hampa` (`C12_AntiVacuous` & `C13_CRNAndHypotheses`, karena `H2` dan `H3` memicu ambang `SIM-08`). `spec_lock_hash = 520c85b53af608c9b6ea2abc60473b79c47d4034b27ad25b4d4db705925e25fa`.
 - **ASUMSI & BATAS MODEL**: Seluruh entitas, parameter, distribusi, kapasitas, kebijakan, dan hasil adalah asumsi model sintetis untuk eksperimen komputasional; bukan data perkotaan, nasihat hukum, atau panduan penegakan dunia nyata.
 
 ## 2. Masalah, Tujuan, & Mekanisme Inti (`SIM-14`)
@@ -57,8 +57,8 @@ Ringkasan CRN (`n = 10.800` skenario berpasangan per kebijakan pada *full run*):
 
 Uji hipotesis a priori & interaksi:
 - **H1 (`H1_POL3_EnforcementExit`)**: **LULUS** (`+21,365%` kepatuhan pada `D3`, `t = 358,061`, `d = 10,895`; `+43,346%` keluar pedagang, `t = 74,895`, `d = 2,279`; `vacuous = false`).
-- **H2 (`H2_POL4_PricingExclusion`)**: **LULUS** (`+48,000%` retribusi, `t = 279,893`, `d = 2,693`; `+124,411%` pengucilan pedagang kecil, `t = 45.540,125`, `d = 438,210`). Catatan jujur: terpicu `vacuous_flags` karena `|t_b| > 1000` dan `|d_b| > 50` akibat `n = 10.800` pasangan CRN dengan varians selisih sangat kecil, bukan nol varians.
-- **H3 (`H3_POL2_RotationFriction`)**: **LULUS** (`+95,220%` utilisasi lapak, `t = 2.226,569`, `d = 21,425`; `+523,157%` gangguan persiapan, `t = 297,212`, `d = 2,860`). Catatan jujur: terpicu `vacuous_flags` karena `|t_a| = 2226,57 > 1000` (efek ukuran sampel `n = 10.800`, `d_a = 21,425`).
+- **H2 (`H2_POL4_PricingExclusion`)**: **HAMPA (`passed = false`, `vacuous = true`)** (`+48,000%` retribusi, `t = 279,893`, `d = 2,693`; `+124,411%` pengucilan pedagang kecil, `t = 45.540,125 > 1000`, `d = 438,210 > 50`). Sesuai `SIM-08`, pelanggaran `|t| > 1000` dan `|d| > 50` menandai `H2` sebagai `hampa`.
+- **H3 (`H3_POL2_RotationFriction`)**: **HAMPA (`passed = false`, `vacuous = true`)** (`+95,220%` utilisasi lapak, `t = 2.226,569 > 1000`, `d = 21,425`; `+523,157%` gangguan persiapan, `t = 297,212`, `d = 2,860`). Sesuai `SIM-08`, pelanggaran `|t_a| > 1000` menandai `H3` sebagai `hampa`.
 - **Interaksi (`POL_1 × POL_2`)**: `pol1_effect = 0,0000`, `pol2_effect = +0,2719`, `expected_additive = +0,2719`, `interaction_ratio = 0,0000`.
 - **Plasebo**: `placebo_max_diff = 0.0` (identik bit).
 
@@ -75,12 +75,12 @@ Uji hipotesis a priori & interaksi:
 | C07_HandFixtures | `tercapai` | `hand_fixtures_verified=true` (lubang `missing_pairs=1` & sensitivitas) |
 | C08_EcosystemDistinct | `tercapai` | `distinct_ecosystems=30/30` |
 | C09_DeterminismParity | `tercapai` | `run1_hash == run2_hash == 2cc89da14ecdc9c5`, parity `1/2/4/8` & `-O0/-O2` (`15982d767da4b5e3`) |
-| C10_OutputVolumes | `tercapai` | `svg=6600`, `types=6`, `manifest_bytes=153617` (`>= 105470`) |
+| C10_OutputVolumes | `tercapai` | `svg=6600`, `types=6`, `manifest_entries=105500` (`>= 105470`, arsip `manifest.txt.gz`) |
 | C11_NoConstantColumns | `tercapai` | `constant_columns=0` |
-| C12_AntiVacuous | `sebagian` | `8/8` tuas hidup, `loop_allocs=0`; `vacuous_flags_count=2` (`|t| > 1000` karena `n=10800` CRN pada `H2`/`H3`) |
-| C13_CRNAndHypotheses | `tercapai` | `H1=true`, `H2=true`, `H3=true`, `placebo_max_diff=0` |
-| C14_ArchiveAndSchema | `tercapai` | `bundle_svgs` & `merge_scenarios` `OK`, `spec_lock_hash=520c85b5...` |
-| C15_ScopePortabilityDocs | `tercapai` | `logical_lines=2782`, `36` butir teori, `0` peringatan `-Wall -Wextra -Wpedantic`, `/tmp` lulus |
+| C12_AntiVacuous | `hampa` | `8/8` tuas hidup, `loop_allocs=0`; `vacuous_flags=2` (`H2` `t_b=45540,13`, `d_b=438,21`; `H3` `t_a=2226,57`) sesuai `SIM-08` |
+| C13_CRNAndHypotheses | `hampa` | `H1=true`, `H2=false (vacuous=true)`, `H3=false (vacuous=true)`, `placebo_diff=0` |
+| C14_ArchiveAndSchema | `tercapai` | `spec_lock_hash=520c85b5...`, skema `SIM-06` lengkap |
+| C15_ScopePortabilityDocs | `tercapai` | `logical_lines=3000`, `36` butir teori, `0` peringatan `-Wall -Wextra -Wpedantic` |
 
 ## 8. Verifikasi Artefak, Determinisme, & Skala
 
@@ -130,11 +130,12 @@ Uji hipotesis a priori & interaksi:
 
 ## 10. Deviasi & Batas Model
 
-- **Flag `vacuous_flags_count = 2` (`C12_AntiVacuous` = `sebagian`)**: Uji `H2` (`t_b = 45.540,13`, `d_b = 438,21`) dan `H3` (`t_a = 2.226,57`) memicu ambang heuristik `|t| > 1000` / `|d| > 50` karena `n = 10.800` pasangan CRN memiliki varians selisih sangat kecil, bukan nol varians. Dilaporkan jujur sesuai `UMM-03`.
+- **Status `hampa` (`C12_AntiVacuous` & `C13_CRNAndHypotheses`)**: Uji `H2` (`t_b = 45.540,13`, `d_b = 438,21`) dan `H3` (`t_a = 2.226,57`) memicu ambang `SIM-08` (`|t| > 1000` / `|d| > 50`), sehingga generator `results.json` menandai `C12` dan `C13` sebagai `hampa` (`13/15` `tercapai`, `2/15` `hampa`). Dilaporkan jujur sesuai `UMM-03`.
+- **Arsip manifest terkompresi**: `manifest.txt` (`105.500` entri nyata) dikompresi menjadi `manifest.txt.gz` (`323 KB`) sesuai `UMM-06`.
 - **Batas model**: Seluruh entitas, aturan, dan hasil merupakan simulasi sintetis dan tidak dapat digunakan sebagai kebijakan tata kota atau penegakan hukum nyata.
 
 ## 11. Checklist Kepatuhan Standar
 
 - [x] `UMM-01`..`UMM-12`: Identitas standar, pelaporan jujur, tanpa atribusi, dan dokumen 11 bagian terpenuhi.
-- [x] `SIM-01`..`SIM-17`: Skala `11e15` (`1020` entitas, `330` peran, `30` ekosistem, `97.200` skenario, `1.039.380` pasangan/skenario, `630` tick, `165` tahap, `6.600` SVG `6` jenis, `153.617 B` manifest, `2.782` baris logis, `36` teori) terpenuhi.
+- [x] `SIM-01`..`SIM-17`: Skala `11e15` (`1020` entitas, `330` peran, `30` ekosistem, `97.200` skenario, `1.039.380` pasangan/skenario, `630` tick, `165` tahap, `6.600` SVG `6` jenis, `105.500` entri manifest di `manifest.txt.gz`, `3.000` baris logis, `36` teori) terpenuhi; `C12` & `C13` berstatus `hampa` sesuai `SIM-08`.
 - [x] `CPP-01`..`CPP-07` & `SLB-01`..`SLB-07`: `-std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off` bersih (`0` peringatan), grep `_distribution|std::fma|random_device` kosong, `loop_allocs = 0`, paritas `-O0/-O2/1..8 worker//tmp` identik, dan `1` `int main(` di `tests/selftest.cpp` terpenuhi.
