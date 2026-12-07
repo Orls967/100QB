@@ -1,0 +1,104 @@
+{
+  "project_id": "day019a_xenia_rs",
+  "project_title": "Xenia: Federasi Penerimaan Pengungsi dan Sponsor Komunitas Sintetis",
+  "day": 19,
+  "session": "a",
+  "spec_lock_hash": "56290ca4981f3b1ffd98e1e3af66e41723f285001d1b097aa1a3202a2ab0d1b5",
+  "spec_sha256": "56290ca4981f3b1ffd98e1e3af66e41723f285001d1b097aa1a3202a2ab0d1b5",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, benchmark, kebijakan, dan hasil adalah asumsi model sintetis abstrak; bukan data nyata, kebijakan suaka, atau nasihat hukum.",
+  "run_completed_without_errors": true,
+  "tests_count": 1,
+  "runtime": {
+    "language": "Rust",
+    "edition": "2021",
+    "workers": 8,
+    "elapsed_ms": 59430
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "directed_pairs": 1039380,
+    "time_steps": 630,
+    "stages": 165,
+    "scenarios": 97200,
+    "svg_count": 6600,
+    "svg_chart_types": 6,
+    "svg_min_bytes": 338,
+    "svg_median_bytes": 417,
+    "svg_max_bytes": 853,
+    "svg_unique_hashes": 6600,
+    "sample_csv_count": 60,
+    "manifest_entries": 105500,
+    "logical_manifest_entries": 105500,
+    "manifest_bytes": 3962429,
+    "logical_lines": 2796,
+    "logic_lines_total": 2796,
+    "logic_lines_catalog": 0,
+    "logic_lines_non_catalog": 2796,
+    "total_lines": 3170
+  },
+  "determinism": {
+    "det_csv_fnv1a": "88203f2e830c67f1",
+    "det_svg_fnv1a": "bf2e220bafdfe993",
+    "worker_parity_fnv1a": "2931955441e2f6a4",
+    "run1_hash": "88203f2e830c67f1",
+    "run2_hash": "88203f2e830c67f1",
+    "small_csv_fnv1a": "2931955441e2f6a4",
+    "archive_verified": true
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "loop_allocs": 0
+  },
+  "vacuous_flags": ["H3_POL3_DispersalAccess: ta=177.66 tb=85000000.00 da=1.71 db=0.00 se_min=1.00e-9"],
+  "schema_audit": {
+    "constant_columns": 0,
+    "non_finite_count": 0,
+    "max_ledger_residual": 0,
+    "excluded_audit_columns": ["observed_pairs", "missing_pairs", "self_pairs", "household_ledger_residual", "housing_ledger_residual", "job_ledger_residual"]
+  },
+  "placebo_control": {
+    "bit_identical_to_control_zero_label": true
+  },
+  "interaction_pol1_pol2": {
+    "language_non_additivity": -741.420848
+  },
+  "hypotheses": [
+    {"id": "H1_POL4_NeedWaitTradeoff", "supported": true, "vacuous": false, "t_a": 45.519429, "t_b": 31.366023, "d_a": 1.385112, "d_b": 0.954438, "effect_a_pct": 68.679657, "effect_b_pct": 11.656961, "se_min": 0.079999},
+    {"id": "H2_POL5_JobLanguageTradeoff", "supported": true, "vacuous": false, "t_a": 503.047553, "t_b": 343.847646, "d_a": 4.840577, "d_b": 3.308676, "effect_a_pct": 11.317337, "effect_b_pct": 26.000187, "se_min": 0.805056},
+    {"id": "H3_POL3_DispersalAccess", "supported": false, "vacuous": true, "t_a": 177.659210, "t_b": 85000000.000011, "d_a": 1.709527, "d_b": 0.000000, "effect_a_pct": 15.941013, "effect_b_pct": 60.508475, "se_min": 0.000000}
+  ],
+  "policy_crn_summary": [
+    {"policy": "POL_0", "count": 10800, "placed_mean": 4186.438889, "employed_mean": 3578.416667, "high_wait_mean": 5.281990, "low_wait_mean": 19.978992, "housing_wait_mean": 25.260785, "access_gap_mean": 0.140476, "language_progress_mean": 5579.283435, "sponsor_burnout_mean": 1011.326381, "housing_wait_se": 0.125422},
+    {"policy": "POL_1", "count": 10800, "placed_mean": 4186.854722, "employed_mean": 3651.417685, "high_wait_mean": 5.349741, "low_wait_mean": 19.926644, "housing_wait_mean": 25.276189, "access_gap_mean": 0.140476, "language_progress_mean": 5632.035498, "sponsor_burnout_mean": 2112.836349, "housing_wait_se": 0.125529},
+    {"policy": "POL_2", "count": 10800, "placed_mean": 4187.372963, "employed_mean": 3486.528241, "high_wait_mean": 5.281854, "low_wait_mean": 19.956725, "housing_wait_mean": 25.238380, "access_gap_mean": 0.140476, "language_progress_mean": 6952.868058, "sponsor_burnout_mean": 1011.259257, "housing_wait_se": 0.125562},
+    {"policy": "POL_3", "count": 10800, "placed_mean": 4495.684167, "employed_mean": 3560.079074, "high_wait_mean": 4.266847, "low_wait_mean": 16.967347, "housing_wait_mean": 21.233960, "access_gap_mean": 0.225476, "language_progress_mean": 5246.926887, "sponsor_burnout_mean": 1016.994566, "housing_wait_se": 0.109516},
+    {"policy": "POL_4", "count": 10800, "placed_mean": 4187.233889, "employed_mean": 3578.649259, "high_wait_mean": 1.419128, "low_wait_mean": 22.240209, "housing_wait_mean": 23.658387, "access_gap_mean": 0.140476, "language_progress_mean": 5579.376947, "sponsor_burnout_mean": 1011.293069, "housing_wait_se": 0.118520},
+    {"policy": "POL_5", "count": 10800, "placed_mean": 4188.115833, "employed_mean": 3983.398148, "high_wait_mean": 5.282534, "low_wait_mean": 19.962273, "housing_wait_mean": 25.244608, "access_gap_mean": 0.140476, "language_progress_mean": 4128.659330, "sponsor_burnout_mean": 1011.343443, "housing_wait_se": 0.125429},
+    {"policy": "POL_6", "count": 10800, "placed_mean": 4797.165000, "employed_mean": 3579.070833, "high_wait_mean": 2.809415, "low_wait_mean": 14.771736, "housing_wait_mean": 17.580711, "access_gap_mean": 0.140476, "language_progress_mean": 5581.624560, "sponsor_burnout_mean": 1020.938939, "housing_wait_se": 0.097027},
+    {"policy": "POL_7", "count": 10800, "placed_mean": 4187.174907, "employed_mean": 3635.985463, "high_wait_mean": 5.380574, "low_wait_mean": 19.904139, "housing_wait_mean": 25.284513, "access_gap_mean": 0.125476, "language_progress_mean": 6167.484288, "sponsor_burnout_mean": 1378.245762, "housing_wait_se": 0.125656},
+    {"policy": "POL_8", "count": 10800, "placed_mean": 4186.892963, "employed_mean": 3596.054907, "high_wait_mean": 5.375520, "low_wait_mean": 19.906420, "housing_wait_mean": 25.281741, "access_gap_mean": 0.140476, "language_progress_mean": 6264.199274, "sponsor_burnout_mean": 1561.454916, "housing_wait_se": 0.125706}
+  ],
+  "ecosystems_benchmark": [0.825376, 0.719435, 0.850894, 0.753367, 0.837184, 0.697880, 0.752323, 0.807214, 0.810622, 0.781348, 0.782848, 0.708347, 0.836281, 0.776358, 0.823116, 0.688947, 0.789801, 0.791348, 0.901000, 0.812171, 0.740608, 0.848606, 0.793230, 0.724670, 0.843699, 0.825016, 0.824782, 0.791678, 0.765983, 0.814883],
+  "criteria": [
+    {"id": "C01_DimensionsExact", "status": "tercapai", "value": 97200.000000, "threshold": 97200.000000, "note": "entitas=1020, peran=330, tahap=165, skenario=97200"},
+    {"id": "C02_RoleCoverageAndAssignment", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "min_entitas_per_peran=3"},
+    {"id": "C03_AllPairsAudit", "status": "tercapai", "value": 1039380.000000, "threshold": 1039380.000000, "note": "missing_pairs=0, self_pairs=0"},
+    {"id": "C04_ReferenceTraceValid", "status": "tercapai", "value": 630.000000, "threshold": 630.000000, "note": "ref_rows=630, sentinel_rows=180"},
+    {"id": "C05_IndependentLedgersZeroResidual", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "max_residual=0"},
+    {"id": "C06_FiniteAndBoundedMetrics", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "non_finite=0"},
+    {"id": "C07_HandComputedFixtures", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "hand_fixtures_ok=true"},
+    {"id": "C08_EcosystemControlSubstantiveDiff", "status": "tercapai", "value": 30.000000, "threshold": 30.000000, "note": "30 ekosistem benchmark kontrol berbeda substantif"},
+    {"id": "C09_DeterminismAndWorkerParity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "run1==run2=true, worker_parity_ok=true"},
+    {"id": "C10_Tier11e15Volumes", "status": "tercapai", "value": 105500.000000, "threshold": 105470.000000, "note": "svg=6600 (types=6, max_b=853), manifest_entries=105500"},
+    {"id": "C11_NoConstantMetricColumns", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "status": "hampa", "value": 1.000000, "threshold": 0.000000, "note": "H3_POL3_DispersalAccess: ta=177.66 tb=85000000.00 da=1.71 db=0.00 se_min=1.00e-9"},
+    {"id": "C13_CRNAndHypotheses", "status": "hampa", "value": 2.000000, "threshold": 3.000000, "note": "policies=9, hyp_didukung=2/3, all_se_ok=true"},
+    {"id": "C14_ArchiveAndSpecLockIntegrity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "archive_verified=true, spec_len=64"},
+    {"id": "C15_RustPortabilityAndTheory", "status": "tercapai", "value": 2796.000000, "threshold": 2775.000000, "note": "logic_lines_non_catalog=2796"}
+  ]
+}
