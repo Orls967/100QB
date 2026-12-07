@@ -245,8 +245,14 @@ def check_project(
         errors.append(f"UMM-06: jumlah berkas terlacak = {len(tracked)} (> batas {max_files})")
 
     for tf in tracked:
-        if tf.exists() and tf.stat().st_size > MAX_TRACKED_FILE_BYTES:
-            errors.append(f"UMM-06: berkas '{tf.name}' berukuran {tf.stat().st_size} byte (> {MAX_TRACKED_FILE_BYTES})")
+        if tf.exists() and not tf.name.endswith(".gz") and tf.stat().st_size > MAX_TRACKED_FILE_BYTES:
+            errors.append(f"UMM-06: berkas '{tf.name}' berukuran {tf.stat().st_size} byte (> {MAX_TRACKED_FILE_BYTES} tanpa .gz)")
+
+    # Periksa juga berkas terlacak > 1 MiB tanpa .gz di outputs/dayXXX/
+    if res_file is not None and res_file.parent.exists():
+        for otf in _tracked_files(res_file.parent, root):
+            if otf.exists() and not otf.name.endswith(".gz") and otf.stat().st_size > MAX_TRACKED_FILE_BYTES:
+                errors.append(f"UMM-06: berkas keluaran '{otf.name}' berukuran {otf.stat().st_size} byte (> {MAX_TRACKED_FILE_BYTES} tanpa .gz)")
 
     # results.json checks
     if res_data is not None:
@@ -316,6 +322,26 @@ def check_project(
                     errors.append("SIM-17: results.json.counts wajib memuat 'logical_lines' > 0")
                 if not isinstance(counts, dict) or not isinstance(counts.get("total_lines"), int) or counts["total_lines"] <= 0:
                     errors.append("SIM-17: results.json.counts wajib memuat 'total_lines' > 0")
+                man_val = counts.get("manifest_entries") if isinstance(counts, dict) else None
+                if not isinstance(man_val, int) or man_val <= 0:
+                    man_val = counts.get("logical_manifest_entries") if isinstance(counts, dict) else None
+                if not isinstance(man_val, int) or man_val <= 0:
+                    errors.append("SIM-10: results.json.counts wajib memuat 'manifest_entries' atau 'logical_manifest_entries' > 0")
+
+                if len(criteria_items) == 15:
+                    statuses = {c.get("status") for _, c in criteria_items if isinstance(c, dict)}
+                    has_measured = any(
+                        isinstance(c, dict) and any(k in c and str(c[k]).strip() for k in ("measured", "value", "evidence", "actual", "terukur"))
+                        for _, c in criteria_items
+                    )
+                    if len(statuses) == 1 and not has_measured:
+                        errors.append("UMM-03: seluruh 15 kriteria memakai status identik tanpa nilai terukur (indikasi hardcode)")
+
+                vac_flags = res_data.get("vacuous_flags")
+                if isinstance(vac_flags, list) and len(vac_flags) > 0:
+                    for cid, c in criteria_items:
+                        if str(cid).startswith("C12") and isinstance(c, dict) and c.get("status") == "tercapai":
+                            errors.append("SIM-08: vacuous_flags tidak kosong tetapi C12 masih berstatus 'tercapai' (wajib 'hampa')")
 
         mk = project_dir / "Makefile"
         if not mk.exists():
