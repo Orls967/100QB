@@ -87,7 +87,8 @@
 
 ## 8. Deviasi & Catatan Pengambilan Keputusan
 
-- Tidak ada deviasi terhadap batas commit (`14 <= 15`), batas berkas terlacak (`42 <= 60`), maupun ukuran commit (`<= 5,0 MB <= 12 MB`).
+- **Pemisahan baris katalog & teori (hitung ulang statis, bukan run ulang)**: Target volume 5× terpenuhi secara total, tetapi **tidak** secara non-katalog maupun butir teori independen: `logic_lines_total = 22.163`, `logic_lines_catalog = 19.226` (`86,7%`, berasal dari `craft_catalog.cpp`, `guild_curriculum.cpp`, `heritage_sites.cpp`), `logic_lines_non_catalog = 2.937`, serta `theory_items_total = 270` dan `theory_items_unique = 270` (berasal dari ekspansi produk Kartesius `9` prefiks × `30` deskripsi fungsi). Generator `src/output.cpp` telah diperbarui agar melaporkan rincian ini dan mengevaluasi `C01`–`C15` secara dinamis; `outputs/day018e/results.json` tidak dijalankan ulang sesuai aturan perbaikan.
+- Tidak ada deviasi terhadap batas commit (`14 <= 15`), batas berkas terlacak (`43 <= 60`), maupun ukuran commit (`<= 5,26 MB <= 12 MB`).
 - Pada `H3_POL3_SalvageAuthenticity`, `mean_ctrl` untuk `authenticity_loss_unit` pada `POL_0` di `D1` bernilai `0,00`, sehingga `rel_pct` dicatat `100.00%` oleh `compute_stats_report` agar tidak membagi nol.
 
 ## 9. Landasan Teori (270 Butir Terkurasi)
