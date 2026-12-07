@@ -125,6 +125,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `18g` (`day018g`) | `konsep S25` | `sim` | `rust` | [Waterschap: Simulasi Federasi Sedimen Sungai dan Pengerukan Sintetis (Rust 2021, Skala 11e15 7,8×, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018g_sim_waterschap-rs.md) |
 | `18h` (`day018h`) | `konsep Q36` | `quant` | `ruby` | [Eranos: Kredibilitas Bühlmann–Straub, Estimasi Parameter Struktural, dan Efek Heterogenitas (Ruby Murni, Q36): Anchor Bayes Konjugat & Enumerasi Eksak, Kuadratur Gauss–Hermite F3, dan Grid 162 Sel](day018h_quant_eranos-credibility.md) |
 | `18i` (`day018i`) | `konsep S26` | `sim` | `cpp` | [Clepsydra: Simulasi Federasi Desalinasi dan Daur Ulang Air Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018i_sim_clepsydra-cpp.md) |
+| `18j` (`day018j`) | `konsep S27` | `sim` | `rust` | [Pharos: Simulasi Federasi Jaringan Stasiun Cuaca dan Asimilasi Data Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day018j_sim_pharos-rs.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
