@@ -23,7 +23,8 @@ run: $(BIN)
 	./$(BIN) small --workers $(WORKERS) --out $(OUT_DIR)
 	./$(BIN) run --workers $(WORKERS) --out $(RUN_DIR) --small-out $(OUT_DIR)
 	gzip -n -9 -c $(RUN_DIR)/scenarios_all.csv > $(RUN_DIR)/scenarios_all.csv.gz
-	@if [ -f $(RUN_DIR)/traces/trace_sentinel_018j.csv ]; then gzip -n -9 -c $(RUN_DIR)/traces/trace_sentinel_018j.csv > $(RUN_DIR)/traces/trace_sentinel_018j.csv.gz; fi
+	@if [ -f $(RUN_DIR)/trace_sentinel.csv ]; then gzip -n -9 -c $(RUN_DIR)/trace_sentinel.csv > $(RUN_DIR)/trace_sentinel.csv.gz; fi
+	@if [ -f $(RUN_DIR)/manifest.txt ]; then gzip -n -9 -c $(RUN_DIR)/manifest.txt > $(RUN_DIR)/manifest.txt.gz; fi
 
 workers: $(BIN)
 	@mkdir -p $(RUN_DIR)

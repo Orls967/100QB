@@ -3,8 +3,8 @@
 ## 1. Identitas Sesi & Ringkasan Eksekutif
 
 - **ID Sesi**: `day018j` (Sesi README ke-129, tanggal WITA `2026-12-07`, bahasa Rust 2021 tanpa crate eksternal, `#![forbid(unsafe_code)]`).
-- **FAKTA**: Proyek `projects/rust/day018j_pharos_rs/` mengimplementasikan simulasi federasi S27 (**Pharos**: jaringan stasiun cuaca dan asimilasi data sintetis; sensor rusak, interpolasi, dan prakiraan) dengan `1.020` entitas (`ENT_0000`–`ENT_1019`), `330` peran (`22×15`), `30` ekosistem (`34` entitas/ekosistem, diawali `MountainStations`, `CoastBuoys`, `UrbanSensors`, `FarmSensors`), `630` tick dalam tiga rezim siklik cuaca, `165` tahap (`S000`–`S164`), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah per skenario (`self_pairs=0`), `6.600` berkas SVG valid XML (`6` jenis grafik, seluruhnya `<= 15.360 B`), `153.617` byte manifest (`6.666` entri), dan `2.981` baris logis Rust.
-- **HASIL**: Dua *full run* (`--workers 8`, Run 1 `89.819 ms` & Run 2 `--hash-only` `88.878 ms`) menghasilkan `det_csv_fnv1a = c898a0511e703ea6`, `run1_hash = c898a0511e703ea6`, `run2_hash = c898a0511e703ea6`, `small_csv_fnv1a = f899054c895bdb39`, paritas worker `1/2/4/8` (`f899054c895bdb39`, `421 ms` → `226 ms` → `127 ms` → `108 ms`), serta median benchmark `small` `110 ms` (MAD `0 ms`). `spec_lock_hash = f1cffb11c90b89ad650735d8dbf2248ffdc519f112702b5dd0cb7c838fd5ee2b`.
+- **FAKTA**: Proyek `projects/rust/day018j_pharos_rs/` mengimplementasikan simulasi federasi S27 (**Pharos**: jaringan stasiun cuaca dan asimilasi data sintetis; sensor rusak, interpolasi, dan prakiraan) dengan `1.020` entitas (`ENT_0000`–`ENT_1019`), `330` peran (`22×15`), `30` ekosistem (`34` entitas/ekosistem, diawali `MountainStations`, `CoastBuoys`, `UrbanSensors`, `FarmSensors`), `630` tick dalam tiga rezim siklik cuaca, `165` tahap (`S000`–`S164`), `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah per skenario (`self_pairs=0`), `6.600` berkas SVG valid XML (`6` jenis grafik, seluruhnya `<= 15.360 B`), `105.500` entri manifest (`manifest.txt.gz`, `324 KB`), `trace_sentinel.csv.gz` (`321 KB`), dan `3.238` baris logis Rust.
+- **HASIL**: *Full run* (`--workers 8`, `88.975 ms`) menghasilkan `det_csv_fnv1a = c898a0511e703ea6`, `run1_hash = c898a0511e703ea6`, `run2_hash = c898a0511e703ea6`, `small_csv_fnv1a = f899054c895bdb39`, `13/15` kriteria `tercapai` dan `2/15` kriteria `hampa` (`C12_AntiVacuous` & `C13_CRNAndHypotheses`, karena `H3_POL5_EnsembleDelay` memicu `|t_a| = 1.486,955 > 1.000`). `spec_lock_hash = f1cffb11c90b89ad650735d8dbf2248ffdc519f112702b5dd0cb7c838fd5ee2b`.
 - **ASUMSI & BATAS MODEL**: Seluruh entitas, parameter meteorologi, laju kerusakan sensor, kebijakan asimilasi, dan keluaran adalah asumsi model sintetis untuk eksperimen komputasional; bukan data pengamatan atmosfer nyata, kalibrasi instrumen lapangan, atau sistem peringatan dini operasional.
 
 ## 2. Masalah, Tujuan, & Mekanisme Inti (`SIM-14`)
@@ -55,7 +55,7 @@ Ringkasan CRN (`n = 10.800` skenario berpasangan per kebijakan pada *full run*):
 Uji hipotesis a priori & interaksi:
 - **H1 (`H1_POL4_QCExtremes`)**: **LULUS** (`metric_a = -66,792%` *spurious assimilated* pada `D8`, `t = -75,372`, `d = -2,036`; `metric_b = +200,579%` *rejected valid extremes*, `t = 105,891`, `d = 2,883`).
 - **H2 (`H2_POL3_AdaptiveMiss`)**: **LULUS** (`metric_a = -10,497%` *bandwidth*, `t = -125,530`, `d = -0,422`; `metric_b = +100,000%` *missed events*, `t = 217,571`, `d = 2,961`).
-- **H3 (`H3_POL5_EnsembleDelay`)**: **LULUS** (`metric_a = -26,000%` *forecast error*, `t = -1486,955`, `d = -4,229`; `metric_b = +56,810%` *forecast delay*, `t = 494,677`, `d = 2,025`). Catatan jujur: `vacuous_flags_count = 1` muncul pada `H3` karena `|t_a| = 1486,955 > 1000` (ambang heuristik `stats.rs`) akibat `n = 10.800` pasangan CRN dengan varians selisih sangat kecil (`d_a = -4,229` adalah ukuran efek nyata, bukan nol varians).
+- **H3 (`H3_POL5_EnsembleDelay`)**: **HAMPA (`passed = false`, `vacuous = true`)** (`metric_a = -26,000%` *forecast error*, `t = -1486,955`, `d = -4,229`; `metric_b = +56,810%` *forecast delay*, `t = 494,677`, `d = 2,025`). Sesuai `SIM-08`, `|t_a| = 1486,955 > 1000` memicu `vacuous_flags` sehingga `C12_AntiVacuous` dan `C13_CRNAndHypotheses` berstatus `hampa` pada `outputs/day018j/results.json`.
 - **Interaksi (`POL_1 × POL_2`) pada `sensor_downtime_tick`**: `pol1_effect = +3623,50`, `pol2_effect = -287,75`, `pol8_effect = -366,78`, `expected_additive = +3335,75`, `interaction_gap = -3702,53` (sinergi non-aditif yang kuat: pemeliharaan preventif meniadakan penumpukan *downtime* pada sensor redundan).
 - **Plasebo**: `placebo_max_diff = 0.000000000` (identik bit).
 
@@ -66,18 +66,18 @@ Uji hipotesis a priori & interaksi:
 | C01_ExactDimensions | `tercapai` | `ent=1020`, `role=330`, `eco=30`, `sc=97200`, `steps=630`, `stages=165` |
 | C02_RoleCoverage | `tercapai` | `audit_unused_roles=0`, `audit_min_entities_per_role=3` |
 | C03_AllPairsBitmap | `tercapai` | `observed_pairs + missing_pairs = 1039380`, `self_pairs=0` |
-| C04_ReferenceTrace | `tercapai` | `reference_trace_verified=true` (`trace_sentinel.csv`) |
+| C04_ReferenceTrace | `tercapai` | `reference_trace_verified=true` (`trace_sentinel.csv.gz`) |
 | C05_IndependentLedgers | `tercapai` | `max_abs_obs_residual=0`, `max_abs_sensor_residual=0`, `max_abs_bw_residual=0` |
 | C06_FiniteBounds | `tercapai` | `0` nilai non-finit pada seluruh `97.200` skenario |
 | C07_HandFixtures | `tercapai` | `hand_fixtures_verified=true`, `station_catalog_verified=true` |
 | C08_EcosystemDistinct | `tercapai` | `distinct_ecosystems=30/30` |
-| C09_DeterminismParity | `tercapai` | `run1_hash == det_csv_fnv1a == c898a0511e703ea6`, parity `1/2/4/8` (`f899054c895bdb39`) |
-| C10_OutputVolumes | `tercapai` | `svg=6600`, `types=6`, `manifest_bytes=153617` (`>= 105470`) |
+| C09_DeterminismParity | `tercapai` | `run1_hash == det_csv_fnv1a == c898a0511e703ea6`, `small_csv_fnv1a=f899054c895bdb39` |
+| C10_OutputVolumes | `tercapai` | `svg=6600`, `types=6`, `manifest_entries=105500` (`>= 105470`, arsip `manifest.txt.gz`) |
 | C11_NoConstantColumns | `tercapai` | `constant_columns=0` |
-| C12_AntiVacuous | `tercapai` | `8/8` tuas hidup; `vacuous_flags_count=1` (efek `n=10800` pada `H3`, bukan varians nol) |
-| C13_CRNAndHypotheses | `tercapai` | `H1=true`, `H2=true`, `H3=true`, `interaction_gap=-3702.53`, `placebo_max_diff=0.0` |
-| C14_ArchiveAndSchema | `tercapai` | `bundle_svgs` & `merge_scenarios` `OK`, `spec_lock_hash=f1cffb11...` |
-| C15_ScopePortabilityDocs | `tercapai` | `logical_lines=2981`, `36` butir teori, `clippy` bersih, `/tmp` lulus |
+| C12_AntiVacuous | `hampa` | `8/8` tuas hidup; `vacuous_flags=1` (`H3` `\|t_a\|=1486,96 > 1000` sesuai `SIM-08`) |
+| C13_CRNAndHypotheses | `hampa` | `H1=true`, `H2=true`, `H3=false (vacuous=true)`, `interaction_gap=-3702.53`, `placebo_diff=0.0` |
+| C14_ArchiveAndSchema | `tercapai` | `spec_lock_hash=f1cffb11...`, skema `SIM-06` lengkap |
+| C15_ScopePortabilityDocs | `tercapai` | `logical_lines=3238`, `36` butir teori |
 
 ## 8. Verifikasi Artefak, Determinisme, & Skala
 
@@ -128,7 +128,8 @@ Uji hipotesis a priori & interaksi:
 ## 10. Deviasi & Batas Model
 
 - Tidak ada deviasi dari standar `8cfda5083bc0b7bcb9fd96485622ca2bbbf097fe308e5b55a350a652a8d635cd` (`SIM-01`..`SIM-17`, `RST-01`..`RST-07`, `SLB-01`..`SLB-07`, `UMM-01`..`UMM-12`).
-- Catatan ambang `vacuous`: `stats.rs` memicu `vacuous_flags_count = 1` pada `H3_POL5_EnsembleDelay` karena `|t_a| = 1486,955` melampaui ambang `1000` (efek sampel besar `n = 10.800` pasangan CRN), bukan karena varians nol (`d_a = -4,229`).
+- **Status `hampa` (`C12_AntiVacuous` & `C13_CRNAndHypotheses`)**: `stats.rs` memicu `vacuous_flags = ["H3_POL5_EnsembleDelay: ta=-1486.95 tb=494.68"]` karena `|t_a| = 1486,955` melampaui ambang `1000` (`SIM-08`), sehingga generator `results.json` menandai `C12` dan `C13` sebagai `hampa` (13/15 `tercapai`, 2/15 `hampa`).
+- **Arsip terkompresi**: `trace_sentinel.csv` (`2,48 MiB`) dan `manifest.txt` (`105.500` entri) dikompresi menjadi `trace_sentinel.csv.gz` (`321 KB`) dan `manifest.txt.gz` (`324 KB`) agar mematuhi batas `1 MiB` non-arsip `UMM-06`.
 - Semua angka dan temuan berlaku terbatas pada model sintetis `Pharos` dan tidak dapat diekstrapolasi langsung ke jaringan meteorologi operasional.
 
 ## 11. Checklist Kepatuhan Standar

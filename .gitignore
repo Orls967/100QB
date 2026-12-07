@@ -199,6 +199,8 @@ outputs/day015[f-z]/svgs/*.svg
 !outputs/day015[f-z]/svgs/svg_002[0-3].svg
 outputs/day01[6-9]*/scenarios_all.csv
 outputs/day01[6-9]*/traces/trace_all_*.csv
+outputs/day018j/trace_sentinel.csv
+outputs/day018[j-l]/manifest.txt
 outputs/day01[6-9]*/svgs/*.svg
 !outputs/day01[6-9]*/svgs/fig_000[0-9].svg
 !outputs/day01[6-9]*/svgs/fig_001[0-9].svg

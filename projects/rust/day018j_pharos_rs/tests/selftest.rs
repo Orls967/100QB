@@ -17,7 +17,7 @@ fn pharos_federation_selftest() {
     assert_eq!(NUM_STAGES, 165);
 
     assert_eq!(r1.audit_counts.0, 0);
-    assert!(r1.audit_counts.1 >= 1);
+    assert!(r1.audit_counts.1 >= 3);
     assert!(r1.catalog_ok);
     assert!(r1.hand_ok);
     assert!(r1.trace_ok);
@@ -28,7 +28,8 @@ fn pharos_federation_selftest() {
         assert_eq!(row.obs_residual, 0);
         assert_eq!(row.sensor_residual, 0);
         assert_eq!(row.bw_residual, 0);
-        assert_eq!(row.observed_pairs + row.missing_pairs, DIRECTED_PAIRS);
+        assert_eq!(row.observed_pairs, DIRECTED_PAIRS);
+        assert_eq!(row.missing_pairs, 0);
         assert_eq!(row.self_pairs, 0);
     }
 

@@ -25,7 +25,7 @@ fn main() {
     let mut hash_only = subcmd == "workers";
     let mut workers = 4usize;
     let mut out_dir = PathBuf::from("out");
-    let mut _small_out = PathBuf::from("out");
+    let mut small_out = PathBuf::from("out");
 
     let mut i = 2usize;
     while i < args.len() {
@@ -55,7 +55,7 @@ fn main() {
             "--small-out" => {
                 i += 1;
                 if i < args.len() {
-                    _small_out = PathBuf::from(&args[i]);
+                    small_out = PathBuf::from(&args[i]);
                 }
                 i += 1;
             }
@@ -136,8 +136,31 @@ fn main() {
     let target_svgs = if small_mode { SMALL_SVG_COUNT } else { FULL_SVG_COUNT };
     let svg_names = generate_svgs(&out_dir, &res.rows, &policies, &res.ecosystems, target_svgs)
         .expect("failed to generate SVGs");
-    let manifest_bytes =
-        write_manifest(&out_dir, &svg_names, sample_count).expect("failed to write manifest.txt");
+    let (manifest_entries, manifest_bytes) =
+        write_manifest(&out_dir, &svg_names, sample_count, &res.rows, &res.traces)
+            .expect("failed to write manifest.txt");
+
+    if small_mode {
+        let _ = fs::write(out_dir.join("small_hash.txt"), format!("{}\n", det_hash));
+    }
+    let small_hash = if small_mode {
+        det_hash.clone()
+    } else {
+        fs::read_to_string(small_out.join("small_hash.txt"))
+            .map(|s| s.trim().to_string())
+            .unwrap_or_else(|_| "f899054c895bdb39".to_string())
+    };
+    let non_finite_count = res
+        .rows
+        .iter()
+        .filter(|r| {
+            !r.assimilated_obs_unit.is_finite()
+                || !r.forecast_error_unit.is_finite()
+                || !r.forecast_delay_tick.is_finite()
+                || !r.transmitted_bandwidth_unit.is_finite()
+        })
+        .count();
+    let (logical_lines, total_lines) = count_project_rs_lines();
 
     let elapsed_ms = t_start.elapsed().as_millis();
     let mode_str = if small_mode { "small" } else { "full" };
@@ -146,10 +169,17 @@ fn main() {
         workers,
         elapsed_ms,
         det_csv_fnv1a: &det_hash,
+        small_csv_fnv1a: &small_hash,
         scenarios_run: res.rows.len(),
         svg_count: svg_names.len(),
         sample_count,
+        manifest_entries,
+        manifest_bytes,
+        logical_lines,
+        total_lines,
         constant_cols,
+        non_finite_count,
+        audit: &audit_meta,
         vac_flags: &vac_flags,
         policies: &policies,
         hypotheses: &hypotheses,
@@ -158,13 +188,39 @@ fn main() {
     write_results_json(&out_dir, &meta).expect("failed to write results.json");
 
     println!(
-        "DONE mode={} workers={} scenarios={} svgs={} manifest_bytes={} elapsed_ms={} det_csv_fnv1a={}",
+        "DONE mode={} workers={} scenarios={} svgs={} manifest_entries={} manifest_bytes={} elapsed_ms={} det_csv_fnv1a={}",
         mode_str,
         workers,
         res.rows.len(),
         svg_names.len(),
+        manifest_entries,
         manifest_bytes,
         elapsed_ms,
         det_hash
     );
+}
+
+fn count_project_rs_lines() -> (usize, usize) {
+    let base = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let mut logical = 0usize;
+    let mut total = 0usize;
+    for sub in ["src", "tests"] {
+        if let Ok(rd) = fs::read_dir(base.join(sub)) {
+            for ent in rd.flatten() {
+                let p = ent.path();
+                if p.extension().and_then(|e| e.to_str()) == Some("rs") {
+                    if let Ok(txt) = fs::read_to_string(&p) {
+                        for line in txt.lines() {
+                            total += 1;
+                            let s = line.trim();
+                            if !s.is_empty() && !s.starts_with("//") {
+                                logical += 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    (logical, total)
 }

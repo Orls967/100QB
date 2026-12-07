@@ -189,7 +189,7 @@ pub fn evaluate_hypotheses(rows: &[ScenarioRow]) -> (Vec<HypothesisCheck>, Inter
     let h1 = HypothesisCheck {
         id: "H1_POL4_QCExtremes",
         description: "On D1, POL_4 lowers spurious_assimilated_obs_unit >= 5% and raises rejected_valid_extreme_unit >= 3%",
-        passed: pct_a1 <= -5.0 && pct_b1 >= 3.0 && ta1.abs() >= 3.0 && tb1.abs() >= 3.0,
+        passed: !vac1 && pct_a1 <= -5.0 && pct_b1 >= 3.0 && ta1.abs() >= 3.0 && tb1.abs() >= 3.0,
         metric_a_pct_change: pct_a1,
         metric_b_pct_change: pct_b1,
         t_a: ta1,
@@ -221,7 +221,7 @@ pub fn evaluate_hypotheses(rows: &[ScenarioRow]) -> (Vec<HypothesisCheck>, Inter
     let h2 = HypothesisCheck {
         id: "H2_POL3_AdaptiveMiss",
         description: "POL_3 lowers transmitted_bandwidth_unit >= 5% and raises missed_event_unit >= 3%",
-        passed: pct_a2 <= -5.0 && pct_b2 >= 3.0 && ta2.abs() >= 3.0 && tb2.abs() >= 3.0,
+        passed: !vac2 && pct_a2 <= -5.0 && pct_b2 >= 3.0 && ta2.abs() >= 3.0 && tb2.abs() >= 3.0,
         metric_a_pct_change: pct_a2,
         metric_b_pct_change: pct_b2,
         t_a: ta2,
@@ -252,7 +252,7 @@ pub fn evaluate_hypotheses(rows: &[ScenarioRow]) -> (Vec<HypothesisCheck>, Inter
     let h3 = HypothesisCheck {
         id: "H3_POL5_EnsembleDelay",
         description: "POL_5 lowers forecast_error_unit >= 5% and raises forecast_delay_tick >= 3%",
-        passed: pct_a3 <= -5.0 && pct_b3 >= 3.0 && ta3.abs() >= 3.0 && tb3.abs() >= 3.0,
+        passed: !vac3 && pct_a3 <= -5.0 && pct_b3 >= 3.0 && ta3.abs() >= 3.0 && tb3.abs() >= 3.0,
         metric_a_pct_change: pct_a3,
         metric_b_pct_change: pct_b3,
         t_a: ta3,
