@@ -1,0 +1,128 @@
+{
+  "project_id": "day019b_komorebi_cpp",
+  "project_title": "Komorebi: Federasi Jaringan Pengisian Kendaraan Listrik Sintetis",
+  "day": 19,
+  "session": "b",
+  "spec_lock_hash": "2cbf9030d2d5c0b8b8715b373a7fc756f7b1b10a19cd6afee54cc6d1b92595eb",
+  "spec_sha256": "2cbf9030d2d5c0b8b8715b373a7fc756f7b1b10a19cd6afee54cc6d1b92595eb",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, benchmark, kebijakan, dan hasil adalah asumsi model sintetis abstrak; bukan data jaringan listrik, tarif nyata, atau panduan penempatan.",
+  "run_completed_without_errors": true,
+  "tests_count": 1,
+  "runtime": {
+    "language": "C++",
+    "standard": "C++20",
+    "workers": 8,
+    "elapsed_ms": 64912
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "directed_pairs": 1039380,
+    "time_steps": 630,
+    "stages": 165,
+    "scenarios": 97200,
+    "svg_count": 6600,
+    "svg_chart_types": 6,
+    "svg_min_bytes": 334,
+    "svg_median_bytes": 412,
+    "svg_max_bytes": 851,
+    "svg_unique_hashes": 6600,
+    "sample_csv_count": 60,
+    "manifest_entries": 105500,
+    "logical_manifest_entries": 105500,
+    "manifest_bytes": 3971626,
+    "logical_lines": 2780,
+    "logic_lines_total": 2780,
+    "logic_lines_catalog": 0,
+    "logic_lines_non_catalog": 2780,
+    "total_lines": 3203
+  },
+  "determinism": {
+    "det_csv_fnv1a": "941acfd431ebbb53",
+    "det_svg_fnv1a": "e839f31bed5db330",
+    "worker_parity_fnv1a": "5a3bb54a4f0fa9df",
+    "run1_hash": "941acfd431ebbb53",
+    "run2_hash": "941acfd431ebbb53",
+    "small_csv_fnv1a": "5a3bb54a4f0fa9df",
+    "archive_verified": true
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "loop_allocs": 0
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "constant_columns": 0,
+    "non_finite_count": 0,
+    "max_ledger_residual": 0,
+    "excluded_audit_columns": ["observed_pairs", "missing_pairs", "self_pairs", "vehicle_ledger_residual", "energy_ledger_residual", "charger_ledger_residual"]
+  },
+  "placebo_control": {
+    "bit_identical_to_control_zero_label": true
+  },
+  "interaction_pol1_pol2": {
+    "peak_load_non_additivity": 8.259722
+  },
+  "hypotheses": [
+    {"id": "H1_POL2_PeakFlexWait", "supported": true, "vacuous": false, "t_a": 45.337064, "t_b": 33.862160, "d_a": 1.379563, "d_b": 1.030393, "effect_a_pct": 17.953325, "effect_b_pct": 22.302522, "se_min": 0.016906},
+    {"id": "H2_POL5_ReservationNoShow", "supported": true, "vacuous": false, "t_a": 149.863595, "t_b": 156.959936, "d_a": 1.442063, "d_b": 1.510348, "effect_a_pct": 43.216998, "effect_b_pct": 103.357087, "se_min": 0.028745},
+    {"id": "H3_POL4_HighwayIdle", "supported": true, "vacuous": false, "t_a": 125.778879, "t_b": 237.676027, "d_a": 1.210308, "d_b": 2.287039, "effect_a_pct": 97.334414, "effect_b_pct": 186.910648, "se_min": 0.025170}
+  ],
+  "policy_crn_summary": [
+    {"policy": "POL_0", "count": 10800, "charged_mean": 5982.509074, "balked_mean": 1051.910556, "peak_load_mean": 77.250042, "queue_wait_mean": 9.967965, "flexible_wait_mean": 2.849074, "highway_wait_mean": 3.252525, "fleet_wait_mean": 3.867385, "no_show_idle_mean": 744.936019, "offpeak_idle_mean": 713.927778, "queue_wait_se": 0.080281},
+    {"policy": "POL_1", "count": 10800, "charged_mean": 5973.630463, "balked_mean": 1090.265278, "peak_load_mean": 70.345900, "queue_wait_mean": 6.872368, "flexible_wait_mean": 1.938969, "highway_wait_mean": 2.231183, "fleet_wait_mean": 2.703214, "no_show_idle_mean": 748.579537, "offpeak_idle_mean": 718.605185, "queue_wait_se": 0.054952},
+    {"policy": "POL_2", "count": 10800, "charged_mean": 5944.274444, "balked_mean": 1094.135741, "peak_load_mean": 62.889083, "queue_wait_mean": 9.866768, "flexible_wait_mean": 3.440727, "highway_wait_mean": 2.947468, "fleet_wait_mean": 3.479469, "no_show_idle_mean": 754.524722, "offpeak_idle_mean": 741.868241, "queue_wait_se": 0.081650},
+    {"policy": "POL_3", "count": 10800, "charged_mean": 6270.193889, "balked_mean": 788.833333, "peak_load_mean": 72.319804, "queue_wait_mean": 7.288258, "flexible_wait_mean": 2.100634, "highway_wait_mean": 2.382228, "fleet_wait_mean": 2.807120, "no_show_idle_mean": 891.873889, "offpeak_idle_mean": 888.825185, "queue_wait_se": 0.068841},
+    {"policy": "POL_4", "count": 10800, "charged_mean": 6501.734074, "balked_mean": 579.808148, "peak_load_mean": 87.451632, "queue_wait_mean": 4.536248, "flexible_wait_mean": 2.411832, "highway_wait_mean": 0.086699, "fleet_wait_mean": 2.042036, "no_show_idle_mean": 974.950833, "offpeak_idle_mean": 2048.334815, "queue_wait_se": 0.049696},
+    {"policy": "POL_5", "count": 10800, "charged_mean": 6477.898426, "balked_mean": 593.382870, "peak_load_mean": 89.957274, "queue_wait_mean": 5.660110, "flexible_wait_mean": 1.642220, "highway_wait_mean": 1.846651, "fleet_wait_mean": 2.173244, "no_show_idle_mean": 1514.880185, "offpeak_idle_mean": 793.520370, "queue_wait_se": 0.058599},
+    {"policy": "POL_6", "count": 10800, "charged_mean": 5973.458611, "balked_mean": 1081.019630, "peak_load_mean": 77.164397, "queue_wait_mean": 8.270445, "flexible_wait_mean": 4.333061, "highway_wait_mean": 3.232880, "fleet_wait_mean": 0.706418, "no_show_idle_mean": 748.462963, "offpeak_idle_mean": 718.675000, "queue_wait_se": 0.072689},
+    {"policy": "POL_7", "count": 10800, "charged_mean": 5723.231759, "balked_mean": 712.775463, "peak_load_mean": 77.626277, "queue_wait_mean": 7.423218, "flexible_wait_mean": 1.138332, "highway_wait_mean": 2.785333, "fleet_wait_mean": 3.501473, "no_show_idle_mean": 865.097593, "offpeak_idle_mean": 849.077037, "queue_wait_se": 0.073431},
+    {"policy": "POL_8", "count": 10800, "charged_mean": 6234.714815, "balked_mean": 823.743796, "peak_load_mean": 64.244662, "queue_wait_mean": 7.276435, "flexible_wait_mean": 2.657322, "highway_wait_mean": 2.116461, "fleet_wait_mean": 2.504188, "no_show_idle_mean": 900.085278, "offpeak_idle_mean": 915.026296, "queue_wait_se": 0.069040}
+  ],
+  "ecosystems_benchmark": [0.854531, 0.785314, 0.853936, 0.833091, 0.760522, 0.749070, 0.761886, 0.777645, 0.752851, 0.823230, 0.822859, 0.712485, 0.755227, 0.658988, 0.784219, 0.737475, 0.732305, 0.792681, 0.731498, 0.834832, 0.705960, 0.734211, 0.895968, 0.709631, 0.695900, 0.732734, 0.836762, 0.738217, 0.809923, 0.754353],
+  "cluster_summary": [
+    {"cluster": "C0", "entities": 102, "highway_entities": 14, "total_capacity": 353.9868, "total_feeder_kw": 16317.0000},
+    {"cluster": "C1", "entities": 102, "highway_entities": 10, "total_capacity": 357.0674, "total_feeder_kw": 17541.0000},
+    {"cluster": "C2", "entities": 102, "highway_entities": 10, "total_capacity": 368.1976, "total_feeder_kw": 18765.0000},
+    {"cluster": "C3", "entities": 102, "highway_entities": 12, "total_capacity": 366.0709, "total_feeder_kw": 19989.0000},
+    {"cluster": "C4", "entities": 102, "highway_entities": 16, "total_capacity": 356.1141, "total_feeder_kw": 21213.0000},
+    {"cluster": "C5", "entities": 102, "highway_entities": 16, "total_capacity": 363.2929, "total_feeder_kw": 22437.0000},
+    {"cluster": "C6", "entities": 102, "highway_entities": 16, "total_capacity": 361.4156, "total_feeder_kw": 23661.0000},
+    {"cluster": "C7", "entities": 102, "highway_entities": 16, "total_capacity": 363.1444, "total_feeder_kw": 24885.0000},
+    {"cluster": "C8", "entities": 102, "highway_entities": 14, "total_capacity": 362.0274, "total_feeder_kw": 26109.0000},
+    {"cluster": "C9", "entities": 102, "highway_entities": 12, "total_capacity": 361.0679, "total_feeder_kw": 27333.0000}
+  ],
+  "disruption_summary": [
+    {"disruption": "D0_Nominal"},
+    {"disruption": "D1_HolidayRush"},
+    {"disruption": "D2_HeatWave"},
+    {"disruption": "D3_SubstationOutage"},
+    {"disruption": "D4_ChargerFailureWave"},
+    {"disruption": "D5_TariffSpike"},
+    {"disruption": "D6_StormOutage"},
+    {"disruption": "D7_FleetSurge"},
+    {"disruption": "D8_SolarDrop"},
+    {"disruption": "D9_CompoundHolidayHeat"}
+  ],
+  "criteria": [
+    {"id": "C01_DimensionsExact", "status": "tercapai", "value": 97200.000000, "threshold": 97200.000000, "note": "entitas=1020, peran=330, tahap=165, skenario=97200"},
+    {"id": "C02_RoleCoverageAndAssignment", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "min_entitas_per_peran=3"},
+    {"id": "C03_AllPairsAudit", "status": "tercapai", "value": 1039380.000000, "threshold": 1039380.000000, "note": "missing_pairs=0, self_pairs=0"},
+    {"id": "C04_ReferenceTraceValid", "status": "tercapai", "value": 630.000000, "threshold": 630.000000, "note": "ref_rows=630, sentinel_rows=180"},
+    {"id": "C05_IndependentLedgersZeroResidual", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "max_residual=0"},
+    {"id": "C06_FiniteAndBoundedMetrics", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "non_finite=0"},
+    {"id": "C07_HandComputedFixtures", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "hand_fixtures_ok=true"},
+    {"id": "C08_EcosystemControlSubstantiveDiff", "status": "tercapai", "value": 30.000000, "threshold": 30.000000, "note": "30 ekosistem benchmark kontrol berbeda substantif"},
+    {"id": "C09_DeterminismAndWorkerParity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "run1==run2=true, worker_parity_ok=true"},
+    {"id": "C10_Tier11e15Volumes", "status": "tercapai", "value": 105500.000000, "threshold": 105470.000000, "note": "svg=6600 (types=6, max_b=851), manifest_entries=105500"},
+    {"id": "C11_NoConstantMetricColumns", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "status": "tercapai", "value": 0.000000, "threshold": 0.000000, "note": "0 flag hampa"},
+    {"id": "C13_CRNAndHypotheses", "status": "tercapai", "value": 3.000000, "threshold": 3.000000, "note": "policies=9, hyp_didukung=3/3"},
+    {"id": "C14_ArchiveAndSpecLockIntegrity", "status": "tercapai", "value": 1.000000, "threshold": 1.000000, "note": "archive_verified=true, spec_len=64"},
+    {"id": "C15_CppPortabilityAndTheory", "status": "tercapai", "value": 2780.000000, "threshold": 2775.000000, "note": "logic_lines_non_catalog=2780"}
+  ]
+}
