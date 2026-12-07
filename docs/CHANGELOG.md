@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day019c] — 2026-12-08
+
+### Ringkasan Sesi 19c — `Hanami` (`day019c_hanami_rs`, Konsep S32, Skala `11e15` Volume 5×)
+
+- **Proyek:** `projects/rust/day019c_hanami_rs` (Rust 2021 tanpa crate eksternal, `#![forbid(unsafe_code)]`, `logic_lines_total = 17.897`, `catalog = 15.118`, `non_catalog = 2.779`, 0 peringatan `clippy`, 0 `mul_add`).
+- **Hasil Biner (`outputs/day019c/results.json`):** `97.200` skenario (`58,98 detik`, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = ee1f47d622e793c0`, `worker_parity_fnv1a = small_csv_fnv1a = 50a1bd3987a4392d`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`), residu 3 neraca = `0`.
+- **Kriteria:** `14/15 tercapai`, `1/15 belum tercapai` (`C11_NoConstantMetricColumns`: `median_recovery_tick` konstan), `0 hampa`. `H1_POL1_QuotaCrowdTurnaway`, `H2_POL3_DispersalSpillover`, dan `H3_POL5_RotationVisits` seluruhnya didukung.
+- **Arsip 5×:** `scenarios_all.csv.gz` (`4,8 MB`), `svgs_all.tar.gz` (`979 KB`, 32.800 SVG, 6 jenis, 32.800 hash unik), `manifest.txt.gz` (`1,4 MB`, 527.500 entri logis nyata), `traces/trace_sentinel.csv.gz` (`5,7 KB`).
+
+---
+
 ## [day019b] — 2026-12-08
 
 ### Ringkasan Sesi 19b — `Komorebi` (`day019b_komorebi_cpp`, Konsep S31, Skala `11e15`)
