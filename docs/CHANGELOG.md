@@ -3,6 +3,13 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Hari 018i] — 2026-12-07 · Clepsydra: Federasi Desalinasi dan Daur Ulang Air Sintetis (C++20, Sim S26, Skala 11e15)
+
+### Ditambahkan (`day018i`)
+- Proyek C++20 murni tanpa dependensi eksternal (`projects/cpp/day018i_clepsydra_cpp/`, `3.012` baris logika / `3.407` total, `0` peringatan `-std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`, grep terlarang bersih, `loop_allocs=0` via override `operator new`, paritas `workers 1/2/4/8`, `-O0` vs `-O2`, dan `/tmp` bit-identik):
+  - **Skala 11e15 & Model Desalinasi + Daur Ulang Air**: `1.020` entitas (SoA), `330` peran (`22×15`), `30` ekosistem (`SeaPlants`, `ReuseLoops`, `IslandTanks`, `IndustrialUse` + `26` komponen sintetis), `10` klaster & graf air/energi/brine eksplisit, `97.200` skenario (`10×9×5×4×6×9`), `1.039.380` pasangan berarah/skenario (`self_pairs=0`), `630` tick, `165` tahap (`110.345` entri manifest), `3` neraca independen (`ledger_failures=0`), `8/8` tuas hidup, `H1..H3` terkoroborasi, interaksi `POL_1×POL_2` (`interaction_gap=+5276,15`), dan plasebo bit-identik.
+  - **Output & Verifikasi (`outputs/day018i/`)**: dual *full run* (`78,00 s` & `76,50 s`, `8` worker, `peak_rss=58,80 MiB`, `run1_hash=run2_hash=det_csv_fnv1a=f044e7c242df3684`, `small_csv_fnv1a=1cb05157f91c0669`), `6.600` SVG valid XML dalam `6` jenis grafik (`min=258 B`, `med=282 B`, `max=364 B`, `6.600` hash unik), `scenarios_all.csv.gz` (`4,0 MB`), `svgs_all.tar.gz` (`163 KB`), `trace_sentinel_018i.csv.gz` (`338 KB`) lolos `verify 018i`, `15/15` kriteria `tercapai`, serta [day018i_sim_clepsydra-cpp.md](project-explanations/day018i_sim_clepsydra-cpp.md).
+
 ## [Hari 018h] — 2026-12-07 · Eranos: Kredibilitas Bühlmann–Straub, Estimasi Parameter Struktural, dan Efek Heterogenitas (Ruby, Quant Q36)
 
 ### Ditambahkan (`day018h`)
