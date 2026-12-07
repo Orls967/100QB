@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day019d] — 2026-12-08
+
+### Ringkasan Sesi 19d — `Kairos` (`day019d_kairos_rs`, Konsep S33, Skala `11e15`)
+
+- **Proyek:** `projects/rust/day019d_kairos_rs` (Rust 2021 tanpa crate eksternal, `#![forbid(unsafe_code)]`, `logic_lines_total = 2.801`, `catalog = 0`, `non_catalog = 2.801`, 0 peringatan `clippy`, 0 `mul_add`).
+- **Hasil Biner (`outputs/day019d/results.json`):** `97.200` skenario (`64,09 detik`, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = c550f7c293bac128`, `worker_parity_fnv1a = small_csv_fnv1a = affe946cb1f29b91`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`), residu 3 neraca (`PatientLedger`, `CallLedger`, `AmbulanceLedger`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL5_CriticalReserveLowWait`, `H2_POL2_DiversionTransport`, dan `H3_POL3_NurseTriageUnder` seluruhnya didukung (`er_crowding_non_additivity = 20.540123`, plasebo identik bita ke kontrol).
+- **Arsip:** `scenarios_all.csv.gz` (`5,3 MB`), `svgs_all.tar.gz` (`219 KB`, 6.600 SVG, 6 jenis, 6.600 hash unik), `manifest.txt.gz` (`254 KB`, 105.500 entri logis nyata).
+
+---
+
 ## [day019c] — 2026-12-08
 
 ### Ringkasan Sesi 19c — `Hanami` (`day019c_hanami_rs`, Konsep S32, Skala `11e15` Volume 5×)
