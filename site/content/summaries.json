@@ -645,6 +645,11 @@
    "summary_en": "Annona (concept S35) in zero-dependency C++20 models a synthetic commodity cooperative and granary federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple perishable buffer stock, seasonal price dynamics, and storage capacity across nine policies with zero ledger residuals and 15/15 criteria achieved.",
    "summary_id": "Annona (konsep S35) dalam C++20 tanpa pustaka eksternal memodelkan federasi koperasi komoditas dan lumbung sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan stok penyangga yang menyusut, dinamika harga musiman, dan kapasitas ruang simpan lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
    "title_en": "Annona: Synthetic Commodity Cooperative & Granary Federation (C++20, Concept S35)"
+  },
+  "020c": {
+   "summary_en": "Cloaca (concept S36) in zero-dependency C11 models a synthetic informal settlement sanitation federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple septic capacity, desludging fleets, drainage blockage, flood-driven water contamination, and crew slots across nine policies with zero ledger residuals and 15/15 criteria achieved.",
+   "summary_id": "Cloaca (konsep S36) dalam C11 tanpa dependensi eksternal memodelkan federasi sanitasi permukiman informal sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan kapasitas septik, armada sedot, sumbatan drainase, kontaminasi air saat banjir, dan slot regu lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
+   "title_en": "Cloaca: Synthetic Informal Settlement Sanitation Federation (C11, Concept S36)"
   }
  }
 }
