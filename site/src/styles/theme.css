@@ -5,6 +5,7 @@
   --ink: #e8eef8;
   --muted: #9eb0c9;
   --line: #2d374b;
+  --accent-shelf: #7ad8ff;
   --accent-quant: #4de3ff;
   --accent-sim: #ff6be6;
   --warn: #f6c945;
@@ -14,6 +15,17 @@
   --st-gagal: #ff7a8a;
   --st-hampa: #c4a1ff;
   --st-unknown: #a8b7cc;
+
+  --glow-strength: 0.28;
+  --grid-line: rgba(122, 216, 255, 0.14);
+  --paper-rule: rgba(158, 176, 201, 0.055);
+  --margin-rule: rgba(122, 216, 255, 0.14);
+  --spine-shadow: rgba(0, 0, 0, 0.45);
+  --topbar-bg: rgba(19, 24, 35, 0.86);
+
+  --ease-flip: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-book: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-display: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-body: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -27,13 +39,19 @@
 
   --radius-sm: 4px;
   --radius-md: 8px;
-  --accent: var(--accent-quant);
+  --accent: var(--accent-shelf);
+}
+
+body[data-book="none"] {
+  --accent: var(--accent-shelf);
 }
 
 body[data-book="quant"] {
   --accent: var(--accent-quant);
+  --margin-rule: rgba(77, 227, 255, 0.16);
 }
 
 body[data-book="sim"] {
   --accent: var(--accent-sim);
+  --margin-rule: rgba(255, 107, 230, 0.16);
 }

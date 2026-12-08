@@ -1,0 +1,363 @@
+/* Perspective cyber grid floor on shelf only */
+body[data-view="shelf"] {
+  position: relative;
+  overflow-x: hidden;
+}
+
+body[data-view="shelf"]::before {
+  content: "";
+  position: fixed;
+  inset: 42vh -25vw -15vh;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(to right, var(--grid-line) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px 44px);
+  transform: perspective(640px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 38%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+/* Subtle scanlines strictly limited to shelf and cover */
+.shelf-view,
+body[data-view="cover"] .book {
+  position: relative;
+}
+
+.shelf-view::after,
+body[data-view="cover"] .book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--ink) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* Standing books on shelf */
+.shelf {
+  perspective: 1200px;
+}
+
+.shelf-book {
+  position: relative;
+  padding-left: calc(var(--space-6) + var(--space-4));
+  min-height: 240px;
+  justify-content: center;
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out);
+  box-shadow: 0 14px 28px -18px rgba(0, 0, 0, 0.8);
+}
+
+.shelf-book[data-book="quant"] {
+  box-shadow: 0 0 24px -10px rgba(77, 227, 255, var(--glow-strength)), 0 14px 28px -18px rgba(0, 0, 0, 0.8);
+}
+
+.shelf-book[data-book="sim"] {
+  box-shadow: 0 0 24px -10px rgba(255, 107, 230, var(--glow-strength)), 0 14px 28px -18px rgba(0, 0, 0, 0.8);
+}
+
+.shelf-book:hover,
+.shelf-book:focus-visible {
+  transform: translateY(-6px) translateZ(16px);
+}
+
+.shelf-book[data-book="quant"]:hover,
+.shelf-book[data-book="quant"]:focus-visible {
+  border-color: var(--accent-quant);
+  box-shadow: 0 0 32px -6px rgba(77, 227, 255, 0.45), 0 18px 30px -16px rgba(0, 0, 0, 0.85);
+}
+
+.shelf-book[data-book="sim"]:hover,
+.shelf-book[data-book="sim"]:focus-visible {
+  border-color: var(--accent-sim);
+  box-shadow: 0 0 32px -6px rgba(255, 107, 230, 0.45), 0 18px 30px -16px rgba(0, 0, 0, 0.85);
+}
+
+.shelf-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.shelf-book[data-book="quant"] .shelf-spine {
+  color: var(--accent-quant);
+}
+
+.shelf-book[data-book="sim"] .shelf-spine {
+  color: var(--accent-sim);
+}
+
+/* HUD corner brackets & one-shot glitch on book cover */
+body[data-view="cover"] .page-right {
+  position: relative;
+}
+
+body[data-view="cover"] .page-right::before,
+body[data-view="cover"] .page-right::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+body[data-view="cover"] .page-right::before {
+  top: var(--space-3);
+  left: var(--space-3);
+  border-width: 2px 0 0 2px;
+}
+
+body[data-view="cover"] .page-right::after {
+  right: var(--space-3);
+  bottom: var(--space-3);
+  border-width: 0 2px 2px 0;
+}
+
+.cover-title {
+  position: relative;
+  display: inline-block;
+}
+
+.cover-title::before,
+.cover-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cover-title::before {
+  color: var(--accent-quant);
+  animation: cover-glitch-a 540ms steps(2, end) 1;
+}
+
+.cover-title::after {
+  color: var(--accent-sim);
+  animation: cover-glitch-b 540ms steps(2, end) 1;
+}
+
+@keyframes cover-glitch-a {
+  0% { opacity: 0.7; clip-path: inset(8% 0 68% 0); transform: translateX(-3px); }
+  35% { opacity: 0.55; clip-path: inset(52% 0 22% 0); transform: translateX(3px); }
+  70% { opacity: 0.35; clip-path: inset(25% 0 45% 0); transform: translateX(-2px); }
+  100% { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateX(0); }
+}
+
+@keyframes cover-glitch-b {
+  0% { opacity: 0.7; clip-path: inset(60% 0 12% 0); transform: translateX(3px); }
+  35% { opacity: 0.55; clip-path: inset(14% 0 60% 0); transform: translateX(-3px); }
+  70% { opacity: 0.35; clip-path: inset(40% 0 30% 0); transform: translateX(2px); }
+  100% { opacity: 0; clip-path: inset(100% 0 0 0); transform: translateX(0); }
+}
+
+.topbar-glitch {
+  animation: topbar-flash 180ms steps(2, end) 1;
+}
+
+@keyframes topbar-flash {
+  0% { transform: translateX(-2px); filter: hue-rotate(25deg) brightness(1.18); }
+  50% { transform: translateX(2px); filter: hue-rotate(-25deg) brightness(1.12); }
+  100% { transform: translateX(0); filter: none; }
+}
+
+/* Dictionary-ruled dark paper & center spine fold (no glow or glitch on reading text) */
+.page:not(.page-blank) {
+  background-image:
+    linear-gradient(to right, transparent 0 1.2rem, var(--margin-rule) 1.2rem calc(1.2rem + 1px), transparent calc(1.2rem + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--paper-rule) 27px 28px);
+}
+
+.spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 14px);
+  width: 28px;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(to right, transparent, var(--spine-shadow) 50%, transparent);
+}
+
+/* Status emphasis for failed & vacuous */
+.badge.status-gagal,
+.badge.hyp-terbantah,
+.badge.status-hampa,
+.badge.hyp-tidak_teruji {
+  font-weight: 700;
+  border-width: 1.5px;
+}
+
+/* 3D page flip & fan leaves */
+.leaf,
+.fan-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.leaf-right {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.leaf-left {
+  left: 0;
+  transform-origin: right center;
+}
+
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.leaf-back {
+  transform: rotateY(180deg);
+}
+
+.leaf-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.55), transparent 40%, rgba(0, 0, 0, 0.35));
+}
+
+.fan-paper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--paper-rule) 27px 28px);
+}
+
+.fan-num {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.slide-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--paper);
+}
+
+.anim-ghost {
+  z-index: 20;
+  pointer-events: none;
+}
+
+@media (max-width: 899px) {
+  .spread::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-book,
+  .shelf-book:hover,
+  .shelf-book:focus-visible {
+    transition: none;
+    transform: none;
+  }
+
+  .shelf-view::after,
+  body[data-view="cover"] .book::after,
+  .cover-title::before,
+  .cover-title::after {
+    display: none;
+    animation: none;
+  }
+
+  .topbar-glitch {
+    animation: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .topbar,
+  .skip-link,
+  .action-row,
+  .chip-bar,
+  .letter-bar,
+  body[data-view="shelf"]::before,
+  .shelf-view::after,
+  body[data-view="cover"] .book::after,
+  body[data-view="cover"] .page-right::before,
+  body[data-view="cover"] .page-right::after,
+  .spread::after,
+  .cover-title::before,
+  .cover-title::after {
+    display: none !important;
+  }
+
+  .book,
+  .page,
+  .meta-grid,
+  .warning-box,
+  .badge,
+  .figure-card,
+  .table-wrap {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border-color: #444444 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+
+  .spread {
+    display: block;
+  }
+
+  .page-left {
+    border-right: none;
+    border-bottom: 1px solid #444444;
+  }
+
+  a,
+  h1,
+  h2,
+  .muted,
+  .kicker,
+  .page-num,
+  .data-table th {
+    color: #000000 !important;
+  }
+}
