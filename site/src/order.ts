@@ -1,3 +1,4 @@
+import { sessionIdFromParts, type Route } from "./router";
 import type { DayGroup, SessionRef } from "./types";
 
 export interface PagePair {
@@ -12,6 +13,8 @@ export interface BookOrder {
   readonly index: PagePair;
   readonly stats: PagePair;
   readonly pageOfSession: (id: string) => PagePair | null;
+  readonly positionOfRoute: (route: Route) => number | null;
+  readonly pagesAtPosition: (pos: number) => PagePair;
   readonly prevNextSession: (
     id: string,
   ) => { readonly prev: SessionRef | null; readonly next: SessionRef | null };
@@ -42,6 +45,31 @@ export function buildBookOrder(days: readonly DayGroup[]): BookOrder {
   const firstDay = sortedDays[0];
   const lastDay = sortedDays[sortedDays.length - 1];
 
+  function positionOfRoute(route: Route): number | null {
+    switch (route.kind) {
+      case "cover":
+        return 0;
+      case "contents":
+        return 1;
+      case "session": {
+        const sid = sessionIdFromParts(route.day, route.session);
+        const idx = indexMap.get(sid);
+        return idx === undefined ? null : 2 + idx;
+      }
+      case "index":
+        return 2 + sessions.length;
+      case "stats":
+        return 3 + sessions.length;
+      default:
+        return null;
+    }
+  }
+
+  function pagesAtPosition(pos: number): PagePair {
+    const clamped = Math.max(0, Math.min(3 + sessions.length, pos));
+    return { left: 1 + clamped * 2, right: 2 + clamped * 2 };
+  }
+
   return {
     sessions,
     cover: { left: 1, right: 2 },
@@ -49,6 +77,8 @@ export function buildBookOrder(days: readonly DayGroup[]): BookOrder {
     index: { left: afterSessions, right: afterSessions + 1 },
     stats: { left: afterSessions + 2, right: afterSessions + 3 },
     pageOfSession: (id: string) => pageMap.get(id) ?? null,
+    positionOfRoute,
+    pagesAtPosition,
     prevNextSession: (id: string) => {
       const idx = indexMap.get(id);
       if (idx === undefined) return { prev: null, next: null };

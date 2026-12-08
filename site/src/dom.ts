@@ -99,3 +99,27 @@ export function externalLink(url: string | null, label: string, className?: stri
     : { href: url, rel: "noopener noreferrer", target: "_blank" };
   return h("a", attrs, label);
 }
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+export function svgIcon(pathD: string): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("width", "15");
+  svg.setAttribute("height", "15");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", "icon");
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", pathD);
+  path.setAttribute("fill", "none");
+  path.setAttribute("stroke", "currentColor");
+  path.setAttribute("stroke-width", "1.5");
+  path.setAttribute("stroke-linecap", "round");
+  path.setAttribute("stroke-linejoin", "round");
+  svg.appendChild(path);
+  return svg;
+}
+
+export function formatPageNumber(page: number): string {
+  return `— ${String(page).padStart(3, "0")} —`;
+}

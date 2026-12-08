@@ -1,4 +1,4 @@
-import { h } from "../dom";
+import { formatPageNumber, h } from "../dom";
 import { bookTitle, getMessages, pickTitle } from "../i18n";
 import type { BookOrder } from "../order";
 import { format, type Route } from "../router";
@@ -85,14 +85,14 @@ export function renderToc(
       ...jumpLinks,
     ),
     ...leftDays.map(renderDaySection),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.contents.left}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.contents.left))),
   );
 
   const right = h(
     "article",
     { className: "page page-right" },
     ...rightDays.map(renderDaySection),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.contents.right}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.contents.right))),
   );
 
   return { left, right, pageLeft: order.contents.left, pageRight: order.contents.right };

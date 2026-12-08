@@ -1,4 +1,4 @@
-import { h } from "../dom";
+import { formatPageNumber, h } from "../dom";
 import { bookTitle, getMessages } from "../i18n";
 import type { BookOrder } from "../order";
 import { format, type Route } from "../router";
@@ -97,14 +97,14 @@ export function renderGlossary(
     h("h1", { tabIndex: -1 }, m.glossary.heading),
     letterBar,
     ...leftLetters.map(renderLetterGroup),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.index.left}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.index.left))),
   );
 
   const right = h(
     "article",
     { className: "page page-right" },
     ...rightLetters.map(renderLetterGroup),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.index.right}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.index.right))),
   );
 
   return { left, right, pageLeft: order.index.left, pageRight: order.index.right };

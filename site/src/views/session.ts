@@ -1,5 +1,5 @@
 import { CRITERIA_STATUSES, isSafeFigureSrc } from "../data";
-import { externalLink, h } from "../dom";
+import { externalLink, formatPageNumber, h } from "../dom";
 import {
   bookTitle,
   formatAnchorValue,
@@ -115,7 +115,7 @@ export function renderSession(
     h(
       "footer",
       { className: "page-footer" },
-      h("span", null, `${m.session.pageLeftLabel} ${pages.left}`),
+      h("span", { className: "page-num" }, formatPageNumber(pages.left)),
       prevLink,
     ),
   );
@@ -341,7 +341,7 @@ export function renderSession(
       { className: "page-footer" },
       tocLink,
       nextLink,
-      h("span", null, `${m.session.pageRightLabel} ${pages.right}`),
+      h("span", { className: "page-num" }, formatPageNumber(pages.right)),
     ),
   );
 

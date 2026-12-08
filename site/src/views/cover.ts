@@ -1,4 +1,4 @@
-import { h } from "../dom";
+import { formatPageNumber, h } from "../dom";
 import { bookTitle, formatDayRange, formatInt, getMessages } from "../i18n";
 import type { BookOrder } from "../order";
 import { format, type Route } from "../router";
@@ -59,7 +59,7 @@ export function renderCover(
     "article",
     { className: "page page-right" },
     h("p", { className: "kicker" }, m.siteTitle),
-    h("h1", { tabIndex: -1 }, bookTitle(lang, book)),
+    h("h1", { className: "cover-title", tabIndex: -1, dataset: { text: bookTitle(lang, book) } }, bookTitle(lang, book)),
     h(
       "p",
       { className: "cover-summary" },
@@ -93,7 +93,7 @@ export function renderCover(
         h("tbody", null, ...rows),
       ),
     ),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.cover.right}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.cover.right))),
   );
 
   return { left, right, pageLeft: order.cover.left, pageRight: order.cover.right };

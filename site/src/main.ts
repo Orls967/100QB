@@ -1,10 +1,13 @@
 import "./styles/theme.css";
 import "./styles/layout.css";
+import "./styles/effects.css";
 
+import { runTransition, type ActiveAnimation } from "./animate";
 import { createDataStore, type DataStore } from "./data";
-import { h } from "./dom";
+import { h, svgIcon } from "./dom";
 import { bookTitle, getMessages, pickTitle } from "./i18n";
 import { attachInput } from "./input";
+import { planTransition } from "./motion";
 import { buildBookOrder, type BookOrder } from "./order";
 import { format, parse, sessionIdFromParts, withLang, type Route } from "./router";
 import type { BookId, BookIndex, Lang } from "./types";
@@ -18,7 +21,12 @@ import { renderStats } from "./views/stats";
 import { renderToc } from "./views/toc";
 
 const LANG_STORAGE_KEY = "qb100_archive_lang";
-const FADE_MS = 150;
+const NARROW_MAX_PX = 899;
+
+const ICON_SHELF = "M2 13h12M3 13V4h3v9M7 13V3h3v10M11 13V5h2v8";
+const ICON_SEARCH = "M7 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM10.5 10.5L14 14";
+const ICON_SWAP = "M3 5h10M10 2l3 3-3 3M13 11H3M6 8l-3 3 3 3";
+const ICON_LANG = "M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8ZM2.5 8h11M8 2c1.8 1.8 1.8 10.2 0 12M8 2C6.2 3.8 6.2 12.2 8 14";
 
 function readSavedLang(): Lang {
   try {
@@ -41,10 +49,7 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
-function isBookRoute(route: Route): route is Extract<
-  Route,
-  { readonly book: BookId }
-> {
+function isBookRoute(route: Route): route is Extract<Route, { readonly book: BookId }> {
   return (
     route.kind === "cover" ||
     route.kind === "contents" ||
@@ -82,6 +87,23 @@ function pageTitle(route: Route, sessionTitle?: string): string {
   }
 }
 
+function sampleIntermediatePages(
+  order: BookOrder,
+  posFrom: number,
+  posTo: number,
+  leaves: number,
+): number[] {
+  const count = Math.max(0, leaves - 1);
+  if (count === 0) return [];
+  const nums: number[] = [];
+  for (let i = 1; i <= count; i += 1) {
+    const t = i / (count + 1);
+    const pos = Math.round(posFrom + (posTo - posFrom) * t);
+    nums.push(order.pagesAtPosition(pos).left);
+  }
+  return nums;
+}
+
 async function boot(): Promise<void> {
   const baseUrl = import.meta.env.BASE_URL;
   const store: DataStore = createDataStore(baseUrl);
@@ -98,7 +120,8 @@ async function boot(): Promise<void> {
   };
   const sessionBookMap = new Map<string, BookId>();
 
-  let currentRoute: Route = parse(window.location.hash);
+  let currentRoute: Route | null = null;
+  let activeAnim: ActiveAnimation | null = null;
   let renderSeq = 0;
 
   function renderTopbar(route: Route): void {
@@ -122,7 +145,8 @@ async function boot(): Promise<void> {
             navigate(shelfRoute);
           },
         },
-        m.siteTitle,
+        svgIcon(ICON_SHELF),
+        h("span", null, m.siteTitle),
       ),
     ];
 
@@ -155,14 +179,15 @@ async function boot(): Promise<void> {
           h(
             "a",
             {
-              className: "topbar-link",
+              className: "topbar-link topbar-icon-btn",
               href: format(switchRoute),
               onClick: (ev) => {
                 ev.preventDefault();
                 navigate(switchRoute);
               },
             },
-            `${m.nav.switchBook}: ${otherBook === "quant" ? m.books.quantShort : m.books.simShort}`,
+            svgIcon(ICON_SWAP),
+            h("span", null, `${m.nav.switchBook}: ${otherBook === "quant" ? m.books.quantShort : m.books.simShort}`),
           ),
         ),
       );
@@ -174,19 +199,20 @@ async function boot(): Promise<void> {
       h(
         "a",
         {
-          className: "btn btn-sm",
+          className: "btn btn-sm topbar-icon-btn",
           href: format(searchRoute),
           onClick: (ev) => {
             ev.preventDefault();
             navigate(searchRoute);
           },
         },
-        m.nav.search,
+        svgIcon(ICON_SEARCH),
+        h("span", null, m.nav.search),
       ),
       h(
         "a",
         {
-          className: "btn btn-sm",
+          className: "btn btn-sm topbar-icon-btn",
           href: format(langRoute),
           aria: { label: otherLang.toUpperCase() },
           onClick: (ev) => {
@@ -194,7 +220,8 @@ async function boot(): Promise<void> {
             navigate(langRoute);
           },
         },
-        otherLang.toUpperCase(),
+        svgIcon(ICON_LANG),
+        h("span", null, otherLang.toUpperCase()),
       ),
     );
 
@@ -230,19 +257,46 @@ async function boot(): Promise<void> {
     }
   }
 
-  // Tahap 3 replaces this hook to animate page turns and book switches.
-  function transition(_from: Route, _to: Route, swap: () => void): void {
-    if (prefersReducedMotion()) {
-      swap();
-      focusHeading();
-      return;
+  function transition(from: Route | null, to: Route, swap: () => void): void {
+    if (activeAnim) {
+      activeAnim.finish();
+      activeAnim = null;
     }
-    main.classList.add("is-fading");
-    window.setTimeout(() => {
-      swap();
-      main.classList.remove("is-fading");
-      focusHeading();
-    }, FADE_MS);
+
+    const fromBook = from && isBookRoute(from) ? from.book : null;
+    const toBook = isBookRoute(to) ? to.book : null;
+    const posFrom = from && fromBook ? orders[fromBook].positionOfRoute(from) : null;
+    const posTo = toBook ? orders[toBook].positionOfRoute(to) : null;
+
+    const plan = planTransition({
+      from,
+      to,
+      posFrom,
+      posTo,
+      reducedMotion: prefersReducedMotion(),
+      narrow: window.innerWidth <= NARROW_MAX_PX,
+    });
+
+    const intermediatePages =
+      toBook && posFrom !== null && posTo !== null && plan.leaves > 1
+        ? sampleIntermediatePages(orders[toBook], posFrom, posTo, plan.leaves)
+        : [];
+
+    activeAnim = runTransition(
+      plan,
+      {
+        main,
+        topbar,
+        fromBook,
+        toBook,
+        intermediatePages,
+        onComplete: () => {
+          activeAnim = null;
+          focusHeading();
+        },
+      },
+      swap,
+    );
   }
 
   function resolveRoute(raw: Route): Route {
@@ -273,7 +327,7 @@ async function boot(): Promise<void> {
     }
   }
 
-  function renderRoute(to: Route, from: Route): void {
+  function renderRoute(to: Route, from: Route | null): void {
     const seq = ++renderSeq;
     const lang = routeLang(to);
     saveLang(lang);
@@ -325,7 +379,7 @@ async function boot(): Promise<void> {
       transition(from, to, renderNow);
       if (/^[sq]\d{2}$/i.test(to.query.trim()) && store.getCachedConceptCodes().size < loadedIndex.counts.total) {
         void Promise.all([store.loadBookSessions("quant"), store.loadBookSessions("sim")]).then(() => {
-          if (seq === renderSeq && currentRoute.kind === "search") {
+          if (seq === renderSeq && currentRoute?.kind === "search") {
             renderNow();
           }
         });
@@ -407,6 +461,7 @@ async function boot(): Promise<void> {
 
   function stepRoute(direction: -1 | 1): void {
     const r = currentRoute;
+    if (!r) return;
     if (r.kind === "session") {
       const sid = sessionIdFromParts(r.day, r.session);
       const { prev, next } = orders[r.book].prevNextSession(sid);
@@ -457,6 +512,7 @@ async function boot(): Promise<void> {
     onNext: () => stepRoute(1),
     onEscape: () => {
       const r = currentRoute;
+      if (!r) return;
       if (r.kind === "session") {
         navigate({ kind: "contents", lang: r.lang, book: r.book });
       } else if (r.kind !== "shelf" && r.kind !== "root") {
@@ -469,11 +525,11 @@ async function boot(): Promise<void> {
         existing.focus();
         return;
       }
-      navigate({ kind: "search", lang: routeLang(currentRoute), query: "" });
+      navigate({ kind: "search", lang: currentRoute ? routeLang(currentRoute) : readSavedLang(), query: "" });
       window.setTimeout(() => {
         const el = document.getElementById("search-page-input");
         if (el instanceof HTMLInputElement) el.focus();
-      }, FADE_MS + 20);
+      }, 180);
     },
   });
 

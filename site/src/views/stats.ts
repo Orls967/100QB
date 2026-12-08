@@ -1,5 +1,5 @@
 import { CRITERIA_STATUSES } from "../data";
-import { h } from "../dom";
+import { formatPageNumber, h } from "../dom";
 import { bookTitle, formatInt, getMessages } from "../i18n";
 import type { BookOrder } from "../order";
 import type { BookId, CriteriaStatus, Lang, SessionDetail } from "../types";
@@ -144,7 +144,7 @@ export function renderStats(
     h("h1", { tabIndex: -1 }, m.stats.heading),
     renderBarTable(lang, m.stats.byLanguage, langRows, langMax, totalSessions),
     renderBarTable(lang, m.stats.completeness, completeRows, totalSessions, totalSessions),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.stats.left}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.stats.left))),
   );
 
   const right = h(
@@ -152,7 +152,7 @@ export function renderStats(
     { className: "page page-right" },
     criteriaBlock,
     renderBarTable(lang, m.stats.byDay, dayRows, dayMax, totalSessions),
-    h("footer", { className: "page-footer" }, h("span", null, `${m.toc.pagePrefix} ${order.stats.right}`)),
+    h("footer", { className: "page-footer" }, h("span", { className: "page-num" }, formatPageNumber(order.stats.right))),
   );
 
   return { left, right, pageLeft: order.stats.left, pageRight: order.stats.right };
