@@ -640,6 +640,11 @@
    "summary_en": "Bottega (concept S34) in zero-dependency Go 1.22+ models a synthetic apprenticeship and labor-matching federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple constrained workplace seats, limited mentor hours, skill certification, and apprentice turnover across nine policies with zero ledger residuals and 15/15 criteria achieved.",
    "summary_id": "Bottega (konsep S34) dalam Go 1.22+ tanpa dependensi eksternal memodelkan federasi magang dan pencocokan pasar kerja sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan keterbatasan kursi tempat kerja, jam mentor, sertifikasi keahlian, dan pergantian magang lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
    "title_en": "Bottega: Synthetic Apprenticeship & Labor Matching Federation (Go, Concept S34)"
+  },
+  "020b": {
+   "summary_en": "Annona (concept S35) in zero-dependency C++20 models a synthetic commodity cooperative and granary federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple perishable buffer stock, seasonal price dynamics, and storage capacity across nine policies with zero ledger residuals and 15/15 criteria achieved.",
+   "summary_id": "Annona (konsep S35) dalam C++20 tanpa pustaka eksternal memodelkan federasi koperasi komoditas dan lumbung sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan stok penyangga yang menyusut, dinamika harga musiman, dan kapasitas ruang simpan lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
+   "title_en": "Annona: Synthetic Commodity Cooperative & Granary Federation (C++20, Concept S35)"
   }
  }
 }
