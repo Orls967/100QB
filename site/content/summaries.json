@@ -635,6 +635,11 @@
    "summary_en": "Kairos (concept S33) in zero-unsafe pure Rust models a synthetic emergency medical services and ambulance dispatch federation across 1,020 entities, 330 roles, 30 ecosystems in 10 clusters, 630 ticks, and 97,200 scenarios. Mechanics manage ambulance dispatch across critical versus low-acuity calls, standby reserves, and inter-cluster load balancing over 1,039,380 directed pairs. Unlike Madang's rural telemedicine, it focuses on critical ambulance reserve allocation.",
    "summary_id": "Kairos (konsep S33) dalam Rust murni tanpa unsafe memodelkan federasi gawat darurat dan dispatch ambulans sintetis pada 1.020 entitas, 330 peran, 30 ekosistem dalam 10 klaster, 630 tick, dan 97.200 skenario. Mekanisme mengatur alokasi ambulans lintas panggilan prioritas kritis versus non-kritis, cadangan siaga, dan keseimbangan beban antar-klaster pada 1.039.380 pasangan berarah. Berbeda dari Madang yang meninjau telemedisin pedesaan, fokusnya adalah penjatahan cadangan ambulans kritis.",
    "title_en": "Kairos: Synthetic Emergency Medical Services & Ambulance Dispatch Federation (Rust, Concept S33)"
+  },
+  "020a": {
+   "summary_en": "Bottega (concept S34) in zero-dependency Go 1.22+ models a synthetic apprenticeship and labor-matching federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple constrained workplace seats, limited mentor hours, skill certification, and apprentice turnover across nine policies with zero ledger residuals and 15/15 criteria achieved.",
+   "summary_id": "Bottega (konsep S34) dalam Go 1.22+ tanpa dependensi eksternal memodelkan federasi magang dan pencocokan pasar kerja sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan keterbatasan kursi tempat kerja, jam mentor, sertifikasi keahlian, dan pergantian magang lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
+   "title_en": "Bottega: Synthetic Apprenticeship & Labor Matching Federation (Go, Concept S34)"
   }
  }
 }
