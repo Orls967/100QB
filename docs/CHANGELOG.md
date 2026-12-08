@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day020a] — 2026-12-09
+
+### Ringkasan Sesi 20a — `Bottega` (`day020a_bottega_go`, Konsep S34, Skala `11e15`)
+
+- **Proyek:** `projects/go/day020a_bottega_go` (Go 1.22+ tanpa dependensi eksternal, `logic_lines_total = 3.177`, `catalog = 106`, `non_catalog = 3.071`, `total_lines = 3.681`, `go vet` & `go test -race` bersih, portabel `-gcflags="all=-N -l"` vs default).
+- **Hasil Biner (`outputs/day020a/results.json`):** `97.200` skenario (`121,88 dtk` / `119,91 dtk`, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = fd32da2aed4859c5`, `worker_parity_fnv1a = small_csv_fnv1a = bcc72c70d0a3ce16`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca (`Apprentice`, `Skill`, `Mentor`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL2_PeakUnderqualWait`, `H2_POL5_ReservationNoShow`, dan `H3_POL4_FarmIdle` seluruhnya didukung (`interaction_gap = -1467,625`, plasebo identik bit demi bit pada jalur label-nol).
+- **Arsip:** `scenarios_all.csv.gz` (`3,6 MB`), `svgs_all.tar.gz` (`483 KB`, `6.555` SVG, `6` jenis, `6.555` hash unik), `traces/trace_sentinel_020a.csv.gz` (`293 KB`, `23.040` rekaman), `manifest_entries = 127.020`.
+
+---
+
 ## [day019d] — 2026-12-08
 
 ### Ringkasan Sesi 19d — `Kairos` (`day019d_kairos_rs`, Konsep S33, Skala `11e15`)
