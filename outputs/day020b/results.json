@@ -1,0 +1,111 @@
+{
+  "project_id": "day020b_annona_cpp",
+  "project_title": "Annona: Federasi Koperasi Komoditas dan Lumbung Sintetis",
+  "day": 20,
+  "session": "b",
+  "spec_lock_hash": "72de3e00699376b0e92fc367493d0bc60fe432d69e7722027bb485f151911e08",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis, bukan data komoditas atau kebijakan pangan dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "C++20",
+    "workers": 8,
+    "sim_seconds": 110.603,
+    "total_seconds": 113.191,
+    "trace_records": 23040,
+    "manifest_entries": 127020
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 299,
+    "med_svg_bytes": 741,
+    "max_svg_bytes": 1844,
+    "manifest_entries": 127020,
+    "logical_manifest_entries": 127020,
+    "logical_lines": 2789,
+    "logic_lines_total": 3190,
+    "logic_lines_catalog": 401,
+    "logic_lines_non_catalog": 2789,
+    "total_lines": 4092
+  },
+  "determinism": {
+    "det_csv_fnv1a": "f8b0754c08f80ef1",
+    "det_svg_fnv1a": "6d48a7c4041ca851",
+    "worker_parity_fnv1a": "a3e8009956712db6",
+    "run1_hash": "f8b0754c08f80ef1",
+    "run2_hash": "f8b0754c08f80ef1",
+    "small_csv_fnv1a": "a3e8009956712db6"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "constant_columns": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "required_keys_present": true,
+    "excluded_audit_cols": ["_file", "_scenario", "order_ledger_residual", "stock_ledger_residual", "storage_ledger_residual", "observed_pairs", "missing_pairs", "self_pairs"]
+  },
+  "hypotheses": [
+    {"id": "H1_POL2_PricePeakSmallholderWait", "passed": true, "vacuous": false, "primary_change_pct": -80.7179, "tradeoff_change_pct": 721733, "t_stat": -39.5139, "cohens_d": -1.2024, "note": "D2 POL_2 price peak vs smallholder wait"},
+    {"id": "H2_POL5_ReservationNoShow", "passed": true, "vacuous": false, "primary_change_pct": -22.6869, "tradeoff_change_pct": 709.145, "t_stat": -52.8776, "cohens_d": -0.5088, "note": "POL_5 order wait vs pre-order no-show idle storage"},
+    {"id": "H3_POL4_ExportIdle", "passed": true, "vacuous": false, "primary_change_pct": -98.9979, "tradeoff_change_pct": 8.4227, "t_stat": -90.4064, "cohens_d": -0.8699, "note": "POL_4 export wait vs offseason idle storage"}
+  ],
+  "interaction_pol1_2": {
+    "pol1_effect_fulfilled": -3039.68,
+    "pol2_effect_fulfilled": 40.975,
+    "combined_pol1_pol2_fulfilled": 251.8,
+    "interaction_gap": 3250.5
+  },
+  "placebo_control": {
+    "zero_label_bit_identical": true,
+    "mean_diff_fulfilled": 0,
+    "se": 0,
+    "t_stat": 0,
+    "significant": false
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact 11e15 dimensions"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 ecosystem per entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "1039380 directed pairs/scenario, missing=0, self_pairs=0, hole & sensitivity", "status": "tercapai", "measured": "pair_fail=0 self=0 hole=true sens=true", "threshold": "fail=0 self=0 hole=true sens=true"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid with non-decreasing ticks", "status": "tercapai", "measured": "trace_valid=true", "threshold": "trace_valid=true"},
+    {"id": "C05_IndependentLedgers", "description": "Order, stock, and storage ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "ledger_fail=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for stock, spoilage, pricing, distribution, and ledgers", "status": "tercapai", "measured": "fixtures=true", "threshold": "fixtures=true"},
+    {"id": "C08_EcosystemDistinctness", "description": "30 ecosystems substantively distinct on control benchmarks", "status": "tercapai", "measured": "distinct=30/30", "threshold": "30/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "2 full runs identical; worker 1/2/4/8 hash parity", "status": "tercapai", "measured": "run_eq=true parity=true", "threshold": "run1==run2 and parity=true"},
+    {"id": "C10_OutputScaleTargets", "description": "97200 scenarios, >=6555 SVGs (>=6 types, <=15360B), >=105470 manifest entries", "status": "tercapai", "measured": "rows=97200 svg=6555 types=6 maxB=1844 man=127020", "threshold": "rows=97200 svg>=6555 types>=6 maxB<=15360 man>=105470"},
+    {"id": "C11_NoConstantMetrics", "description": "Zero constant metric columns (audit columns excluded explicitly)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "description": "No vacuous flags (|t|>1e3 or |d|>50 or zero-SE)", "status": "tercapai", "measured": "vacuous_flags=0", "threshold": "vacuous_flags=0"},
+    {"id": "C13_CRNHypothesesPlacebo", "description": "9 active policies, H1-H3 trade-offs, POL_1xPOL_2 interaction, placebo control", "status": "tercapai", "measured": "active=9/9 hyp=3/3 placebo_bit=true placebo_sig=false", "threshold": "9/9 active, 3/3 hyp, placebo_bit=true, placebo_sig=false"},
+    {"id": "C14_ArchiveAndSpecLock", "description": "CSV/SVG archives verified bit-by-bit and SPEC SHA-256 locked", "status": "tercapai", "measured": "archive=true spec_locked=true", "threshold": "archive=true spec_locked=true"},
+    {"id": "C15_StandardPortabilityLines", "description": "C++20 -O0 vs -O2 clean, >=2775 non-catalog logical lines, <=60 tracked files", "status": "tercapai", "measured": "port=true logic_non_cat=2789 files=37", "threshold": "port=true logic>=2775 files<=60"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": "POL_0", "policy_name": "POL_0_Control", "count": 10800, "mean_fulfilled_order_unit": 39936.8, "mean_lapsed_order_unit": 35.539, "mean_distributed_stock_unit": 39936.8, "mean_spoiled_stock_unit": 2347.81, "mean_price_peak_unit": 578.492, "mean_order_wait_tick": 0.2092, "mean_smallholder_wait_tick": 0.0002, "mean_export_wait_tick": 0.0676, "mean_no_show_idle_storage_unit": 13090.2, "mean_offseason_idle_storage_unit": 208882, "se_fulfilled": 40.7752, "ci95_low_fulfilled": 39856.8, "ci95_high_fulfilled": 40016.7, "diff_vs_control_fulfilled_pct": 0, "active_lever": true},
+    {"policy_id": "POL_1", "policy_name": "POL_1_DynamicPricing", "count": 10800, "mean_fulfilled_order_unit": 36947.8, "mean_lapsed_order_unit": 51.061, "mean_distributed_stock_unit": 36947.8, "mean_spoiled_stock_unit": 2810.94, "mean_price_peak_unit": 354.138, "mean_order_wait_tick": 0.204, "mean_smallholder_wait_tick": 0.0002, "mean_export_wait_tick": 0.0669, "mean_no_show_idle_storage_unit": 13090.2, "mean_offseason_idle_storage_unit": 210398, "se_fulfilled": 39.2865, "ci95_low_fulfilled": 36870.8, "ci95_high_fulfilled": 37024.8, "diff_vs_control_fulfilled_pct": -7.4843, "active_lever": true},
+    {"policy_id": "POL_2", "policy_name": "POL_2_ScheduledBufferRelease", "count": 10800, "mean_fulfilled_order_unit": 39962.3, "mean_lapsed_order_unit": 178.292, "mean_distributed_stock_unit": 39962.3, "mean_spoiled_stock_unit": 2335.64, "mean_price_peak_unit": 139.882, "mean_order_wait_tick": 0.7025, "mean_smallholder_wait_tick": 0.522, "mean_export_wait_tick": 0.0636, "mean_no_show_idle_storage_unit": 13090.2, "mean_offseason_idle_storage_unit": 208835, "se_fulfilled": 40.8729, "ci95_low_fulfilled": 39882.2, "ci95_high_fulfilled": 40042.4, "diff_vs_control_fulfilled_pct": 0.064, "active_lever": true},
+    {"policy_id": "POL_3", "policy_name": "POL_3_ExtraBufferStores", "count": 10800, "mean_fulfilled_order_unit": 40730.6, "mean_lapsed_order_unit": 23.5222, "mean_distributed_stock_unit": 40730.6, "mean_spoiled_stock_unit": 2064.43, "mean_price_peak_unit": 589.927, "mean_order_wait_tick": 0.2349, "mean_smallholder_wait_tick": 0.0002, "mean_export_wait_tick": 0.0805, "mean_no_show_idle_storage_unit": 20023.5, "mean_offseason_idle_storage_unit": 266299, "se_fulfilled": 42.6084, "ci95_low_fulfilled": 40647, "ci95_high_fulfilled": 40814.1, "diff_vs_control_fulfilled_pct": 1.9876, "active_lever": true},
+    {"policy_id": "POL_4", "policy_name": "POL_4_ExportDepotExpansion", "count": 10800, "mean_fulfilled_order_unit": 39892.5, "mean_lapsed_order_unit": 30.3811, "mean_distributed_stock_unit": 39892.5, "mean_spoiled_stock_unit": 2417.3, "mean_price_peak_unit": 563.076, "mean_order_wait_tick": 0.1917, "mean_smallholder_wait_tick": 0.0066, "mean_export_wait_tick": 0.0007, "mean_no_show_idle_storage_unit": 14352, "mean_offseason_idle_storage_unit": 226475, "se_fulfilled": 40.8319, "ci95_low_fulfilled": 39812.4, "ci95_high_fulfilled": 39972.5, "diff_vs_control_fulfilled_pct": -0.1109, "active_lever": true},
+    {"policy_id": "POL_5", "policy_name": "POL_5_PreOrderSystem", "count": 10800, "mean_fulfilled_order_unit": 40946.8, "mean_lapsed_order_unit": 51.8704, "mean_distributed_stock_unit": 40946.8, "mean_spoiled_stock_unit": 2140.96, "mean_price_peak_unit": 645.205, "mean_order_wait_tick": 0.1617, "mean_smallholder_wait_tick": 0.0002, "mean_export_wait_tick": 0.0877, "mean_no_show_idle_storage_unit": 105919, "mean_offseason_idle_storage_unit": 151531, "se_fulfilled": 41.759, "ci95_low_fulfilled": 40865, "ci95_high_fulfilled": 41028.7, "diff_vs_control_fulfilled_pct": 2.5291, "active_lever": true},
+    {"policy_id": "POL_6", "policy_name": "POL_6_SmallholderPriorityTrack", "count": 10800, "mean_fulfilled_order_unit": 39945.9, "mean_lapsed_order_unit": 39.7777, "mean_distributed_stock_unit": 39945.9, "mean_spoiled_stock_unit": 2345.96, "mean_price_peak_unit": 558.456, "mean_order_wait_tick": 0.1858, "mean_smallholder_wait_tick": 0.0002, "mean_export_wait_tick": 0.008, "mean_no_show_idle_storage_unit": 13090.2, "mean_offseason_idle_storage_unit": 208879, "se_fulfilled": 40.8113, "ci95_low_fulfilled": 39865.9, "ci95_high_fulfilled": 40025.9, "diff_vs_control_fulfilled_pct": 0.0229, "active_lever": true},
+    {"policy_id": "POL_7", "policy_name": "POL_7_TransportSubsidy", "count": 10800, "mean_fulfilled_order_unit": 39937.8, "mean_lapsed_order_unit": 24.8462, "mean_distributed_stock_unit": 39937.8, "mean_spoiled_stock_unit": 2348.56, "mean_price_peak_unit": 611.539, "mean_order_wait_tick": 0.2252, "mean_smallholder_wait_tick": 0.0002, "mean_export_wait_tick": 0.072, "mean_no_show_idle_storage_unit": 13090.2, "mean_offseason_idle_storage_unit": 208882, "se_fulfilled": 40.7948, "ci95_low_fulfilled": 39857.9, "ci95_high_fulfilled": 40017.8, "diff_vs_control_fulfilled_pct": 0.0026, "active_lever": true},
+    {"policy_id": "POL_8", "policy_name": "POL_8_BundlePol2Pol3", "count": 10800, "mean_fulfilled_order_unit": 40191.6, "mean_lapsed_order_unit": 119.178, "mean_distributed_stock_unit": 40191.6, "mean_spoiled_stock_unit": 2208.18, "mean_price_peak_unit": 139.521, "mean_order_wait_tick": 0.7288, "mean_smallholder_wait_tick": 0.5489, "mean_export_wait_tick": 0.069, "mean_no_show_idle_storage_unit": 20023.5, "mean_offseason_idle_storage_unit": 266627, "se_fulfilled": 41.7478, "ci95_low_fulfilled": 40109.8, "ci95_high_fulfilled": 40273.4, "diff_vs_control_fulfilled_pct": 0.6381, "active_lever": true}
+  ]
+}
