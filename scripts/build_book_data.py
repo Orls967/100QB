@@ -184,8 +184,9 @@ def _scan_local_assets(root: Path) -> tuple[dict[str, list[tuple[str, dict[str, 
     return metas, nbs
 
 
-def _read_rekap_rows(root: Path, readme_sids: set[str], metas: dict[str, list[tuple[str, dict[str, Any]]]], nbs: dict[str, str], errors: list[str]) -> list[RawRow]:
+def _read_rekap_rows(root: Path, readme_sids: set[str], metas: dict[str, list[tuple[str, dict[str, Any]]]], nbs: dict[str, str], errors: list[str]) -> tuple[list[RawRow], int]:
     grouped: dict[str, list[tuple[int, int, str, str, str, str]]] = {}
+    raw_count = 0
     for day, sess, sid, parts in _iter_table_rows((root / "docs/REKAP_100QB.md").read_text(encoding="utf-8")):
         if sid in readme_sids:
             continue
@@ -198,6 +199,7 @@ def _read_rekap_rows(root: Path, readme_sids: set[str], metas: dict[str, list[tu
         if book not in VALID_BOOKS:
             errors.append(f"tipe sesi tidak valid di REKAP_100QB.md untuk {sid}: {book!r}")
             continue
+        raw_count += 1
         grouped.setdefault(sid, []).append((no, day, sess, book, _clean_cell(parts[3]), _clean_cell(parts[4])))
 
     rows: list[RawRow] = []
@@ -233,7 +235,7 @@ def _read_rekap_rows(root: Path, readme_sids: set[str], metas: dict[str, list[tu
                 dr = str(nb_meta.get("date") or "").strip()
                 date = None if dr in ("", "-", "—") else dr
         rows.append(RawRow(sid, day, sess, no, book, lang, title, date, proj_path, tuple(warns)))
-    return rows
+    return rows, raw_count
 
 
 def _derive_name(title: str, proj_path: str | None) -> str:
@@ -480,6 +482,9 @@ def _validate_schema(index: dict[str, Any], sessions: dict[str, dict[str, Any]])
     c = index.get("counts", {})
     if c.get("total") != c.get("quant", 0) + c.get("sim", 0):
         errs.append("index.json counts.total tidak sama dengan quant + sim")
+    re_cnt = c.get("readme_entries")
+    if not isinstance(re_cnt, int) or isinstance(re_cnt, bool) or re_cnt < c.get("total", 0):
+        errs.append("index.json counts.readme_entries tidak valid")
     req_s = ("schema_version", "id", "book", "day", "session", "readme_no", "name", "title", "summary", "language", "date", "concept_code", "paths", "urls", "run", "criteria", "criteria_summary", "hypotheses", "figures", "warnings")
     for sid, s in sessions.items():
         if not ID_RE.match(sid):
@@ -499,7 +504,9 @@ def build_all(root: Path) -> BuildOutcome:
     sha, tracked_svgs = _git_info(root, global_warnings)
     readme_rows, has_rekap = _read_readme_rows(root, errors)
     metas, nbs = _scan_local_assets(root)
-    all_rows = sorted(readme_rows + (_read_rekap_rows(root, {r.sid for r in readme_rows}, metas, nbs, errors) if has_rekap else []), key=lambda r: (r.day, r.session))
+    rekap_rows, rekap_raw_count = _read_rekap_rows(root, {r.sid for r in readme_rows}, metas, nbs, errors) if has_rekap else ([], 0)
+    readme_entries = len(readme_rows) + rekap_raw_count
+    all_rows = sorted(readme_rows + rekap_rows, key=lambda r: (r.day, r.session))
 
     summaries = _load_summaries(root, {r.sid for r in all_rows}, errors)
     exp_dir = root / "docs/project-explanations"
@@ -584,7 +591,7 @@ def build_all(root: Path) -> BuildOutcome:
     q_n, s_n = sum(len(v) for v in books_days["quant"].values()), sum(len(v) for v in books_days["sim"].values())
     index_out: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION, "source_commit": sha, "repo_url": REPO_URL,
-        "counts": {"total": q_n + s_n, "quant": q_n, "sim": s_n, "target": TARGET_SESSIONS},
+        "counts": {"total": q_n + s_n, "quant": q_n, "sim": s_n, "target": TARGET_SESSIONS, "readme_entries": readme_entries},
         "books": {b: {"days": [{"day": d, "sessions": books_days[b][d]} for d in sorted(books_days[b])]} for b in VALID_BOOKS},
         "glossary": glossary, "languages": dict(sorted(lang_counts.items())),
     }

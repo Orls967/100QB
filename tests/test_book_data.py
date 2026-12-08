@@ -160,6 +160,8 @@ def test_incomplete_session_preserved_with_warning(tmp_path: Path) -> None:
     out = tmp_path / "out" / "data"
     assert _run_builder(repo, out).returncode == 0
     idx = json.loads((out / "index.json").read_text(encoding="utf-8"))
+    assert idx["counts"]["readme_entries"] == 3
+    assert idx["counts"]["total"] == 3
     sim_refs = [ref for day in idx["books"]["sim"]["days"] for ref in day["sessions"]]
     gamma = next(ref for ref in sim_refs if ref["id"] == "001c")
     assert gamma["complete"] is False
