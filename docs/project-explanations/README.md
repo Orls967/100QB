@@ -134,6 +134,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `19d` (`day019d`) | `konsep S33` | `sim` | `rust` | [Kairos: Simulasi Federasi Gawat Darurat dan Dispatch Ambulans Sintetis (Rust 2021, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day019d_sim_kairos-rs.md) |
 | `20a` (`day020a`) | `konsep S34` | `sim` | `go` | [Bottega: Simulasi Federasi Magang dan Pencocokan Pasar Kerja Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day020a_sim_bottega-go.md) |
 | `20b` (`day020b`) | `konsep S35` | `sim` | `cpp` | [Annona: Simulasi Federasi Koperasi Komoditas dan Lumbung Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day020b_sim_annona-cpp.md) |
+| `20c` (`day020c`) | `konsep S36` | `sim` | `c` | [Cloaca: Simulasi Federasi Sanitasi Permukiman Informal Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day020c_sim_cloaca-c.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

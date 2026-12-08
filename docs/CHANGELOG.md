@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day020c] — 2026-12-09
+
+### Ringkasan Sesi 20c — `Cloaca` (`day020c_cloaca_c`, Konsep S36, Skala `11e15`)
+
+- **Proyek:** `projects/c/day020c_cloaca_c` (C11 tanpa dependensi eksternal, `logic_lines_total = 3.271`, `catalog = 485`, `non_catalog = 2.786`, `total_lines = 4.078`, 0 peringatan kompilasi, portabel `-O0` vs `-O2`).
+- **Hasil Biner (`outputs/day020c/results.json`):** `97.200` skenario (`124,28 dtk` / `118,13 dtk`, 8 thread), `det_csv_fnv1a = run1_hash = run2_hash = 6e54c30b3a29c1d7`, `worker_parity_fnv1a = small_csv_fnv1a = fb60241f18f6073f`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca (`Waste`, `Water`, `CrewSlot`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL2_OverflowAlleyWait`, `H2_POL5_PrebookNoShow`, dan `H3_POL4_FloodDryIdle` seluruhnya didukung (`interaction_gap = 3616,675`, plasebo identik bit demi bit pada jalur label-nol).
+- **Arsip:** `scenarios_all.csv.gz` (`3,8 MB`), `svgs_all.tar.gz` (`488 KB`, `6.555` SVG, `6` jenis, `6.555` hash unik), `traces/trace_sentinel_020c.csv.gz` (`306 KB`, `23.040` rekaman), `manifest_entries = 127.020`.
+
+---
+
 ## [day020b] — 2026-12-09
 
 ### Ringkasan Sesi 20b — `Annona` (`day020b_annona_cpp`, Konsep S35, Skala `11e15`)
