@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day020b] — 2026-12-09
+
+### Ringkasan Sesi 20b — `Annona` (`day020b_annona_cpp`, Konsep S35, Skala `11e15`)
+
+- **Proyek:** `projects/cpp/day020b_annona_cpp` (C++20 tanpa pustaka eksternal, `logic_lines_total = 3.190`, `catalog = 401`, `non_catalog = 2.789`, `total_lines = 4.092`, 0 peringatan kompilasi, portabel `-O0` vs `-O2`).
+- **Hasil Biner (`outputs/day020b/results.json`):** `97.200` skenario (`111,26 dtk` / `113,19 dtk`, 8 thread), `det_csv_fnv1a = run1_hash = run2_hash = f8b0754c08f80ef1`, `worker_parity_fnv1a = small_csv_fnv1a = a3e8009956712db6`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca (`Order`, `Stock`, `Storage`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL2_PricePeakSmallholderWait`, `H2_POL5_ReservationNoShow`, dan `H3_POL4_ExportIdle` seluruhnya didukung (`interaction_gap = 3250,50`, plasebo identik bit demi bit pada jalur label-nol).
+- **Arsip:** `scenarios_all.csv.gz` (`3,6 MB`), `svgs_all.tar.gz` (`484 KB`, `6.555` SVG, `6` jenis, `6.555` hash unik), `traces/trace_sentinel_020b.csv.gz` (`265 KB`, `23.040` rekaman), `manifest_entries = 127.020`.
+
+---
+
 ## [day020a] — 2026-12-09
 
 ### Ringkasan Sesi 20a — `Bottega` (`day020a_bottega_go`, Konsep S34, Skala `11e15`)

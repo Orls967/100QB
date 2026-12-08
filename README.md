@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 136/200 sesi (68%)** · quant: 51 · sim: 85
+**Progres: 137/200 sesi (68%)** · quant: 51 · sim: 86
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -204,6 +204,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 19c | 134 | `sim` | `rust` | Hanami: Federasi Daya Dukung Wisata dan Kerumunan Musiman Sintetis | 2026-12-08 | [day019c_hanami_rs](projects/rust/day019c_hanami_rs) |
 | 19d | 135 | `sim` | `rust` | Kairos: Federasi Gawat Darurat dan Dispatch Ambulans Sintetis | 2026-12-08 | [day019d_kairos_rs](projects/rust/day019d_kairos_rs) |
 | 20a | 136 | `sim` | `go` | Bottega: Federasi Magang dan Pencocokan Pasar Kerja Sintetis | 2026-12-09 | [day020a_bottega_go](projects/go/day020a_bottega_go) |
+| 20b | 137 | `sim` | `cpp` | Annona: Federasi Koperasi Komoditas dan Lumbung Sintetis | 2026-12-09 | [day020b_annona_cpp](projects/cpp/day020b_annona_cpp) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
