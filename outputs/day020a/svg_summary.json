@@ -1,0 +1,9 @@
+{
+  "svg_files": 6555,
+  "svg_chart_types": 6,
+  "min_svg_bytes": 300,
+  "med_svg_bytes": 741,
+  "max_svg_bytes": 1843,
+  "svg_unique_hashes": 6555,
+  "det_svg_fnv1a": "77ec25a1904feb30"
+}

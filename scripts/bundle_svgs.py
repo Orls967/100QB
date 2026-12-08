@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SETS = {
+    "020a": ("outputs/day020a/svgs", "*.svg"),
     "019d": ("outputs/day019d/svgs", "*.svg"),
     "019c": ("outputs/day019c/svgs", "*.svg"),
     "019b": ("outputs/day019b/svgs", "*.svg"),
