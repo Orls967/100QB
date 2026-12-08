@@ -1,0 +1,111 @@
+{
+  "project_id": "day020c_cloaca_c",
+  "project_title": "Cloaca: Federasi Sanitasi Permukiman Informal Sintetis",
+  "day": 20,
+  "session": "c",
+  "spec_lock_hash": "40ac598b3ae1b5c80c067eaed6bd7202e9d7b446f862c4733551188014bccbb9",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis, bukan data kesehatan masyarakat atau sanitasi dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "C11",
+    "workers": 8,
+    "sim_seconds": 115.4060,
+    "total_seconds": 118.1341,
+    "trace_records": 23040,
+    "manifest_entries": 127020
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 300,
+    "med_svg_bytes": 737,
+    "max_svg_bytes": 1844,
+    "manifest_entries": 127020,
+    "logical_manifest_entries": 127020,
+    "logical_lines": 2786,
+    "logic_lines_total": 3271,
+    "logic_lines_catalog": 485,
+    "logic_lines_non_catalog": 2786,
+    "total_lines": 4078
+  },
+  "determinism": {
+    "det_csv_fnv1a": "6e54c30b3a29c1d7",
+    "det_svg_fnv1a": "3da4f458a54d1b86",
+    "worker_parity_fnv1a": "fb60241f18f6073f",
+    "run1_hash": "6e54c30b3a29c1d7",
+    "run2_hash": "6e54c30b3a29c1d7",
+    "small_csv_fnv1a": "fb60241f18f6073f"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "loop_allocs": 0,
+    "constant_columns": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "required_keys_present": true,
+    "excluded_audit_cols": ["_file", "_scenario", "waste_ledger_residual", "water_ledger_residual", "slot_ledger_residual", "observed_pairs", "missing_pairs", "self_pairs"]
+  },
+  "hypotheses": [
+    {"id": "H1_POL2_OverflowAlleyWait", "passed": true, "vacuous": false, "primary_change_pct": -36.9333, "tradeoff_change_pct": 63.4006, "t_stat": -32.4340, "cohens_d": -0.9869, "note": "D2 POL_2 overflow vs alley wait"},
+    {"id": "H2_POL5_PrebookNoShow", "passed": true, "vacuous": false, "primary_change_pct": -77.8435, "tradeoff_change_pct": 590.4978, "t_stat": -149.8633, "cohens_d": -1.4421, "note": "POL_5 desludge wait vs prebook no-show idle"},
+    {"id": "H3_POL4_FloodDryIdle", "passed": true, "vacuous": false, "primary_change_pct": -99.9793, "tradeoff_change_pct": 49.6158, "t_stat": -23.5895, "cohens_d": -0.2270, "note": "POL_4 flood wait vs dryseason idle slots"}
+  ],
+  "interaction_pol1_2": {
+    "pol1_effect_treated": -1609.0750,
+    "pol2_effect_treated": 3819.9250,
+    "combined_pol1_pol2_treated": 5827.5250,
+    "interaction_gap": 3616.6750
+  },
+  "placebo_control": {
+    "zero_label_bit_identical": true,
+    "mean_diff_treated": 0.000000,
+    "se": 0.000000,
+    "t_stat": 0.0000,
+    "significant": false
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 steps, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "ent=1020 role=330 eco=30 sc=97200", "threshold": "exact 11e15 dimensions"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 ecosystem per entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "1039380 directed pairs/scenario, missing=0, self_pairs=0, hole & sensitivity", "status": "tercapai", "measured": "pair_fail=0 self=0 hole=true sens=true", "threshold": "fail=0 self=0 hole=true sens=true"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid with non-decreasing ticks", "status": "tercapai", "measured": "trace_valid=true", "threshold": "trace_valid=true"},
+    {"id": "C05_IndependentLedgers", "description": "Waste, water, and crew-slot ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "ledger_fail=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for septic, drainage, water, crews, and ledgers", "status": "tercapai", "measured": "fixtures=true", "threshold": "fixtures=true"},
+    {"id": "C08_EcosystemDistinctness", "description": "30 ecosystems substantively distinct on control benchmarks", "status": "tercapai", "measured": "distinct=30/30", "threshold": "30/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "2 full runs identical; worker 1/2/4/8 hash parity", "status": "tercapai", "measured": "run_eq=true parity=true", "threshold": "run1==run2 and parity=true"},
+    {"id": "C10_OutputScaleTargets", "description": "97200 scenarios, >=6555 SVGs (>=6 types, <=15360B), >=105470 manifest entries", "status": "tercapai", "measured": "rows=97200 svg=6555 types=6 maxB=1844 man=127020", "threshold": "rows=97200 svg>=6555 types>=6 maxB<=15360 man>=105470"},
+    {"id": "C11_NoConstantMetrics", "description": "Zero constant metric columns (audit columns excluded explicitly)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "description": "No vacuous flags (|t|>1e3 or |d|>50 or zero-SE)", "status": "tercapai", "measured": "vacuous_flags=0", "threshold": "vacuous_flags=0"},
+    {"id": "C13_CRNHypothesesPlacebo", "description": "9 active policies, H1-H3 trade-offs, POL_1xPOL_2 interaction, placebo control", "status": "tercapai", "measured": "active=9/9 hyp=3/3 placebo_bit=true placebo_sig=false", "threshold": "9/9 active, 3/3 hyp, placebo_bit=true, placebo_sig=false"},
+    {"id": "C14_ArchiveAndSpecLock", "description": "CSV/SVG archives verified bit-by-bit and SPEC SHA-256 locked", "status": "tercapai", "measured": "archive=true spec_locked=true", "threshold": "archive=true spec_locked=true"},
+    {"id": "C15_StandardPortabilityLines", "description": "C11 -O0 vs -O2 clean, >=2775 non-catalog logical lines, <=60 tracked files", "status": "tercapai", "measured": "port=true logic_non_cat=2786 files=39", "threshold": "port=true logic>=2775 files<=60"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": "POL_0", "policy_name": "POL_0_Control", "count": 10800, "mean_treated_waste_unit": 120648.9725, "mean_overflow_waste_unit": 8179.6254, "mean_dispensed_water_unit": 73611.4964, "mean_contaminated_lost_water_unit": 526.5791, "mean_septic_fill_peak_ratio": 0.9152, "mean_desludge_wait_tick": 2.0648, "mean_alley_wait_tick": 0.3895, "mean_flood_wait_tick": 0.1146, "mean_no_show_idle_slot_unit": 18603.5801, "mean_dryseason_idle_slot_unit": 192998.8184, "se_treated": 161.242450, "ci95_low_treated": 120332.9373, "ci95_high_treated": 120965.0077, "diff_vs_control_treated_pct": 0.0000, "active_lever": true},
+    {"policy_id": "POL_1", "policy_name": "POL_1_DynamicTariff", "count": 10800, "mean_treated_waste_unit": 119184.8894, "mean_overflow_waste_unit": 7211.9771, "mean_dispensed_water_unit": 73614.3274, "mean_contaminated_lost_water_unit": 526.0951, "mean_septic_fill_peak_ratio": 0.9041, "mean_desludge_wait_tick": 1.9707, "mean_alley_wait_tick": 0.2943, "mean_flood_wait_tick": 0.1163, "mean_no_show_idle_slot_unit": 18603.5469, "mean_dryseason_idle_slot_unit": 193738.7046, "se_treated": 156.521206, "ci95_low_treated": 118878.1078, "ci95_high_treated": 119491.6709, "diff_vs_control_treated_pct": -1.2135, "active_lever": true},
+    {"policy_id": "POL_2", "policy_name": "POL_2_ScheduledDesludge", "count": 10800, "mean_treated_waste_unit": 124722.3692, "mean_overflow_waste_unit": 4279.2506, "mean_dispensed_water_unit": 73613.9219, "mean_contaminated_lost_water_unit": 526.0254, "mean_septic_fill_peak_ratio": 0.8624, "mean_desludge_wait_tick": 1.2799, "mean_alley_wait_tick": 0.6123, "mean_flood_wait_tick": 0.1137, "mean_no_show_idle_slot_unit": 18603.2169, "mean_dryseason_idle_slot_unit": 191457.0681, "se_treated": 155.949257, "ci95_low_treated": 124416.7086, "ci95_high_treated": 125028.0297, "diff_vs_control_treated_pct": 3.3762, "active_lever": true},
+    {"policy_id": "POL_3", "policy_name": "POL_3_ExtraBufferTanks", "count": 10800, "mean_treated_waste_unit": 124655.1600, "mean_overflow_waste_unit": 4361.6543, "mean_dispensed_water_unit": 73615.2325, "mean_contaminated_lost_water_unit": 475.3806, "mean_septic_fill_peak_ratio": 0.8431, "mean_desludge_wait_tick": 1.2957, "mean_alley_wait_tick": 0.3264, "mean_flood_wait_tick": 0.1141, "mean_no_show_idle_slot_unit": 23215.3891, "mean_dryseason_idle_slot_unit": 236062.7059, "se_treated": 158.033377, "ci95_low_treated": 124345.4146, "ci95_high_treated": 124964.9054, "diff_vs_control_treated_pct": 3.3205, "active_lever": true},
+    {"policy_id": "POL_4", "policy_name": "POL_4_FleetPumpExpansion", "count": 10800, "mean_treated_waste_unit": 127904.2212, "mean_overflow_waste_unit": 1254.7136, "mean_dispensed_water_unit": 73616.1448, "mean_contaminated_lost_water_unit": 418.3842, "mean_septic_fill_peak_ratio": 0.7244, "mean_desludge_wait_tick": 0.3738, "mean_alley_wait_tick": 0.0875, "mean_flood_wait_tick": 0.0000, "mean_no_show_idle_slot_unit": 29205.8509, "mean_dryseason_idle_slot_unit": 288756.7013, "se_treated": 164.015686, "ci95_low_treated": 127582.7505, "ci95_high_treated": 128225.6919, "diff_vs_control_treated_pct": 6.0135, "active_lever": true},
+    {"policy_id": "POL_5", "policy_name": "POL_5_PrebookDesludge", "count": 10800, "mean_treated_waste_unit": 126900.4508, "mean_overflow_waste_unit": 2203.4028, "mean_dispensed_water_unit": 73614.3049, "mean_contaminated_lost_water_unit": 526.3216, "mean_septic_fill_peak_ratio": 0.8003, "mean_desludge_wait_tick": 0.4575, "mean_alley_wait_tick": 0.1540, "mean_flood_wait_tick": 0.1134, "mean_no_show_idle_slot_unit": 128457.3060, "mean_dryseason_idle_slot_unit": 138506.6727, "se_treated": 159.410417, "ci95_low_treated": 126588.0064, "ci95_high_treated": 127212.8953, "diff_vs_control_treated_pct": 5.1815, "active_lever": true},
+    {"policy_id": "POL_6", "policy_name": "POL_6_DenseAlleyPriority", "count": 10800, "mean_treated_waste_unit": 120653.9477, "mean_overflow_waste_unit": 8180.8419, "mean_dispensed_water_unit": 73611.1507, "mean_contaminated_lost_water_unit": 526.9175, "mean_septic_fill_peak_ratio": 0.9146, "mean_desludge_wait_tick": 2.0652, "mean_alley_wait_tick": 0.2531, "mean_flood_wait_tick": 0.1149, "mean_no_show_idle_slot_unit": 18602.8333, "mean_dryseason_idle_slot_unit": 192994.6010, "se_treated": 161.223595, "ci95_low_treated": 120337.9494, "ci95_high_treated": 120969.9459, "diff_vs_control_treated_pct": 0.0041, "active_lever": true},
+    {"policy_id": "POL_7", "policy_name": "POL_7_VoucherSubsidy", "count": 10800, "mean_treated_waste_unit": 120658.7803, "mean_overflow_waste_unit": 8181.1229, "mean_dispensed_water_unit": 81514.1039, "mean_contaminated_lost_water_unit": 398.7543, "mean_septic_fill_peak_ratio": 0.9146, "mean_desludge_wait_tick": 2.0661, "mean_alley_wait_tick": 0.3896, "mean_flood_wait_tick": 0.1145, "mean_no_show_idle_slot_unit": 18603.0731, "mean_dryseason_idle_slot_unit": 192993.3490, "se_treated": 161.213648, "ci95_low_treated": 120342.8015, "ci95_high_treated": 120974.7590, "diff_vs_control_treated_pct": 0.0081, "active_lever": true},
+    {"policy_id": "POL_8", "policy_name": "POL_8_BundlePol2Pol3", "count": 10800, "mean_treated_waste_unit": 126807.8174, "mean_overflow_waste_unit": 2304.5967, "mean_dispensed_water_unit": 73608.6278, "mean_contaminated_lost_water_unit": 475.1170, "mean_septic_fill_peak_ratio": 0.7893, "mean_desludge_wait_tick": 0.7728, "mean_alley_wait_tick": 0.5031, "mean_flood_wait_tick": 0.1142, "mean_no_show_idle_slot_unit": 23215.8782, "mean_dryseason_idle_slot_unit": 235406.2692, "se_treated": 160.116952, "ci95_low_treated": 126493.9882, "ci95_high_treated": 127121.6466, "diff_vs_control_treated_pct": 5.1048, "active_lever": true}
+  ]
+}
