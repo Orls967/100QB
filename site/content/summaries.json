@@ -665,6 +665,11 @@
    "summary_en": "Iriai (concept S40) in zero-dependency C11 models a synthetic communal forest and firewood federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple wood regeneration and poaching losses, household fuelwood quota allocation, and ranger patrol plus replanting slots across nine policies with zero ledger residuals and 15/15 criteria achieved.",
    "summary_id": "Iriai (konsep S40) dalam C11 tanpa pustaka eksternal memodelkan federasi hutan komunal dan kayu bakar sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan regenerasi kayu serta penyusutan tebang liar, alokasi kuota kayu bakar rumah tangga, dan slot patroli serta tanam ulang lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
    "title_en": "Iriai: Synthetic Communal Forest & Firewood Federation (C11, Concept S40)"
+  },
+  "021d": {
+   "summary_en": "Kosmos (concept Q04) in zero-dependency Go 1.22+ compares randomized Sobol QMC against xoshiro256++ Monte Carlo across 178 grid cells (N=16,384, R=32), three Brownian path constructions (standard, bridge, PCA), and weighted product integrands. Results achieve 13/14 criteria with 1 partial (C13 H3_EffectiveDim: d=64 contrast passes at 1.49 vs 12,175.09, while Spearman correlation vs negative truncation d_eff is 0.4149 < 0.80).",
+   "summary_id": "Kosmos (konsep Q04) dalam Go 1.22+ tanpa pustaka eksternal membandingkan QMC Sobol teracak dengan Monte Carlo xoshiro256++ pada 178 sel grid (N=16.384, R=32), tiga konstruksi lintasan Brownian (standard, bridge, PCA), dan integran produk berbobot. Hasil mencatat 13/14 kriteria tercapai dan 1 sebagian (C13 H3_EffectiveDim: kontras d=64 terpenuhi 1,49 vs 12.175,09, sedangkan korelasi Spearman terhadap -d_eff bernilai 0,4149 < 0,80).",
+   "title_en": "Kosmos: Randomized Sobol QMC vs Monte Carlo and Effective Dimension (Go, Concept Q04)"
   }
  }
 }

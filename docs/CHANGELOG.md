@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021d] — 2026-12-10
+
+### Ringkasan Sesi 21d — `Kosmos` (`day021d_kosmos_sobol`, Konsep Q04, Quant Penuh)
+
+- **Proyek:** `projects/go/day021d_kosmos_sobol` (Go 1.22+ tanpa dependensi eksternal, `logic_lines_total = 2.253`, `catalog = 42`, `non_catalog = 2.211`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `go vet` & `-race` bersih).
+- **Hasil Biner (`outputs/day021d/results.json`):** `178` sel grid (`N = 16.384`, `R = 32`, `25,15 dtk` / `26,65 dtk`, 8 worker), `spec_sha256 = a90401259bc9a7a35753e1e46af4b22de14b7d8bc881096b746968856169128a`, `grid_checksum_fnv1a = 0xd03ef1a0d479a06d` (deterministik penuh & paritas worker `1/2/4/8` identik pada mode mini `0x30ae4200f83f4839`).
+- **Kriteria (`criteria_summary`):** `13/14 tercapai`, `1/14 sebagian` (`C13 H3_EffectiveDim`: syarat kontras `d=64` tercapai `1.49 <= 3.0` dan `12175.09 >= 30.0`, namun Spearman `log gain` vs `-d_eff` = `0.4149 < 0.80`), `0 belum tercapai`, `0 hampa`, `0 belum diketahui`. `H1_BridgeAsian` (`gain = 311.97`) dan `H2_ConstructionOrder` (`ratio = 43.58`) tercapai; plasebo `ODD` (`max |z| = 2.15`) dan `PLACEBO_IID` (`0.6891 <= 1.26`) tercapai.
+
+---
+
 ## [Standar Quant] — 2026-12-10 · Perkuat standar quant (`QNT-11`–`QNT-17`)
 
 - **`docs/standar/QUANT.md`**: Menambahkan `7` aturan wajib baru (`QNT-11` s.d. `QNT-17`) yang mengadopsi pelajaran audit Day 18 (evaluasi status dari nilai terukur, `results.json` murni dari program proyek, kunci jangkar lengkap, uji `hampa` dan `vacuous_flags`, volume jujur `logic_lines_*` dan `theory_items_*`, asal data snapshot/sintetis, serta skema `results.json` quant lengkap) ditambah bagian non-wajib `Panduan Pemilihan Bahasa (rekomendasi)`.
