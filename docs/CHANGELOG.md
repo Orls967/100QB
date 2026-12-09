@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021f] — 2026-12-10
+
+### Ringkasan Sesi 21f — `Metis` (`day021f_metis_rannacher`, Konsep Q03, Quant Penuh)
+
+- **Proyek:** `projects/python/day021f_metis_rannacher` (Python 3.11.18 `stdlib` + `numpy`/`scipy`, `logic_lines_total = 1.191`, `catalog = 5`, `non_catalog = 1.186`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `OMP_NUM_THREADS=1` & `OPENBLAS_NUM_THREADS=1`).
+- **Hasil Biner (`outputs/day021f/results.json`):** `106` sel grid (`R = 32` kontrak sintetis `PCG64`, `7,20 dtk` / `6,90 dtk`, 4 worker), `spec_sha256 = 623c4c2ac7273991a5db386441148a6d412c0fca6f90dec7d57c01e2da7f3e1c`, `grid_checksum_fnv1a = 0x9efa1c0c5650ba20` (deterministik penuh & paritas worker `1/2/4/8` identik pada mode `small`: `0x2ef43de49d2a8c27`).
+- **Kriteria (`criteria_summary`):** `14/14 tercapai`, `0 sebagian`, `0 belum tercapai`, `0 hampa`, `0 belum diketahui`. Redaman `tv_excess_gamma` `RAN_4` vs `CN_PURE` pada $\lambda \ge 4$ mencapai `99,98%` (`t_stat = 31,74`), konvergensi temporal `RAN_4 = 1,8774` vs `IE_PURE = 0,9973`, MC+LRM cocok (`max_z = 1,904`), dan plasebo `PLB_SMOOTH` bersih (`1,03e-7`).
+
+---
+
 ## [day021e] — 2026-12-10
 
 ### Ringkasan Sesi 21e — `Chronos` (`day021e_chronos_lookback`, Konsep Q02, Quant Penuh)

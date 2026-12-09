@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 143/200 sesi (72%)** · quant: 53 · sim: 90
+**Progres: 144/200 sesi (72%)** · quant: 54 · sim: 90
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -211,6 +211,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 21c | 141 | `sim` | `c` | Iriai: Federasi Hutan Komunal dan Kayu Bakar Sintetis | 2026-12-10 | [day021c_iriai_c](projects/c/day021c_iriai_c) |
 | 21d | 142 | `quant` | `go` | Kosmos: Quasi-Monte Carlo Sobol Teracak vs Monte Carlo dan Dimensi Efektif | 2026-12-10 | [day021d_kosmos_sobol](projects/go/day021d_kosmos_sobol) |
 | 21e | 143 | `quant` | `cpp` | Chronos: Opsi Lookback Floating/Fixed, Bias Monitoring Diskret, dan Koreksi Jembatan Brownian | 2026-12-10 | [day021e_chronos_lookback](projects/cpp/day021e_chronos_lookback) |
+| 21f | 144 | `quant` | `python` | Metis: Osilasi Crank-Nicolson pada Payoff Diskontinu dan Efek Startup Rannacher | 2026-12-10 | [day021f_metis_rannacher](projects/python/day021f_metis_rannacher) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

@@ -675,6 +675,11 @@
    "summary_en": "Chronos (concept Q02) in zero-dependency C++20 evaluates floating- and fixed-strike lookback options across 88 grid cells (N=16,384, R=32), comparing discrete monitoring, exact Brownian bridge extrema, and Broadie-Glasserman-Kou corrections against Goldman-Sosin-Gatto continuous formulas. All 14/14 criteria are achieved: discrete bias scales as dt^0.47, Brownian bridge removes bias within Bonferroni bounds (56.23x min reduction), and BGK cuts bias by at least a factor of 0.938.",
    "summary_id": "Chronos (konsep Q02) dalam C++20 tanpa pustaka eksternal mengevaluasi opsi lookback floating- dan fixed-strike pada 88 sel grid (N=16.384, R=32), membandingkan monitoring diskret, ekstremum jembatan Brownian eksak, dan koreksi Broadie-Glasserman-Kou terhadap rumus kontinu Goldman-Sosin-Gatto. Seluruh 14/14 kriteria tercapai: bias diskret berskala dt^0,47, jembatan Brownian menghilangkan bias dalam batas Bonferroni (reduksi min 56,23x), dan BGK memangkas bias minimal rasio 0,938.",
    "title_en": "Chronos: Lookback Options, Discrete Monitoring Bias, and Brownian Bridge Correction (C++20, Concept Q02)"
+  },
+  "021f": {
+   "summary_en": "Metis (concept Q03) in Python 3.11+ solves the 1D log-price Black-Scholes PDE using a custom Thomas tridiagonal solver across 106 grid cells and 32 PCG64 synthetic contracts to study Crank-Nicolson oscillations on discontinuous payoffs. All 14/14 criteria are achieved: 4-step Rannacher startup damps Gamma total-variation excess by a factor of 0.9998 at mesh ratios >= 4 while preserving second-order temporal convergence (slope 1.8774 vs 0.9973 for Implicit Euler).",
+   "summary_id": "Metis (konsep Q03) dalam Python 3.11+ menyelesaikan PDE Black-Scholes 1D koordinat log-harga dengan solver tridiagonal Thomas buatan sendiri pada 106 sel grid dan 32 kontrak sintetis PCG64 untuk menguji osilasi Crank-Nicolson pada payoff diskontinu. Seluruh 14/14 kriteria tercapai: startup Rannacher 4-langkah meredam kelebihan variasi total Gamma sebesar rasio 0,9998 pada rasio mesh >= 4 sambil mempertahankan konvergensi temporal orde kedua (kemiringan 1,8774 dibanding 0,9973 pada Implicit Euler).",
+   "title_en": "Metis: Crank-Nicolson Oscillations on Discontinuous Payoffs and Rannacher Startup (Python, Concept Q03)"
   }
  }
 }

@@ -140,6 +140,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `21c` (`day021c`) | `konsep S40` | `sim` | `c` | [Iriai: Simulasi Federasi Hutan Komunal dan Kayu Bakar Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day021c_sim_iriai-c.md) |
 | `21d` (`day021d`) | `konsep Q04` | `quant` | `go` | [Kosmos: Quasi-Monte Carlo Sobol Teracak vs Monte Carlo dan Dimensi Efektif (Go 1.22+, 178 Sel, 13/14 Tercapai, 1/14 Sebagian)](day021d_quant_kosmos-sobol.md) |
 | `21e` (`day021e`) | `konsep Q02` | `quant` | `cpp` | [Chronos: Opsi Lookback Floating/Fixed, Bias Monitoring Diskret, dan Koreksi Jembatan Brownian (C++20, 88 Sel, 14/14 Tercapai)](day021e_quant_chronos-lookback.md) |
+| `21f` (`day021f`) | `konsep Q03` | `quant` | `python` | [Metis: Osilasi Crank–Nicolson pada Payoff Diskontinu dan Startup Rannacher (Python 3.11+, 106 Sel, 14/14 Tercapai)](day021f_quant_metis-rannacher.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
