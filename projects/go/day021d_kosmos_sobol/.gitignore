@@ -3,6 +3,6 @@
 *.out
 build/
 out/
-kosmos
-day021d_kosmos
+/kosmos
+day021d_/kosmos
 day021d_selftest
