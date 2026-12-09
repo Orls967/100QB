@@ -660,6 +660,11 @@
    "summary_en": "Allmend (concept S38) in zero-dependency C++20 models a synthetic commons pasture federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple grass biomass regrowth and trampling losses, herd rotation across pastures and water points, and border trespass patrol slots across nine policies with zero ledger residuals and 15/15 criteria achieved.",
    "summary_id": "Allmend (konsep S38) dalam C++20 tanpa pustaka eksternal memodelkan federasi padang gembala bersama sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan pertumbuhan biomassa rumput serta kerusakan injakan, rotasi kawanan antar-petak dan titik air, dan slot patroli pelanggaran batas lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
    "title_en": "Allmend: Synthetic Commons Pasture Federation (C++20, Concept S38)"
+  },
+  "021c": {
+   "summary_en": "Iriai (concept S40) in zero-dependency C11 models a synthetic communal forest and firewood federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple wood regeneration and poaching losses, household fuelwood quota allocation, and ranger patrol plus replanting slots across nine policies with zero ledger residuals and 15/15 criteria achieved.",
+   "summary_id": "Iriai (konsep S40) dalam C11 tanpa pustaka eksternal memodelkan federasi hutan komunal dan kayu bakar sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan regenerasi kayu serta penyusutan tebang liar, alokasi kuota kayu bakar rumah tangga, dan slot patroli serta tanam ulang lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
+   "title_en": "Iriai: Synthetic Communal Forest & Firewood Federation (C11, Concept S40)"
   }
  }
 }
