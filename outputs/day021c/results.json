@@ -1,0 +1,75 @@
+{
+  "project_id": "day021c_iriai_c",
+  "project_title": "Iriai: Federasi Hutan Komunal dan Kayu Bakar Sintetis",
+  "day": 21,
+  "session": "c",
+  "spec_lock_hash": "52bc2e3078a67ab8b770454cae0d8885c49098a8e94dc718bdeb865dc4bdf690",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, dan hasil merupakan asumsi model sintetis, bukan data kehutanan atau hak ulayat dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+  "language": "C11",
+  "workers": 8,
+  "sim_seconds": 55.296,
+  "total_seconds": 56.693,
+  "trace_records": 11880,
+  "manifest_entries": 115860,
+  "csv_fnv1a": "415259a475ea55d0",
+  "svg_fnv1a": "13c825e8606589a6"
+}
+,
+  "counts": {
+    "entities": 1020, "roles": 330, "ecosystems": 30, "entities_per_eco": 34,
+    "directed_pairs": 1039380, "steps": 630, "stages_completed": 165, "scenario_rows": 97200,
+    "svg_files": 6555, "svg_chart_types": 6, "svg_unique_hashes": 6555,
+    "min_svg_bytes": 443, "med_svg_bytes": 656, "max_svg_bytes": 1396,
+    "manifest_entries": 115860, "logical_manifest_entries": 115860,
+    "logical_lines": 2778, "logic_lines_total": 2805, "logic_lines_catalog": 27,
+    "logic_lines_non_catalog": 2778, "total_lines": 3161
+  },
+  "determinism": {
+    "det_csv_fnv1a": "415259a475ea55d0", "det_svg_fnv1a": "13c825e8606589a6", "worker_parity_fnv1a": "b5dd3adbc824e639",
+    "run1_hash": "415259a475ea55d0", "run2_hash": "415259a475ea55d0", "small_csv_fnv1a": "b5dd3adbc824e639"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380, "observed_pairs": 1039380, "missing_pairs": 0, "self_pairs": 0,
+    "pair_failures": 0, "ledger_failures": 0, "non_finite_count": 0, "out_of_bounds_count": 0,
+    "constant_columns": 0, "loop_allocs": 0, "hole_neg_ctrl_ok": true, "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {"excluded_audit_columns": ["expected_pairs", "observed_pairs", "missing_pairs", "self_pairs"], "metric_columns_checked": 13, "constant_columns": 0},
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 ticks, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "sc=97200", "threshold": "sc=97200"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 ecosystem per entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "1039380 directed pairs/scenario, missing=0, self_pairs=0, hole & sensitivity", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0 hole=true sens=true"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid with non-decreasing ticks", "status": "tercapai", "measured": "trace_valid=true", "threshold": "trace_valid=true"},
+    {"id": "C05_IndependentLedgers", "description": "Wood, fuel-order, and ranger-slot ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "ledger_fail=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for forest, quotas, patrol, and ledgers", "status": "tercapai", "measured": "fixtures=verified", "threshold": "fixtures=verified"},
+    {"id": "C08_EcosystemDistinctness", "description": "30 ecosystems substantively distinct on control benchmarks", "status": "tercapai", "measured": "distinct=30/30", "threshold": "30/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "2 full runs identical; worker 1/2/4/8 hash parity", "status": "tercapai", "measured": "run_eq=true parity=true", "threshold": "run1==run2 and parity=true"},
+    {"id": "C10_OutputScaleTargets", "description": "97200 scenarios, >=6555 SVGs (>=6 types, <=15360B), >=105470 manifest entries", "status": "tercapai", "measured": "rows=97200 svg=6555 man=115860", "threshold": "rows=97200 svg>=6555 man>=105470"},
+    {"id": "C11_NoConstantMetrics", "description": "Zero constant metric columns (audit columns excluded explicitly)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "description": "No vacuous flags (|t|>1e3 or |d|>50 or zero-SE)", "status": "tercapai", "measured": "vacuous_flags=0", "threshold": "vacuous_flags=0"},
+    {"id": "C13_CRNHypothesesAndPlacebo", "description": "9-policy CRN, H1/H2/H3 trade-offs, POL_1xPOL_2 interaction, and placebo negative control", "status": "tercapai", "measured": "hyps_ok=true", "threshold": "H1,H2,H3 pass & non-vacuous"},
+    {"id": "C14_ArchiveAndSpecLock", "description": "CSV/SVG archives bit-verified and spec_lock_hash matches SPEC.md", "status": "tercapai", "measured": "verified=true hash_len=64", "threshold": "verified=true hash_len=64"},
+    {"id": "C15_PortabilityAndLogicLines", "description": "C11 stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines", "status": "tercapai", "measured": "allocs=0 non_cat=2778", "threshold": "allocs=0 non_cat>=2775"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_harvested_wood_unit": 334891.9380, "mean_poached_lost_wood_unit": 19029.6823, "mean_supplied_fuel_unit": 23989.2610, "mean_permit_wait_tick": 9.3510, "mean_hearth_wait_tick": 9.5594, "mean_patrol_wait_tick": 11.5844, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6092.1504, "diff_poach_vs_control": 0.0000, "se_poach": 0.000000, "ci95_low": 0.0000, "ci95_high": 0.0000, "t_stat": 0.0000, "cohens_d": 0.000000},
+    {"policy_id": 1, "policy_name": "POL_1_DynamicQuotaLevy", "n": 10800, "mean_harvested_wood_unit": 333503.1886, "mean_poached_lost_wood_unit": 14966.1621, "mean_supplied_fuel_unit": 23917.5902, "mean_permit_wait_tick": 4.8652, "mean_hearth_wait_tick": 6.4910, "mean_patrol_wait_tick": 10.7759, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6137.1464, "diff_poach_vs_control": -4063.5202, "se_poach": 10.294545, "ci95_low": -4083.6975, "ci95_high": -4043.3429, "t_stat": -394.7256, "cohens_d": -3.798249},
+    {"policy_id": 2, "policy_name": "POL_2_StrictRegenRotation", "n": 10800, "mean_harvested_wood_unit": 304686.0932, "mean_poached_lost_wood_unit": 11890.1921, "mean_supplied_fuel_unit": 21790.4685, "mean_permit_wait_tick": 16.1593, "mean_hearth_wait_tick": 33.2027, "mean_patrol_wait_tick": 10.1657, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6139.5955, "diff_poach_vs_control": -7139.4902, "se_poach": 15.167885, "ci95_low": -7169.2192, "ci95_high": -7109.7611, "t_stat": -470.6978, "cohens_d": -4.529292},
+    {"policy_id": 3, "policy_name": "POL_3_BambooAndDepotReserve", "n": 10800, "mean_harvested_wood_unit": 340170.2460, "mean_poached_lost_wood_unit": 16740.9211, "mean_supplied_fuel_unit": 24367.6833, "mean_permit_wait_tick": 8.5521, "mean_hearth_wait_tick": 8.6529, "mean_patrol_wait_tick": 11.0017, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6261.4739, "diff_poach_vs_control": -2288.7612, "se_poach": 4.980287, "ci95_low": -2298.5226, "ci95_high": -2278.9998, "t_stat": -459.5642, "cohens_d": -4.422158},
+    {"policy_id": 4, "policy_name": "POL_4_ExpandOutpostsTowers", "n": 10800, "mean_harvested_wood_unit": 326795.9954, "mean_poached_lost_wood_unit": 13750.0185, "mean_supplied_fuel_unit": 23394.9223, "mean_permit_wait_tick": 11.8132, "mean_hearth_wait_tick": 11.9341, "mean_patrol_wait_tick": 5.6833, "mean_no_show_idle_slot_unit": 468.0000, "mean_offseason_idle_slot_unit": 8917.6667, "diff_poach_vs_control": -5279.6638, "se_poach": 10.912972, "ci95_low": -5301.0532, "ci95_high": -5258.2744, "t_stat": -483.7971, "cohens_d": -4.655340},
+    {"policy_id": 5, "policy_name": "POL_5_PrebookPermit", "n": 10800, "mean_harvested_wood_unit": 357135.4461, "mean_poached_lost_wood_unit": 18896.5569, "mean_supplied_fuel_unit": 25612.0882, "mean_permit_wait_tick": 2.5223, "mean_hearth_wait_tick": 3.8767, "mean_patrol_wait_tick": 11.5599, "mean_no_show_idle_slot_unit": 3129.7500, "mean_offseason_idle_slot_unit": 6699.7530, "diff_poach_vs_control": -133.1255, "se_poach": 6.238043, "ci95_low": -145.3520, "ci95_high": -120.8989, "t_stat": -21.3409, "cohens_d": -0.205353},
+    {"policy_id": 6, "policy_name": "POL_6_SmallHearthPriority", "n": 10800, "mean_harvested_wood_unit": 334708.2264, "mean_poached_lost_wood_unit": 19032.6986, "mean_supplied_fuel_unit": 23975.0746, "mean_permit_wait_tick": 9.1963, "mean_hearth_wait_tick": 2.4242, "mean_patrol_wait_tick": 11.5850, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6092.1488, "diff_poach_vs_control": 3.0163, "se_poach": 0.169528, "ci95_low": 2.6840, "ci95_high": 3.3486, "t_stat": 17.7923, "cohens_d": 0.171207},
+    {"policy_id": 7, "policy_name": "POL_7_EfficientStoveSubsidy", "n": 10800, "mean_harvested_wood_unit": 346380.4644, "mean_poached_lost_wood_unit": 18940.9403, "mean_supplied_fuel_unit": 24833.2669, "mean_permit_wait_tick": 11.3648, "mean_hearth_wait_tick": 11.5923, "mean_patrol_wait_tick": 11.5681, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6092.2042, "diff_poach_vs_control": -88.7420, "se_poach": 4.307447, "ci95_low": -97.1846, "ci95_high": -80.2994, "t_stat": -20.6020, "cohens_d": -0.198243},
+    {"policy_id": 8, "policy_name": "POL_8_PackagePOL2POL3", "n": 10800, "mean_harvested_wood_unit": 334932.0469, "mean_poached_lost_wood_unit": 12600.0033, "mean_supplied_fuel_unit": 23976.3118, "mean_permit_wait_tick": 9.2925, "mean_hearth_wait_tick": 13.8071, "mean_patrol_wait_tick": 10.3079, "mean_no_show_idle_slot_unit": 310.5000, "mean_offseason_idle_slot_unit": 6138.5744, "diff_poach_vs_control": -6429.6790, "se_poach": 13.095657, "ci95_low": -6455.3465, "ci95_high": -6404.0115, "t_stat": -490.9780, "cohens_d": -4.724438}
+  ],
+  "hypotheses": [
+    {"id": "H1_POL2_PoachHearthWait", "passed": true, "vacuous": false, "effect_pct_a": 37.6208, "effect_pct_b": 249.3115, "se": 46.211861, "t_stat": -190.5672, "detail": "D2 poach_red=37.62% hearth_wait_inc=249.31%"},
+    {"id": "H2_POL5_PrebookNoShow", "passed": true, "vacuous": false, "effect_pct_a": 73.0268, "effect_pct_b": 907.9710, "se": 0.081864, "t_stat": -83.4153, "detail": "permit_wait_red=73.03% no_show_inc=907.97%"},
+    {"id": "H3_POL4_PatrolOffseasonIdle", "passed": true, "vacuous": false, "effect_pct_a": 50.9404, "effect_pct_b": 46.3796, "se": 0.011163, "t_stat": -528.6429, "detail": "patrol_wait_red=50.94% offseason_idle_inc=46.38%"}
+  ],
+  "interaction": {"name": "POL_1_x_POL_2_on_PoachedWood", "pol1_effect": -4031.5000, "pol2_effect": -7085.9750, "combo_effect": -6372.3750, "interaction": 4745.1000},
+  "placebo": {"n": 40, "mean_diff": 0.000000, "zero_path_eq": true}
+}
