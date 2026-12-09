@@ -136,6 +136,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `20b` (`day020b`) | `konsep S35` | `sim` | `cpp` | [Annona: Simulasi Federasi Koperasi Komoditas dan Lumbung Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day020b_sim_annona-cpp.md) |
 | `20c` (`day020c`) | `konsep S36` | `sim` | `c` | [Cloaca: Simulasi Federasi Sanitasi Permukiman Informal Sintetis (C11, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day020c_sim_cloaca-c.md) |
 | `21a` (`day021a`) | `konsep S37` | `sim` | `go` | [Ondol: Simulasi Federasi Pemanas Distrik dan Retrofit Gedung Sintetis (Go 1.22+, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day021a_sim_ondol-go.md) |
+| `21b` (`day021b`) | `konsep S38` | `sim` | `cpp` | [Allmend: Simulasi Federasi Padang Gembala Bersama Sintetis (C++20, Skala 11e15, 165 Tahap): 30 Ekosistem, 330 Peran, 1.020 Entitas, 630 Langkah, 1.039.380 Pasangan Berarah/Skenario, 97.200 Skenario & CRN](day021b_sim_allmend-cpp.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

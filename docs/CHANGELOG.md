@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021b] — 2026-12-10
+
+### Ringkasan Sesi 21b — `Allmend` (`day021b_allmend_cpp`, Konsep S38, Skala `11e15`)
+
+- **Proyek:** `projects/cpp/day021b_allmend_cpp` (C++20 tanpa pustaka eksternal, `logic_lines_total = 2.805`, `catalog = 30`, `non_catalog = 2.775`, `total_lines = 3.181`, 0 peringatan kompilasi, portabel `-O0` vs `-O2`).
+- **Hasil Biner (`outputs/day021b/results.json`):** `97.200` skenario (`46,33 dtk` / `45,33 dtk` sim, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = e8df5b589c76685c`, `worker_parity_fnv1a = small_csv_fnv1a = 700815802816568c`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca (`Forage`, `HerdDay`, `PatrolSlot`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL2_TrampleSmallFlockWait`, `H2_POL5_PrebookNoShow`, dan `H3_POL4_TrespassWinterIdle` seluruhnya didukung (`interaction = -1.373,53`, plasebo identik bit demi bit pada jalur label-nol).
+- **Arsip:** `scenarios_all.csv.gz` (`4,0 MB`), `svgs_all.tar.gz` (`468 KB`, `6.555` SVG, `6` jenis, `6.555` hash unik), `traces/trace_sentinel_021b.csv.gz` (`48 KB`, `11.880` rekaman), `manifest_entries = 115.860`.
+
+---
+
 ## [day021a] — 2026-12-10
 
 ### Ringkasan Sesi 21a — `Ondol` (`day021a_ondol_go`, Konsep S37, Skala `11e15`)
