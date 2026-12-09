@@ -1,0 +1,10 @@
+{
+  "day": 21,
+  "session": "d",
+  "topic_no": null,
+  "type": "quant",
+  "language": "go",
+  "topic": "Kosmos: Quasi-Monte Carlo Sobol Teracak vs Monte Carlo dan Dimensi Efektif",
+  "date": "2026-12-10",
+  "link": "projects/go/day021d_kosmos_sobol"
+}

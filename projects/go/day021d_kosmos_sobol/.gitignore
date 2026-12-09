@@ -1,0 +1,8 @@
+*.exe
+*.test
+*.out
+build/
+out/
+kosmos
+day021d_kosmos
+day021d_selftest
