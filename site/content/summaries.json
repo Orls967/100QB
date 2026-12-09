@@ -655,6 +655,11 @@
    "summary_en": "Ondol (concept S37) in zero-dependency Go 1.22+ models a synthetic district heating and building retrofit federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple winter heating demand across old and new blocks, district pipe losses and thermal buffers, and insulation retrofit crew slots across nine policies with zero ledger residuals and 15/15 criteria achieved.",
    "summary_id": "Ondol (konsep S37) dalam Go 1.22+ tanpa dependensi eksternal memodelkan federasi pemanas distrik dan retrofit gedung sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan lonjakan beban panas musim dingin blok tua dan baru, rugi pipa serta penyangga termal, dan slot regu retrofit isolasi lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
    "title_en": "Ondol: Synthetic District Heating & Building Retrofit Federation (Go, Concept S37)"
+  },
+  "021b": {
+   "summary_en": "Allmend (concept S38) in zero-dependency C++20 models a synthetic commons pasture federation at 11e15 scale across 1,020 entities, 330 roles, 30 ecosystems, 630 ticks, and 97,200 scenarios. Mechanics couple grass biomass regrowth and trampling losses, herd rotation across pastures and water points, and border trespass patrol slots across nine policies with zero ledger residuals and 15/15 criteria achieved.",
+   "summary_id": "Allmend (konsep S38) dalam C++20 tanpa pustaka eksternal memodelkan federasi padang gembala bersama sintetis skala 11e15 pada 1.020 entitas, 330 peran, 30 ekosistem, 630 tick, dan 97.200 skenario. Mekanisme memadukan pertumbuhan biomassa rumput serta kerusakan injakan, rotasi kawanan antar-petak dan titik air, dan slot patroli pelanggaran batas lintas sembilan kebijakan dengan residu neraca nol dan 15/15 kriteria tercapai.",
+   "title_en": "Allmend: Synthetic Commons Pasture Federation (C++20, Concept S38)"
   }
  }
 }
