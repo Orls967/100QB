@@ -37,6 +37,18 @@ Bangun proyek kuantitatif di `projects/<bahasa>/<nomor_hari_sesi>_<nama_proyek>/
 
 Tepat `14` kriteria (skala `penuh`) atau `10` kriteria (skala `setengah`) pada `outputs/<nomor_hari_sesi>/results.json` lengkap dengan `criteria_summary`.
 Gunakan hanya `5` status sah (`tercapai`, `sebagian`, `belum tercapai`, `hampa`, `belum diketahui`) dan laporkan kegagalan apa adanya.
+Kunci wajib `results.json` (`QNT-09` + `QNT-17`): `project`, `seed`, `workers`, `tests_count`, `run_completed_without_errors`, `spec_sha256`, `grid_checksum_fnv1a`, `anchors`, `hypotheses`, `criteria_summary`, `criteria`, `runtime`, `vacuous_flags`, `logic_lines_total`, `logic_lines_catalog`, `logic_lines_non_catalog`, `theory_items_total`, `theory_items_unique`, `data_source` (`synthetic`/`snapshot`); `null` hanya dengan alasan di `null_reasons`.
+Setiap entri `criteria` memuat `id`, `status`, `measured`, `threshold`; entri jangkar menambah `kind: "anchor"`, `anchor_value`, `estimate`, `abs_error`, `tolerance`, `method`; entri stokastik mencatat `se`, `se_floor`, `t_stat`, `cohen_d`. Data snapshot menambah `data_snapshot_path` dan `data_snapshot_sha256`.
+
+## Pelajaran Day 18 (wajib)
+
+- `QNT-11`: status dihitung `1` fungsi evaluasi dari nilai terukur vs ambang `SPEC.md`; tanpa string status tetap.
+- `QNT-12`: `results.json` hanya ditulis program proyek; `criteria_summary`, `README.md`, dokumen, dan `CHANGELOG` mengikuti isi `criteria` persis.
+- `QNT-13`: jangkar menyimpan `anchor_value`, `estimate`, `abs_error`, `tolerance`, `method`; status dari `abs_error <= tolerance`.
+- `QNT-14`: uji `hampa` di kode (`se < se_floor`, `|t_stat| > 1e3`, `|cohen_d| > 50`), pemicu dicatat di `vacuous_flags`.
+- `QNT-15`: laporkan `logic_lines_total`/`catalog`/`non_catalog` (katalog statis bukan logika) dan `theory_items_total == theory_items_unique`.
+- `QNT-16`: data nyata hanya snapshot lokal terlacak (SHA-256, rentang tanggal, sumber di `SPEC.md`, `.gz` bila `> 1 MiB`, tanpa jaringan); data sintetis ditandai dengan `seed` tetap.
+- `QNT-17`: skema `results.json` lengkap seperti bagian Kriteria; pemeriksa `scripts/check_project_standard.py --kind quant` wajib `0` pelanggaran.
 
 ## Batas
 

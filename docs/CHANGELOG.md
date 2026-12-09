@@ -3,6 +3,14 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [Standar Quant] — 2026-12-10 · Perkuat standar quant (`QNT-11`–`QNT-17`)
+
+- **`docs/standar/QUANT.md`**: Menambahkan `7` aturan wajib baru (`QNT-11` s.d. `QNT-17`) yang mengadopsi pelajaran audit Day 18 (evaluasi status dari nilai terukur, `results.json` murni dari program proyek, kunci jangkar lengkap, uji `hampa` dan `vacuous_flags`, volume jujur `logic_lines_*` dan `theory_items_*`, asal data snapshot/sintetis, serta skema `results.json` quant lengkap) ditambah bagian non-wajib `Panduan Pemilihan Bahasa (rekomendasi)`.
+- **`scripts/check_project_standard.py` & `scripts/preflight.py`**: Menambahkan pemeriksaan otomatis murah untuk `QNT-11` s.d. `QNT-17` pada cabang `quant` serta mewajibkan `QNT-11` s.d. `QNT-17` di `_required_rule_ids` khusus `quant` (tanpa mengubah perilaku `sim`), beserta kasus uji baru di `tests/test_standar_gate.py`.
+- **`docs/standar/TEMPLATE_PROMPT_QUANT.md`, `docs/standar/README.md`, & `docs/standar/STANDAR.lock`**: Memperbarui template prompt quant dengan blok `Pelajaran Day 18 (wajib)` dan skema `results.json`, mencatat kepatuhan proyek quant sesi `>=101` (`day014g`: `9`, `day014h`: `12`, `day018h`: `9` pelanggaran; proyek lama tidak diubah), menambahkan tabel status konsep `Q01`–`Q50` (`1` dipakai, `49` belum dipakai), dan mengunci ulang `STANDAR.lock` (`8cfda5083bc0b7bcb9fd96485622ca2bbbf097fe308e5b55a350a652a8d635cd` → `8c9a0e68c766f9c1c646c40e3fafead95932770ab4249e54e3b4ca4a54f96499`).
+
+---
+
 ## [day021c] — 2026-12-10
 
 ### Ringkasan Sesi 21c — `Iriai` (`day021c_iriai_c`, Konsep S40, Skala `11e15`)
