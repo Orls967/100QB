@@ -1,0 +1,202 @@
+{
+  "project": "day021f_metis_rannacher",
+  "seed": 2026121041,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "623c4c2ac7273991a5db386441148a6d412c0fca6f90dec7d57c01e2da7f3e1c",
+  "grid_checksum_fnv1a": "0x9efa1c0c5650ba20",
+  "anchors": {
+    "k01_dig_price_err": 3.603592071206238e-05,
+    "k02_dig_delta_rel_err": 0.0013757184487997154,
+    "k02_dig_gamma_rel_err": 0.0018305581005445156,
+    "k03_van_price_err": 0.0008252665816499416,
+    "k04_lrm": {
+      "price": 0.5526008430561331,
+      "price_se": 0.0005331951883365742,
+      "delta": 0.021230089694869534,
+      "delta_se": 4.688292971212078e-05,
+      "n_paths_used": 200000
+    },
+    "k05_stability_violation": 1.1904870544920954e-06
+  },
+  "hypotheses": {
+    "m_hypotheses": 5,
+    "alpha_family": 0.05,
+    "alpha_adj": 0.01,
+    "z_crit_bonf": 2.5758293035489004,
+    "H1_cn_vs_ran4_tv_reduction": 0.9998145992135088,
+    "H1_t_stat": 31.743932609066647,
+    "H2_ran4_temporal_slope": 1.8773839105243117,
+    "H2_ie_temporal_slope": 0.9973299251711439,
+    "H3_lambda_effect_t_stat": 45.345414533055774,
+    "H4_dig_vs_van_t_stat": 22.173406654846364,
+    "H5_placebo_smooth_max_tv": 1.0300104521823887e-07
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "name": "Jangkar A1: Harga DIG_CALL RAN_4 vs rumus tertutup",
+      "status": "tercapai",
+      "measured": 3.603592071206238e-05,
+      "threshold": 0.0005,
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 3.603592071206238e-05,
+      "abs_error": 3.603592071206238e-05,
+      "tolerance": 0.0005,
+      "method": "exact"
+    },
+    {
+      "id": "K02",
+      "name": "Jangkar A2: Relatif Delta & Gamma DIG_CALL",
+      "status": "tercapai",
+      "measured": 0.0018305581005445156,
+      "threshold": 0.005,
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 0.0018305581005445156,
+      "abs_error": 0.0018305581005445156,
+      "tolerance": 0.005,
+      "method": "exact",
+      "detail": "delta_rel=1.3757e-03, gamma_rel=1.8306e-03"
+    },
+    {
+      "id": "K03",
+      "name": "Jangkar A3: Harga VAN_CALL RAN_4 vs Black-Scholes",
+      "status": "tercapai",
+      "measured": 0.0008252665816499416,
+      "threshold": 0.005,
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 0.0008252665816499416,
+      "abs_error": 0.0008252665816499416,
+      "tolerance": 0.005,
+      "method": "exact"
+    },
+    {
+      "id": "K04",
+      "name": "Jangkar A4: Pembanding independen MC+LRM DIG_CALL",
+      "status": "tercapai",
+      "measured": 0.0010152028591577933,
+      "threshold": 0.002,
+      "kind": "anchor",
+      "anchor_value": 0.5515856401969753,
+      "estimate": 0.5526008430561331,
+      "abs_error": 0.0010152028591577933,
+      "tolerance": 0.002,
+      "method": "independent_method",
+      "detail": "max_z=1.904, delta_err=5.6782e-05"
+    },
+    {
+      "id": "K05",
+      "name": "Stabilitas & batas nilai DIG_CALL",
+      "status": "tercapai",
+      "measured": 1.1904870544920954e-06,
+      "threshold": 0.0001
+    },
+    {
+      "id": "K06",
+      "name": "H1: Redaman osilasi Gamma CN_PURE vs RAN_4 (lambda>=4)",
+      "status": "tercapai",
+      "measured": 0.9998145992135088,
+      "threshold": 0.9,
+      "se": 0.015755075375704575,
+      "se_floor": 1e-12,
+      "t_stat": 31.743932609066647,
+      "cohen_d": 5.61158750234995
+    },
+    {
+      "id": "K07",
+      "name": "H2: Konvergensi temporal RAN_4 (orde-2) vs IE_PURE (orde-1)",
+      "status": "tercapai",
+      "measured": 1.8773839105243117,
+      "threshold": 2.0,
+      "se": 1.0149315663662297e-05,
+      "se_floor": 1e-12,
+      "t_stat": 112.8270859026731,
+      "cohen_d": 19.945199385824317,
+      "detail": "ran4_slope=1.8774, ie_slope=0.9973"
+    },
+    {
+      "id": "K08",
+      "name": "H3: Efek rasio mesh lambda (0.5 -> 16) pada CN_PURE",
+      "status": "tercapai",
+      "measured": 45.345414533055774,
+      "threshold": 2.5758293035489004,
+      "se": 0.020569959128203235,
+      "se_floor": 1e-12,
+      "t_stat": 45.345414533055774,
+      "cohen_d": 8.01601252800969
+    },
+    {
+      "id": "K09",
+      "name": "H4: Diskontinuitas DIG_CALL vs kink VAN_CALL",
+      "status": "tercapai",
+      "measured": 22.173406654846364,
+      "threshold": 2.5758293035489004,
+      "se": 26.06480767029506,
+      "se_floor": 1e-12,
+      "t_stat": 22.173406654846364,
+      "cohen_d": 3.9197415519121956
+    },
+    {
+      "id": "K10",
+      "name": "H5: Kontrol negatif plasebo PLB_SMOOTH",
+      "status": "tercapai",
+      "measured": 1.0300104521823887e-07,
+      "threshold": 0.001
+    },
+    {
+      "id": "K11",
+      "name": "Peta RAN_2 vs RAN_4 & efek cell-averaging",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0,
+      "detail": "ran2_l16=2.9239e-03, ran4_l16=1.4703e-04, cell_avg_r4_l16=1.3421e-04"
+    },
+    {
+      "id": "K12",
+      "name": "Detektor hampa QNT-14 teruji",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0
+    },
+    {
+      "id": "K13",
+      "name": "Paritas deterministik multi-worker (FNV-1a)",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0,
+      "detail": "checksum=0x9efa1c0c5650ba20"
+    },
+    {
+      "id": "K14",
+      "name": "Kelengkapan skema results.json & standar QNT-11..17",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0
+    }
+  ],
+  "runtime": {
+    "seconds": 6.709174917003111,
+    "mode": "full",
+    "total_cells": 106
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1191,
+  "logic_lines_catalog": 5,
+  "logic_lines_non_catalog": 1186,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "data_source": "synthetic",
+  "null_reasons": {}
+}
