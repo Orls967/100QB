@@ -137,23 +137,7 @@ def test_check_project_standard(tmp_path: Path) -> None:
     out_dir = repo / "outputs" / "day015a"
     out_dir.mkdir(parents=True)
     spec_sha = hashlib.sha256(spec_text.encode("utf-8")).hexdigest()
-    (out_dir / "results.json").write_text(
-        json.dumps(
-            {
-                "spec_sha256": spec_sha,
-                "criteria_summary": {
-                    "total": 14,
-                    "tercapai": 14,
-                    "sebagian": 0,
-                    "belum_tercapai": 0,
-                    "hampa": 0,
-                    "belum_diketahui": 0,
-                },
-                "criteria": [{"id": f"C{i:02d}", "status": "tercapai"} for i in range(1, 15)],
-            }
-        ),
-        encoding="utf-8",
-    )
+    (out_dir / "results.json").write_text(json.dumps(_quant_results_ok(spec_sha)), encoding="utf-8")
     _git(repo, "add", ".")
     _git(repo, "commit", "-m", "feat: add compliant mock project")
 
@@ -165,6 +149,187 @@ def test_check_project_standard(tmp_path: Path) -> None:
     )
     errs = check_project_standard.check_project(proj, "quant", "python", root=repo)
     assert any("UMM-01" in e for e in errs)
+
+
+def _quant_results_ok(spec_sha: str) -> dict:
+    """results.json quant minimal yang patuh QNT-09 dan QNT-11 s.d. QNT-17."""
+    criteria: list[dict] = [
+        {
+            "id": "C01",
+            "kind": "anchor",
+            "status": "tercapai",
+            "measured": 1.0e-13,
+            "threshold": 1.0e-12,
+            "anchor_value": 10.450583572185565,
+            "estimate": 10.450583572185665,
+            "abs_error": 1.0e-13,
+            "tolerance": 1.0e-12,
+            "method": "analytic",
+        }
+    ]
+    for i in range(2, 15):
+        criteria.append(
+            {
+                "id": f"C{i:02d}",
+                "status": "tercapai",
+                "measured": float(i),
+                "threshold": float(i + 1),
+                "se": 0.01,
+                "se_floor": 1.0e-12,
+                "t_stat": 2.5,
+                "cohen_d": 0.4,
+            }
+        )
+    return {
+        "project": "day015a_kaizen",
+        "seed": 20261204,
+        "workers": [1, 2, 4, 8],
+        "tests_count": 1,
+        "run_completed_without_errors": True,
+        "spec_sha256": spec_sha,
+        "grid_checksum_fnv1a": "0123456789abcdef",
+        "anchors": {"A1": {"abs_error": 1.0e-13}},
+        "hypotheses": {"H1": {"status": "tercapai"}},
+        "runtime": {"elapsed_sec": 1.5},
+        "vacuous_flags": [],
+        "logic_lines_total": 900,
+        "logic_lines_catalog": 40,
+        "logic_lines_non_catalog": 860,
+        "theory_items_total": 12,
+        "theory_items_unique": 12,
+        "data_source": "synthetic",
+        "criteria_summary": {
+            "total": 14,
+            "tercapai": 14,
+            "sebagian": 0,
+            "belum_tercapai": 0,
+            "hampa": 0,
+            "belum_diketahui": 0,
+        },
+        "criteria": criteria,
+    }
+
+
+def test_quant_day18_guards_qnt11_to_qnt17(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+    proj = repo / "projects" / "python" / "day015a_kaizen"
+    (proj / "tests").mkdir(parents=True)
+    spec_text = "# SPEC\n"
+    (proj / "SPEC.md").write_text(spec_text, encoding="utf-8")
+    (proj / "README.md").write_text("# Kaizen\n\nHasil: 14/14 tercapai.\n", encoding="utf-8")
+    (proj / "run.py").write_text("print('ok')\n", encoding="utf-8")
+    (proj / "tests" / "test_selftest.py").write_text("def test_selftest():\n    assert True\n", encoding="utf-8")
+    (proj / "meta.json").write_text(
+        json.dumps(
+            {
+                "day": 15,
+                "session": "a",
+                "topic_no": None,
+                "type": "quant",
+                "language": "python",
+                "topic": "Kaizen test",
+                "date": "2026-12-04",
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_dir = repo / "outputs" / "day015a"
+    out_dir.mkdir(parents=True)
+    res_path = out_dir / "results.json"
+    spec_sha = hashlib.sha256(spec_text.encode("utf-8")).hexdigest()
+
+    def _errs(data: dict) -> list[str]:
+        res_path.write_text(json.dumps(data), encoding="utf-8")
+        return check_project_standard.check_project(proj, "quant", "python", root=repo)
+
+    assert _errs(_quant_results_ok(spec_sha)) == []
+
+    # QNT-11: 14 status identik tanpa measured/threshold (hardcode)
+    d = _quant_results_ok(spec_sha)
+    for c in d["criteria"][1:]:
+        c.pop("measured")
+        c.pop("threshold")
+    assert any(e.startswith("QNT-11") for e in _errs(d))
+
+    # QNT-12: criteria_summary tidak sama dengan isi criteria
+    d = _quant_results_ok(spec_sha)
+    d["criteria"][5]["status"] = "belum tercapai"
+    d["criteria"][5]["measured"] = 99.0
+    assert any(e.startswith("QNT-12: criteria_summary.tercapai") for e in _errs(d))
+    d["criteria_summary"]["tercapai"] = 13
+    d["criteria_summary"]["belum_tercapai"] = 1
+    errs = _errs(d)
+    assert not any(e.startswith("QNT-12: criteria_summary") for e in errs)
+    assert any(e.startswith("QNT-12: README.md proyek") and "14/14 tercapai" in e for e in errs)
+
+    # QNT-13: kunci jangkar hilang, method tidak sah, status tak sesuai abs_error <= tolerance
+    d = _quant_results_ok(spec_sha)
+    d["criteria"][0].pop("estimate")
+    d["criteria"][0]["method"] = "eyeball"
+    d["criteria"][0]["abs_error"] = 1.0e-6
+    errs = _errs(d)
+    assert any("QNT-13" in e and "estimate" in e for e in errs)
+    assert any("QNT-13" in e and "eyeball" in e for e in errs)
+    assert any("QNT-13" in e and "> tolerance" in e for e in errs)
+    d = _quant_results_ok(spec_sha)
+    d["criteria"][0].pop("kind")
+    d["criteria"][0].pop("anchor_value")
+    assert any("QNT-13: tidak ada kriteria jangkar" in e for e in _errs(d))
+
+    # QNT-14: vacuous_flags hilang; pemicu |t| > 1e3 tanpa hampa; flag menyebut kriteria non-hampa
+    d = _quant_results_ok(spec_sha)
+    d.pop("vacuous_flags")
+    assert any("QNT-14" in e and "vacuous_flags" in e for e in _errs(d))
+    d = _quant_results_ok(spec_sha)
+    d["criteria"][3]["t_stat"] = 4500.0
+    d["vacuous_flags"] = [{"criterion": "C05", "trigger": "cohen_d"}]
+    errs = _errs(d)
+    assert any("QNT-14: kriteria C04 memenuhi pemicu hampa" in e for e in errs)
+    assert any("QNT-14: kriteria C05 disebut di vacuous_flags" in e for e in errs)
+
+    # QNT-15: kunci volume hilang, penjumlahan salah, butir teori berulang
+    d = _quant_results_ok(spec_sha)
+    d.pop("logic_lines_catalog")
+    assert any("QNT-15" in e and "logic_lines_catalog" in e for e in _errs(d))
+    d = _quant_results_ok(spec_sha)
+    d["logic_lines_total"] = 2000
+    d["theory_items_unique"] = 9
+    errs = _errs(d)
+    assert any("QNT-15: logic_lines_total" in e for e in errs)
+    assert any("QNT-15: butir teori tidak unik" in e for e in errs)
+
+    # QNT-16: snapshot dengan SHA-256 salah, lalu benar
+    snap = proj / "data" / "prices.csv"
+    snap.parent.mkdir()
+    snap.write_text("date,close\n2026-01-02,100.0\n", encoding="utf-8")
+    d = _quant_results_ok(spec_sha)
+    d["data_source"] = "snapshot"
+    d["data_snapshot_path"] = "data/prices.csv"
+    d["data_snapshot_sha256"] = "0" * 64
+    assert any("QNT-16: SHA-256 snapshot tidak cocok" in e for e in _errs(d))
+    d["data_snapshot_sha256"] = hashlib.sha256(snap.read_bytes()).hexdigest()
+    assert _errs(d) == []
+    d["data_source"] = "synthetic"
+    assert any("QNT-16" in e and "data_source" in e for e in _errs(d))
+
+    # QNT-17: kunci skema hilang, data_source tidak sah, null tanpa alasan vs dengan alasan
+    d = _quant_results_ok(spec_sha)
+    d.pop("runtime")
+    d.pop("grid_checksum_fnv1a")
+    d["data_source"] = "scraped"
+    errs = _errs(d)
+    assert any("QNT-17" in e and "'runtime'" in e for e in errs)
+    assert any("QNT-17" in e and "'grid_checksum_fnv1a'" in e for e in errs)
+    assert any("QNT-17: data_source" in e for e in errs)
+    d = _quant_results_ok(spec_sha)
+    d["runtime"] = None
+    assert any("QNT-17: kunci 'runtime' bernilai null" in e for e in _errs(d))
+    d["null_reasons"] = {"runtime": "runtime tidak diukur pada mode small"}
+    assert _errs(d) == []
+
+    # Guard quant tidak berlaku untuk sim
+    sim_ok = _make_sim_mock(repo, "day015g_ok_c", 15, "g")
+    assert check_project_standard.check_project(sim_ok, "sim", "c", root=repo) == []
 
 
 def test_preflight_cpp_and_typescript_languages(tmp_path: Path) -> None:
@@ -232,6 +397,32 @@ def test_preflight_cpp_and_typescript_languages(tmp_path: Path) -> None:
 
     quant_cpp = _write_card("quant_cpp.md", "quant", "cpp", "Q01", "penuh", 14, 5)
     assert preflight.validate_prompt(quant_cpp, root=repo) == []
+
+    # Prompt quant tanpa 'Ikuti standar <versi>' wajib menyebut QNT-11 s.d. QNT-17 (pelajaran Day 18)
+    base_ids = "UMM-01 QNT-07 TS-01"
+    quant_old_ids = tmp_path / "quant_old_ids.md"
+    quant_old_ids.write_text(
+        quant_ts.read_text(encoding="utf-8").replace(f"Ikuti standar {combined}.", f"Patuhi {base_ids}."),
+        encoding="utf-8",
+    )
+    errs_old = preflight.validate_prompt(quant_old_ids, root=repo)
+    assert any("PRE-04" in e and "QNT-11" in e for e in errs_old)
+    all_ids = base_ids + " " + " ".join(preflight.QUANT_DAY18_RULE_IDS)
+    quant_new_ids = tmp_path / "quant_new_ids.md"
+    quant_new_ids.write_text(
+        quant_ts.read_text(encoding="utf-8").replace(f"Ikuti standar {combined}.", f"Patuhi {all_ids}."),
+        encoding="utf-8",
+    )
+    assert preflight.validate_prompt(quant_new_ids, root=repo) == []
+
+    # Jenis sim tidak ikut mewajibkan QNT-11 s.d. QNT-17
+    assert not set(preflight.QUANT_DAY18_RULE_IDS) & preflight._required_rule_ids(repo, "sim", "cpp")
+    sim_ids = tmp_path / "sim_ids.md"
+    sim_ids.write_text(
+        sim_cpp.read_text(encoding="utf-8").replace(f"Ikuti standar {combined}.", "Patuhi UMM-01 SIM-01 CPP-01."),
+        encoding="utf-8",
+    )
+    assert preflight.validate_prompt(sim_ids, root=repo) == []
 
 
 def test_count_test_functions_cpp_and_typescript(tmp_path: Path) -> None:

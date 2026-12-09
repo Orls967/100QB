@@ -31,6 +31,37 @@ PRE_SIM17_PROJECTS = {
     "day016b_stoa_cpp",
 }
 SIM_MAKEFILE_TARGETS = ("all", "selftest", "small", "run", "workers", "verify")
+QNT09_KEYS = (
+    "project",
+    "seed",
+    "workers",
+    "tests_count",
+    "run_completed_without_errors",
+    "spec_sha256",
+    "grid_checksum_fnv1a",
+    "anchors",
+    "hypotheses",
+    "criteria_summary",
+    "criteria",
+)
+QNT15_KEYS = (
+    "logic_lines_total",
+    "logic_lines_catalog",
+    "logic_lines_non_catalog",
+    "theory_items_total",
+    "theory_items_unique",
+)
+QNT17_EXTRA_KEYS = ("runtime", "data_source")
+QNT13_ANCHOR_KEYS = ("anchor_value", "estimate", "abs_error", "tolerance", "method")
+QNT13_METHODS = {"exact", "analytic", "independent_method"}
+QNT_DATA_SOURCES = {"synthetic", "snapshot"}
+QNT_SUMMARY_STATUS = {
+    "tercapai": "tercapai",
+    "sebagian": "sebagian",
+    "belum_tercapai": "belum tercapai",
+    "hampa": "hampa",
+    "belum_diketahui": "belum diketahui",
+}
 
 
 def lint_standard(root: Path = ROOT_DEFAULT) -> list[str]:
@@ -173,6 +204,163 @@ def _read_csv_header(out_dir: Path) -> list[str] | None:
     return None
 
 
+def _is_number(x: object) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _null_ok(res_data: dict, key: str) -> bool:
+    """True bila nilai `key` bernilai null dan alasannya tertulis di null_reasons (QNT-17)."""
+    reasons = res_data.get("null_reasons")
+    return isinstance(reasons, dict) and isinstance(reasons.get(key), str) and bool(reasons[key].strip())
+
+
+def _check_quant_day18(
+    project_dir: Path,
+    root: Path,
+    res_data: dict,
+    criteria_items: list[tuple[object, object]],
+) -> list[str]:
+    """Pemeriksaan murah QNT-11 s.d. QNT-17 (pelajaran Day 18) pada results.json quant."""
+    errors: list[str] = []
+    crit_dicts = [(str(cid), c) for cid, c in criteria_items if isinstance(c, dict)]
+
+    # QNT-11: status identik wajib disertai measured + threshold pada setiap entri
+    statuses = [c.get("status") for _, c in crit_dicts]
+    if len(statuses) in (10, 14) and len(set(statuses)) == 1:
+        lacking = [
+            cid
+            for cid, c in crit_dicts
+            if any(c.get(k) is None or not str(c.get(k)).strip() for k in ("measured", "threshold"))
+        ]
+        if lacking:
+            errors.append(
+                f"QNT-11: seluruh {len(statuses)} kriteria berstatus identik '{statuses[0]}' tetapi "
+                f"{len(lacking)} entri tanpa 'measured'/'threshold' (contoh {lacking[:3]}; indikasi hardcode)"
+            )
+
+    # QNT-12: criteria_summary == hitungan status di criteria; klaim N/total di README proyek
+    cs = res_data.get("criteria_summary")
+    if isinstance(cs, dict):
+        if "total" in cs and cs.get("total") != len(crit_dicts):
+            errors.append(f"QNT-12: criteria_summary.total = {cs.get('total')} != jumlah entri criteria {len(crit_dicts)}")
+        for skey, sval in QNT_SUMMARY_STATUS.items():
+            actual = sum(1 for s in statuses if s == sval)
+            if skey in cs and cs.get(skey) != actual:
+                errors.append(f"QNT-12: criteria_summary.{skey} = {cs.get(skey)} != hitungan status '{sval}' di criteria ({actual})")
+        readme = project_dir / "README.md"
+        total = cs.get("total")
+        if readme.exists() and isinstance(total, int):
+            txt = readme.read_text(encoding="utf-8", errors="ignore")
+            for m in re.finditer(r"\b(\d+)\s*/\s*(\d+)\s+(?:kriteria\s+)?tercapai\b", txt, flags=re.IGNORECASE):
+                if int(m.group(2)) == total and int(m.group(1)) != cs.get("tercapai"):
+                    errors.append(
+                        f"QNT-12: README.md proyek mengklaim '{m.group(0)}' tetapi criteria_summary.tercapai = {cs.get('tercapai')}"
+                    )
+
+    # QNT-13: kriteria jangkar
+    anchors = [(cid, c) for cid, c in crit_dicts if c.get("kind") == "anchor" or "anchor_value" in c]
+    if not anchors:
+        errors.append("QNT-13: tidak ada kriteria jangkar (entri criteria dengan \"kind\": \"anchor\" atau 'anchor_value')")
+    for cid, c in anchors:
+        missing = [k for k in QNT13_ANCHOR_KEYS if k not in c]
+        if missing:
+            errors.append(f"QNT-13: kriteria jangkar {cid} kehilangan kunci {missing}")
+        if "method" in c and c.get("method") not in QNT13_METHODS:
+            errors.append(f"QNT-13: kriteria jangkar {cid} memakai method '{c.get('method')}' (wajib exact, analytic, atau independent_method)")
+        err_v, tol_v = c.get("abs_error"), c.get("tolerance")
+        if _is_number(err_v) and _is_number(tol_v):
+            ok = err_v <= tol_v
+            st = c.get("status")
+            if ok and st != "tercapai":
+                errors.append(f"QNT-13: kriteria jangkar {cid} abs_error {err_v} <= tolerance {tol_v} tetapi status '{st}'")
+            if not ok and st == "tercapai":
+                errors.append(f"QNT-13: kriteria jangkar {cid} abs_error {err_v} > tolerance {tol_v} tetapi status 'tercapai'")
+
+    # QNT-14: vacuous_flags dan pemicu hampa
+    by_id = dict(crit_dicts)
+    if "vacuous_flags" not in res_data:
+        errors.append("QNT-14: results.json tidak memiliki kunci 'vacuous_flags'")
+    elif not isinstance(res_data["vacuous_flags"], list):
+        errors.append("QNT-14: 'vacuous_flags' wajib berupa daftar (boleh kosong)")
+    else:
+        for flag in res_data["vacuous_flags"]:
+            if isinstance(flag, dict) and flag.get("criterion") is not None:
+                fc = by_id.get(str(flag["criterion"]))
+                if fc is not None and fc.get("status") != "hampa":
+                    errors.append(f"QNT-14: kriteria {flag['criterion']} disebut di vacuous_flags tetapi status '{fc.get('status')}' (wajib 'hampa')")
+    for cid, c in crit_dicts:
+        triggers: list[str] = []
+        se, floor = c.get("se"), c.get("se_floor")
+        if _is_number(se) and _is_number(floor) and se < floor:
+            triggers.append(f"se {se} < se_floor {floor}")
+        if _is_number(c.get("t_stat")) and abs(c["t_stat"]) > 1e3:
+            triggers.append(f"|t_stat| {abs(c['t_stat'])} > 1e3")
+        if _is_number(c.get("cohen_d")) and abs(c["cohen_d"]) > 50:
+            triggers.append(f"|cohen_d| {abs(c['cohen_d'])} > 50")
+        if triggers and c.get("status") != "hampa":
+            errors.append(f"QNT-14: kriteria {cid} memenuhi pemicu hampa ({'; '.join(triggers)}) tetapi status '{c.get('status')}'")
+
+    # QNT-15: volume jujur
+    vals: dict[str, object] = {}
+    for k in QNT15_KEYS:
+        if k not in res_data:
+            errors.append(f"QNT-15: results.json tidak memiliki kunci '{k}'")
+            continue
+        v = res_data[k]
+        if v is None:
+            if not _null_ok(res_data, k):
+                errors.append(f"QNT-15/QNT-17: '{k}' bernilai null tanpa alasan di null_reasons")
+            continue
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            errors.append(f"QNT-15: '{k}' wajib bilangan bulat >= 0 (tercatat {v!r})")
+            continue
+        vals[k] = v
+    if all(k in vals for k in QNT15_KEYS[:3]):
+        if vals["logic_lines_total"] != vals["logic_lines_catalog"] + vals["logic_lines_non_catalog"]:
+            errors.append(
+                f"QNT-15: logic_lines_total {vals['logic_lines_total']} != catalog {vals['logic_lines_catalog']} + "
+                f"non_catalog {vals['logic_lines_non_catalog']}"
+            )
+    if "theory_items_total" in vals and "theory_items_unique" in vals:
+        if vals["theory_items_unique"] != vals["theory_items_total"]:
+            errors.append(
+                f"QNT-15: butir teori tidak unik (theory_items_unique {vals['theory_items_unique']} != total {vals['theory_items_total']})"
+            )
+
+    # QNT-16: snapshot data nyata
+    ds = res_data.get("data_source")
+    snap_sha = res_data.get("data_snapshot_sha256")
+    if snap_sha is not None or ds == "snapshot":
+        snap_path = res_data.get("data_snapshot_path")
+        if not snap_sha or not snap_path:
+            errors.append("QNT-16: data snapshot wajib mencatat 'data_snapshot_path' dan 'data_snapshot_sha256'")
+        else:
+            cands = [project_dir / str(snap_path), root / str(snap_path)]
+            fpath = next((p for p in cands if p.is_file()), None)
+            if fpath is None:
+                errors.append(f"QNT-16: berkas snapshot '{snap_path}' tidak ditemukan")
+            else:
+                actual = hashlib.sha256(fpath.read_bytes()).hexdigest()
+                if actual != str(snap_sha).lower():
+                    errors.append(f"QNT-16: SHA-256 snapshot tidak cocok (tercatat={snap_sha}, aktual={actual[:16]}...)")
+                if fpath.stat().st_size > MAX_TRACKED_FILE_BYTES and not fpath.name.endswith(".gz"):
+                    errors.append(f"QNT-16: snapshot '{fpath.name}' > {MAX_TRACKED_FILE_BYTES} byte wajib dikompres .gz")
+        if ds != "snapshot":
+            errors.append(f"QNT-16: data_snapshot_sha256 ada tetapi data_source = {ds!r} (wajib 'snapshot')")
+
+    # QNT-17: skema lengkap (vacuous_flags dan kunci QNT-15 sudah diperiksa di atas)
+    for k in QNT09_KEYS + QNT17_EXTRA_KEYS:
+        if k not in res_data:
+            errors.append(f"QNT-17: results.json tidak memiliki kunci wajib '{k}'")
+        elif res_data[k] is None and not _null_ok(res_data, k):
+            errors.append(f"QNT-17: kunci '{k}' bernilai null tanpa alasan di null_reasons")
+    if "data_source" in res_data and ds is not None and ds not in QNT_DATA_SOURCES:
+        errors.append(f"QNT-17: data_source = {ds!r} (wajib 'synthetic' atau 'snapshot')")
+    if ds == "synthetic" and res_data.get("seed") is None:
+        errors.append("QNT-16: data sintetis wajib mencatat seed tetap")
+    return errors
+
+
 def check_project(
     project_dir: Path,
     kind: str,
@@ -290,6 +478,9 @@ def check_project(
             st = c.get("status") if isinstance(c, dict) else None
             if st not in VALID_STATUSES:
                 errors.append(f"UMM-02: kriteria {cid} memakai status tidak sah '{st}'")
+
+        if kind == "quant":
+            errors.extend(_check_quant_day18(project_dir, root, res_data, criteria_items))
 
     # SIM-11, SIM-12, SIM-15, SIM-17 (khusus sesi >= 15g; SIM-17 dikecualikan untuk PRE_SIM17_PROJECTS)
     if kind == "sim" and _is_sim_post_15g(project_dir, meta):
