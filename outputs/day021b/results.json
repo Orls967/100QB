@@ -1,0 +1,106 @@
+{
+  "project_id": "day021b_allmend_cpp",
+  "project_title": "Allmend: Federasi Padang Gembala Bersama Sintetis",
+  "day": 21,
+  "session": "b",
+  "spec_lock_hash": "8d237f85a0e6ca6b2adf0ddad2b09b0a57925c20c6240866d92c9ce3e12030a6",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, dan hasil merupakan asumsi model sintetis, bukan data ekologi atau hukum agraria dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+  "language": "C++20",
+  "workers": 8,
+  "sim_seconds": 45.334,
+  "total_seconds": 46.804,
+  "trace_records": 11880,
+  "manifest_entries": 115860,
+  "csv_fnv1a": "e8df5b589c76685c",
+  "svg_fnv1a": "0408bffa8af0d1f5"
+}
+,
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 446,
+    "med_svg_bytes": 664,
+    "max_svg_bytes": 1398,
+    "manifest_entries": 115860,
+    "logical_manifest_entries": 115860,
+    "logical_lines": 2775,
+    "logic_lines_total": 2805,
+    "logic_lines_catalog": 30,
+    "logic_lines_non_catalog": 2775,
+    "total_lines": 3181
+  },
+  "determinism": {
+    "det_csv_fnv1a": "e8df5b589c76685c",
+    "det_svg_fnv1a": "0408bffa8af0d1f5",
+    "worker_parity_fnv1a": "700815802816568c",
+    "run1_hash": "e8df5b589c76685c",
+    "run2_hash": "e8df5b589c76685c",
+    "small_csv_fnv1a": "700815802816568c"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "non_finite_count": 0,
+    "out_of_bounds_count": 0,
+    "constant_columns": 0,
+    "loop_allocs": 0,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "excluded_audit_columns": ["expected_pairs", "observed_pairs", "missing_pairs", "self_pairs"],
+    "metric_columns_checked": 13,
+    "constant_columns": 0
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 ticks, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "sc=97200", "threshold": "sc=97200"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 ecosystem per entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "1039380 directed pairs/scenario, missing=0, self_pairs=0, hole & sensitivity", "status": "tercapai", "measured": "pair_fail=0 self=0", "threshold": "fail=0 self=0 hole=true sens=true"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid with non-decreasing ticks", "status": "tercapai", "measured": "trace_valid=true", "threshold": "trace_valid=true"},
+    {"id": "C05_IndependentLedgers", "description": "Forage, herd-day, and patrol-slot ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "ledger_fail=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for pasture, rotation, patrol, and ledgers", "status": "tercapai", "measured": "fixtures=verified", "threshold": "fixtures=verified"},
+    {"id": "C08_EcosystemDistinctness", "description": "30 ecosystems substantively distinct on control benchmarks", "status": "tercapai", "measured": "distinct=30/30", "threshold": "30/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "2 full runs identical; worker 1/2/4/8 hash parity", "status": "tercapai", "measured": "run_eq=true parity=true", "threshold": "run1==run2 and parity=true"},
+    {"id": "C10_OutputScaleTargets", "description": "97200 scenarios, >=6555 SVGs (>=6 types, <=15360B), >=105470 manifest entries", "status": "tercapai", "measured": "rows=97200 svg=6555 man=115860", "threshold": "rows=97200 svg>=6555 man>=105470"},
+    {"id": "C11_NoConstantMetrics", "description": "Zero constant metric columns (audit columns excluded explicitly)", "status": "tercapai", "measured": "constant_columns=0", "threshold": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "description": "No vacuous flags (|t|>1e3 or |d|>50 or zero-SE)", "status": "tercapai", "measured": "vacuous_flags=0", "threshold": "vacuous_flags=0"},
+    {"id": "C13_CRNHypothesesAndPlacebo", "description": "9-policy CRN, H1/H2/H3 trade-offs, POL_1xPOL_2 interaction, and placebo negative control", "status": "tercapai", "measured": "hyps_ok=true", "threshold": "H1,H2,H3 pass & non-vacuous"},
+    {"id": "C14_ArchiveAndSpecLock", "description": "CSV/SVG archives bit-verified and spec_lock_hash matches SPEC.md", "status": "tercapai", "measured": "verified=true hash_len=64", "threshold": "verified=true hash_len=64"},
+    {"id": "C15_PortabilityAndLogicLines", "description": "C++20 stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines", "status": "tercapai", "measured": "allocs=0 non_cat=2775", "threshold": "allocs=0 non_cat>=2775"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_grazed_forage_unit": 264499, "mean_trampled_lost_forage_unit": 6190.75, "mean_trespass_herd_unit": 3869.57, "mean_grazing_wait_tick": 12.4807, "mean_small_flock_wait_tick": 11.6778, "mean_trespass_wait_tick": 12.2844, "mean_no_show_idle_slot_unit": 315, "mean_winter_idle_slot_unit": 5187.11, "diff_trample_vs_control": 0, "se_trample": 0, "ci95_low": 0, "ci95_high": 0, "t_stat": 0, "cohens_d": 0},
+    {"policy_id": 1, "policy_name": "POL_1_DynamicFee", "n": 10800, "mean_grazed_forage_unit": 262735, "mean_trampled_lost_forage_unit": 7280.05, "mean_trespass_herd_unit": 3869.57, "mean_grazing_wait_tick": 12.4807, "mean_small_flock_wait_tick": 15.5762, "mean_trespass_wait_tick": 12.2844, "mean_no_show_idle_slot_unit": 315, "mean_winter_idle_slot_unit": 5187.11, "diff_trample_vs_control": 1089.3, "se_trample": 25.8134, "ci95_low": 1038.7, "ci95_high": 1139.89, "t_stat": 42.1989, "cohens_d": 0.406059},
+    {"policy_id": 2, "policy_name": "POL_2_StrictRestRotation", "n": 10800, "mean_grazed_forage_unit": 266210, "mean_trampled_lost_forage_unit": 4328.16, "mean_trespass_herd_unit": 6548.15, "mean_grazing_wait_tick": 20.687, "mean_small_flock_wait_tick": 35.3736, "mean_trespass_wait_tick": 20.7878, "mean_no_show_idle_slot_unit": 310.814, "mean_winter_idle_slot_unit": 4480.77, "diff_trample_vs_control": -1862.6, "se_trample": 16.4694, "ci95_low": -1894.88, "ci95_high": -1830.32, "t_stat": -113.094, "cohens_d": -1.08825},
+    {"policy_id": 3, "policy_name": "POL_3_WaterAndReserve", "n": 10800, "mean_grazed_forage_unit": 266655, "mean_trampled_lost_forage_unit": 4475.82, "mean_trespass_herd_unit": 4470.35, "mean_grazing_wait_tick": 15.1586, "mean_small_flock_wait_tick": 14.1666, "mean_trespass_wait_tick": 14.1916, "mean_no_show_idle_slot_unit": 313.978, "mean_winter_idle_slot_unit": 5027.38, "diff_trample_vs_control": -1714.93, "se_trample": 14.8675, "ci95_low": -1744.07, "ci95_high": -1685.79, "t_stat": -115.348, "cohens_d": -1.10993},
+    {"policy_id": 4, "policy_name": "POL_4_ExpandPatrol", "n": 10800, "mean_grazed_forage_unit": 264521, "mean_trampled_lost_forage_unit": 6258.06, "mean_trespass_herd_unit": 3237.56, "mean_grazing_wait_tick": 18.1398, "mean_small_flock_wait_tick": 16.9743, "mean_trespass_wait_tick": 6.18006, "mean_no_show_idle_slot_unit": 468.289, "mean_winter_idle_slot_unit": 7714.98, "diff_trample_vs_control": 67.3082, "se_trample": 6.52964, "ci95_low": 54.5101, "ci95_high": 80.1063, "t_stat": 10.3081, "cohens_d": 0.0991898},
+    {"policy_id": 5, "policy_name": "POL_5_PrebookPermit", "n": 10800, "mean_grazed_forage_unit": 264126, "mean_trampled_lost_forage_unit": 6458.21, "mean_trespass_herd_unit": 1386.88, "mean_grazing_wait_tick": 3.17899, "mean_small_flock_wait_tick": 4.36808, "mean_trespass_wait_tick": 4.4028, "mean_no_show_idle_slot_unit": 3051.58, "mean_winter_idle_slot_unit": 6409.39, "diff_trample_vs_control": 267.46, "se_trample": 11.1697, "ci95_low": 245.567, "ci95_high": 289.353, "t_stat": 23.945, "cohens_d": 0.230411},
+    {"policy_id": 6, "policy_name": "POL_6_SmallFlockPriority", "n": 10800, "mean_grazed_forage_unit": 264495, "mean_trampled_lost_forage_unit": 6193.62, "mean_trespass_herd_unit": 3876.3, "mean_grazing_wait_tick": 12.3569, "mean_small_flock_wait_tick": 6.15405, "mean_trespass_wait_tick": 12.3057, "mean_no_show_idle_slot_unit": 315, "mean_winter_idle_slot_unit": 5180.29, "diff_trample_vs_control": 2.87185, "se_trample": 0.531119, "ci95_low": 1.83086, "ci95_high": 3.91284, "t_stat": 5.40718, "cohens_d": 0.0520306},
+    {"policy_id": 7, "policy_name": "POL_7_WinterHaySubsidy", "n": 10800, "mean_grazed_forage_unit": 264445, "mean_trampled_lost_forage_unit": 6204.94, "mean_trespass_herd_unit": 2995.19, "mean_grazing_wait_tick": 11.5359, "mean_small_flock_wait_tick": 10.981, "mean_trespass_wait_tick": 9.50852, "mean_no_show_idle_slot_unit": 315, "mean_winter_idle_slot_unit": 5511.37, "diff_trample_vs_control": 14.1937, "se_trample": 2.99418, "ci95_low": 8.32511, "ci95_high": 20.0623, "t_stat": 4.74043, "cohens_d": 0.0456148},
+    {"policy_id": 8, "policy_name": "POL_8_PackagePOL2POL3", "n": 10800, "mean_grazed_forage_unit": 266705, "mean_trampled_lost_forage_unit": 4049.33, "mean_trespass_herd_unit": 4471.16, "mean_grazing_wait_tick": 14.3184, "mean_small_flock_wait_tick": 16.8302, "mean_trespass_wait_tick": 14.1941, "mean_no_show_idle_slot_unit": 314.993, "mean_winter_idle_slot_unit": 5015.24, "diff_trample_vs_control": -2141.42, "se_trample": 17.0882, "ci95_low": -2174.91, "ci95_high": -2107.92, "t_stat": -125.316, "cohens_d": -1.20585}
+  ],
+  "hypotheses": [
+    {"id": "H1_POL2_TrampleSmallFlockWait", "passed": true, "vacuous": false, "effect_pct_a": 28.9384, "effect_pct_b": 212.676, "se": 56.6846, "t_stat": -34.0261, "detail": "D2 trample_red small_wait_inc red=28.94% inc=212.68%"},
+    {"id": "H2_POL5_PrebookNoShow", "passed": true, "vacuous": false, "effect_pct_a": 74.5288, "effect_pct_b": 868.756, "se": 0.131798, "t_stat": -70.5755, "detail": "graz_wait_red no_show_inc red=74.53% inc=868.76%"},
+    {"id": "H3_POL4_TrespassWinterIdle", "passed": true, "vacuous": false, "effect_pct_a": 49.6916, "effect_pct_b": 48.7337, "se": 0.115318, "t_stat": -52.9345, "detail": "tres_wait_red winter_idle_inc red=49.69% inc=48.73%"}
+  ],
+  "interaction": {"name": "POL_1_x_POL_2_on_TrampledForage", "pol1_effect": 1094.78, "pol2_effect": -2056.85, "combo_effect": -2335.6, "interaction": -1373.53},
+  "placebo": {"n": 40, "mean_diff": 0, "zero_path_eq": true}
+}
