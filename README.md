@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 140/200 sesi (70%)** · quant: 51 · sim: 89
+**Progres: 141/200 sesi (70%)** · quant: 51 · sim: 90
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -208,6 +208,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 20c | 138 | `sim` | `c` | Cloaca: Federasi Sanitasi Permukiman Informal Sintetis | 2026-12-09 | [day020c_cloaca_c](projects/c/day020c_cloaca_c) |
 | 21a | 139 | `sim` | `go` | Ondol: Federasi Pemanas Distrik dan Retrofit Gedung Sintetis | 2026-12-10 | [day021a_ondol_go](projects/go/day021a_ondol_go) |
 | 21b | 140 | `sim` | `cpp` | Allmend: Federasi Padang Gembala Bersama Sintetis | 2026-12-10 | [day021b_allmend_cpp](projects/cpp/day021b_allmend_cpp) |
+| 21c | 141 | `sim` | `c` | Iriai: Federasi Hutan Komunal dan Kayu Bakar Sintetis | 2026-12-10 | [day021c_iriai_c](projects/c/day021c_iriai_c) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

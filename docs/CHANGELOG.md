@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021c] — 2026-12-10
+
+### Ringkasan Sesi 21c — `Iriai` (`day021c_iriai_c`, Konsep S40, Skala `11e15`)
+
+- **Proyek:** `projects/c/day021c_iriai_c` (C11 tanpa pustaka eksternal, `logic_lines_total = 2.805`, `catalog = 27`, `non_catalog = 2.778`, `total_lines = 3.161`, 0 peringatan kompilasi, portabel `-O0` vs `-O2`).
+- **Hasil Biner (`outputs/day021c/results.json`):** `97.200` skenario (`54,74 dtk` / `55,30 dtk` sim, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = 415259a475ea55d0`, `worker_parity_fnv1a = small_csv_fnv1a = b5dd3adbc824e639`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca (`Wood`, `FuelOrder`, `RangerSlot`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL2_PoachHearthWait`, `H2_POL5_PrebookNoShow`, dan `H3_POL4_PatrolOffseasonIdle` seluruhnya didukung (`interaction = +4.745,10`, plasebo identik bit demi bit pada jalur label-nol).
+- **Arsip:** `scenarios_all.csv.gz` (`4,9 MB`), `svgs_all.tar.gz` (`470 KB`, `6.555` SVG, `6` jenis, `6.555` hash unik), `traces/trace_sentinel_021c.csv.gz` (`68 KB`, `11.880` rekaman), `manifest_entries = 115.860`.
+
+---
+
 ## [day021b] — 2026-12-10
 
 ### Ringkasan Sesi 21b — `Allmend` (`day021b_allmend_cpp`, Konsep S38, Skala `11e15`)
