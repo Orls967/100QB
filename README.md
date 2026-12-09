@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 138/200 sesi (69%)** · quant: 51 · sim: 87
+**Progres: 139/200 sesi (70%)** · quant: 51 · sim: 88
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -206,6 +206,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 20a | 136 | `sim` | `go` | Bottega: Federasi Magang dan Pencocokan Pasar Kerja Sintetis | 2026-12-09 | [day020a_bottega_go](projects/go/day020a_bottega_go) |
 | 20b | 137 | `sim` | `cpp` | Annona: Federasi Koperasi Komoditas dan Lumbung Sintetis | 2026-12-09 | [day020b_annona_cpp](projects/cpp/day020b_annona_cpp) |
 | 20c | 138 | `sim` | `c` | Cloaca: Federasi Sanitasi Permukiman Informal Sintetis | 2026-12-09 | [day020c_cloaca_c](projects/c/day020c_cloaca_c) |
+| 21a | 139 | `sim` | `go` | Ondol: Federasi Pemanas Distrik dan Retrofit Gedung Sintetis | 2026-12-10 | [day021a_ondol_go](projects/go/day021a_ondol_go) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

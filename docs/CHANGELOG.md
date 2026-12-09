@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021a] — 2026-12-10
+
+### Ringkasan Sesi 21a — `Ondol` (`day021a_ondol_go`, Konsep S37, Skala `11e15`)
+
+- **Proyek:** `projects/go/day021a_ondol_go` (Go 1.22+ tanpa dependensi eksternal, `logic_lines_total = 3.138`, `catalog = 36`, `non_catalog = 3.102`, `total_lines = 3.610`, `go vet` & `go test -race` bersih, portabel `-gcflags="all=-N -l"` vs default).
+- **Hasil Biner (`outputs/day021a/results.json`):** `97.200` skenario (`60,37 dtk` / `56,62 dtk` sim, 8 worker), `det_csv_fnv1a = run1_hash = run2_hash = 4c40606d90fb344b`, `worker_parity_fnv1a = small_csv_fnv1a = 0b956f7339a4267d`, `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), residu 3 neraca (`Heat`, `Retrofit`, `CrewSlot`) = `0`.
+- **Kriteria:** `15/15 tercapai`, `0 belum tercapai`, `0 hampa`, `constant_columns = 0`. `H1_POL2_PeakNewblockWait`, `H2_POL5_PrebookNoShow`, dan `H3_POL4_ColdSummerIdle` seluruhnya didukung (`interaction = +56,925`, plasebo identik bit demi bit pada jalur label-nol).
+- **Arsip:** `scenarios_all.csv.gz` (`4,4 MB`), `svgs_all.tar.gz` (`463 KB`, `6.555` SVG, `6` jenis, `6.555` hash unik), `traces/trace_sentinel_021a.csv.gz` (`70 KB`, `11.880` rekaman), `manifest_entries = 115.860`.
+
+---
+
 ## [day020c] — 2026-12-09
 
 ### Ringkasan Sesi 20c — `Cloaca` (`day020c_cloaca_c`, Konsep S36, Skala `11e15`)
