@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021e] — 2026-12-10
+
+### Ringkasan Sesi 21e — `Chronos` (`day021e_chronos_lookback`, Konsep Q02, Quant Penuh)
+
+- **Proyek:** `projects/cpp/day021e_chronos_lookback` (C++20 tanpa dependensi eksternal, `logic_lines_total = 1.654`, `catalog = 51`, `non_catalog = 1.603`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `loop_allocs = 0`, 0 peringatan compiler).
+- **Hasil Biner (`outputs/day021e/results.json`):** `88` sel grid (`N = 16.384`, `R = 32`, `38,93 dtk` / `41,59 dtk`, 8 worker), `spec_sha256 = 74b19500d2cd1a9ccef76a74a7a7a0a752189f7c6ff1c1ccfa7f940be5c8b9d5`, `grid_checksum_fnv1a = 0xe4f98694202a0409` (deterministik penuh & paritas worker `1/2/4/8` serta `-O0` vs `-O2` identik pada mode `small`: `0x6c5192853577b0f9`).
+- **Kriteria (`criteria_summary`):** `14/14 tercapai`, `0 sebagian`, `0 belum tercapai`, `0 hampa`, `0 belum diketahui`. GSG vs kuadratur refleksi 2D (`1.066e-13` float, `2.096e-13` fixed & `r=0`), `H1_SqrtDtScaling` (`float=0.4793`, `fix=0.4650`), `H2_BridgeUnbiased` (`min_ratio = 56.23x`, `max |z| = 1.862`), `H3_BGKCorrection` (`min_reduction = 93.78%`), plasebo Eropa (`0` diff bit-demi-bit) dan simetri refleksi (`z = 0.722`) seluruhnya `tercapai`.
+
+---
+
 ## [day021d] — 2026-12-10
 
 ### Ringkasan Sesi 21d — `Kosmos` (`day021d_kosmos_sobol`, Konsep Q04, Quant Penuh)

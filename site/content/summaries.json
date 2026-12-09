@@ -670,6 +670,11 @@
    "summary_en": "Kosmos (concept Q04) in zero-dependency Go 1.22+ compares randomized Sobol QMC against xoshiro256++ Monte Carlo across 178 grid cells (N=16,384, R=32), three Brownian path constructions (standard, bridge, PCA), and weighted product integrands. Results achieve 13/14 criteria with 1 partial (C13 H3_EffectiveDim: d=64 contrast passes at 1.49 vs 12,175.09, while Spearman correlation vs negative truncation d_eff is 0.4149 < 0.80).",
    "summary_id": "Kosmos (konsep Q04) dalam Go 1.22+ tanpa pustaka eksternal membandingkan QMC Sobol teracak dengan Monte Carlo xoshiro256++ pada 178 sel grid (N=16.384, R=32), tiga konstruksi lintasan Brownian (standard, bridge, PCA), dan integran produk berbobot. Hasil mencatat 13/14 kriteria tercapai dan 1 sebagian (C13 H3_EffectiveDim: kontras d=64 terpenuhi 1,49 vs 12.175,09, sedangkan korelasi Spearman terhadap -d_eff bernilai 0,4149 < 0,80).",
    "title_en": "Kosmos: Randomized Sobol QMC vs Monte Carlo and Effective Dimension (Go, Concept Q04)"
+  },
+  "021e": {
+   "summary_en": "Chronos (concept Q02) in zero-dependency C++20 evaluates floating- and fixed-strike lookback options across 88 grid cells (N=16,384, R=32), comparing discrete monitoring, exact Brownian bridge extrema, and Broadie-Glasserman-Kou corrections against Goldman-Sosin-Gatto continuous formulas. All 14/14 criteria are achieved: discrete bias scales as dt^0.47, Brownian bridge removes bias within Bonferroni bounds (56.23x min reduction), and BGK cuts bias by at least a factor of 0.938.",
+   "summary_id": "Chronos (konsep Q02) dalam C++20 tanpa pustaka eksternal mengevaluasi opsi lookback floating- dan fixed-strike pada 88 sel grid (N=16.384, R=32), membandingkan monitoring diskret, ekstremum jembatan Brownian eksak, dan koreksi Broadie-Glasserman-Kou terhadap rumus kontinu Goldman-Sosin-Gatto. Seluruh 14/14 kriteria tercapai: bias diskret berskala dt^0,47, jembatan Brownian menghilangkan bias dalam batas Bonferroni (reduksi min 56,23x), dan BGK memangkas bias minimal rasio 0,938.",
+   "title_en": "Chronos: Lookback Options, Discrete Monitoring Bias, and Brownian Bridge Correction (C++20, Concept Q02)"
   }
  }
 }
