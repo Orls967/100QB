@@ -1,0 +1,211 @@
+{
+  "project": "day021e_chronos_lookback",
+  "seed": 2026121031,
+  "workers": 8,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "74b19500d2cd1a9ccef76a74a7a7a0a752189f7c6ff1c1ccfa7f940be5c8b9d5",
+  "grid_checksum_fnv1a": "0xe4f98694202a0409",
+  "anchors": {
+    "normal_inv_max_err": 2.22044604925e-16,
+    "bgk_beta1": 0.582597157939,
+    "max_gsg_float_quad_err": 1.06581410364e-13,
+    "max_gsg_fixed_quad_err": 2.09610107049e-13,
+    "max_gsg_r0_quad_err": 1.52766688188e-13,
+    "boundary_identities_ok": true,
+    "discrete_monotone_ok": true,
+    "worst_m512_abs_bias": 0.598275501587
+  },
+  "hypotheses": {
+    "family_size_m": 96,
+    "alpha_family": 0.05,
+    "z_crit": 3.469454,
+    "H1_SqrtDtScaling": {
+      "float_call_alpha": 0.479311437376,
+      "float_call_monotone": true,
+      "fix_call_alpha": 0.464966075736,
+      "fix_call_monotone": true,
+      "range_lo": 0.42,
+      "range_hi": 0.58
+    },
+    "H2_BridgeUnbiased": {
+      "min_bias_reduction_ratio": 56.2275154058,
+      "max_m16_m64_abs_z": 1.8617814593
+    },
+    "H3_BGKCorrection": {
+      "min_bias_reduction_frac": 0.937766327952,
+      "threshold": 0.7
+    },
+    "placebo_european": {
+      "max_abs_path_diff": 0,
+      "bs_z_score": -1.30266300454
+    },
+    "placebo_reflection": {
+      "diff": 0.00107922448012,
+      "se_diff": 0.00149570186514,
+      "z_score": 0.721550534416
+    }
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "name": "Dimensi grid sesuai SPEC",
+      "status": "tercapai",
+      "measured": 88,
+      "threshold": 88
+    },
+    {
+      "id": "C02",
+      "name": "Invers normal & konstanta BGK",
+      "status": "tercapai",
+      "measured": 2.22044604925e-16,
+      "threshold": 1e-12,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.22044604925e-16,
+      "abs_error": 2.22044604925e-16,
+      "tolerance": 1e-12,
+      "method": "analytic",
+      "detail": "bgk_beta1=0.5825971579"
+    },
+    {
+      "id": "C03",
+      "name": "Jangkar GSG floating-strike vs kuadratur",
+      "status": "tercapai",
+      "measured": 1.06581410364e-13,
+      "threshold": 1e-06,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.06581410364e-13,
+      "abs_error": 1.06581410364e-13,
+      "tolerance": 1e-06,
+      "method": "independent_method"
+    },
+    {
+      "id": "C04",
+      "name": "Jangkar GSG fixed-strike & r=0 vs kuadratur",
+      "status": "tercapai",
+      "measured": 2.09610107049e-13,
+      "threshold": 1e-06,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.09610107049e-13,
+      "abs_error": 2.09610107049e-13,
+      "tolerance": 1e-06,
+      "method": "independent_method",
+      "detail": "r0_max_err=1.528e-13"
+    },
+    {
+      "id": "C05",
+      "name": "Identitas batas & monotonisitas diskret",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1
+    },
+    {
+      "id": "C06",
+      "name": "Konvergensi MC diskret pada m=512",
+      "status": "tercapai",
+      "measured": 0.598275501587,
+      "threshold": 0.6,
+      "detail": "all biases <= 0"
+    },
+    {
+      "id": "C07",
+      "name": "Ketakbiasan bridge pada seluruh grid",
+      "status": "tercapai",
+      "measured": 2.93543657049,
+      "threshold": 3.469454,
+      "se": 0.0153994051195,
+      "se_floor": 1e-12,
+      "t_stat": -2.93543657049,
+      "cohen_d": -0.518916776184,
+      "detail": "worst=fix_call_m64_r_zero"
+    },
+    {
+      "id": "C08",
+      "name": "Lantai SE stokastik >= se_floor",
+      "status": "tercapai",
+      "measured": 0.00806160501809,
+      "threshold": 1e-12,
+      "se": 0.00806160501809,
+      "se_floor": 1e-12,
+      "t_stat": 0,
+      "cohen_d": 0
+    },
+    {
+      "id": "C09",
+      "name": "Plasebo Eropa (bridge - discrete == 0 & BS)",
+      "status": "tercapai",
+      "measured": 1.30266300454,
+      "threshold": 3.469454,
+      "se": 0.0226664506848,
+      "se_floor": 1e-12,
+      "t_stat": -1.30266300454,
+      "cohen_d": -0.230280461028,
+      "detail": "max_path_diff=0.000e+00"
+    },
+    {
+      "id": "C10",
+      "name": "Plasebo simetri refleksi (mu=0)",
+      "status": "tercapai",
+      "measured": 0.721550534416,
+      "threshold": 3.469454,
+      "se": 0.00149570186514,
+      "se_floor": 1e-12,
+      "t_stat": 0.721550534416,
+      "cohen_d": 0.127553318964
+    },
+    {
+      "id": "C11",
+      "name": "H1_SqrtDtScaling (bagian unik QNT-06)",
+      "status": "tercapai",
+      "measured": 0.472138756556,
+      "threshold": 0.5,
+      "detail": "float_alpha=0.4793, fix_alpha=0.4650"
+    },
+    {
+      "id": "C12",
+      "name": "H2_BridgeUnbiased (m=16, 64)",
+      "status": "tercapai",
+      "measured": 56.2275154058,
+      "threshold": 5,
+      "detail": "min_ratio=56.23, max_z=1.862"
+    },
+    {
+      "id": "C13",
+      "name": "H3_BGKCorrection (m=32, 64)",
+      "status": "tercapai",
+      "measured": 0.937766327952,
+      "threshold": 0.7
+    },
+    {
+      "id": "C14",
+      "name": "Determinisme, checksum, dan integritas skema",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1,
+      "detail": "checksum=0xe4f98694202a0409"
+    }
+  ],
+  "runtime": {
+    "seconds": 36.814819334,
+    "mode": "full"
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1654,
+  "logic_lines_catalog": 51,
+  "logic_lines_non_catalog": 1603,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "data_source": "synthetic",
+  "null_reasons": {}
+}
