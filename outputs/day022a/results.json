@@ -1,0 +1,288 @@
+{
+  "project": "day022a_isegoria_kyle",
+  "concept_code": "Q27",
+  "scale": "setengah",
+  "data_source": "synthetic",
+  "seed": 2026121101,
+  "workers": 8,
+  "mode": "full",
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "1d0351446045a39599e4898260a7b22116c142881e79b96e590be964629a2502",
+  "grid_checksum_fnv1a": "6623c719dc32e628",
+  "z_crit": 2.807033768344,
+  "bonferroni_m": 10,
+  "anchors": [
+    {
+      "id": "A1_N1_Exact",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 0.0,
+      "estimate": 1.110223024625e-16,
+      "abs_error": 1.110223024625e-16,
+      "tolerance": 1e-10,
+      "status": "tercapai"
+    },
+    {
+      "id": "A2_N1_MC",
+      "kind": "anchor",
+      "method": "analytic",
+      "anchor_value": 1.0,
+      "estimate": 0.8363868394065,
+      "abs_error": 0.1636131605935,
+      "tolerance": 0.214065994891,
+      "se": 0.07626056989591,
+      "t_stat": -2.145449,
+      "z_crit": 2.807034,
+      "status": "tercapai"
+    },
+    {
+      "id": "A3_Multi_Indep",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 0.0,
+      "estimate": 8.473222123939e-13,
+      "abs_error": 8.473222123939e-13,
+      "tolerance": 1e-08,
+      "status": "tercapai"
+    },
+    {
+      "id": "A4_ScaleInvariance",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 0.0,
+      "estimate": 1.409983241274e-14,
+      "abs_error": 1.409983241274e-14,
+      "tolerance": 1e-10,
+      "status": "tercapai"
+    },
+    {
+      "id": "A5_MM_ZeroProfit",
+      "kind": "anchor",
+      "method": "analytic",
+      "anchor_value": 0.0,
+      "estimate": 0.08241511632684,
+      "abs_error": 0.08241511632684,
+      "tolerance": 0.09590783424678,
+      "se": 0.03416696846628,
+      "t_stat": 2.412128,
+      "z_crit": 2.807034,
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_LambdaConverges",
+      "status": "tercapai",
+      "passed": true,
+      "direction": "max_rel_lambda_err decreases as N increases",
+      "start_n1_err": 0.5,
+      "end_n32_err": 0.197626,
+      "non_shrinking_steps": 0,
+      "exponent_p_mean": 0.255787
+    },
+    {
+      "id": "H2_ProfitGrowsWithN",
+      "status": "tercapai",
+      "passed": true,
+      "direction": "expected insider profit increases with N (N=32 vs N=1)",
+      "th_profit_n1": 0.5,
+      "th_profit_n32": 0.930672,
+      "mc_diff_n32_minus_n1": 0.432509,
+      "se": 0.06675326156184,
+      "t_stat": 6.479225,
+      "cohen_d": 0.323961,
+      "z_crit": 2.807034
+    },
+    {
+      "id": "H3_InfoRevealedGrowsWithN",
+      "status": "tercapai",
+      "passed": true,
+      "direction": "Sigma_N / Sigma_0 decreases monotonically with N and stays > 0",
+      "sigma_n_norm_n1": 0.5,
+      "sigma_n_norm_n32": 0.040238,
+      "non_decreasing_steps": 0
+    },
+    {
+      "id": "H4_PlaceboNoEdge",
+      "status": "belum tercapai",
+      "passed": false,
+      "direction": "placebo mean insider profit == 0 within z_crit",
+      "worst_cell_id": 91,
+      "mean_profit": -0.2571901904023,
+      "se": 0.03079177325186,
+      "t_stat": -8.352562,
+      "cohen_d": -0.417628,
+      "z_crit": 2.807034
+    }
+  ],
+  "convergence_rate_map": [
+    {
+      "sigma0": 0.25,
+      "sigma_u": 0.5,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 0.25,
+      "sigma_u": 1.0,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 0.25,
+      "sigma_u": 2.0,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 1.0,
+      "sigma_u": 0.5,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 1.0,
+      "sigma_u": 1.0,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 1.0,
+      "sigma_u": 2.0,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 4.0,
+      "sigma_u": 0.5,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 4.0,
+      "sigma_u": 1.0,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    },
+    {
+      "sigma0": 4.0,
+      "sigma_u": 2.0,
+      "exponent_p": 0.2557872597,
+      "prefactor_c": 0.4715275958,
+      "r_squared": 0.9959788357
+    }
+  ],
+  "criteria_summary": {
+    "total": 10,
+    "tercapai": 9,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01_GridStructure",
+      "description": "90 nontrivial + 90 placebo cells, R=400, zero NaN/Inf, grid.csv.gz present",
+      "status": "tercapai",
+      "measured": "nontriv=90 placebo=90 R=400 non_finite=0 gz=True",
+      "threshold": "nontriv=90 placebo=90 R=400 non_finite=0 gz=true"
+    },
+    {
+      "id": "K02_AnchorsA1A2",
+      "description": "A1 N=1 closed vs recursion/indep (<=1e-10) and A2 MC N=1 within z_crit",
+      "status": "tercapai",
+      "measured": "a1_err=1.110e-16 a2_t=-2.1454 z_crit=2.8070",
+      "threshold": "a1_err<=1e-10 and |a2_t|<=2.8070"
+    },
+    {
+      "id": "K03_AnchorA3Independent",
+      "description": "A3 N in {2,4,8} recursion vs independent solver (<=1e-8)",
+      "status": "tercapai",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 0.0,
+      "estimate": 8.473222123939e-13,
+      "abs_error": 8.473222123939e-13,
+      "tolerance": 1e-08,
+      "measured": "a3_max_err=8.473e-13",
+      "threshold": "abs_error<=1e-8"
+    },
+    {
+      "id": "K04_AnchorsA4A5",
+      "description": "A4 scale invariance (<=1e-10) and A5 MM zero-profit / noise-loss balance within z_crit",
+      "status": "tercapai",
+      "measured": "a4_err=1.410e-14 a5_t=2.4121 z_crit=2.8070",
+      "threshold": "a4_err<=1e-10 and |a5_t|<=2.8070"
+    },
+    {
+      "id": "K05_H1LambdaConverges",
+      "description": "H1 max_n |lambda_n - lambda_inf|/lambda_inf shrinks monotonically with N",
+      "status": "tercapai",
+      "measured": "n1_err=0.5000 n32_err=0.1976 non_shrink=0 p=0.2558",
+      "threshold": "non_shrink<2 and p>0"
+    },
+    {
+      "id": "K06_H2H3ProfitAndInfo",
+      "description": "H2 expected profit grows with N and H3 residual variance Sigma_N/Sigma_0 shrinks",
+      "status": "tercapai",
+      "measured": "prof_drops=0 h2_t=6.4792 sig_non_dec=0 sig32=0.0402",
+      "threshold": "prof_drops=0, h2_t>=2.8070, sig_non_dec=0"
+    },
+    {
+      "id": "K07_H4PlaceboControl",
+      "description": "H4 negative control placebo mean profit == 0 within z_crit and SE >= 1e-12",
+      "status": "belum tercapai",
+      "measured": "worst_t=-8.3526 se=3.079e-02 z_crit=2.8070",
+      "threshold": "|t|<=2.8070 and se>=1e-12"
+    },
+    {
+      "id": "K08_ConvergenceRateMap",
+      "description": "QNT-06 unique section: log-log exponent p across 9 (Sigma0, sigma_u) pairs",
+      "status": "tercapai",
+      "measured": "p_mean=0.255787 p_spread=0.000e+00 min_r2=0.995979",
+      "threshold": "H1 pass, p_spread<=1e-8, p>0"
+    },
+    {
+      "id": "K09_AntiVacuousDetector",
+      "description": "QNT-14 3-trigger vacuous detector self-probe live in run and vacuous_flags empty",
+      "status": "tercapai",
+      "measured": "detector_ok=True vacuous_flags=0",
+      "threshold": "detector_ok=true vacuous_flags=0"
+    },
+    {
+      "id": "K10_DeterminismIntegrity",
+      "description": "Worker 1 vs 4 parity, locked SPEC SHA-256, 1 test, <=40 tracked files",
+      "status": "tercapai",
+      "measured": "parity_1v4=True spec_len=64 tests=1 files=16",
+      "threshold": "parity=true spec_len=64 tests=1 files<=40"
+    }
+  ],
+  "vacuous_flags": [],
+  "logic_lines_total": 1249,
+  "logic_lines_catalog": 3,
+  "logic_lines_non_catalog": 1246,
+  "theory_items_total": 24,
+  "theory_items_unique": 24,
+  "runtime": {
+    "python_version": "3.11.18",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.17.1",
+    "arch": "arm64",
+    "elapsed_sec": 0.7439,
+    "peak_rss_mb": 95.05,
+    "parity_hashes": {
+      "small_w1": "27f983ac75c8869d",
+      "small_w4": "27f983ac75c8869d"
+    }
+  }
+}
