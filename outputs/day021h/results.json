@@ -1,0 +1,200 @@
+{
+  "project": "day021h_techne_breeden",
+  "seed": 2026121061,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "node_major_version": 24,
+  "spec_sha256": "34d73223e9a96f3dd1d258b37da2881dd9028e0ee02b3111ce9efa205968bdab",
+  "grid_checksum_fnv1a": "0xdb4cacc100cf1824",
+  "anchors": {
+    "k01_mass_err": 3.9968028886505635e-15,
+    "k01_fwd_err": 3.268496584496461e-13,
+    "k02_simpson_max_err": 0.000027569569098773172,
+    "k03_noiseless_l2_err": 0.000005819102949904898,
+    "k04_theo_sd": 0.005150155534914993,
+    "k04_emp_sd": 0.005275743083085881,
+    "k04_amp_ratio": 1.0243851952274992
+  },
+  "hypotheses": {
+    "m_hypotheses": 5,
+    "alpha_family": 0.05,
+    "alpha_adj": 0.01,
+    "z_crit_bonf": 2.5758293035489004,
+    "H1_neg_rate_t_stat": 70.44193826596958,
+    "H1_neg_mass_t_stat": 52.595721623327414,
+    "H2_slope_sigma_eps": 1.001176173046892,
+    "H2_slope_dk": -2.003610511471644,
+    "H3_resolution_t_stat": 91.48226514723562,
+    "H4_ln_tik_t_stat": 73.68753694619002,
+    "H4_mix_tik_t_stat": 81.18107529288093,
+    "H5_noiseless_slope_dk": 1.9980626781598336
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "name": "Jangkar A1: Massa & forward LOGNORMAL eksak",
+      "status": "tercapai",
+      "measured": 3.9968028886505635e-15,
+      "threshold": 0.0001,
+      "kind": "anchor",
+      "anchor_value": 1,
+      "estimate": 0.999999999999996,
+      "abs_error": 3.9968028886505635e-15,
+      "tolerance": 0.0001,
+      "method": "exact",
+      "detail": "fwd_err=3.268e-13"
+    },
+    {
+      "id": "K02",
+      "name": "Jangkar A2: Rekonstruksi harga call LOGNORMAL & MIX_LN",
+      "status": "tercapai",
+      "measured": 0.000027569569098773172,
+      "threshold": 0.005,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.000027569569098773172,
+      "abs_error": 0.000027569569098773172,
+      "tolerance": 0.005,
+      "method": "independent_method"
+    },
+    {
+      "id": "K03",
+      "name": "Jangkar A3: FD_RAW bebas noise (dK=0.5) vs q_LN eksak",
+      "status": "tercapai",
+      "measured": 0.000005819102949904898,
+      "threshold": 0.0005,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.000005819102949904898,
+      "abs_error": 0.000005819102949904898,
+      "tolerance": 0.0005,
+      "method": "exact"
+    },
+    {
+      "id": "K04",
+      "name": "Jangkar A4: Rasio amplifikasi noise empiris vs teoretis",
+      "status": "tercapai",
+      "measured": 1.0243851952274992,
+      "threshold": 1,
+      "kind": "anchor",
+      "anchor_value": 0.005150155534914993,
+      "estimate": 0.005275743083085881,
+      "abs_error": 0.00012558754817088794,
+      "tolerance": 0.0005150155534914993,
+      "method": "analytic"
+    },
+    {
+      "id": "K05",
+      "name": "H1: Laju kerapatan negatif naik terhadap noise",
+      "status": "tercapai",
+      "measured": 52.595721623327414,
+      "threshold": 2.5758293035489004,
+      "se": 0.028694548231244628,
+      "se_floor": 1e-12,
+      "t_stat": 70.44193826596958,
+      "cohen_d": 12.452493056947809
+    },
+    {
+      "id": "K06",
+      "name": "H2: Hukum pangkat amplifikasi sigma_eps / dK^2",
+      "status": "tercapai",
+      "measured": -2.003610511471644,
+      "threshold": -2,
+      "se": 0.005326954162653873,
+      "se_floor": 1e-12,
+      "t_stat": 65.53762087153173,
+      "cohen_d": 11.585524035273272,
+      "detail": "slope_eps=1.0012, slope_dk=-2.0036"
+    },
+    {
+      "id": "K07",
+      "name": "H3: Trade-off ill-posed resolusi dK (0.5 vs 4.0)",
+      "status": "tercapai",
+      "measured": 91.48226514723562,
+      "threshold": 2.5758293035489004,
+      "se": 0.0030081776657524995,
+      "se_floor": 1e-12,
+      "t_stat": 91.48226514723562,
+      "cohen_d": 16.171932510979016
+    },
+    {
+      "id": "K08",
+      "name": "H4: Efektivitas CONVEX_PROJ & TIKHONOV pada kedua model",
+      "status": "tercapai",
+      "measured": 73.68753694619002,
+      "threshold": 2.5758293035489004,
+      "se": 0.000941726474244152,
+      "se_floor": 1e-12,
+      "t_stat": 73.68753694619002,
+      "cohen_d": 13.026239265896304,
+      "detail": "proj_zero=true, t_ln=73.69, t_mix=81.18"
+    },
+    {
+      "id": "K09",
+      "name": "H5: Kontrol negatif plasebo sigma_eps=0 (O(dK^2))",
+      "status": "tercapai",
+      "measured": 1.9980626781598336,
+      "threshold": 2,
+      "detail": "zero_neg_rate=0"
+    },
+    {
+      "id": "K10",
+      "name": "Konservasi momen TIKHONOV & CONVEX_PROJ tanpa NaN/Inf",
+      "status": "tercapai",
+      "measured": 0.005767897559737611,
+      "threshold": 0.03
+    },
+    {
+      "id": "K11",
+      "name": "Peta perbandingan simetris LOGNORMAL vs MIX_LN",
+      "status": "tercapai",
+      "measured": 120,
+      "threshold": 120,
+      "detail": "tik_l2_ln=2.171e-3, tik_l2_mix=2.159e-3"
+    },
+    {
+      "id": "K12",
+      "name": "Detektor hampa QNT-14 teruji",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1
+    },
+    {
+      "id": "K13",
+      "name": "Paritas deterministik multi-worker (FNV-1a BigInt)",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1,
+      "detail": "checksum=0xdb4cacc100cf1824"
+    },
+    {
+      "id": "K14",
+      "name": "Kelengkapan skema results.json & standar QNT-11..17",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1
+    }
+  ],
+  "runtime": {
+    "seconds": 0.079704667,
+    "mode": "full",
+    "total_cells": 120
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1364,
+  "logic_lines_catalog": 6,
+  "logic_lines_non_catalog": 1358,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "data_source": "synthetic",
+  "null_reasons": {}
+}
