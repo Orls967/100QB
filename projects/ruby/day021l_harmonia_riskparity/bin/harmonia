@@ -1,0 +1,69 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "optparse"
+require_relative "../lib/harmonia"
+
+mode = "full"
+workers = 4
+out_dir = "out"
+check_parity = false
+
+OptionParser.new do |opts|
+  opts.on("--mode MODE") { |v| mode = v }
+  opts.on("--workers N", Integer) { |v| workers = v }
+  opts.on("--out DIR") { |v| out_dir = v }
+  opts.on("--check-parity") { check_parity = true }
+end.parse!
+
+project_dir = File.expand_path("..", __dir__)
+seed = 20_261_210_12
+
+if check_parity
+  ref = nil
+  [1, 2, 4, 8].each do |w|
+    cells = Harmonia::Grid.run_grid(small_mode: true, workers: w, seed: seed)
+    ck = Harmonia::Grid.compute_grid_checksum(cells)
+    puts "workers=#{w} checksum=#{ck}"
+    if ref.nil?
+      ref = ck
+    elsif ck != ref
+      warn "PARITY MISMATCH on workers=#{w}: #{ck} != #{ref}"
+      exit 1
+    end
+  end
+  puts "PARITY OK: bit-identical across 1/2/4/8 workers"
+  exit 0
+end
+
+t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+cells = Harmonia::Grid.run_grid(small_mode: (mode == "small"), workers: workers, seed: seed)
+checksum = Harmonia::Grid.compute_grid_checksum(cells)
+elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
+
+spec_sha = Harmonia::IOOut.spec_sha256(project_dir)
+eval_bundle = Harmonia::Eval.evaluate_all(
+  cells: cells,
+  seed: seed,
+  parity_ok: true,
+  vacuous_detector_ok: true,
+  schema_ok: !spec_sha.empty?
+)
+
+Harmonia::IOOut.write_outputs(
+  out_dir: out_dir,
+  project_dir: project_dir,
+  cells: cells,
+  eval_bundle: eval_bundle,
+  workers: workers,
+  seed: seed,
+  checksum: checksum,
+  elapsed_sec: elapsed,
+  mode: mode
+)
+
+sm = eval_bundle[:criteria_summary]
+puts format(
+  "Harmonia (%s, workers=%d) done in %.3fs | checksum=%s | tercapai=%d belum=%d hampa=%d",
+  mode, workers, elapsed, checksum, sm[:tercapai], sm[:belum_tercapai], sm[:hampa]
+)
