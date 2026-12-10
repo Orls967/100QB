@@ -144,6 +144,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `21g` (`day021g`) | `konsep Q12` | `quant` | `ruby` | [Nomos: Hedging Diskret dengan Biaya Transaksi Proporsional dan Volatilitas Modifikasi Leland (Ruby 4.0.9, 50 Baris, 14/14 Tercapai)](day021g_quant_nomos-leland.md) |
 | `21h` (`day021h`) | `konsep Q14` | `quant` | `typescript` | [Techne: Ekstraksi Kerapatan Risk-Neutral Breeden–Litzenberger, Amplifikasi Noise, dan Regularisasi (TypeScript, 120 Sel, 14/14 Tercapai)](day021h_quant_techne-breeden.md) |
 | `21i` (`day021i`) | `konsep Q18` | `quant` | `go` | [Meraki: Shrinkage Kovarian Linear Ledoit–Wolf (2004), Intensitas Optimal Oracle, dan Risiko Portofolio (Go 1.22+, 45 Sel, 13/14 Tercapai, 1/14 Belum Tercapai)](day021i_quant_meraki-shrinkage.md) |
+| `21j` (`day021j`) | `konsep Q01` | `quant` | `cpp` | [Eunomia: Opsi Barrier dengan Monitoring Diskret, Rumus Reiner–Rubinstein, dan Koreksi Pergeseran BGK (C++20, 48 Sel, 13/14 Tercapai, 1/14 Belum Tercapai)](day021j_quant_eunomia-barrier.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

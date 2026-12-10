@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021j] — 2026-12-10
+
+### Ringkasan Sesi 21j — `Eunomia` (`day021j_eunomia_barrier`, Konsep Q01, Quant Penuh)
+
+- **Proyek:** `projects/cpp/day021j_eunomia_barrier` (C++20 stdlib + `std::thread`, 0 pustaka eksternal, `-ffp-contract=off`, `logic_lines_total = 1.829`, `catalog = 29`, `non_catalog = 1.800`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `loop_allocs == 0`, 0 peringatan).
+- **Hasil Biner (`outputs/day021j/results.json`):** `48` sel grid (`8` kontrak $\times$ `6` $m$, `R = 32`, `2,62 dtk`, 4 worker), `spec_sha256 = 8f8c6a25773bc34e51da7892fd2240e004eea63463b3ff19b403c5886497297f`, `grid_checksum_fnv1a = 0x379b816711ae8f37` (paritas `1/2/4/8` worker dan `-O0` vs `-O2` bit-identik di mode `small`: `0xcde4338cb15a1b20`).
+- **Kriteria (`criteria_summary`):** `13/14 tercapai`, `0 sebagian`, `1 belum tercapai` (`K06`: `p_bgk = 1.5073` pada `DOC_H90` super-konvergen melampaui batas atas `[0.85, 1.15]`, sedangkan `UOC_H125` `p_bgk = 1.0099`), `0 hampa`, `0 belum diketahui`.
+
+---
+
 ## [day021i] — 2026-12-10
 
 ### Ringkasan Sesi 21i — `Meraki` (`day021i_meraki_shrinkage`, Konsep Q18, Quant Penuh)

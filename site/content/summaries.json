@@ -695,6 +695,11 @@
    "summary_en": "Meraki (concept Q18) in zero-dependency Go 1.22+ tests Ledoit-Wolf (2004) linear covariance shrinkage against exact Gaussian oracle intensity across 45 cells (FACTOR, TOEPLITZ, ISO_PLB; p up to 50; c up to 2.0). Results achieve 13/14 criteria with 1 unmet (K05: FACTOR rank-1 spike yields PRIAL 68.49 vs 97.38 on TOEPLITZ), while confirming oracle consistency (bias 0.0010), GMV OOS variance reduction (t=12.64), and SPD resilience for c >= 1.",
    "summary_id": "Meraki (konsep Q18) dalam Go 1.22+ tanpa dependensi eksternal menguji shrinkage kovarian Ledoit-Wolf (2004) terhadap intensitas oracle Gaussian eksak pada 45 sel (FACTOR, TOEPLITZ, ISO_PLB; p hingga 50; c hingga 2,0). Hasil mencatat 13/14 kriteria tercapai dan 1 belum tercapai (K05: spike rank-1 FACTOR memberi PRIAL 68,49 dibanding 97,38 pada TOEPLITZ), sembari membuktikan konsistensi oracle (bias 0,0010), penurunan varians GMV (t=12,64), dan sifat SPD pada c >= 1.",
    "title_en": "Meraki: Ledoit-Wolf Linear Covariance Shrinkage, Oracle Intensity, and High-Dimensional Portfolio Risk (Go, Concept Q18)"
+  },
+  "021j": {
+   "summary_en": "Eunomia (Q01) in zero-dependency C++20 studies discrete monitoring bias on DOC, UOC, and far-barrier placebo options across 48 cells (m=8..256, R=32), comparing Reiner-Rubinstein closed-form, Broadie-Glasserman-Kou shift, Gaussian quadrature, and CRR trees. Results achieve 13/14 criteria with 1 unmet (K06: DOC H=90 BGK super-converges at 1.5073 above [0.85, 1.15]; UOC H=125 gives 1.0099), confirming O(m^-0.5) unshifted convergence, near-barrier degradation at H=99, and zero placebo bias.",
+   "summary_id": "Eunomia (Q01) dalam C++20 tanpa pustaka eksternal mengkaji bias monitoring diskret pada opsi barrier DOC, UOC, dan plasebo jauh pada 48 sel (m=8..256, R=32), membandingkan rumus Reiner-Rubinstein, pergeseran BGK, kuadratur Gaussian, dan pohon CRR. Hasil mencatat 13/14 kriteria tercapai dan 1 belum tercapai (K06: BGK DOC H=90 super-konvergen pada 1,5073 di atas [0,85, 1,15]; UOC H=125 memberi 1,0099), mengonfirmasi konvergensi O(m^-0,5) unshifted, degradasi di H=99, dan bebas bias plasebo.",
+   "title_en": "Eunomia: Barrier Options, Discrete Monitoring Bias, and Broadie-Glasserman-Kou Shift Correction (C++20, Concept Q01)"
   }
  }
 }
