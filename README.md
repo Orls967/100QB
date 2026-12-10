@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 146/200 sesi (73%)** · quant: 56 · sim: 90
+**Progres: 147/200 sesi (74%)** · quant: 57 · sim: 90
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -214,6 +214,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 21f | 144 | `quant` | `python` | Metis: Osilasi Crank-Nicolson pada Payoff Diskontinu dan Efek Startup Rannacher | 2026-12-10 | [day021f_metis_rannacher](projects/python/day021f_metis_rannacher) |
 | 21g | 145 | `quant` | `ruby` | Nomos: Hedging Diskret dengan Biaya Transaksi Proporsional dan Volatilitas Modifikasi Leland | 2026-12-10 | [day021g_nomos_leland](projects/ruby/day021g_nomos_leland) |
 | 21h | 146 | `quant` | `typescript` | Techne: Ekstraksi Kerapatan Risk-Neutral Breeden-Litzenberger, Amplifikasi Noise, dan Regularisasi Bebas Arbitrase | 2026-12-10 | [day021h_techne_breeden](projects/typescript/day021h_techne_breeden) |
+| 21i | 147 | `quant` | `go` | Meraki: Shrinkage Kovarian Linear Ledoit-Wolf (2004), Intensitas Optimal Oracle, dan Risiko Portofolio Dimensi Tinggi | 2026-12-10 | [day021i_meraki_shrinkage](projects/go/day021i_meraki_shrinkage) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

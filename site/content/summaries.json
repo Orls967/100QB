@@ -690,6 +690,11 @@
    "summary_en": "Techne (concept Q14) in zero-dependency TypeScript studies Breeden-Litzenberger risk-neutral density extraction across 120 grid cells (lognormal and mixture-lognormal, R=32), comparing raw finite differences, banded Tikhonov smoothing, and PAVA convex projection. All 14/14 criteria pass: raw noise amplification follows sigma_eps/dK^2 (exponents 1.0012 and -2.0036), PAVA eliminates negative density, and Tikhonov cuts L2 error by up to 33x.",
    "summary_id": "Techne (konsep Q14) dalam TypeScript tanpa dependensi runtime mengkaji ekstraksi kerapatan risk-neutral Breeden-Litzenberger pada 120 sel grid (lognormal dan campuran lognormal, R=32), membandingkan beda hingga mentah, regularisasi Tikhonov pita, dan proyeksi konveks PAVA. Seluruh 14/14 kriteria tercapai: amplifikasi noise mengikuti sigma_eps/dK^2 (eksponen 1,0012 dan -2,0036), PAVA meniadakan kerapatan negatif, dan Tikhonov memangkas galat L2 hingga 33x.",
    "title_en": "Techne: Breeden-Litzenberger Risk-Neutral Density, Noise Amplification, and Regularization (TypeScript, Concept Q14)"
+  },
+  "021i": {
+   "summary_en": "Meraki (concept Q18) in zero-dependency Go 1.22+ tests Ledoit-Wolf (2004) linear covariance shrinkage against exact Gaussian oracle intensity across 45 cells (FACTOR, TOEPLITZ, ISO_PLB; p up to 50; c up to 2.0). Results achieve 13/14 criteria with 1 unmet (K05: FACTOR rank-1 spike yields PRIAL 68.49 vs 97.38 on TOEPLITZ), while confirming oracle consistency (bias 0.0010), GMV OOS variance reduction (t=12.64), and SPD resilience for c >= 1.",
+   "summary_id": "Meraki (konsep Q18) dalam Go 1.22+ tanpa dependensi eksternal menguji shrinkage kovarian Ledoit-Wolf (2004) terhadap intensitas oracle Gaussian eksak pada 45 sel (FACTOR, TOEPLITZ, ISO_PLB; p hingga 50; c hingga 2,0). Hasil mencatat 13/14 kriteria tercapai dan 1 belum tercapai (K05: spike rank-1 FACTOR memberi PRIAL 68,49 dibanding 97,38 pada TOEPLITZ), sembari membuktikan konsistensi oracle (bias 0,0010), penurunan varians GMV (t=12,64), dan sifat SPD pada c >= 1.",
+   "title_en": "Meraki: Ledoit-Wolf Linear Covariance Shrinkage, Oracle Intensity, and High-Dimensional Portfolio Risk (Go, Concept Q18)"
   }
  }
 }

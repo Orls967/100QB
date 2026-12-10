@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021i] — 2026-12-10
+
+### Ringkasan Sesi 21i — `Meraki` (`day021i_meraki_shrinkage`, Konsep Q18, Quant Penuh)
+
+- **Proyek:** `projects/go/day021i_meraki_shrinkage` (Go 1.22+ stdlib murni, `0` `require` eksternal, `logic_lines_total = 1.579`, `catalog = 17`, `non_catalog = 1.562`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `go test -race` & `go vet` bersih).
+- **Hasil Biner (`outputs/day021i/results.json`):** `45` sel grid (`3` struktur $\times$ `3` $p$ $\times$ `5` $c$, `R = 32`, `0,34 dtk`, 4 worker), `spec_sha256 = 320f6dc53ad507696a272311dda088040b82c19463ab15e44843cf107fd5e8fb`, `grid_checksum_fnv1a = 0xee089103ca3f1903` (deterministik penuh & paritas worker `1/2/4/8` identik pada mode `small`: `0x9d6f51361312eb01`).
+- **Kriteria (`criteria_summary`):** `13/14 tercapai`, `0 sebagian`, `1 belum tercapai` (`K05`: `PRIAL` `TOEPLITZ` `97,38%`, namun `FACTOR` `68,49% < 80%` akibat *spike* rank-1), `0 hampa`, `0 belum diketahui`. Konsistensi $\hat{\delta}_{\text{LW}}$ (`bias50 = 0,0010`, `t = 5,48`), keunggulan GMV OOS (`t = 12,64`), ketahanan SPD pada $c \in \{1, 2\}$, dan plasebo `ISO_PLB` (`delta_lw = 0,9829`) seluruhnya `tercapai`.
+
+---
+
 ## [day021h] — 2026-12-10
 
 ### Ringkasan Sesi 21h — `Techne` (`day021h_techne_breeden`, Konsep Q14, Quant Penuh)
