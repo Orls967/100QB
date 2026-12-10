@@ -63,7 +63,7 @@ func runSmall(args []string) {
 	reg := registry.BuildRegistry()
 	ids := scenarios.SmallScenarioIDs()
 	records := model.RunParallel(reg, ids, *workers, false)
-	hash, err := output.WriteScenariosCSV(filepath.Join(*outDir, "scenarios_small.csv"), records)
+	hash, err := output.WriteScenariosCSV(filepath.Join(*outDir, "scenarios_small.csv"), records, false)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "write small csv failed: %v\n", err)
 		os.Exit(1)
@@ -79,6 +79,7 @@ func runSmall(args []string) {
 func runWorkers(args []string) {
 	fs := flag.NewFlagSet("workers", flag.ExitOnError)
 	outDir := fs.String("out", "../../../outputs/day022b", "output dir")
+	_ = fs.Int("workers", 1, "worker flag")
 	_ = fs.Parse(args)
 
 	reg := registry.BuildRegistry()
@@ -86,7 +87,7 @@ func runWorkers(args []string) {
 	hashes := make(map[string]string, 4)
 	for _, w := range []int{1, 2, 4, 8} {
 		recs := model.RunParallel(reg, ids, w, false)
-		h, err := output.WriteScenariosCSV(filepath.Join(*outDir, fmt.Sprintf("small_w%d.csv", w)), recs)
+		h, err := output.WriteScenariosCSV(filepath.Join(*outDir, fmt.Sprintf("small_w%d.csv", w)), recs, false)
 		if err != nil {
 			fmt.Fprintf(os.Stderr, "worker %d failed: %v\n", w, err)
 			os.Exit(1)
@@ -101,6 +102,7 @@ func runFull(args []string) {
 	fs := flag.NewFlagSet("run", flag.ExitOnError)
 	outDir := fs.String("out", "../../../outputs/day022b", "output dir")
 	workers := fs.Int("workers", runtime.NumCPU(), "worker count")
+	_ = fs.String("small-out", "out", "small output dir")
 	_ = fs.Parse(args)
 
 	t0 := time.Now()
@@ -111,7 +113,7 @@ func runFull(args []string) {
 	}
 	records := model.RunParallel(reg, ids, *workers, false)
 	csvPath := filepath.Join(*outDir, "scenarios_all.csv")
-	h, err := output.WriteScenariosCSV(csvPath, records)
+	h, err := output.WriteScenariosCSV(csvPath, records, true)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "write scenarios_all.csv failed: %v\n", err)
 		os.Exit(1)
@@ -181,8 +183,8 @@ func runVerify(args []string) {
 	smallIDs := scenarios.SmallScenarioIDs()
 	s1 := model.RunParallel(reg, smallIDs, 1, false)
 	s4 := model.RunParallel(reg, smallIDs, 4, false)
-	h1, _ := output.WriteScenariosCSV(filepath.Join(*smallDir, "verify_w1.csv"), s1)
-	h4, _ := output.WriteScenariosCSV(filepath.Join(*smallDir, "verify_w4.csv"), s4)
+	h1, _ := output.WriteScenariosCSV(filepath.Join(*smallDir, "verify_w1.csv"), s1, false)
+	h4, _ := output.WriteScenariosCSV(filepath.Join(*smallDir, "verify_w4.csv"), s4, false)
 
 	workerHashes := map[string]string{}
 	if raw, err := os.ReadFile(filepath.Join(*outDir, "worker_parity.json")); err == nil {
@@ -194,7 +196,7 @@ func runVerify(args []string) {
 		_ = json.Unmarshal(raw, &cache)
 	}
 	if cache.DetCSVFNV1a == "" {
-		cache.DetCSVFNV1a, _ = output.WriteScenariosCSV(filepath.Join(*outDir, "scenarios_all.csv"), records)
+		cache.DetCSVFNV1a, _ = output.WriteScenariosCSV(filepath.Join(*outDir, "scenarios_all.csv"), records, true)
 	}
 	if cache.Run1Hash == "" {
 		cache.Run1Hash = cache.DetCSVFNV1a

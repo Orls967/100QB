@@ -298,11 +298,15 @@ func VerifyArchiveScripts(repoRoot string) (bool, bool) {
 	mergeCmd.Dir = repoRoot
 	mergeErr := mergeCmd.Run()
 
+	bundleCmd := exec.Command(py, filepath.Join(repoRoot, "scripts", "bundle_svgs.py"), "bundle", "022b")
+	bundleCmd.Dir = repoRoot
+	bundleErr := bundleCmd.Run()
+
 	svgCmd := exec.Command(py, filepath.Join(repoRoot, "scripts", "bundle_svgs.py"), "verify", "022b")
 	svgCmd.Dir = repoRoot
 	svgErr := svgCmd.Run()
 
-	return mergeErr == nil, svgErr == nil
+	return mergeErr == nil, bundleErr == nil && svgErr == nil
 }
 
 // VerifyPortabilityNoOpt builds a temporary binary with -gcflags="all=-N -l" and checks small-mode CSV hash parity.

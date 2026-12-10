@@ -25,7 +25,8 @@ const csvHeader = "scenario_id,code,ignition_id,wind_id,capacity_id,rule_id,disr
 	"ember_jump_ignitions,ignition_events,pairs_evaluated,pair_checksum_fnv1a,combined_severity_index\n"
 
 // WriteScenariosCSV streams records to path using pre-allocated buffer and returns FNV-1a hex digest.
-func WriteScenariosCSV(path string, records []model.ScenarioRecord) (string, error) {
+// If includeFileCol is true, prepends `_file` (sc_00000, ...) as column 0 for merge_scenarios.py compatibility.
+func WriteScenariosCSV(path string, records []model.ScenarioRecord, includeFileCol bool) (string, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return "", err
 	}
@@ -36,16 +37,26 @@ func WriteScenariosCSV(path string, records []model.ScenarioRecord) (string, err
 	defer f.Close()
 
 	bw := bufio.NewWriterSize(f, 256*1024)
-	if _, err := bw.WriteString(csvHeader); err != nil {
+	hdr := csvHeader
+	if includeFileCol {
+		hdr = "_file," + csvHeader
+	}
+	if _, err := bw.WriteString(hdr); err != nil {
 		return "", err
 	}
 
 	h := rng.FNVOffset64
-	h = rng.FNV1aBytes(h, []byte(csvHeader))
+	h = rng.FNV1aBytes(h, []byte(hdr))
 
 	buf := make([]byte, 0, 512)
 	for i := range records {
-		buf = formatScenarioRow(buf[:0], &records[i])
+		buf = buf[:0]
+		if includeFileCol {
+			buf = append(buf, "sc_"...)
+			buf = appendFiveDigits(buf, records[i].ScenarioID)
+			buf = append(buf, ',')
+		}
+		buf = formatScenarioRow(buf, &records[i])
 		h = rng.FNV1aBytes(h, buf)
 		if _, err := bw.Write(buf); err != nil {
 			return "", err
@@ -55,6 +66,15 @@ func WriteScenariosCSV(path string, records []model.ScenarioRecord) (string, err
 		return "", err
 	}
 	return fmt.Sprintf("%016x", h), nil
+}
+
+func appendFiveDigits(b []byte, v int) []byte {
+	var d [5]byte
+	for k := 4; k >= 0; k-- {
+		d[k] = byte('0' + v%10)
+		v /= 10
+	}
+	return append(b, d[:]...)
 }
 
 func formatScenarioRow(b []byte, r *model.ScenarioRecord) []byte {
@@ -141,7 +161,7 @@ func formatScenarioRow(b []byte, r *model.ScenarioRecord) []byte {
 	return b
 }
 
-// WriteSampleCSVs writes 60 stratified sample CSV files into outDir/samples/.
+// WriteSampleCSVs writes the first 60 scenario CSV files (sc_00000..sc_00059) into outDir/samples/.
 func WriteSampleCSVs(outDir string, records []model.ScenarioRecord) error {
 	sampleDir := filepath.Join(outDir, "samples")
 	if err := os.MkdirAll(sampleDir, 0o755); err != nil {
@@ -151,14 +171,10 @@ func WriteSampleCSVs(outDir string, records []model.ScenarioRecord) error {
 	if n == 0 {
 		return nil
 	}
-	stride := n / 60
-	if stride < 1 {
-		stride = 1
-	}
-	for k := 0; k < 60 && k*stride < n; k++ {
-		rec := records[k*stride : k*stride+1]
+	for k := 0; k < 60 && k < n; k++ {
+		rec := records[k : k+1]
 		p := filepath.Join(sampleDir, fmt.Sprintf("sc_%05d.csv", k))
-		if _, err := WriteScenariosCSV(p, rec); err != nil {
+		if _, err := WriteScenariosCSV(p, rec, false); err != nil {
 			return err
 		}
 	}
