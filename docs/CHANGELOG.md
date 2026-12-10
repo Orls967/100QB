@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022b] — 2026-12-11
+
+### Ringkasan Sesi 22b — `Hutong` (`day022b_hutong_go`, Konsep S47, Sim Skala `11e15` Ukuran `day020a`)
+
+- **Proyek:** `projects/go/day022b_hutong_go` (Go `1.22+` / `go1.27.4 darwin/arm64`, stdlib murni `0` `require` eksternal, `logic_lines_total = 3.167`, `catalog = 44`, `non_catalog = 3.123` di luar `*_test.go`, `theory_items_total = theory_items_unique = 36`, `1` `TestSelftest`, `23` berkas terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022b/results.json`):** `97.200` skenario (`42` kolom domain kebakaran S47 termasuk `_file`, `scenarios_all.csv.gz`), `1.039.380` pasangan berarah/skenario (`101.027.736.000` total, `missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), `3` neraca independen (bangunan, air, penghuni) residu nol, `6.555` SVG unik (`6` tipe grafik, `svgs_all.tar.gz`), `23.040` rekaman trace sentinel (`trace_sentinel_022b.csv.gz`), `127.020` entri manifest logis, runtime full run `0,18 dtk` (8 worker), `spec_sha256 = 77a5daee6a759b990e998f0b9b1ccda3a2c3b77915f4cf181e25bc99f0ac2c8a`, `det_csv_fnv1a = run1_hash = run2_hash = 49e2fc1cbbb3bbff`, paritas worker `1/2/4/8` & `-gcflags="all=-N -l"` bit-identik `2bc1d5cf08e73726`.
+- **Kriteria & CRN:** **`15/15` `tercapai`** (seluruhnya terukur nyata di `verify` tanpa literal boolean), `8/8` tuas kebijakan aktif, `3/3` hipotesis `tercapai` dan non-hampa (`H1` pelebaran gang `-38,73%` delay $t = +691,08$; `H2` tangki komunal `-95,37%` kekurangan air $t = +433,38$; `H3` pembalikan tanda kepadatan `POL_3`: menurunkan rugi total `CAP_3` `0,3057 → 0,1490` / `+49,82%` $t = +308,51$, namun menaikkan rugi total `CAP_0` `0,0091 → 0,0258` / `+183,5%`), interaksi `POL_1 × POL_6` $t = -34,88$, plasebo $t = -0,7944$, `vacuous_flags = []`, `0` pelanggaran standar, dan `0` peringatan `SIM-THEORY-DUP`.
+
+---
+
 ## [day022a] — 2026-12-11
 
 ### Ringkasan Sesi 22a — `Isegoria` (`day022a_isegoria_kyle`, Konsep Q27, Quant Setengah)

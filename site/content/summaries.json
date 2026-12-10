@@ -735,6 +735,11 @@
    "summary_en": "Isegoria (Q27, half-scale) in Python (numpy/scipy) solves Kyle (1985) multi-auction equilibria across 90 nontrivial + 90 placebo cells (N=1..32, R=400). Recursion matches the independent 2N solver to 8.47e-13, relative lambda error shrinks as N^-0.2558 (R^2=0.9960), profit grows with N (t=6.48), and 9/10 criteria pass while H4_PlaceboNoEdge fails honestly (t=-8.35) due to price-impact loss on uninformative order flow.",
    "summary_id": "Isegoria (Q27, skala setengah) dalam Python (numpy/scipy) menyelesaikan ekuilibrium Kyle (1985) multi-lelang pada 90 sel nontrivial + 90 sel plasebo (N=1..32, R=400). Rekursi cocok dengan penyelesai independen 2N hingga 8,47e-13, galat relatif lambda menyusut menurut N^-0,2558 (R^2=0,9960), laba naik terhadap N (t=6,48), dan 9/10 kriteria tercapai sedangkan H4_PlaceboNoEdge gagal jujur (t=-8,35) akibat kerugian dampak harga aliran tak informatif.",
    "title_en": "Isegoria: Kyle (1985) Multi-Auction Equilibrium, Price Impact Convergence, and Information Efficiency (Python, Concept Q27)"
+  },
+  "022b": {
+   "summary_en": "Hutong (S47) in zero-dependency Go 1.22+ models dense-city fire safety across 97,200 scenarios and 1,039,380 directed pairs/scenario (127,020 manifest entries, 23,040 traces, 6,555 SVGs, 3,123 non-catalog lines). All three ledgers (building, water, resident) conserve with zero residual, 15/15 criteria pass with live archive and -gcflags=all=-N -l parity, and POL_3 firebreak demolition proves density sign reversal (high-density loss 0.3057 to 0.1490 vs low-density 0.0091 to 0.0258).",
+   "summary_id": "Hutong (konsep S47) dalam Go 1.22+ stdlib murni memodelkan keselamatan kebakaran kota padat pada 97.200 skenario dan 1.039.380 pasangan berarah/skenario (127.020 entri manifest, 23.040 trace, 6.555 SVG, 3.123 baris logika non-katalog). Ketiga neraca (bangunan, air, penghuni) berresidu nol, 15/15 kriteria tercapai lewat verifikasi arsip dan portabilitas -gcflags=all=-N -l nyata, serta POL_3 membuktikan pembalikan tanda kepadatan (rugi kepadatan tinggi 0,3057 ke 0,1490 vs rendah 0,0091 ke 0,0258).",
+   "title_en": "Hutong: Synthetic Dense-City Fire Safety, Narrow Alleys & Evacuation Federation (Go, Concept S47)"
   }
  }
 }
