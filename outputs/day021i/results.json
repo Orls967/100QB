@@ -1,0 +1,207 @@
+{
+  "project": "day021i_meraki_shrinkage",
+  "seed": 2026121071,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "320f6dc53ad507696a272311dda088040b82c19463ab15e44843cf107fd5e8fb",
+  "grid_checksum_fnv1a": "0xee089103ca3f1903",
+  "anchors": {
+    "k01_max_chol_err": 4.163336342344337e-17,
+    "k01_max_jacobi_err": 8.326672684688674e-16,
+    "k02_beta_exact": 0.0014540340425273437,
+    "k02_beta_mc_mean": 0.001419118783352597,
+    "k02_beta_mc_se": 0.000021998770512602806,
+    "k03_iso_oracle_err": 0,
+    "k04_gmv_viol": 2.6020852139652106e-18
+  },
+  "hypotheses": {
+    "H1_min_t_stat": 1.479144635455284,
+    "H1_prial_factor50": 68.48673660742608,
+    "H1_prial_toep50": 97.37950273279749,
+    "H2_bias_p50": 0.0009743264188806361,
+    "H2_consistency_t": 5.482325571359992,
+    "H3_c_monotonic_t": 20.17900115844995,
+    "H4_gmv_oos_t": 12.644241035245798,
+    "H5_iso_delta_lw": 0.9829149550307829,
+    "H5_iso_frob_t_stat": 98.81116051720657,
+    "alpha_adj": 0.01,
+    "alpha_family": 0.05,
+    "m_hypotheses": 5,
+    "z_crit_bonf": 2.5758293035489004
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 13,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "name": "Jangkar A1: Akurasi Cholesky \u0026 Jacobi",
+      "status": "tercapai",
+      "measured": 8.326672684688674e-16,
+      "threshold": 1e-11,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 8.326672684688674e-16,
+      "abs_error": 8.326672684688674e-16,
+      "tolerance": 1e-11,
+      "method": "analytic",
+      "detail": "chol_err=4.163e-17, jac_err=8.327e-16"
+    },
+    {
+      "id": "K02",
+      "name": "Jangkar A2: Rumus tertutup beta_exact^2 vs MC independen",
+      "status": "tercapai",
+      "measured": 0.000034915259174746714,
+      "threshold": 0.00006599631153780842,
+      "kind": "anchor",
+      "anchor_value": 0.0014540340425273437,
+      "estimate": 0.001419118783352597,
+      "abs_error": 0.000034915259174746714,
+      "tolerance": 0.00006599631153780842,
+      "method": "independent_method",
+      "detail": "z=1.587, se=2.200e-05"
+    },
+    {
+      "id": "K03",
+      "name": "Jangkar A3: Oracle eksak ISO_PLB (alpha^2=0, delta*=1)",
+      "status": "tercapai",
+      "measured": 0,
+      "threshold": 1e-12,
+      "kind": "anchor",
+      "anchor_value": 1,
+      "estimate": 1,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K04",
+      "name": "Jangkar A4: Batas bawah optimalitas GMV sejati",
+      "status": "tercapai",
+      "measured": 2.6020852139652106e-18,
+      "threshold": 1e-12,
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.6020852139652106e-18,
+      "abs_error": 2.6020852139652106e-18,
+      "tolerance": 1e-12,
+      "method": "analytic"
+    },
+    {
+      "id": "K05",
+      "name": "H1: Penurunan risiko Frobenius \u0026 PRIAL \u003e= 80%",
+      "status": "belum tercapai",
+      "measured": 68.48673660742608,
+      "threshold": 80,
+      "se": 0.00013489180397363427,
+      "se_floor": 1e-12,
+      "t_stat": 1.479144635455284,
+      "cohen_d": 0.26147830052153376,
+      "detail": "prial_fac=68.49%, prial_toep=97.38%, min_t=1.48"
+    },
+    {
+      "id": "K06",
+      "name": "H2: Akurasi \u0026 konsistensi delta_LW (p=10 -\u003e p=50)",
+      "status": "tercapai",
+      "measured": 5.482325571359992,
+      "threshold": 2.5758293035489004,
+      "se": 0.010746929423198142,
+      "se_floor": 1e-12,
+      "t_stat": 5.482325571359992,
+      "cohen_d": 1.370581392839998,
+      "detail": "bias50=0.0010 (\u003c=0.0336), err10=0.0647, err50=0.0058"
+    },
+    {
+      "id": "K07",
+      "name": "H3: Intensitas shrinkage naik terhadap c (0.1 -\u003e 2.0)",
+      "status": "tercapai",
+      "measured": 20.17900115844995,
+      "threshold": 2.5758293035489004,
+      "se": 0.013562095064422238,
+      "se_floor": 1e-12,
+      "t_stat": 20.17900115844995,
+      "cohen_d": 5.044750289612487,
+      "detail": "d_c01=0.0197, d_c20=0.2933"
+    },
+    {
+      "id": "K08",
+      "name": "H4: Keunggulan GMV OOS \u0026 ketahanan SPD singular",
+      "status": "tercapai",
+      "measured": 12.644241035245798,
+      "threshold": 2.5758293035489004,
+      "se": 0.00019737626991585714,
+      "se_floor": 1e-12,
+      "t_stat": 12.644241035245798,
+      "cohen_d": 2.235207144744879,
+      "detail": "gmv_s=0.012361, gmv_lw=0.009865, sing_spd=true"
+    },
+    {
+      "id": "K09",
+      "name": "H5: Kontrol negatif plasebo ISO_PLB",
+      "status": "tercapai",
+      "measured": 0.9829149550307829,
+      "threshold": 0.85,
+      "se": 0.000008252656073573534,
+      "se_floor": 1e-12,
+      "t_stat": 98.81116051720657,
+      "cohen_d": 17.4675104146573
+    },
+    {
+      "id": "K10",
+      "name": "Kestabilan bilangan kondisi \u0026 bebas NaN/Inf",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1
+    },
+    {
+      "id": "K11",
+      "name": "Peta PRIAL \u0026 3 struktur populasi (45 sel)",
+      "status": "tercapai",
+      "measured": 45,
+      "threshold": 45
+    },
+    {
+      "id": "K12",
+      "name": "Detektor hampa QNT-14 teruji",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1
+    },
+    {
+      "id": "K13",
+      "name": "Paritas deterministik multi-worker \u0026 MulNoFMA",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1,
+      "detail": "checksum=0xee089103ca3f1903"
+    },
+    {
+      "id": "K14",
+      "name": "Kelengkapan skema results.json \u0026 standar QNT-11..17",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": 1
+    }
+  ],
+  "runtime": {
+    "arch": "arm64",
+    "go_version": "go1.27.4",
+    "mode": "full",
+    "seconds": 0.348754667,
+    "total_cells": 45
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1579,
+  "logic_lines_catalog": 17,
+  "logic_lines_non_catalog": 1562,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "data_source": "synthetic",
+  "null_reasons": {}
+}
