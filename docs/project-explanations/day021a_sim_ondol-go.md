@@ -4,7 +4,7 @@
 
 - **Nomor Hari/Sesi**: `day021a` (sesi 139, tanggal WITA `2026-12-10`)
 - **Konsep & Nama**: `S37` — **Ondol** (`projects/go/day021a_ondol_go`)
-- **Bahasa & Standar**: Go 1.22+ (`go1.27.4 darwin/arm64`), *standard library* murni (`0` baris `require` eksternal), skala `11e15`, `15/15` kriteria `tercapai`, `0` pelanggaran `check_project_standard.py`.
+- **Bahasa & Standar**: Go 1.22+ (`go1.27.4 darwin/arm64`), *standard library* murni (`0` baris `require` eksternal), skala `11e15`, `14/15` kriteria `tercapai`, `1/15` `sebagian` (`C15`), `0` pelanggaran `check_project_standard.py`.
 - **Hash Determinisme & Kunci SPEC**:
   - `spec_lock_hash`: `ffb9b5f04d4ab5b1ada6ef299b9f89a676e4e0565d44897cfc73ba681c771307`
   - `det_csv_fnv1a`: `4c40606d90fb344b`
@@ -49,11 +49,11 @@ Proyek dibagi ke dalam `cmd/ondol/main.go` dan 13 paket `internal/`:
   - `H3_POL4_ColdSummerIdle`: `passed = true`, `POL_4` menurunkan `cold_wait_tick` sebesar `79,64%` dan menaikkan `summer_idle_slot_unit` sebesar `92,63%` (`SE = 0,0145`, `t = -72,09`, `vacuous = false`).
   - **Interaksi `POL_1 × POL_2`**: Efek gabungan `POL_8` pada sentinel (`-46,50`) lebih kecil besarannya dibanding jumlah efek individu (`-48,60 + -54,83 = -103,43`, interaksi `+56,93`) karena sub-aditivitas peredaman puncak dan batas anggaran bersama.
   - **Plasebo**: Jalur label-nol identik bit-demi-bit dengan kontrol (`mean_diff = 0`, `zero_path_eq = true`).
-  - **Audit Anti-Hampa**: `constant_columns = 0`, `vacuous_flags = null` (kosong).
+  - **Audit Anti-Hampa**: `constant_columns = 0`, `vacuous_flags = []` (kosong, diinisialisasi sebagai *slice* non-nil Go).
 
 ## 7. Ringkasan 15 Kriteria & Metrik Baris Logika
 
-- **HASIL**: `15/15` kriteria berstatus `tercapai` (`C01`–`C15`), `0` `belum tercapai`, `0` `hampa`.
+- **HASIL**: `14/15` kriteria berstatus `tercapai`, `1/15` berstatus `sebagian` (`C15_PortabilityAndLogicLines`), `0` `belum tercapai`, `0` `hampa`.
 
 | Kriteria | Status | Nilai Terukur | Ambang SPEC |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Proyek dibagi ke dalam `cmd/ondol/main.go` dan 13 paket `internal/`:
 | `C04_ReferenceTrace` | `tercapai` | `trace_valid=true` | `trace_valid=true` |
 | `C05_IndependentLedgers` | `tercapai` | `ledger_fail=0` | `ledger_fail=0` |
 | `C06_FiniteBounds` | `tercapai` | `non_finite=0 oob=0` | `non_finite=0 oob=0` |
-| `C07_HandFixtures` | `tercapai` | `fixtures=verified` | `fixtures=verified` |
+| `C07_HandFixtures` | `tercapai` | `fixtures=true ledger_fail=0` | `fixtures=true ledger_fail=0` |
 | `C08_EcosystemDistinctness` | `tercapai` | `distinct=30/30` | `30/30 distinct` |
 | `C09_DeterminismParity` | `tercapai` | `run_eq=true parity=true` | `run1==run2 and parity=true` |
 | `C10_OutputScaleTargets` | `tercapai` | `rows=97200 svg=6555 types=6 maxB=1394 man=115860` | `rows=97200 svg>=6555 types>=6 maxB<=15360 man>=105470` |
@@ -71,9 +71,9 @@ Proyek dibagi ke dalam `cmd/ondol/main.go` dan 13 paket `internal/`:
 | `C12_AntiVacuousAudit` | `tercapai` | `vacuous_flags=0` | `vacuous_flags=0` |
 | `C13_CRNHypothesesAndPlacebo` | `tercapai` | `hyps_ok=true` | `H1,H2,H3 pass & non-vacuous` |
 | `C14_ArchiveAndSpecLock` | `tercapai` | `verified=true hash_len=64` | `verified=true hash_len=64` |
-| `C15_PortabilityAndLogicLines` | `tercapai` | `port=true allocs=0 non_cat=3102` | `port=true allocs=0 non_cat>=2775` |
+| `C15_PortabilityAndLogicLines` | `sebagian` | `port=selftest_only allocs=0 non_cat=3058` | `port=true allocs=0 non_cat>=2775` |
 
-- **Hitungan Baris Go**: `logic_lines_total = 3.138`, `logic_lines_catalog = 36`, `logic_lines_non_catalog = 3.102` (`>= 2.775`), `total_lines = 3.610`.
+- **Hitungan Baris Go (produksi non-tes)**: `logic_lines_total = 3.094`, `logic_lines_catalog = 36`, `logic_lines_non_catalog = 3.058` (`>= 2.775`), `total_lines = 3.559` (berkas `*_test.go` dikecualikan sesuai `SIM-10`).
 - **Arsip & SVG**: `scenarios_all.csv.gz` (`4,4 MB`), `svgs_all.tar.gz` (`463 KB`, `6.555` SVG, `6` jenis grafik: `bar`, `line`, `scatter`, `heatmap`, `radar`, `fan`, ukuran `446`–`1.394` byte, median `660` byte, `6.555` hash unik), `traces/trace_sentinel_021a.csv.gz` (`70 KB`, `11.880` rekaman), `manifest_entries = 115.860` (`>= 105.470`). Contoh SVG terlacak: [fig_0000_t0.svg](../../outputs/day021a/svgs/fig_0000_t0.svg) s.d. [fig_0005_t5.svg](../../outputs/day021a/svgs/fig_0005_t5.svg).
 
 ## 8. Benchmark 30 Ekosistem & Kinerja Runtime
@@ -83,48 +83,54 @@ Proyek dibagi ke dalam `cmd/ondol/main.go` dan 13 paket `internal/`:
 
 ## 9. Landasan Teori & Mekanisme Kode (36 Butir Unik)
 
-1. **PRNG SplitMix64 Seeder**: `rng.SplitMix64Step` menginisialisasi status 256-bit bebas korelasi awal antar-skenario.
-2. **PRNG xoshiro256++ Per Jalur**: `rng.Xoshiro256pp.NextU64` menjamin aliran acak independen per goroutine tanpa kunci mutex.
-3. **Pencegahan Kontraksi FMA `arm64`**: `rng.MulNoFMA` bertanda `//go:noinline` mencegah penggabungan `FMADDD` pada aritmetika peka-ULP.
-4. **Derau Pasangan Deterministik**: `rng.PairNoise` menggabungkan indeks `(i, j, scenario)` via pencampuran 64-bit dan `MulNoFMA`.
-5. **Hash FNV-1a 64-Bit Identik C**: `rng.FNV1a` memakai basis offset `14695981039346656037` dan prima `1099511628211` atas byte mentah CSV.
-6. **Pemformatan CSV Bebas Lokal**: `rng.AppendInt64` dan `rng.AppendFloatFixed` menulis angka desimal tetap tanpa alokasi string sementara.
-7. **Transformasi Box–Muller Normal**: `rng.Xoshiro256pp.Normal` membangkitkan guncangan suhu luar sintetis `weatherShock`.
-8. **Proses Kedatangan Poisson**: `rng.Xoshiro256pp.Poisson` memodelkan permintaan audit retrofit dan kebocoran pipa minor tiap tick.
-9. **Durasi Pengerjaan Gamma**: `rng.Xoshiro256pp.Gamma` (Marsaglia–Tsang) memodelkan variasi durasi pemasangan isolasi per blok.
-10. **Celah Isolasi Beta**: `rng.Xoshiro256pp.Beta` menetapkan koefisien kehilangan panas awal `OldBlocks` vs `NewBlocks`.
-11. **Gangguan Peralatan Weibull**: `rng.Xoshiro256pp.Weibull` menentukan tick gangguan acak pada unit pompa panas/boiler nominal.
-12. **Pembangkitan Katalog Ringkas Runtime**: `registry.Build` membentuk `330` peran dari `22` keluarga × `15` peran secara algoritmik.
-13. **Cakupan Peran Merata (`>= 3×`)**: `registry.Build` menjamin tiap `role_id` dipakai minimal 3 entitas pada `1.020` entitas.
-14. **Graf Federasi Berarah Eksplisit**: `registry.Build` mengisi `RouteMatrix` berdasar sektor sumber–jaringan–beban–retrofit–tata kelola.
-15. **Penugasan Klaster Deterministik**: `registry.Build` memetakan entitas ke `CLU_0`–`CLU_9` (termasuk klaster blok tua & klaster utara).
-16. **Tata Letak Struct-of-Arrays (SoA)**: `Registry.EntLoss`, `EntCap`, dan `RouteMatrix` mempercepat akses cache pada hot-loop.
-17. **Koordinat Grid Faktorial CRN**: `scenarios.DecodeScenario` menurunkan `BaseSeed` dari sel non-kebijakan agar 9 kebijakan berbagi CRN.
-18. **Kurva Suhu Luar Musiman**: `heating.ComputeOutdoorTemp` memodelkan 3 siklus `210`-tick dengan profil `CLIM_0`–`CLIM_4`.
-19. **Modulasi Pembangkitan & Konservasi Penyangga**: `heating.DispatchDistrictHeat` memodulasi pembangkitan agar `ThermalBuffers` tidak meluap.
-20. **Rugi Pipa Bergantung Suhu & Kebocoran**: `heating.DispatchDistrictHeat` menskalakan rugi pipa menurut gradien suhu dan `D3_PipeLeakCluster`.
-21. **Peredaman Tarif Puncak Dinamis (`POL_1`)**: `heating.DispatchDistrictHeat` menekan permintaan elastis saat penyangga `< 40%` tetapi mencatat `unmet_heat_unit`.
-22. **Penjadwalan Retrofit Blok Tua (`POL_2`)**: `retrofit.ScheduleBuildingRetrofit` memprioritaskan `OldBlocks` (`86%`) yang menurunkan rugi panas jangka panjang tetapi memperpanjang `newblock_wait_tick`.
-23. **Peluruhan Koefisien Kehilangan Panas**: `retrofit.ScheduleBuildingRetrofit` menurunkan `OldInsulationGap` dan `NewInsulationGap` untuk tick berikutnya.
-24. **Kendala Stok Bahan Isolasi**: `retrofit.ScheduleBuildingRetrofit` membatasi kerja oleh `MaterialDepots` yang tertekan saat `D4_InsulationShortage`.
-25. **Fungsi Prioritas Enam Aturan**: `peaks.ComputeRulePriority` mengimplementasikan 6 skor matematis berbeda untuk `RULE_0`–`RULE_5`.
-26. **Akuntansi Slot No-Show & Musim Panas**: `peaks.BalanceThermalPeaks` memisahkan `NoShowIdleLost` (`POL_5`) dan `SummerIdleLost` (`POL_4`/`POL_3`).
-27. **Pembatasan Rollover Slot Regu**: `model.RunScenario` membatasi slot tersimpan pada `baseCrew` sehingga kelebihan kedaluwarsa menjadi `idle_lost_slot_unit`.
-28. **Audit Bitmap All-Pairs Pra-Alokasi**: `pairs.EvaluateAllPairs` menandai `BitmapWords = 16.257` kata `uint64` dengan `loop_allocs = 0`.
-29. **Evaluasi Pasangan Tanpa Jalur**: `pairs.EvaluateAllPairs` tetap mengevaluasi pasangan `RouteNone` dengan alasan eksplisit `no_process_route`.
-30. **Kontrol Lubang & Sensitivitas Pasangan**: `pairs.EvaluateAllPairs` mendukung `holeI, holeJ` untuk menguji `missing_pairs = 1`.
-31. **Paralelisme Goroutine Statis**: `model.RunParallel` membagi `97.200` skenario ke `1/2/4/8` worker dan menggabungkan berurut ID.
-32. **Audit Kolom Konstan Terpisah**: `audit.AuditAllScenarios` mengecualikan kolom bukti audit saat memeriksa `constant_columns == 0`.
-33. **Invarian Nol Residu Tiga Neraca**: `model.RunScenario` memverifikasi `HeatLedgerOK`, `RetrofitLedgerOK`, dan `SlotLedgerOK` setiap skenario.
-34. **Evaluasi Kriteria Berbasis Ambang**: `stats.EvaluateCriteria` menghitung status `C01`–`C15` secara deterministik dari nilai terukur.
-35. **Deteksi Anti-Hampa (Vacuous Guard)**: `stats.ComputePolicyCRN` dan `stats.EvaluateHypotheses` menandai `hampa` bila `SE < 1e-6`, `|t| > 1e3`, atau `|d| > 50`.
-36. **Enam Struktur Grafik SVG Unik**: `reportsvg.GenerateAll` menghasilkan `bar`, `line`, `scatter`, `heatmap`, `radar`, dan `fan` berhash unik.
+1. **Inisialisasi Benih Termal SplitMix64**: `rng.SplitMix64Step` mengacak identitas skenario jaringan pemanas menjadi empat kata 64-bit agar trajektori gelombang dingin tidak berkolerasi.
+2. **Generator Xoshiro256++ Tanpa Kunci Goroutine**: `rng.Xoshiro256pp.NextU64` memasok aliran acak terpisah bagi setiap pekerja simulasi distrik tanpa kontensi mutex Go.
+3. **Isolasi Kontraksi FMADDD pada Go `arm64`**: `rng.MulNoFMA` beranotasi `//go:noinline` menjaga ketepatan bit perkalian fluks panas terhadap perbedaan optimasi kompilator Go.
+4. **Derau Kopling Termal Pasangan Gedung**: `rng.PairNoise` memadukan indeks blok `(i, j)` dan nomor skenario via pencampuran bit dan `MulNoFMA` pada evaluasi pipa.
+5. **Checksum Byte CSV Pemanas Berbasis FNV-1a**: `rng.FNV1a` mengakumulasi sidik jari 64-bit langsung atas baris keluaran distrik untuk mendeteksi selisih sekecil satu karakter.
+6. **Serialisasi Desimal Tanpa Alokasi Heap**: `rng.AppendInt64` dan `rng.AppendFloatFixed` merakit rekaman beban panas langsung ke penyangga byte tanpa `fmt.Sprintf`.
+7. **Fluktuasi Suhu Ambien Box–Muller**: `rng.Xoshiro256pp.Normal` menyuntikkan simpangan derajat dingin `weatherShock` ke kurva iklim musim dingin gedung.
+8. **Kedatangan Permintaan Audit Isolasi Poisson**: `rng.Xoshiro256pp.Poisson` membangkitkan jumlah laporan kebocoran pipa minor serta permohonan pemeriksaan blok per tick.
+9. **Sebaran Durasi Pemasangan Insulasi Gamma**: `rng.Xoshiro256pp.Gamma` dengan metode Marsaglia–Tsang merepresentasikan lama kerja regu pada fasad `OldBlocks` dan `NewBlocks`.
+10. **Heterogenitas Celah Termal Beta**: `rng.Xoshiro256pp.Beta` menetapkan koefisien kebocoran panas awal yang lebih besar pada bangunan tua dibanding blok baru.
+11. **Jadwal Kegagalan Boiler & Pompa Panas Weibull**: `rng.Xoshiro256pp.Weibull` menentukan tick terjadinya gangguan tak terduga pada unit pemanas nominal.
+12. **Sintesis Katalog Peran Distrik Pemanas**: `registry.Build` menyusun 330 jabatan operasional dari 22 rumpun kerja termal dan 15 jenjang tanggung jawab di memori.
+13. **Jaminan Keterwakilan Peran Bangunan (`>= 3×`)**: `registry.Build` menetapkan distribusi siklik agar setiap kode peran jaringan panas diduduki sedikitnya tiga entitas gedung.
+14. **Matriks Rute Federasi Termal Eksplisit**: `registry.Build` mengisi `RouteMatrix` menurut sektor pembangkitan, pipa utama, blok konsumen, regu isolasi, dan pengatur tarif.
+15. **Pemetaan Klaster Iklim Lokal Gedung**: `registry.Build` mengelompokkan 1.020 entitas ke 10 zona suhu (`CLU_0`–`CLU_9`) termasuk klaster utara yang lebih dingin.
+16. **Penyimpanan Struct-of-Arrays Atribut Termal**: `Registry.EntLoss`, `EntCap`, dan `RouteMatrix` menyimpan properti bangunan secara bersebelahan demi lokalitas cache CPU.
+17. **Penguncian Common Random Numbers (CRN) Kebijakan**: `scenarios.DecodeScenario` menurunkan `BaseSeed` dari koordinat non-kebijakan sehingga 9 skema pemanas menghadapi cuaca identik.
+18. **Profil Musiman Tiga Siklus Suhu Luar**: `heating.ComputeOutdoorTemp` menggerakkan 3 daur 210-tick (120 musim dingin + 90 musim panas) untuk `CLIM_0`–`CLIM_4`.
+19. **Modulasi Boiler & Konservasi Tangki Penyangga**: `heating.DispatchDistrictHeat` menahan laju produksi agar kapasitas `ThermalBuffers` tidak melampaui batas fisik.
+20. **Rugi Distribusi Pipa Bergradien Suhu**: `heating.DispatchDistrictHeat` memperbesar kebocoran panas pipa saat selisih suhu tinggi dan gangguan `D3_PipeLeakCluster` aktif.
+21. **Tarif Puncak Dinamis Penekan Beban (`POL_1`)**: `heating.DispatchDistrictHeat` memangkas konsumsi elastis ketika penyangga turun di bawah 40% sembari mencatat `unmet_heat_unit`.
+22. **Prioritas Retrofit Blok Tua (`POL_2`)**: `retrofit.ScheduleBuildingRetrofit` mengalihkan 86% kuota ke `OldBlocks`, mengurangi rugi jangka panjang namun memperlama `newblock_wait_tick`.
+23. **Penurunan Koefisien Kebocoran Pascaretrofit**: `retrofit.ScheduleBuildingRetrofit` meluruhkan variabel `OldInsulationGap` dan `NewInsulationGap` secara akumulatif antar-tick.
+24. **Kendala Pasokan Gudang Isolasi**: `retrofit.ScheduleBuildingRetrofit` membatasi penyelesaian kerja oleh stok `MaterialDepots` yang merosot selama `D4_InsulationShortage`.
+25. **Skoring Enam Aturan Antrean Pemanas**: `peaks.ComputeRulePriority` menghitung enam bobot alokasi berbeda untuk `RULE_0`–`RULE_5` guna mengurutkan permintaan blok.
+26. **Pemisahan Slot Menganggur No-Show dan Musim Panas**: `peaks.BalanceThermalPeaks` membedakan kapasitas terbuang akibat pembatalan (`POL_5`) dari jeda musim panas (`POL_4`/`POL_3`).
+27. **Batas Bawaan Kapasitas Regu Retrofit**: `model.RunScenario` memangkas sisa slot regu di ambang `baseCrew` sehingga kelebihan kapasitas dicatat sebagai `idle_lost_slot_unit`.
+28. **Bitmap Verifikasi Pasangan Gedung Nol-Alokasi**: `pairs.EvaluateAllPairs` menandai `BitmapWords = 16.257` kata `uint64` hasil pra-alokasi agar `loop_allocs` tepat nol.
+29. **Evaluasi Pasangan Terisolasi Tanpa Pipa**: `pairs.EvaluateAllPairs` tetap memeriksa pasangan berstatus `RouteNone` sambil menandai alasan `no_process_route`.
+30. **Injeksi Lubang & Uji Sensitivitas Termal**: `pairs.EvaluateAllPairs` menyediakan parameter `holeI, holeJ` untuk membuktikan detektor mencatat `missing_pairs = 1`.
+31. **Eksekusi Paralel Goroutine Berurut ID**: `model.RunParallel` membagikan rentang 97.200 skenario secara statis ke 1/2/4/8 goroutine dan merangkai hasil sesuai indeks.
+32. **Pemisahan Kolom Bukti dalam Audit Variansi**: `audit.AuditAllScenarios` memeriksa variansi nol khusus pada metrik ekonomi-termal di luar empat kolom identifikasi audit.
+33. **Invarian Nol Residu Tiga Neraca Ondol**: `model.RunScenario` memverifikasi kekekalan panas (`HeatLedgerOK`), antrean retrofit (`RetrofitLedgerOK`), dan slot regu (`SlotLedgerOK`).
+34. **Penilaian Status Kriteria dari Pengukuran Langsung**: `stats.EvaluateCriteria` menurunkan label `C01`–`C15` murni dari metrik hasil lari termasuk verifikasi biner arsip dan trace.
+35. **Saringan Anti-Hampa Uji Statistik CRN**: `stats.ComputePolicyCRN` dan `stats.EvaluateHypotheses` menandai hipotesis sebagai `hampa` apabila `SE < 1e-6`, `|t| > 1e3`, atau `|d| > 50`.
+36. **Ragam Enam Tipologi Visualisasi Termal SVG**: `reportsvg.GenerateAll` menyusun grafik batang, garis, sebar, peta panas, radar, dan kipas dengan 6.555 hash unik.
 
 ## 10. Deviasi & Catatan Kepatuhan
 
 1. **Skrip `scripts/compare_sim_code.py`**: Skrip bawaan hanya memindai `src/*.c` dan `src/*.cpp` sehingga mencetak `0.0%` untuk proyek Go; verifikasi keragaman Go dilakukan terpisah atas berkas `*.go` yang dinormalisasi (`72,4%` vs `day020a`, `83,8%` vs `day017d`, `85,5%` vs `day016e`).
 2. **Trace Sentinel**: Gabungan trace sentinel (`360` skenario, `11.880` rekaman) dikompres menjadi `traces/trace_sentinel_021a.csv.gz` (`70 KB`, jauh di bawah batas `5 MB`).
 3. **Pertentangan Aturan Commit**: `RULES.md` menyebut 30–50 commit sedangkan standar sesi `day021a` membatasi `<= 15` commit; aturan sesi `day021a` (`<= 15` commit) dipatuhi.
+
+### Errata / Catatan Audit Day 21
+
+1. **F-02 & C15 (`port=selftest_only`)**: Pada perbaikan audit, nilai literal `true` pada pemanggilan evaluasi kriteria di jalur `verify` diganti dengan pemeriksaan nyata (`C04` memvalidasi `trace_sentinel_021a.csv.gz`, `C07` menjalankan ulang skenario sentinel dan memverifikasi ketiga neraca fisik, `C14` memanggil `merge_scenarios.py verify 021a` dan `bundle_svgs.py verify 021a`). Karena uji portabilitas kompilasi ulang (`-gcflags="all=-N -l"` dan salinan `/tmp`) hanya dilakukan saat `selftest`/verifikasi manual dan tidak dieksekusi di jalur `verify`, status `C15` diturunkan secara jujur dari `tercapai` menjadi `sebagian` (`14/15 tercapai, 1 sebagian`), sementara `non_cat = 3.058 >= 2.775` tetap lulus tanpa `*_test.go` (`F-05`).
+2. **F-06 (`vacuous_flags`)**: `vacuous_flags` di `cmd/ondol/main.go` kini diinisialisasi via `make([]string, 0)` sehingga diserialisasi sebagai `[]` bukan `null`.
+3. **F-04 (Penyebab nilai `mean_no_show_idle_slot_unit` identik dengan `21c` & arketipe bersama)**: Di `internal/peaks/peaks.go:102-108`, komponen `noShow` untuk kebijakan non-`POL_5` dihitung secara deterministik murni sebagai `(opened * 3) / 100` tanpa suku stokastik, dengan jadwal kapasitas `baseCrew`, pengali gangguan `D8` (`* 55 / 100` pada tick `120..210`), dan pengali `POL_4` (`* 132 / 100`) yang sama persis dengan `21c` (`src/patrol.c:20`), menghasilkan rata-rata identik `310,5` (non-`POL_4`/`POL_5`) dan `468,0` (`POL_4`). Diakui pula bahwa arketipe 9 kebijakan (`POL_0`–`POL_8`), 3 hipotesis (`H1`–`H3`), dan tata letak 36 kolom CSV seragam dengan `21b` dan `21c`; sesi sim berikutnya wajib menggunakan mekanisme kebijakan dan struktur dinamika yang berbeda.
 
 ## 11. Penutupan & Verifikasi Akhir
 

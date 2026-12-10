@@ -20,3 +20,8 @@ make run        # full run 97.200 skenario ke ../../../outputs/day021c
 make workers    # uji paritas worker 1/2/4/8
 make verify     # verifikasi arsip CSV/SVG dan tulis results.json
 ```
+
+## Status Kriteria & Catatan Audit
+
+- **Kriteria**: `14/15` `tercapai`, `1/15` `belum tercapai` (`C15_PortabilityAndLogicLines`: `non_cat=2716 < 2775` setelah `tests/` dikecualikan sesuai `SIM-10`, dan `port=selftest_only`; tanpa kode pengisi).
+- **Arsip & Fixture**: `C04`, `C07`, dan `C14` dievaluasi langsung dari verifikasi trace sentinel, neraca fixture, dan `merge_scenarios.py`/`bundle_svgs.py verify`.

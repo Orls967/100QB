@@ -319,6 +319,10 @@ static void cmd_finalize(const IriaiRegistry* reg, const char* out_dir, const ch
         d2 += (double)sent_res[b + 2].poached_lost_wood_unit - p0;
         d8 += (double)sent_res[b + 8].poached_lost_wood_unit - p0;
     }
+    int fixtures_ok = (n_sent > 0 &&
+        sent_res[0].init_standing_wood_unit + sent_res[0].regrown_wood_unit -
+        sent_res[0].harvested_wood_unit - sent_res[0].poached_lost_wood_unit ==
+        sent_res[0].final_standing_wood_unit) ? 1 : 0;
     free(sent_res);
 
     double plac_diff = 0.0;
@@ -368,16 +372,23 @@ static void cmd_finalize(const IriaiRegistry* reg, const char* out_dir, const ch
     iriai_sha256_file("SPEC.md", spec_hash);
     IriaiLineCounts lc = iriai_count_c_lines(".");
 
-    char cgz[512], sgz[512];
-    snprintf(cgz, sizeof(cgz), "%s/scenarios_all.csv.gz", out_dir);
-    snprintf(sgz, sizeof(sgz), "%s/svgs_all.tar.gz", out_dir);
-    int arc_ok = file_exists(cgz) && file_exists(sgz);
+    char tr_cmd[1024];
+    snprintf(tr_cmd, sizeof(tr_cmd),
+        "gzip -dc \"%s/traces/trace_sentinel_021c.csv.gz\" 2>/dev/null | "
+        "awk -F, 'NR>1{if($1!=ps){ps=$1;pt=-1} if($2+0<pt){exit 1} pt=$2+0; n++} END{exit (n>0?0:1)}'",
+        out_dir);
+    int trace_valid = (system(tr_cmd) == 0) ? 1 : 0;
+
+    int rc_csv = system("cd ../../.. && .venv/bin/python scripts/merge_scenarios.py verify 021c >/dev/null 2>&1");
+    int rc_svg = system("cd ../../.. && .venv/bin/python scripts/bundle_svgs.py verify 021c >/dev/null 2>&1");
+    int arc_ok = (rc_csv == 0 && rc_svg == 0) ? 1 : 0;
+    int portability_in_run = 0;
 
     IriaiCriterion crit[15];
     iriai_evaluate_criteria(
-        unused_roles, min_role_use, eco_dist, &audit_sum, 1, r_par, w_par,
+        unused_roles, min_role_use, eco_dist, &audit_sum, trace_valid, r_par, w_par,
         n_res, svg_cnt, svg_types, svg_max, man_entries, hyps, vac_cnt,
-        arc_ok, (int)strlen(spec_hash), 1, lc.logic_lines_non_catalog, crit
+        arc_ok, (int)strlen(spec_hash), portability_in_run, lc.logic_lines_non_catalog, fixtures_ok, crit
     );
 
     snprintf(path, sizeof(path), "%s/results.json", out_dir);

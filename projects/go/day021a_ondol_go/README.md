@@ -20,3 +20,8 @@ make run        # full run 97.200 skenario ke ../../../outputs/day021a
 make workers    # uji paritas worker 1/2/4/8
 make verify     # verifikasi arsip CSV/SVG dan tulis results.json
 ```
+
+## Status Kriteria & Catatan Audit
+
+- **Kriteria**: `14/15` `tercapai`, `1/15` `sebagian` (`C15_PortabilityAndLogicLines`: `port=selftest_only`, `allocs=0`, `non_cat=3058 >= 2775` tanpa `*_test.go`).
+- **Arsip & Anti-Hampa**: `C04`, `C07`, dan `C14` dievaluasi langsung dari verifikasi trace sentinel, neraca fixture, dan `merge_scenarios.py`/`bundle_svgs.py verify`; `vacuous_flags = []`.

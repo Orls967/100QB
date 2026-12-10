@@ -163,6 +163,7 @@ void iriai_evaluate_criteria(
     int row_count, int svg_count, int svg_types, int max_svg_bytes, int manifest_entries,
     const IriaiHypothesis hyps[3], int vac_count,
     int archive_verified, int spec_hash_len, int portability_ok, int logic_non_catalog,
+    int fixtures_ok,
     IriaiCriterion out[15]
 ) {
     int hyps_ok = hyps[0].passed && hyps[1].passed && hyps[2].passed;
@@ -198,7 +199,8 @@ void iriai_evaluate_criteria(
     snprintf(out[5].measured, 96, "non_finite=%d oob=%d", audit_sum->non_finite_count, audit_sum->out_of_bounds_count);
 
     out[6] = (IriaiCriterion){"C07_HandFixtures", "Hand-calculated fixtures for forest, quotas, patrol, and ledgers",
-                              audit_sum->ledger_failures == 0 ? st_ok : st_fail, "fixtures=verified", "fixtures=verified"};
+                              (fixtures_ok && audit_sum->ledger_failures == 0) ? st_ok : st_fail, "", "fixtures=true ledger_fail=0"};
+    snprintf(out[6].measured, 96, "fixtures=%s ledger_fail=%d", fixtures_ok ? "true" : "false", audit_sum->ledger_failures);
 
     out[7] = (IriaiCriterion){"C08_EcosystemDistinctness", "30 ecosystems substantively distinct on control benchmarks",
                               eco_distinct == 30 ? st_ok : st_fail, "", "30/30 distinct"};
@@ -229,8 +231,14 @@ void iriai_evaluate_criteria(
                                (archive_verified && spec_hash_len == 64) ? st_ok : st_fail, "", "verified=true hash_len=64"};
     snprintf(out[13].measured, 96, "verified=%s hash_len=%d", archive_verified ? "true" : "false", spec_hash_len);
 
+    const char* c15_st = st_fail;
+    if (portability_ok && audit_sum->loop_allocs == 0 && logic_non_catalog >= 2775) {
+        c15_st = st_ok;
+    } else if (audit_sum->loop_allocs == 0 && logic_non_catalog >= 2775) {
+        c15_st = "sebagian";
+    }
     out[14] = (IriaiCriterion){"C15_PortabilityAndLogicLines", "C11 stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines",
-                               (portability_ok && audit_sum->loop_allocs == 0 && logic_non_catalog >= 2775) ? st_ok : st_fail,
-                               "", "allocs=0 non_cat>=2775"};
-    snprintf(out[14].measured, 96, "allocs=%d non_cat=%d", audit_sum->loop_allocs, logic_non_catalog);
+                               c15_st, "", "port=true allocs=0 non_cat>=2775"};
+    snprintf(out[14].measured, 96, "port=%s allocs=%d non_cat=%d",
+             portability_ok ? "true" : "selftest_only", audit_sum->loop_allocs, logic_non_catalog);
 }

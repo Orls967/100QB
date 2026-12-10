@@ -19,9 +19,9 @@
     "entities": 1020,
     "entities_per_eco": 34,
     "logic_lines_catalog": 36,
-    "logic_lines_non_catalog": 3107,
-    "logic_lines_total": 3143,
-    "logical_lines": 3107,
+    "logic_lines_non_catalog": 3058,
+    "logic_lines_total": 3094,
+    "logical_lines": 3058,
     "logical_manifest_entries": 115860,
     "manifest_entries": 115860,
     "max_svg_bytes": 1394,
@@ -34,7 +34,7 @@
     "svg_chart_types": 6,
     "svg_files": 6555,
     "svg_unique_hashes": 6555,
-    "total_lines": 3616
+    "total_lines": 3559
   },
   "criteria": [
     {
@@ -83,8 +83,8 @@
       "id": "C07_HandFixtures",
       "description": "Hand-calculated fixtures for heat dispatch, retrofit, peak balance, and ledgers",
       "status": "tercapai",
-      "measured": "fixtures=verified",
-      "threshold": "fixtures=verified"
+      "measured": "fixtures=true ledger_fail=0",
+      "threshold": "fixtures=true ledger_fail=0"
     },
     {
       "id": "C08_EcosystemDistinctness",
@@ -138,8 +138,8 @@
     {
       "id": "C15_PortabilityAndLogicLines",
       "description": "Go stdlib portability, loop_allocs=0, \u003e=2775 non-catalog logic lines",
-      "status": "tercapai",
-      "measured": "port=true allocs=0 non_cat=3107",
+      "status": "sebagian",
+      "measured": "port=selftest_only allocs=0 non_cat=3058",
       "threshold": "port=true allocs=0 non_cat\u003e=2775"
     }
   ],
@@ -407,5 +407,5 @@
   "session": "a",
   "spec_lock_hash": "ffb9b5f04d4ab5b1ada6ef299b9f89a676e4e0565d44897cfc73ba681c771307",
   "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, dan hasil merupakan asumsi model sintetis, bukan data energi atau gedung dunia nyata.",
-  "vacuous_flags": null
+  "vacuous_flags": []
 }

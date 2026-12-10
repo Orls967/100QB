@@ -34,11 +34,11 @@
     "max_svg_bytes": 1398,
     "manifest_entries": 115860,
     "logical_manifest_entries": 115860,
-    "logical_lines": 2775,
-    "logic_lines_total": 2805,
+    "logical_lines": 2733,
+    "logic_lines_total": 2763,
     "logic_lines_catalog": 30,
-    "logic_lines_non_catalog": 2775,
-    "total_lines": 3181
+    "logic_lines_non_catalog": 2733,
+    "total_lines": 3127
   },
   "determinism": {
     "det_csv_fnv1a": "e8df5b589c76685c",
@@ -75,7 +75,7 @@
     {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid with non-decreasing ticks", "status": "tercapai", "measured": "trace_valid=true", "threshold": "trace_valid=true"},
     {"id": "C05_IndependentLedgers", "description": "Forage, herd-day, and patrol-slot ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "ledger_fail=0"},
     {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0 oob=0", "threshold": "non_finite=0 oob=0"},
-    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for pasture, rotation, patrol, and ledgers", "status": "tercapai", "measured": "fixtures=verified", "threshold": "fixtures=verified"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for pasture, rotation, patrol, and ledgers", "status": "tercapai", "measured": "fixtures=true ledger_fail=0", "threshold": "fixtures=true ledger_fail=0"},
     {"id": "C08_EcosystemDistinctness", "description": "30 ecosystems substantively distinct on control benchmarks", "status": "tercapai", "measured": "distinct=30/30", "threshold": "30/30 distinct"},
     {"id": "C09_DeterminismParity", "description": "2 full runs identical; worker 1/2/4/8 hash parity", "status": "tercapai", "measured": "run_eq=true parity=true", "threshold": "run1==run2 and parity=true"},
     {"id": "C10_OutputScaleTargets", "description": "97200 scenarios, >=6555 SVGs (>=6 types, <=15360B), >=105470 manifest entries", "status": "tercapai", "measured": "rows=97200 svg=6555 man=115860", "threshold": "rows=97200 svg>=6555 man>=105470"},
@@ -83,7 +83,7 @@
     {"id": "C12_AntiVacuousAudit", "description": "No vacuous flags (|t|>1e3 or |d|>50 or zero-SE)", "status": "tercapai", "measured": "vacuous_flags=0", "threshold": "vacuous_flags=0"},
     {"id": "C13_CRNHypothesesAndPlacebo", "description": "9-policy CRN, H1/H2/H3 trade-offs, POL_1xPOL_2 interaction, and placebo negative control", "status": "tercapai", "measured": "hyps_ok=true", "threshold": "H1,H2,H3 pass & non-vacuous"},
     {"id": "C14_ArchiveAndSpecLock", "description": "CSV/SVG archives bit-verified and spec_lock_hash matches SPEC.md", "status": "tercapai", "measured": "verified=true hash_len=64", "threshold": "verified=true hash_len=64"},
-    {"id": "C15_PortabilityAndLogicLines", "description": "C++20 stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines", "status": "tercapai", "measured": "allocs=0 non_cat=2775", "threshold": "allocs=0 non_cat>=2775"}
+    {"id": "C15_PortabilityAndLogicLines", "description": "C++20 stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines", "status": "belum tercapai", "measured": "port=selftest_only allocs=0 non_cat=2733", "threshold": "port=true allocs=0 non_cat>=2775"}
   ],
   "policy_crn_summary": [
     {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_grazed_forage_unit": 264499, "mean_trampled_lost_forage_unit": 6190.75, "mean_trespass_herd_unit": 3869.57, "mean_grazing_wait_tick": 12.4807, "mean_small_flock_wait_tick": 11.6778, "mean_trespass_wait_tick": 12.2844, "mean_no_show_idle_slot_unit": 315, "mean_winter_idle_slot_unit": 5187.11, "diff_trample_vs_control": 0, "se_trample": 0, "ci95_low": 0, "ci95_high": 0, "t_stat": 0, "cohens_d": 0},

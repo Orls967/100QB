@@ -63,7 +63,8 @@ std::vector<CriterionResult> evaluate_criteria(
     const std::vector<HypothesisResult>& hyps,
     const std::vector<std::string>& vac_flags,
     bool archive_verified, const std::string& spec_hash,
-    bool portability_ok, int logic_non_catalog
+    bool portability_ok, int logic_non_catalog,
+    bool fixtures_ok
 );
 
 } // namespace allmend

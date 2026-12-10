@@ -4,7 +4,7 @@
 
 - **Nomor Hari/Sesi**: `day021b` (sesi 140, tanggal WITA `2026-12-10`)
 - **Konsep & Nama**: `S38` — **Allmend** (`projects/cpp/day021b_allmend_cpp`)
-- **Bahasa & Standar**: C++20 (`Apple clang 16.0.0 arm64`, `-std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`), `0` peringatan, pustaka standar + `std::thread`, skala `11e15`, `15/15` kriteria `tercapai`, `0` pelanggaran `check_project_standard.py`.
+- **Bahasa & Standar**: C++20 (`Apple clang 16.0.0 arm64`, `-std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off`), `0` peringatan, pustaka standar + `std::thread`, skala `11e15`, `14/15` kriteria `tercapai`, `1/15` `belum tercapai` (`C15`), `0` pelanggaran `check_project_standard.py`.
 - **Hash Determinisme & Kunci SPEC**:
   - `spec_lock_hash`: `8d237f85a0e6ca6b2adf0ddad2b09b0a57925c20c6240866d92c9ce3e12030a6`
   - `det_csv_fnv1a`: `e8df5b589c76685c`
@@ -53,7 +53,7 @@ Proyek dimodularisasi ke dalam `include/*.hpp`, `src/*.cpp`, dan `tests/selftest
 
 ## 7. Ringkasan 15 Kriteria & Metrik Baris Logika
 
-- **HASIL**: `15/15` kriteria berstatus `tercapai` (`C01`–`C15`), `0` `belum tercapai`, `0` `hampa`.
+- **HASIL**: `14/15` kriteria berstatus `tercapai`, `1/15` berstatus `belum tercapai` (`C15_PortabilityAndLogicLines`), `0` `sebagian`, `0` `hampa`.
 
 | Kriteria | Status | Nilai Terukur | Ambang SPEC |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Proyek dimodularisasi ke dalam `include/*.hpp`, `src/*.cpp`, dan `tests/selftest
 | `C04_ReferenceTrace` | `tercapai` | `trace_valid=true` | `trace_valid=true` |
 | `C05_IndependentLedgers` | `tercapai` | `ledger_fail=0` | `ledger_fail=0` |
 | `C06_FiniteBounds` | `tercapai` | `non_finite=0 oob=0` | `non_finite=0 oob=0` |
-| `C07_HandFixtures` | `tercapai` | `fixtures=verified` | `fixtures=verified` |
+| `C07_HandFixtures` | `tercapai` | `fixtures=true ledger_fail=0` | `fixtures=true ledger_fail=0` |
 | `C08_EcosystemDistinctness` | `tercapai` | `distinct=30/30` | `30/30 distinct` |
 | `C09_DeterminismParity` | `tercapai` | `run_eq=true parity=true` | `run1==run2 and parity=true` |
 | `C10_OutputScaleTargets` | `tercapai` | `rows=97200 svg=6555 man=115860` | `rows=97200 svg>=6555 man>=105470` |
@@ -71,9 +71,9 @@ Proyek dimodularisasi ke dalam `include/*.hpp`, `src/*.cpp`, dan `tests/selftest
 | `C12_AntiVacuousAudit` | `tercapai` | `vacuous_flags=0` | `vacuous_flags=0` |
 | `C13_CRNHypothesesAndPlacebo` | `tercapai` | `hyps_ok=true` | `H1,H2,H3 pass & non-vacuous` |
 | `C14_ArchiveAndSpecLock` | `tercapai` | `verified=true hash_len=64` | `verified=true hash_len=64` |
-| `C15_PortabilityAndLogicLines` | `tercapai` | `allocs=0 non_cat=2775` | `allocs=0 non_cat>=2775` |
+| `C15_PortabilityAndLogicLines` | `belum tercapai` | `port=selftest_only allocs=0 non_cat=2733` | `port=true allocs=0 non_cat>=2775` |
 
-- **Hitungan Baris C++20**: `logic_lines_total = 2.805`, `logic_lines_catalog = 30`, `logic_lines_non_catalog = 2.775` (`>= 2.775`), `total_lines = 3.181`.
+- **Hitungan Baris C++20 (produksi non-tes)**: `logic_lines_total = 2.763`, `logic_lines_catalog = 30`, `logic_lines_non_catalog = 2.733` (`< 2.775`, jujur tanpa kode pengisi setelah `tests/` dikecualikan sesuai `SIM-10`), `total_lines = 3.127`.
 - **Arsip & SVG**: `scenarios_all.csv.gz` (`4,0 MB`), `svgs_all.tar.gz` (`468 KB`, `6.555` SVG, `6` jenis grafik: `bar`, `line`, `scatter`, `heatmap`, `radar`, `fan`, ukuran `444`–`1.398` byte, median `664` byte, `6.555` hash unik), `traces/trace_sentinel_021b.csv.gz` (`48 KB`, `11.880` rekaman), `manifest_entries = 115.860` (`>= 105.470`). Contoh SVG terlacak: [fig_0000_t0.svg](../../outputs/day021b/svgs/fig_0000_t0.svg) s.d. [fig_0005_t5.svg](../../outputs/day021b/svgs/fig_0005_t5.svg).
 
 ## 8. Benchmark 30 Ekosistem & Kinerja Runtime
@@ -83,47 +83,53 @@ Proyek dimodularisasi ke dalam `include/*.hpp`, `src/*.cpp`, dan `tests/selftest
 
 ## 9. Landasan Teori & Mekanisme Kode (36 Butir Unik)
 
-1. **PRNG SplitMix64 Seeder**: `splitmix64_step` menginisialisasi status 256-bit bebas korelasi awal antar-skenario.
-2. **PRNG xoshiro256++ Per Jalur**: `Xoshiro256pp::next_u64` menjamin aliran acak independen per thread tanpa kunci bersama.
-3. **Pencegahan Kontraksi FMA**: flag kompilator `-ffp-contract=off` menjamin paritas bit antara `-O0` dan `-O2` pada `arm64`.
-4. **Derau Pasangan Deterministik**: `pair_noise` mencampur `(i, j, scenario_id)` secara deterministik untuk kedua arah pasangan.
-5. **Hash FNV-1a 64-Bit**: `FNV1a::write_bytes` memakai basis `14695981039346656037` dan prima `1099511628211` atas byte CSV.
-6. **Pemformatan Angka Bebas Lokal**: `append_i64` dan `append_fixed` menulis angka desimal tetap tanpa ketergantungan lokal.
-7. **Transformasi Box–Muller Normal**: `Xoshiro256pp::normal` membangkitkan guncangan cuaca sintetis `weather_shock`.
-8. **Proses Kedatangan Poisson**: `Xoshiro256pp::poisson` memodelkan kedatangan kawanan dan kejutan pagar tiap tick.
-9. **Durasi Rotasi Gamma**: `Xoshiro256pp::gamma` (Marsaglia–Tsang) menskalakan kapasitas rotasi dan pemulihan petak.
-10. **Fraksi Awal Beta**: `Xoshiro256pp::beta` membagi variabilitas biomassa awal antar-10 klaster padang.
-11. **Kerusakan Pagar Weibull**: `Xoshiro256pp::weibull` menentukan tick gangguan acak pada skenario nominal.
-12. **Pembangkitan Katalog Ringkas**: `build_registry` membentuk `330` peran dari `22` keluarga × `15` peran secara algoritmik.
-13. **Cakupan Peran Merata (`>= 3×`)**: `build_registry` dan `verify_registry` menjamin seluruh `330` peran terpakai minimal 3 entitas.
-14. **Graf Padang Bersama Eksplisit**: `build_registry` mengisi `route_matrix` berdasar sektor padang, air, kawanan, batas, dan patroli.
-15. **Penugasan Klaster Deterministik**: `build_registry` memetakan entitas ke `CLU_0`–`CLU_9` secara deterministik tanpa hash pasangan.
-16. **Tata Letak Struct-of-Arrays (SoA)**: `ent_forage_cap`, `ent_trample_sens`, dan `route_matrix` mempercepat akses hot-loop.
-17. **Koordinat Grid Faktorial CRN**: `decode_scenario` menurunkan `base_seed` dari sel non-kebijakan agar 9 kebijakan berbagi CRN.
+1. **Penebaran Benih Padang via SplitMix64**: `splitmix64_step` memecah indeks skenario penggembalaan menjadi register awal 256-bit agar musim rumput antar-sel tidak berkorelasi.
+2. **Aliran Xoshiro256++ Khusus Thread C++20**: `Xoshiro256pp::next_u64` menyediakan generator privat per `std::thread` tanpa sinkronisasi kunci saat mensimulasikan kawanan ternak.
+3. **Penonaktifan FMA Tingkat Kompilator Clang**: opsi `-ffp-contract=off` memastikan aritmetika biomassa rumput identik bit-demi-bit antara kompilasi `-O0` dan `-O2`.
+4. **Derau Interaksi Lintas Petak Padang**: `pair_noise` mengkombinasikan indeks kawanan `(i, j)` dan kode skenario guna memberi gangguan berarah pada pasangan petak.
+5. **Ringkasan Hash FNV-1a atas Tabel Padang**: `FNV1a::write_bytes` mengompresi aliran teks keluaran gembala menjadi nilai 64-bit pembanding lintas eksekusi.
+6. **Penulis Numerik Tetap Tanpa Locale C++**: `append_i64` dan `append_fixed` mengonversi satuan pakan ke karakter ASCII secara langsung menghindari biaya `std::ostringstream`.
+7. **Gangguan Curah Hujan Gaussian Box–Muller**: `Xoshiro256pp::normal` memproduksi deviasi cuaca padang `weather_shock` yang mengguncang laju tumbuh rumput.
+8. **Lonjakan Kedatangan Kawanan Poisson**: `Xoshiro256pp::poisson` membangkitkan jumlah rombongan ternak liar dan insiden bobol pagar pada setiap langkah waktu.
+9. **Distribusi Waktu Pemulihan Petak Gamma**: `Xoshiro256pp::gamma` berbasis Marsaglia–Tsang mengatur variasi kecepatan pemulihan lahan serta kapasitas rotasi gembala.
+10. **Sebaran Biomassa Awal Klaster Beta**: `Xoshiro256pp::beta` mendiferensiasi kepadatan rumput permulaan pada sepuluh zona ketinggian padang alpen.
+11. **Waktu Rusak Pagar Pembatas Weibull**: `Xoshiro256pp::weibull` memilih momen kerusakan pagar acak yang memicu gelombang penyusupan kawanan luar.
+12. **Konstruksi Katalog Peran Gembala Terkompresi**: `build_registry` merangkai 330 peran operasional padang bersama secara algoritmik dari 22 rumpun dan 15 tingkatan.
+13. **Distribusi Merata Penjaga & Peternak (`>= 3×`)**: `verify_registry` memastikan tiada satu pun dari 330 peran padang yang diwakili kurang dari tiga entitas.
+14. **Topologi Rute Padang, Air, dan Batas**: `build_registry` menyusun `route_matrix` eksplisit yang membedakan koridor rotasi, akses sumber air, dan jalur patroli pagar.
+15. **Klasifikasi Sepuluh Zona Padang Deterministik**: `build_registry` menempatkan 1.020 entitas ke klaster ketinggian `CLU_0`–`CLU_9` menurut aturan modular deterministik.
+16. **Susunan Memori SoA untuk Kapasitas Pakan**: `ent_forage_cap`, `ent_trample_sens`, dan `route_matrix` ditata paralel agar vektorisasi loop panas padang efisien.
+17. **Sinkronisasi Benih CRN Lintas Kebijakan Allmend**: `decode_scenario` mengikat `base_seed` pada koordinat non-kebijakan sehingga 9 rezim aturan diuji pada kekeringan identik.
 18. **Profil Kapasitas Terpadu**: `capacity_profile` menyatukan daya dukung rumput, jerami musim dingin, debit air, dan slot patroli.
 19. **Pengali Kekeringan Klaster**: `cluster_drought_multiplier` mengkopel `GROW_4`, `D1`, `D3`, dan `D8` per klaster padang.
 20. **Penyangga Jerami Musim Dingin**: `hay_reserve_buffer_factor` memodelkan pengurangan cadangan `D7` dan subsidi `POL_7`.
 21. **Pertumbuhan & Injakan Padang**: `GrowAndGrazePasture` menghitung `regrown_forage`, `grazed_forage`, dan `trampled_lost_forage`.
 22. **Iuran Gembala Dinamis (`POL_1`)**: `GrowAndGrazePasture` menekan permintaan saat stok menipis sekaligus memengaruhi kepadatan rotasi.
 23. **Penutupan Petak Istirahat (`POL_2`)**: `RotateHerdsAndWater` membatasi porsi kawanan kecil (`24%`) sehingga menurunkan injakan tetapi menaikkan `small_flock_wait_tick`.
-24. **Fungsi Prioritas Enam Aturan**: `compute_rotation_priority` mengimplementasikan 6 rumus skor berbeda untuk `RULE_0`–`RULE_5`.
+24. **Enam Formula Skoring Rotasi Padang**: `compute_rotation_priority` membedakan enam kaidah urutan masuk petak `RULE_0`–`RULE_5` berdasar ukuran kawanan dan antrean.
 25. **Deteksi Pelanggaran Batas**: `RotateHerdsAndWater` menghitung `trespass_herd_unit` dari limpahan antrean saat `D2`/`D5`/`D9`.
 26. **Penegakan Patroli & Slot Hilang**: `EnforceBordersAndPatrol` memisahkan `no_show_idle_slot_unit` (`POL_5`) dan `winter_idle_slot_unit` (`POL_4`/`POL_3`).
-27. **Pembatasan Rollover Slot Patroli**: `run_scenario` membatasi sisa slot di `base_patrol_slot` sehingga kelebihan kedaluwarsa menjadi `idle_lost_slot_unit`.
-28. **Audit Bitmap All-Pairs Pra-Alokasi**: `EvaluateAllPairs` menandai `BITMAP_WORDS = 16.257` kata `uint64_t` dengan `loop_allocs = 0`.
-29. **Verifikasi Nol Alokasi via `operator new`**: `tests/selftest.cpp` menimpa `operator new` untuk membuktikan `g_alloc_count == 0` selama `EvaluateAllPairs`.
-30. **Evaluasi Pasangan Tanpa Jalur**: `EvaluateAllPairs` tetap mengevaluasi pasangan `NoProcessRoute` dengan kontribusi atribut dan derau deterministik.
-31. **Paralelisme `std::thread` Statis**: `run_parallel` membagi `97.200` skenario ke `1/2/4/8` thread dan menggabungkan berurut ID.
-32. **Audit Kolom Konstan Terpisah**: `audit_all_scenarios` mengecualikan 4 kolom bukti audit saat memeriksa `constant_columns == 0`.
-33. **Invarian Nol Residu Tiga Neraca**: `run_scenario` memverifikasi konservasi `forage_ledger_ok`, `herd_ledger_ok`, dan `slot_ledger_ok`.
-34. **SHA-256 Mandiri C++20**: `sha256_file` menghitung `spec_lock_hash` langsung dari `SPEC.md` tanpa pustaka eksternal.
-35. **Evaluasi Kriteria & Anti-Hampa**: `evaluate_criteria`, `compute_policy_crn`, dan `evaluate_hypotheses` menandai `hampa` bila `SE < 1e-6` atau `|t| > 1e3`.
-36. **Enam Struktur Grafik SVG Unik**: `generate_all_svgs` menghasilkan `bar`, `line`, `scatter`, `heatmap`, `radar`, dan `fan` berhash unik.
+27. **Pemangkasan Sisa Slot Patroli Pagar**: `run_scenario` membatasi akumulasi jadwal penjaga pada plafon `base_patrol_slot` sehingga kelebihan jam gugur ke `idle_lost_slot_unit`.
+28. **Verifikasi Pasangan Allmend dengan Bitmap Statis**: `EvaluateAllPairs` mengisi 16.257 kata `uint64_t` tanpa alokasi dinamis untuk mengaudit 1.039.380 pasangan terarah.
+29. **Penyadapan `operator new` untuk Nol Alokasi**: `tests/selftest.cpp` menimpa alokator global C++20 guna membuktikan `g_alloc_count == 0` sepanjang evaluasi pasangan.
+30. **Penilaian Pasangan Lintas Lembah Tanpa Jalur**: `EvaluateAllPairs` tetap menghitung skor pasangan `NoProcessRoute` berdasar kepekaan injakan serta derau pasangan.
+31. **Pembagian Kerja Paralel `std::thread`**: `run_parallel` memetakan 97.200 sel padang ke 1/2/4/8 utas eksekusi lalu menggabungkan hasilnya menurut urutan ID.
+32. **Saringan Metrik Konstan Khusus Padang**: `audit_all_scenarios` memverifikasi dinamika seluruh kolom pakan, kawanan, dan patroli di luar empat kolom audit tetap.
+33. **Kekekalan Tiga Neraca Padang Bersama**: `run_scenario` memeriksa nol residu pada neraca rumput (`forage_ledger_ok`), antrean kawanan (`herd_ledger_ok`), dan patroli (`slot_ledger_ok`).
+34. **Implementasi SHA-256 Mandiri untuk Kunci SPEC**: `sha256_file` menghitung digest 256-bit `SPEC.md` Allmend langsung dalam C++20 tanpa ketergantungan OpenSSL.
+35. **Pengawal Anti-Hampa Hipotesis CRN Allmend**: `evaluate_criteria`, `compute_policy_crn`, dan `evaluate_hypotheses` mencegah pelolosan palsu saat `SE < 1e-6`, `|t| > 1e3`, atau `|d| > 50`.
+36. **Pembangkit Enam Ragam Grafik SVG Padang**: `generate_all_svgs` merender bagan batang, kurva waktu, sebaran injakan, matriks panas, radar klaster, dan kipas kuantil berhash unik.
 
 ## 10. Deviasi & Catatan Kepatuhan
 
 1. **Batas Commit**: `RULES.md` menyebut 30–50 commit sedangkan standar sesi `day021b` membatasi `<= 15` commit; aturan sesi `day021b` (`<= 15` commit) dipatuhi.
 2. **Trace Sentinel**: Gabungan trace sentinel (`360` skenario, `11.880` rekaman) dikompres menjadi `traces/trace_sentinel_021b.csv.gz` (`48 KB`, jauh di bawah batas `5 MB`).
+
+### Errata / Catatan Audit Day 21
+
+1. **F-05 (`logic_lines_non_catalog = 2.733 < 2.775`)**: Sebelum perbaikan audit, `count_cpp_lines` di `src/audit.cpp` ikut menghitung berkas `tests/selftest.cpp` sehingga tercatat `2.775`. Setelah `tests/` dikecualikan sesuai `SIM-10` (hanya `include/` + `src/`), jumlah baris logika produksi non-katalog adalah `2.733` (`< 2.775`). Sesuai aturan larangan kode pengisi (*no padding*), kode tidak ditambah demi mengejar ambang; `C15_PortabilityAndLogicLines` dibiarkan berstatus `belum tercapai` (`14/15 tercapai, 1 belum tercapai`).
+2. **F-02 & F-08 (Pemeriksaan nyata jalur `verify`)**: Nilai literal `true` di `src/main.cpp` telah diganti dengan validasi nyata `trace_sentinel_021b.csv.gz` (`C04`), eksekusi ulang skenario sentinel & verifikasi 3 neraca (`C07`), serta pemanggilan `merge_scenarios.py verify 021b` dan `bundle_svgs.py verify 021b` (`C14`). Uji portabilitas kompilasi ulang (`-O0` vs `-O2` dan salinan `/tmp`) hanya dilakukan saat `selftest`/verifikasi manual sehingga tercatat `port=selftest_only` pada `C15`.
+3. **F-04 (Arketipe kebijakan bersama)**: Diakui bahwa kerangka 9 kebijakan (`POL_0`–`POL_8`), 3 hipotesis (`H1`–`H3`), dan tata letak 36 kolom CSV seragam dengan `21a` dan `21c`; sesi sim mendatang wajib berbeda mekanisme kebijakan dan struktur dinamikanya.
 
 ## 11. Penutupan & Verifikasi Akhir
 

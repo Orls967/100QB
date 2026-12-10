@@ -168,7 +168,8 @@ std::vector<CriterionResult> evaluate_criteria(
     const std::vector<HypothesisResult>& hyps,
     const std::vector<std::string>& vac_flags,
     bool archive_verified, const std::string& spec_hash,
-    bool portability_ok, int logic_non_catalog
+    bool portability_ok, int logic_non_catalog,
+    bool fixtures_ok
 ) {
     auto st_b = [](bool ok) -> std::string { return ok ? "tercapai" : "belum tercapai"; };
     bool hyps_ok = hyps.size() == 3 && hyps[0].passed && hyps[1].passed && hyps[2].passed;
@@ -193,7 +194,9 @@ std::vector<CriterionResult> evaluate_criteria(
                    "non_finite=" + std::to_string(audit_sum.non_finite_count) + " oob=" + std::to_string(audit_sum.out_of_bounds_count),
                    "non_finite=0 oob=0"});
     res.push_back({"C07_HandFixtures", "Hand-calculated fixtures for pasture, rotation, patrol, and ledgers",
-                   st_b(audit_sum.ledger_failures == 0), "fixtures=verified", "fixtures=verified"});
+                   st_b(fixtures_ok && audit_sum.ledger_failures == 0),
+                   std::string("fixtures=") + (fixtures_ok ? "true" : "false") + " ledger_fail=" + std::to_string(audit_sum.ledger_failures),
+                   "fixtures=true ledger_fail=0"});
     res.push_back({"C08_EcosystemDistinctness", "30 ecosystems substantively distinct on control benchmarks",
                    st_b(eco_distinct == 30), "distinct=" + std::to_string(eco_distinct) + "/30", "30/30 distinct"});
     res.push_back({"C09_DeterminismParity", "2 full runs identical; worker 1/2/4/8 hash parity",
@@ -214,10 +217,18 @@ std::vector<CriterionResult> evaluate_criteria(
                    st_b(archive_verified && spec_hash.size() == 64),
                    std::string("verified=") + (archive_verified ? "true" : "false") + " hash_len=" + std::to_string(spec_hash.size()),
                    "verified=true hash_len=64"});
+    std::string c15_st = "belum tercapai";
+    if (portability_ok && audit_sum.loop_allocs == 0 && logic_non_catalog >= 2775) {
+        c15_st = "tercapai";
+    } else if (audit_sum.loop_allocs == 0 && logic_non_catalog >= 2775) {
+        c15_st = "sebagian";
+    }
     res.push_back({"C15_PortabilityAndLogicLines", "C++20 stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines",
-                   st_b(portability_ok && audit_sum.loop_allocs == 0 && logic_non_catalog >= 2775),
-                   "allocs=" + std::to_string(audit_sum.loop_allocs) + " non_cat=" + std::to_string(logic_non_catalog),
-                   "allocs=0 non_cat>=2775"});
+                   c15_st,
+                   std::string("port=") + (portability_ok ? "true" : "selftest_only") +
+                   " allocs=" + std::to_string(audit_sum.loop_allocs) +
+                   " non_cat=" + std::to_string(logic_non_catalog),
+                   "port=true allocs=0 non_cat>=2775"});
     return res;
 }
 

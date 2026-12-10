@@ -302,8 +302,8 @@ static void count_file_lines(const char* path, int is_reg, IriaiLineCounts* lc) 
 IriaiLineCounts iriai_count_c_lines(const char* root_dir) {
     IriaiLineCounts lc;
     memset(&lc, 0, sizeof(lc));
-    const char* dirs[3] = {"include", "src", "tests"};
-    for (int d = 0; d < 3; ++d) {
+    const char* dirs[2] = {"include", "src"};
+    for (int d = 0; d < 2; ++d) {
         char dpath[512];
         snprintf(dpath, sizeof(dpath), "%s/%s", root_dir, dirs[d]);
         DIR* dp = opendir(dpath);

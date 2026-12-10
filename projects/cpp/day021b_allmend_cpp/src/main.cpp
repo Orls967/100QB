@@ -292,14 +292,54 @@ void cmd_finalize(const Registry& reg, const std::string& out_dir, const std::st
 
     std::string spec_hash = sha256_file("SPEC.md");
     auto lc = count_cpp_lines(".");
-    bool arc_ok = std::filesystem::exists(out_dir + "/scenarios_all.csv.gz") &&
-                  std::filesystem::exists(out_dir + "/svgs_all.tar.gz");
+
+    // Real sentinel fixture check (exact integer forage ledger conservation)
+    bool fixtures_ok = !sent_res.empty() &&
+        (sent_res[0].init_forage_unit + sent_res[0].regrown_forage_unit -
+         sent_res[0].grazed_forage_unit - sent_res[0].trampled_lost_forage_unit ==
+         sent_res[0].final_forage_unit);
+
+    // Real trace_sentinel_021b.csv.gz gzip integrity + non-decreasing tick check
+    bool trace_valid = false;
+    {
+        std::string tr_path = out_dir + "/traces/trace_sentinel_021b.csv.gz";
+        if (std::filesystem::exists(tr_path) && std::filesystem::file_size(tr_path) > 0) {
+            std::string cmd = "gzip -dc \"" + tr_path + "\"";
+            FILE* pp = popen(cmd.c_str(), "r");
+            if (pp) {
+                char line[512];
+                int rows = 0, prev_sc = -1, prev_tk = -1;
+                bool mono = true;
+                if (std::fgets(line, sizeof(line), pp)) {
+                    while (std::fgets(line, sizeof(line), pp)) {
+                        int sc = 0, tk = 0;
+                        if (std::sscanf(line, "%d,%d", &sc, &tk) == 2) {
+                            if (sc != prev_sc) { prev_sc = sc; prev_tk = -1; }
+                            if (tk < prev_tk) { mono = false; break; }
+                            prev_tk = tk;
+                            rows++;
+                        }
+                    }
+                }
+                int rc = pclose(pp);
+                trace_valid = (rc == 0 && mono && rows > 0);
+            }
+        }
+    }
+
+    // Real bit-verification of CSV and SVG archives via repo verifier scripts
+    int rc_csv = std::system("cd ../../.. && .venv/bin/python scripts/merge_scenarios.py verify 021b >/dev/null 2>&1");
+    int rc_svg = std::system("cd ../../.. && .venv/bin/python scripts/bundle_svgs.py verify 021b >/dev/null 2>&1");
+    bool arc_ok = (rc_csv == 0 && rc_svg == 0);
+
+    // -O0 vs -O2 portability requires separate compilation outside this binary
+    bool portability_in_run = false;
 
     auto criteria = evaluate_criteria(
         unused_roles, min_role_use, eco_distinct,
-        audit_sum, true, r_par, w_par,
+        audit_sum, trace_valid, r_par, w_par,
         static_cast<int>(results.size()), svg_cnt, svg_types, svg_max, man_entries,
-        hyps, vac_flags, arc_ok, spec_hash, true, lc.logic_lines_non_catalog
+        hyps, vac_flags, arc_ok, spec_hash, portability_in_run, lc.logic_lines_non_catalog, fixtures_ok
     );
 
     std::ostringstream js;

@@ -2,12 +2,14 @@ package main
 
 import (
 	"bufio"
+	"compress/gzip"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strconv"
@@ -196,13 +198,50 @@ func runFinalize(reg *registry.Registry, outDir, smallOut string) {
 	auditSum := audit.AuditAllScenarios(results, 0, holeOK, sensOK)
 	crnSum, crnVac := stats.ComputePolicyCRN(results)
 	hyps, hypVac := stats.EvaluateHypotheses(results)
-	vacFlags := append(crnVac, hypVac...)
+	vacFlags := make([]string, 0, len(crnVac)+len(hypVac))
+	vacFlags = append(vacFlags, crnVac...)
+	vacFlags = append(vacFlags, hypVac...)
 
 	// Evaluate POL_1 x POL_2 interaction and placebo on sentinel cells
 	sentinel := scenarios.SentinelCells()
 	sentRes := model.RunParallel(reg, sentinel, 4)
 	inter := evalInteraction(sentRes)
 	placebo := evalPlacebo(reg, sentinel)
+
+	// Real sentinel fixture check (exact integer heat conservation)
+	fixturesOK := len(sentRes) > 0 &&
+		(sentRes[0].InitBufHeatUnit+sentRes[0].GeneratedHeatUnit-sentRes[0].DeliveredHeatUnit-sentRes[0].PipeLossHeatUnit == sentRes[0].FinalBufHeatUnit)
+
+	// Real trace_sentinel_021a.csv.gz non-decreasing tick check per scenario
+	traceValid := false
+	if tf, err := os.Open(filepath.Join(outDir, "traces", "trace_sentinel_021a.csv.gz")); err == nil {
+		if gz, gerr := gzip.NewReader(tf); gerr == nil {
+			sc := bufio.NewScanner(gz)
+			rows, prevTick, prevScen := 0, -1, ""
+			monoOK := true
+			if sc.Scan() { // header
+				for sc.Scan() {
+					flds := strings.Split(sc.Text(), ",")
+					if len(flds) >= 2 {
+						if flds[0] != prevScen {
+							prevScen = flds[0]
+							prevTick = -1
+						}
+						tk, terr := strconv.Atoi(flds[1])
+						if terr != nil || tk < prevTick {
+							monoOK = false
+							break
+						}
+						prevTick = tk
+						rows++
+					}
+				}
+			}
+			traceValid = monoOK && rows > 0
+			_ = gz.Close()
+		}
+		_ = tf.Close()
+	}
 
 	run1Hash := readTrimmed(filepath.Join(outDir, "run1_hash.txt"))
 	run2Hash := readTrimmed(filepath.Join(outDir, "run2_hash.txt"))
@@ -239,15 +278,21 @@ func runFinalize(reg *registry.Registry, outDir, smallOut string) {
 	lc, err := audit.CountGoLines(".")
 	must(err)
 
-	_, csvGzErr := os.Stat(filepath.Join(outDir, "scenarios_all.csv.gz"))
-	_, svgTarErr := os.Stat(filepath.Join(outDir, "svgs_all.tar.gz"))
-	archiveVerified := csvGzErr == nil && svgTarErr == nil
+	// Real bit-verification of compressed CSV and SVG archives via repo verifier scripts
+	cmdCSV := exec.Command("../../../.venv/bin/python", "../../../scripts/merge_scenarios.py", "verify", "021a")
+	cmdCSV.Dir = "."
+	cmdSVG := exec.Command("../../../.venv/bin/python", "../../../scripts/bundle_svgs.py", "verify", "021a")
+	cmdSVG.Dir = "."
+	archiveVerified := (cmdCSV.Run() == nil) && (cmdSVG.Run() == nil)
+
+	// -gcflags=all=-N -l portability requires separate compilation outside this binary
+	portabilityInRun := false
 
 	criteria := stats.EvaluateCriteria(
 		unusedRoles, minRoleUse, ecoDistinct,
-		auditSum, true, runParityOK, workerParityOK,
+		auditSum, traceValid, runParityOK, workerParityOK,
 		len(results), svgSum.Count, svgSum.ChartTypes, svgSum.MaxBytes, manDoc.LogicalManifestEntries,
-		hyps, vacFlags, archiveVerified, specLockHash, true, lc.LogicLinesNonCatalog,
+		hyps, vacFlags, archiveVerified, specLockHash, portabilityInRun, lc.LogicLinesNonCatalog, fixturesOK,
 	)
 
 	doc := map[string]any{

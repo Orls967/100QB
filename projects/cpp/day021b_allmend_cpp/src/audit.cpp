@@ -144,7 +144,7 @@ AllPairsAuditSummary audit_all_scenarios(
 LineCounts count_cpp_lines(const std::string& root_dir) {
     LineCounts lc{};
     namespace fs = std::filesystem;
-    for (const char* sub : {"include", "src", "tests"}) {
+    for (const char* sub : {"include", "src"}) {
         fs::path dir = fs::path(root_dir) / sub;
         if (!fs::exists(dir)) continue;
         for (const auto& entry : fs::directory_iterator(dir)) {

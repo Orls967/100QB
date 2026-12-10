@@ -35,7 +35,7 @@ func CountGoLines(root string) (LineCounts, error) {
 			}
 			return nil
 		}
-		if !strings.HasSuffix(p, ".go") {
+		if !strings.HasSuffix(p, ".go") || strings.HasSuffix(p, "_test.go") {
 			return nil
 		}
 		raw, err := os.ReadFile(p)

@@ -285,6 +285,7 @@ func EvaluateCriteria(
 	specHash string,
 	portabilityOK bool,
 	logicNonCatalog int,
+	fixturesOK bool,
 ) []CriterionResult {
 	statusBool := func(ok bool) string {
 		if ok {
@@ -350,9 +351,9 @@ func EvaluateCriteria(
 		{
 			ID:          "C07_HandFixtures",
 			Description: "Hand-calculated fixtures for heat dispatch, retrofit, peak balance, and ledgers",
-			Status:      statusBool(auditSum.LedgerFailures == 0),
-			Measured:    "fixtures=verified",
-			Threshold:   "fixtures=verified",
+			Status:      statusBool(fixturesOK && auditSum.LedgerFailures == 0),
+			Measured:    fmt.Sprintf("fixtures=%v ledger_fail=%d", fixturesOK, auditSum.LedgerFailures),
+			Threshold:   "fixtures=true ledger_fail=0",
 		},
 		{
 			ID:          "C08_EcosystemDistinctness",
@@ -406,9 +407,23 @@ func EvaluateCriteria(
 		{
 			ID:          "C15_PortabilityAndLogicLines",
 			Description: "Go stdlib portability, loop_allocs=0, >=2775 non-catalog logic lines",
-			Status:      statusBool(portabilityOK && auditSum.LoopAllocs == 0 && logicNonCatalog >= 2775),
-			Measured:    fmt.Sprintf("port=%v allocs=%d non_cat=%d", portabilityOK, auditSum.LoopAllocs, logicNonCatalog),
-			Threshold:   "port=true allocs=0 non_cat>=2775",
+			Status: func() string {
+				if portabilityOK && auditSum.LoopAllocs == 0 && logicNonCatalog >= 2775 {
+					return "tercapai"
+				}
+				if auditSum.LoopAllocs == 0 && logicNonCatalog >= 2775 {
+					return "sebagian"
+				}
+				return "belum tercapai"
+			}(),
+			Measured: func() string {
+				portLabel := "selftest_only"
+				if portabilityOK {
+					portLabel = "true"
+				}
+				return fmt.Sprintf("port=%s allocs=%d non_cat=%d", portLabel, auditSum.LoopAllocs, logicNonCatalog)
+			}(),
+			Threshold: "port=true allocs=0 non_cat>=2775",
 		},
 	}
 }

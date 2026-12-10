@@ -67,6 +67,7 @@ void iriai_evaluate_criteria(
     int row_count, int svg_count, int svg_types, int max_svg_bytes, int manifest_entries,
     const IriaiHypothesis hyps[3], int vac_count,
     int archive_verified, int spec_hash_len, int portability_ok, int logic_non_catalog,
+    int fixtures_ok,
     IriaiCriterion out[15]
 );
 
