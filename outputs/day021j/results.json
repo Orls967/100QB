@@ -1,0 +1,55 @@
+{
+  "project": "day021j_eunomia_barrier",
+  "seed": 2026121009,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "8f8c6a25773bc34e51da7892fd2240e004eea63463b3ff19b403c5886497297f",
+  "grid_checksum_fnv1a": "0x379b816711ae8f37",
+  "data_source": "synthetic",
+  "anchors": [
+    {"id": "A1_ReinerRubinstein_BGK", "kind": "anchor", "title": "Identitas batas Reiner-Rubinstein & konstanta BGK beta", "method": "exact", "anchor_value": 0.5825971579, "estimate": 0.582597157939, "abs_error": 3.901046152777e-11, "tolerance": 1.000000000000e-08, "status": "tercapai"},
+    {"id": "A2_Quad_vs_CRR", "kind": "anchor", "title": "Kuadratur diskret vs pohon binomial CRR (DOC H=90, m=16)", "method": "independent_method", "anchor_value": 9.48659235374, "estimate": 9.48386498753, "abs_error": 2.727366209282e-03, "tolerance": 5.000000000000e-03, "status": "tercapai"},
+    {"id": "A3_MC_vs_Quad", "kind": "anchor", "title": "MC diskret vs kuadratur diskret (DOC H=90 & UOC H=125, m=64)", "method": "independent_method", "anchor_value": 9.12922065627, "estimate": 9.12459906701, "abs_error": 5.173326674659e-03, "tolerance": 2.000000000000e-02, "status": "tercapai"},
+    {"id": "A4_Monotonicity", "kind": "anchor", "title": "Monotonisitas harga diskret menuju batas kontinu (m=8..256)", "method": "analytic", "anchor_value": 8.66547165825, "estimate": 8.91202830739, "abs_error": 2.465566491472e-01, "tolerance": 1.000000000000e+00, "status": "tercapai"}
+  ],
+  "hypotheses": [
+    {"id": "H1_UnshiftedOrderHalf", "title": "Orde konvergensi kontinu unshifted ~ 0.5 & bias positif signifikan", "status": "tercapai", "measured": 0.417960113924, "threshold": 0.5, "se": 7.930172764206e-03, "t_stat": 79.0412934153, "cohen_d": 13.9726586419},
+    {"id": "H2_BGKOrderOne", "title": "Lonjakan orde konvergensi BGK dari 1/2 ke 1 pada DOC H=90", "status": "belum tercapai", "measured": 1.50729818966, "threshold": 1, "se": 9.978552611674e-03, "t_stat": 77.9688704084, "cohen_d": 13.7830792468},
+    {"id": "H3_UOCShiftDirection", "title": "Pergeseran +beta pada UOC H=125 m=32 menurunkan galat, -beta memperbesar", "status": "tercapai", "measured": 0.467684869507, "threshold": 0, "se": 1.532286011213e-02, "t_stat": 30.5220347954, "cohen_d": 5.39558444485},
+    {"id": "H4_NearBarrierDegradation", "title": "Degradasi asimtotik BGK dekat barrier (H=99 vs H=90, m=8)", "status": "tercapai", "measured": 0.661127118332, "threshold": 0, "se": 1.976073875072e-02, "t_stat": 33.4565993039, "cohen_d": 8.36414982597},
+    {"id": "H5_PlaceboFarBarrier", "title": "Kontrol negatif plasebo PLB_FAR (H=20) tanpa bias palsu", "status": "tercapai", "measured": 2.76278555589e-10, "threshold": 0.0001, "se": 2.734864599020e-03, "t_stat": 1.08805824004, "cohen_d": 0.192343339965}
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 13,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {"id": "K01", "title": "Jangkar A1: Identitas batas Reiner-Rubinstein & konstanta BGK", "status": "tercapai", "measured": "max_err=3.901e-11", "threshold": "<= 1e-8 (limits <= 1e-10)", "kind": "anchor", "method": "exact", "anchor_value": 0.5825971579, "estimate": 0.582597157939, "abs_error": 3.901046152777e-11, "tolerance": 1.000000000000e-08},
+    {"id": "K02", "title": "Jangkar A2: Kuadratur diskret vs pohon binomial CRR (DOC H=90, m=16)", "status": "tercapai", "measured": "abs_err=0.00273", "threshold": "<= 5e-3", "kind": "anchor", "method": "independent_method", "anchor_value": 9.48659235374, "estimate": 9.48386498753, "abs_error": 2.727366209282e-03, "tolerance": 5.000000000000e-03},
+    {"id": "K03", "title": "Jangkar A3: MC diskret vs kuadratur diskret (DOC H=90 & UOC H=125, m=64)", "status": "tercapai", "measured": "max_err=0.00517", "threshold": "<= 2e-2 and |z| <= 3", "kind": "anchor", "method": "independent_method", "anchor_value": 9.12922065627, "estimate": 9.12459906701, "abs_error": 5.173326674659e-03, "tolerance": 2.000000000000e-02, "se": 6.829951037282e-03, "se_floor": 1.000000000000e-12, "t_stat": 0.757447110004, "cohen_d": 0},
+    {"id": "K04", "title": "Jangkar A4: Monotonisitas harga diskret terhadap m menuju batas kontinu", "status": "tercapai", "measured": "monotone=true", "threshold": "monotone decreasing for DOC90 & UOC125", "kind": "anchor", "method": "analytic", "anchor_value": 8.66547165825, "estimate": 8.91202830739, "abs_error": 2.465566491472e-01, "tolerance": 1.000000000000e+00},
+    {"id": "K05", "title": "H1: Orde konvergensi kontinu unshifted ~ 1/2 pada DOC H=90", "status": "tercapai", "measured": "p_cont=0.4180", "threshold": "[0.40, 0.60] & t >= 2.5758", "se": 7.930172764206e-03, "se_floor": 1.000000000000e-12, "t_stat": 79.0412934153, "cohen_d": 13.9726586419},
+    {"id": "K06", "title": "H2: Lonjakan orde konvergensi BGK ke [0.85, 1.15] pada DOC H=90", "status": "belum tercapai", "measured": "p_bgk=1.5073", "threshold": "[0.85, 1.15] & t >= 2.5758", "se": 9.978552611674e-03, "se_floor": 1.000000000000e-12, "t_stat": 77.9688704084, "cohen_d": 13.7830792468},
+    {"id": "K07", "title": "H3: Arah pergeseran +beta pada UOC H=125 m=32", "status": "tercapai", "measured": "diff=0.4677", "threshold": "t >= 2.5758 & wrong_sign_worse", "se": 1.532286011213e-02, "se_floor": 1.000000000000e-12, "t_stat": 30.5220347954, "cohen_d": 5.39558444485},
+    {"id": "K08", "title": "H4: Degradasi asimtotik BGK di H=99 dibanding H=90 (m=8)", "status": "tercapai", "measured": "diff=0.6611", "threshold": "t >= 2.5758", "se": 1.976073875072e-02, "se_floor": 1.000000000000e-12, "t_stat": 33.4565993039, "cohen_d": 8.36414982597},
+    {"id": "K09", "title": "H5: Kontrol negatif plasebo PLB_FAR (H=20)", "status": "tercapai", "measured": "bias=2.763e-10", "threshold": "<= 1e-4 & |t| < 2.5758", "se": 2.734864599020e-03, "se_floor": 1.000000000000e-12, "t_stat": 1.08805824004, "cohen_d": 0.192343339965},
+    {"id": "K10", "title": "Peta lengkap 48 sel (H/S0, m) bebas NaN/Inf", "status": "tercapai", "measured": "48/48 finite", "threshold": "48/48 finite"},
+    {"id": "K11", "title": "Audit alokasi hot-loop loop_allocs == 0", "status": "tercapai", "measured": "loop_allocs=0", "threshold": "loop_allocs == 0"},
+    {"id": "K12", "title": "Detektor hampa teruji (se < se_floor, |t| > 1e3, |d| > 50)", "status": "tercapai", "measured": "3/3 triggers detected", "threshold": "3/3 triggers detected"},
+    {"id": "K13", "title": "Paritas deterministik multi-worker (1/2/4/8) & -O0 vs -O2", "status": "tercapai", "measured": "bit-identical", "threshold": "bit-identical checksum"},
+    {"id": "K14", "title": "Kelengkapan skema results.json & kepatuhan standar C++20", "status": "tercapai", "measured": "complete", "threshold": "QNT-11..17 & CPP-01..07"}
+  ],
+  "runtime": {"elapsed_sec": 2.619316, "mode": "full", "beta_bgk": 0.582597157939, "p_cont_doc90": 0.417960, "p_bgk_doc90": 1.507298, "p_cont_uoc125": 0.472956, "p_bgk_uoc125": 1.009919},
+  "vacuous_flags": [],
+  "logic_lines_total": 1850,
+  "logic_lines_catalog": 29,
+  "logic_lines_non_catalog": 1821,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "null_reasons": {}
+}
