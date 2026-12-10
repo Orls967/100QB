@@ -700,6 +700,11 @@
    "summary_en": "Eunomia (Q01) in zero-dependency C++20 studies discrete monitoring bias on DOC, UOC, and far-barrier placebo options across 48 cells (m=8..256, R=32), comparing Reiner-Rubinstein closed-form, Broadie-Glasserman-Kou shift, Gaussian quadrature, and CRR trees. Results achieve 13/14 criteria with 1 unmet (K06: DOC H=90 BGK super-converges at 1.5073 above [0.85, 1.15]; UOC H=125 gives 1.0099), confirming O(m^-0.5) unshifted convergence, near-barrier degradation at H=99, and zero placebo bias.",
    "summary_id": "Eunomia (Q01) dalam C++20 tanpa pustaka eksternal mengkaji bias monitoring diskret pada opsi barrier DOC, UOC, dan plasebo jauh pada 48 sel (m=8..256, R=32), membandingkan rumus Reiner-Rubinstein, pergeseran BGK, kuadratur Gaussian, dan pohon CRR. Hasil mencatat 13/14 kriteria tercapai dan 1 belum tercapai (K06: BGK DOC H=90 super-konvergen pada 1,5073 di atas [0,85, 1,15]; UOC H=125 memberi 1,0099), mengonfirmasi konvergensi O(m^-0,5) unshifted, degradasi di H=99, dan bebas bias plasebo.",
    "title_en": "Eunomia: Barrier Options, Discrete Monitoring Bias, and Broadie-Glasserman-Kou Shift Correction (C++20, Concept Q01)"
+  },
+  "021k": {
+   "summary_en": "Phronesis (Q07) in Python 3.11+ evaluates Longstaff-Schwartz in-sample vs out-of-sample bounds and Andersen-Broadie martingale dual upper bounds on Bermudan options across 17 grid cells (R=32) against a 1D Rannacher PDE reference. All 14/14 criteria pass: duality gap narrows from 0.0614 to 0.0326 (t=22.66) bracketing PDE 4.4421, in-sample foresight bias decays from +0.2365 to +0.0112 as training size rises, and the dividend-free Bermudan call placebo shows zero early-exercise premium.",
+   "summary_id": "Phronesis (Q07) dalam Python 3.11+ menguji batas bawah Longstaff-Schwartz in-sample vs out-of-sample dan batas atas dual martingale Andersen-Broadie pada opsi Bermudan di 17 sel grid (R=32) terhadap referensi PDE Rannacher 1D. Seluruh 14/14 kriteria tercapai: duality gap menyempit dari 0,0614 ke 0,0326 (t=22,66) mengapit PDE 4,4421, foresight bias meluruh dari +0,2365 ke +0,0112, dan plasebo call tanpa dividen bebas premi eksekusi awal.",
+   "title_en": "Phronesis: Longstaff-Schwartz Bias and Martingale Dual Upper Bounds on Bermudan Options (Python, Concept Q07)"
   }
  }
 }

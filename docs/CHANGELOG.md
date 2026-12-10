@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021k] — 2026-12-10
+
+### Ringkasan Sesi 21k — `Phronesis` (`day021k_phronesis_lsmc`, Konsep Q07, Quant Penuh)
+
+- **Proyek:** `projects/python/day021k_phronesis_lsmc` (Python 3.11+ `.venv`, stdlib + `numpy`/`scipy` saja, `logic_lines_total = 1.178`, `catalog = 19`, `non_catalog = 1.159`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `OMP/OPENBLAS/MKL_NUM_THREADS=1`).
+- **Hasil Biner (`outputs/day021k/results.json`):** `17` sel grid (`12` utama + `3` sapuan $N_{\text{train}}$ + `2` plasebo, `R = 32`, `14,82 dtk`, 4 worker), `spec_sha256 = 654f4e9947b16f305850e44df073591465b68c1485241e4f775ff9a06d477596`, `grid_checksum_fnv1a = 0xa4a530b515cd69c6` (paritas `1/2/4/8` worker bit-identik pada mode `small`: `0x50935a9b9f450ccf`).
+- **Kriteria (`criteria_summary`):** `14/14 tercapai`, `0 sebagian`, `0 belum_tercapai`, `0 hampa`, `0 belum_diketahui`. *Duality gap* `BERM_PUT` ($S_0=36$) menyempit `0.0614 -> 0.0326` ($t = 22.66$), mengapit PDE `4.4421` oleh `[4.4414, 4.4740]`; bias *in-sample* meluruh `+0.2365 -> +0.0112` ($t = 13.05$); plasebo `PLB_CALL` bebas bias palsu.
+
+---
+
 ## [day021j] — 2026-12-10
 
 ### Ringkasan Sesi 21j — `Eunomia` (`day021j_eunomia_barrier`, Konsep Q01, Quant Penuh)
