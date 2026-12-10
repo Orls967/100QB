@@ -186,14 +186,14 @@
     }
   ],
   "runtime": {
-    "seconds": 9.523219999999128,
+    "seconds": 14.16653000000224,
     "mode": "full",
     "total_rows": 50
   },
   "vacuous_flags": [],
-  "logic_lines_total": 944,
+  "logic_lines_total": 964,
   "logic_lines_catalog": 13,
-  "logic_lines_non_catalog": 931,
+  "logic_lines_non_catalog": 951,
   "theory_items_total": 15,
   "theory_items_unique": 15,
   "data_source": "synthetic",

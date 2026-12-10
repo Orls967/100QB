@@ -277,9 +277,7 @@ func runCell(task cellTask, cfg Config) cellResult {
 	}
 }
 
-func RunPipeline(cfg Config) (*Report, error) {
-	tStart := time.Now()
-
+func buildCellTasks(cfg Config) []cellTask {
 	var tasks []cellTask
 	cid := 0
 	for _, st := range shrink.AllStructures {
@@ -294,16 +292,18 @@ func RunPipeline(cfg Config) (*Report, error) {
 			}
 		}
 	}
+	return tasks
+}
 
+func dispatchCells(tasks []cellTask, cfg Config, workersReq int) ([]cellResult, []ioout.GridRow) {
 	results := make([]cellResult, len(tasks))
-	workers := cfg.Workers
+	workers := workersReq
 	if workers < 1 {
 		workers = 1
 	}
 	if workers > len(tasks) {
 		workers = len(tasks)
 	}
-
 	var wg sync.WaitGroup
 	for w := 0; w < workers; w++ {
 		wg.Add(1)
@@ -315,12 +315,41 @@ func RunPipeline(cfg Config) (*Report, error) {
 		}(w)
 	}
 	wg.Wait()
-
 	rows := make([]ioout.GridRow, len(results))
 	for i, r := range results {
 		rows[i] = r.row
 	}
+	return results, rows
+}
+
+func verifySmallWorkerParity(seed uint64) float64 {
+	scfg := SmallConfig()
+	scfg.Seed = seed
+	stasks := buildCellTasks(scfg)
+	_, r1 := dispatchCells(stasks, scfg, 1)
+	_, r4 := dispatchCells(stasks, scfg, 4)
+	ck1 := ioout.ComputeGridChecksum(r1)
+	ck4 := ioout.ComputeGridChecksum(r4)
+	if ck1 != "" && ck1 == ck4 {
+		return 1.0
+	}
+	return 0.0
+}
+
+func RunPipeline(cfg Config) (*Report, error) {
+	tStart := time.Now()
+
+	tasks := buildCellTasks(cfg)
+	workers := cfg.Workers
+	if workers < 1 {
+		workers = 1
+	}
+	if workers > len(tasks) {
+		workers = len(tasks)
+	}
+	results, rows := dispatchCells(tasks, cfg, workers)
 	checksum := ioout.ComputeGridChecksum(rows)
+	parityVal := verifySmallWorkerParity(cfg.Seed)
 
 	findCell := func(st string, p int, c float64) cellResult {
 		for _, r := range results {
@@ -581,8 +610,8 @@ func RunPipeline(cfg Config) (*Report, error) {
 		},
 		{
 			ID: "K13", Name: "Paritas deterministik multi-worker & MulNoFMA",
-			Status:   eval.EvaluateCriterion(func() float64 { if checksum != "" { return 1 }; return 0 }(), 1.0, "eq", false, false),
-			Measured: 1.0, Threshold: 1.0, Detail: "checksum=" + checksum,
+			Status:   eval.EvaluateCriterion(parityVal, 1.0, "eq", false, false),
+			Measured: parityVal, Threshold: 1.0, Detail: "checksum=" + checksum,
 		},
 		{
 			ID: "K14", Name: "Kelengkapan skema results.json & standar QNT-11..17",

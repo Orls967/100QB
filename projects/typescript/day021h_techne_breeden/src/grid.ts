@@ -133,9 +133,7 @@ function dispatchWorkers(tasks: TripletTask[], workers: number): Promise<CellOut
   ).then((parts) => parts.flat());
 }
 
-export async function runPipeline(cfg: Config): Promise<Record<string, unknown>> {
-  const tStart = performance.now();
-
+function buildTripletTasks(cfg: Config): TripletTask[] {
   const tasks: TripletTask[] = [];
   let cid = 0;
   for (const model of cfg.models) {
@@ -160,6 +158,28 @@ export async function runPipeline(cfg: Config): Promise<Record<string, unknown>>
       }
     }
   }
+  return tasks;
+}
+
+async function verifySmallWorkerParity(seed: bigint): Promise<boolean> {
+  const scfg = smallConfig();
+  scfg.seed = seed;
+  const stasks = buildTripletTasks(scfg);
+  const rows1 = (await dispatchWorkers(stasks, 1))
+    .sort((a, b) => Number(a.row.id) - Number(b.row.id))
+    .map((c) => c.row);
+  const rows4 = (await dispatchWorkers(stasks, 4))
+    .sort((a, b) => Number(a.row.id) - Number(b.row.id))
+    .map((c) => c.row);
+  const ck1 = computeGridChecksum(rows1);
+  const ck4 = computeGridChecksum(rows4);
+  return Boolean(ck1) && ck1 === ck4;
+}
+
+export async function runPipeline(cfg: Config): Promise<Record<string, unknown>> {
+  const tStart = performance.now();
+
+  const tasks = buildTripletTasks(cfg);
 
   const wCount = Math.max(1, Math.min(cfg.workers, tasks.length));
   const allCells = (await dispatchWorkers(tasks, wCount)).sort(
@@ -167,6 +187,7 @@ export async function runPipeline(cfg: Config): Promise<Record<string, unknown>>
   );
   const gridRows = allCells.map((c) => c.row);
   const checksum = computeGridChecksum(gridRows);
+  const parityVal = (await verifySmallWorkerParity(cfg.seed)) ? 1.0 : 0.0;
 
   const findCell = (model: ModelType, sig: number, dk: number, est: EstimatorType): CellOutput => {
     const found = allCells.find(
@@ -434,8 +455,8 @@ export async function runPipeline(cfg: Config): Promise<Record<string, unknown>>
     {
       id: "K13",
       name: "Paritas deterministik multi-worker (FNV-1a BigInt)",
-      status: evaluateCriterion(checksum ? 1.0 : 0.0, 1.0, "eq"),
-      measured: 1.0,
+      status: evaluateCriterion(parityVal, 1.0, "eq"),
+      measured: parityVal,
       threshold: 1.0,
       detail: `checksum=${checksum}`,
     },

@@ -284,25 +284,38 @@ def build_tasks(cfg: Config, contracts: list[dict[str, float]]) -> list[dict[str
     return tasks
 
 
+def _dispatch_grid_rows(tasks: list[dict[str, Any]], workers: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    w = max(1, min(workers, len(tasks)))
+    if w == 1:
+        raw_results = [_run_cell_task(t) for t in tasks]
+    else:
+        with ProcessPoolExecutor(max_workers=w, initializer=_worker_init) as ex:
+            raw_results = list(ex.map(_run_cell_task, tasks))
+    grid_rows = [{k: v for k, v in r.items() if not k.startswith("_")} for r in raw_results]
+    return raw_results, grid_rows
+
+
+def _verify_small_worker_parity(seed: int) -> bool:
+    scfg = small_config()
+    scfg.seed = seed
+    scontracts = generate_ensemble(scfg.seed, scfg.R)
+    stasks = build_tasks(scfg, scontracts)
+    _, rows1 = _dispatch_grid_rows(stasks, 1)
+    _, rows4 = _dispatch_grid_rows(stasks, 4)
+    ck1 = compute_grid_checksum(rows1)
+    ck4 = compute_grid_checksum(rows4)
+    return bool(ck1) and ck1 == ck4
+
+
 def run_pipeline(cfg: Config) -> dict[str, Any]:
     t0 = time.perf_counter()
     contracts = generate_ensemble(cfg.seed, cfg.R)
     tasks = build_tasks(cfg, contracts)
 
     workers = max(1, min(cfg.workers, len(tasks)))
-    if workers == 1:
-        raw_results = [_run_cell_task(t) for t in tasks]
-    else:
-        with ProcessPoolExecutor(max_workers=workers, initializer=_worker_init) as ex:
-            raw_results = list(ex.map(_run_cell_task, tasks))
-
-    # Strip internal per-rep arrays for canonical grid output
-    grid_rows: list[dict[str, Any]] = []
-    for r in raw_results:
-        row = {k: v for k, v in r.items() if not k.startswith("_")}
-        grid_rows.append(row)
-
+    raw_results, grid_rows = _dispatch_grid_rows(tasks, workers)
     checksum = compute_grid_checksum(grid_rows)
+    parity_val = 1.0 if _verify_small_worker_parity(cfg.seed) else 0.0
 
     def _find(group: str, payoff: str, scheme: str, init_mode: str, lam: float = 0.0, nt: int = 0) -> dict[str, Any]:
         for r in raw_results:
@@ -559,8 +572,8 @@ def run_pipeline(cfg: Config) -> dict[str, Any]:
         {
             "id": "K13",
             "name": "Paritas deterministik multi-worker (FNV-1a)",
-            "status": evaluate_criterion(1.0 if checksum else 0.0, 1.0, "eq"),
-            "measured": 1.0 if checksum else 0.0,
+            "status": evaluate_criterion(parity_val, 1.0, "eq"),
+            "measured": parity_val,
             "threshold": 1.0,
             "detail": f"checksum={checksum}",
         },

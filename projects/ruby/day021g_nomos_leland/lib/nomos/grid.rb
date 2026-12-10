@@ -150,19 +150,8 @@ module Nomos
       ]
     end
 
-    def self.run_pipeline(cfg)
-      t_start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-
-      tasks = []
-      cid = 0
-      cfg.k_rates.each do |k_rt|
-        cfg.n_steps.each do |n_st|
-          tasks << { k_rt: k_rt, n_steps: n_st, id_lel: cid, id_bs: cid + 1 }
-          cid += 2
-        end
-      end
-
-      workers = [[cfg.workers, 1].max, tasks.size].min
+    def self.dispatch_pairs(tasks, cfg, workers_req)
+      workers = [[workers_req, 1].max, tasks.size].min
       raw_pairs = if workers == 1
                     tasks.map { |t| run_cell_pair(t, cfg) }
                   else
@@ -188,10 +177,42 @@ module Nomos
                     pids.each { |pid| Process.waitpid(pid) }
                     collected.sort_by { |e| e[:row][:id] }.each_slice(2).to_a
                   end
+      raw_pairs.flatten(1).sort_by { |e| e[:row][:id] }
+    end
 
-      all_entries = raw_pairs.flatten(1).sort_by { |e| e[:row][:id] }
+    def self.verify_small_worker_parity(seed)
+      scfg = small_config
+      scfg.seed = seed
+      stasks = []
+      cid = 0
+      scfg.k_rates.each do |k_rt|
+        scfg.n_steps.each do |n_st|
+          stasks << { k_rt: k_rt, n_steps: n_st, id_lel: cid, id_bs: cid + 1 }
+          cid += 2
+        end
+      end
+      ck1 = IoOut.compute_grid_checksum(dispatch_pairs(stasks, scfg, 1).map { |e| e[:row] })
+      ck4 = IoOut.compute_grid_checksum(dispatch_pairs(stasks, scfg, 4).map { |e| e[:row] })
+      !ck1.empty? && ck1 == ck4
+    end
+
+    def self.run_pipeline(cfg)
+      t_start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+
+      tasks = []
+      cid = 0
+      cfg.k_rates.each do |k_rt|
+        cfg.n_steps.each do |n_st|
+          tasks << { k_rt: k_rt, n_steps: n_st, id_lel: cid, id_bs: cid + 1 }
+          cid += 2
+        end
+      end
+
+      workers = [[cfg.workers, 1].max, tasks.size].min
+      all_entries = dispatch_pairs(tasks, cfg, workers)
       grid_rows = all_entries.map { |e| e[:row] }
       checksum = IoOut.compute_grid_checksum(grid_rows)
+      parity_val = verify_small_worker_parity(cfg.seed) ? 1.0 : 0.0
 
       find_entry = lambda do |k_rt, n_st, strat|
         all_entries.find do |e|
@@ -378,8 +399,8 @@ module Nomos
         },
         {
           "id" => "K13", "name" => "Paritas deterministik multi-worker (FNV-1a)",
-          "status" => Eval.evaluate_criterion(checksum.empty? ? 0.0 : 1.0, 1.0, "eq"),
-          "measured" => 1.0, "threshold" => 1.0, "detail" => "checksum=#{checksum}"
+          "status" => Eval.evaluate_criterion(parity_val, 1.0, "eq"),
+          "measured" => parity_val, "threshold" => 1.0, "detail" => "checksum=#{checksum}"
         },
         {
           "id" => "K14", "name" => "Kelengkapan skema results.json & standar QNT-11..17",
