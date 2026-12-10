@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 157/200 sesi (78%)** · quant: 64 · sim: 93
+**Progres: 158/200 sesi (79%)** · quant: 65 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -225,6 +225,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 22a | 155 | `quant` | `python` | Isegoria: Ekuilibrium Kyle (1985), Konvergensi Dampak Harga Multi-Lelang, dan Efisiensi Informasi | 2026-12-11 | [day022a_isegoria_kyle](projects/python/day022a_isegoria_kyle) |
 | 22b | 156 | `sim` | `go` | Hutong: Federasi Keselamatan Kebakaran Kota Padat Sintetis | 2026-12-11 | [day022b_hutong_go](projects/go/day022b_hutong_go) |
 | 22c | 157 | `sim` | `cpp` | Catasto: Federasi Pendaftaran Tanah dan Sengketa Batas Sintetis | 2026-12-11 | [day022c_catasto_cpp](projects/cpp/day022c_catasto_cpp) |
+| 22d | 158 | `quant` | `cpp` | Utsuroi: Transisi Fase Spike Kovarian Sampel dan Denoising Marchenko–Pastur untuk Portofolio Varians Minimum | 2026-12-11 | [day022d_utsuroi_marchenko](projects/cpp/day022d_utsuroi_marchenko) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

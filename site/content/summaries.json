@@ -745,6 +745,11 @@
    "summary_en": "Catasto (S42) in zero-dependency C++20 models synthetic land registration and boundary disputes across 97,200 scenarios and 1,039,380 directed pairs/scenario (127,050 manifest entries, 23,040 traces, 6,555 SVGs, 3,117 non-catalog lines). All three ledgers conserve with zero residual and H2 proves terrain sign reversal (open error down 0.214x vs forest/coastal up 0.266x), with 12/15 criteria met, C15 partial (selftest_only), and C11/C13 honestly unmet.",
    "summary_id": "Catasto (konsep S42) dalam C++20 stdlib murni memodelkan pendaftaran tanah dan sengketa batas sintetis pada 97.200 skenario dan 1.039.380 pasangan berarah/skenario (127.050 entri manifest, 23.040 trace, 6.555 SVG, 3.117 baris logika non-katalog). Ketiga neraca berresidu nol dan H2 membuktikan pembalikan tanda medan, dengan 12/15 kriteria tercapai, C15 sebagian (selftest_only), serta C11/C13 jujur belum tercapai.",
    "title_en": "Catasto: Synthetic Land Registration and Boundary Dispute Federation (C++20, Concept S42)"
+  },
+  "022d": {
+   "summary_en": "Utsuroi (Q19, full scale) in zero-dependency C++20 maps the BBP spike phase transition and Marchenko-Pastur spectral denoising across 672 cells (576 nontrivial, 96 placebo) using four independent engines. At the heavy cell (c=0.50, N=150, rho=1.40), M2 cuts Frobenius loss from 0.4968 to 0.0119 and GMV risk ratio from 1.9815 to 1.0050; results achieve 7/14 criteria, 1 partial (K14), 5 unmet (A10, A11, H10, H13, K12), and 1 hampa (K13: H4 and H12).",
+   "summary_id": "Utsuroi (Q19, skala penuh) dalam C++20 stdlib murni memetakan transisi fase BBP dan denoising Marchenko-Pastur pada 672 sel (576 nontrivial, 96 plasebo) dengan empat mesin independen. Di sel berat, M2 memangkas rugi Frobenius dari 0,4968 ke 0,0119 dan rasio risiko GMV dari 1,9815 ke 1,0050; hasil mencatat 7/14 tercapai, 1 sebagian (K14), 5 belum tercapai (K06, K07, K09, K10, K12), dan 1 hampa (K13).",
+   "title_en": "Utsuroi: Sample Covariance Spike Phase Transition and Marchenko-Pastur Denoising for GMV Portfolios (C++20, Concept Q19)"
   }
  }
 }

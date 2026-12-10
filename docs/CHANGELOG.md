@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022d] — 2026-12-11
+
+### Ringkasan Sesi 22d — `Utsuroi` (`day022d_utsuroi_marchenko`, Konsep Q19, Quant Penuh)
+
+- **Proyek:** `projects/cpp/day022d_utsuroi_marchenko` (C++20 `Apple clang 16.0.0`, `arm64`, stdlib murni, `logic_lines_total = 2.482`, `catalog = 0`, `non_catalog = 2.482` di luar `tests/`, `theory_items_total = theory_items_unique = 24`, `1` `int main(` di `tests/selftest.cpp`, `32` berkas terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022d/results.json`):** `672` sel (`576` nontrivial, `96` plasebo `rho = 0`), `R(N) = 800/500/240/80`, `seed = 2026121119`, `158,19 dtk` (8 worker, RSS `62,1 MiB`), `spec_sha256 = a4b364b3fad9b82edef165556bb3bda76b11fe76c7a30183590f3295841d26c1`, `grid_checksum_fnv1a = 0478fe3c9e948640` (identik 2× full run; paritas worker `1/2/4/8` & `-O0/-O2` = `5abf724191c930fe`).
+- **Kriteria (`criteria_summary`):** **`7/14` `tercapai`**, **`1/14` `sebagian`** (`K14`: `o0_o2=selftest_only`), **`5/14` `belum tercapai`** (`K06`: `A10` `max_z=6,96` & `A11` Silverstein `L1`; `K07`: `H10` S3 `1,0625`; `K09`: `H4` `hampa`; `K10`: `H12` `hampa` & `H13` `t=1,52`; `K12`: syarat gagal `b/c`), **`1/14` `hampa`** (`K13`: `vacuous_flags` `H4` `|d|=51,15` & `H12` `se=0`).
+
+---
+
 ## [day022c] — 2026-12-11
 
 ### Ringkasan Sesi 22c — `Catasto` (`day022c_catasto_cpp`, Konsep S42, Sim Skala `11e15` Ukuran `day020a`)

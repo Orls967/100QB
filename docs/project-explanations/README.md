@@ -155,6 +155,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `22a` (`day022a`) | `konsep Q27` | `quant` | `python` | [Isegoria: Ekuilibrium Kyle (1985), Konvergensi Dampak Harga Multi-Lelang, dan Efisiensi Informasi (Python, Skala Setengah, 90+90 Sel, 9/10 Tercapai, 1/10 Belum)](day022a_quant_isegoria-kyle.md) |
 | `22b` (`day022b`) | `konsep S47` | `sim` | `go` | [Hutong: Simulasi Federasi Keselamatan Kebakaran Kota Padat Sintetis (Go 1.22+, Skala 11e15, Ukuran 20a, 165 Tahap, 15/15 Tercapai)](day022b_sim_hutong-go.md) |
 | `22c` (`day022c`) | `konsep S42` | `sim` | `cpp` | [Catasto: Simulasi Federasi Pendaftaran Tanah dan Sengketa Batas Sintetis (C++20, Skala 11e15, Ukuran 20a, 165 Tahap, 12/15 Tercapai, 1 Sebagian, 2 Belum)](day022c_sim_catasto-cpp.md) |
+| `22d` (`day022d`) | `konsep Q19` | `quant` | `cpp` | [Utsuroi: Transisi Fase Spike Kovarian Sampel dan Denoising Marchenko–Pastur untuk Portofolio Varians Minimum (C++20, Penuh, 672 Sel, 7/14 Tercapai, 1 Sebagian, 5 Belum, 1 Hampa)](day022d_quant_utsuroi-marchenko.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
