@@ -1,0 +1,275 @@
+{
+  "project": "day021l_harmonia_riskparity",
+  "seed": 2026121012,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "980d0aa55b0817ee331d0f11cd837e60ab34d248b300178f2084a20523e2244c",
+  "grid_checksum_fnv1a": "0x9fb09adb7cc007a4",
+  "data_source": "synthetic",
+  "anchors": [
+    {
+      "id": "A1_TwoAsset_Invariant",
+      "kind": "anchor",
+      "title": "Solusi tertutup ERC 2-aset invarian terhadap korelasi rho",
+      "method": "exact",
+      "anchor_value": 0.7000000000000001,
+      "estimate": 0.7000000000000002,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-11,
+      "status": "tercapai"
+    },
+    {
+      "id": "A2_UniformCorr_IVOL",
+      "kind": "anchor",
+      "title": "Kovarian korelasi seragam (N=8, rho=0.5) sama dengan inverse-volatility",
+      "method": "exact",
+      "anchor_value": 0.2244761868383741,
+      "estimate": 0.2244761868383741,
+      "abs_error": 2.7755575615628914e-17,
+      "tolerance": 1e-11,
+      "status": "tercapai"
+    },
+    {
+      "id": "A3_Newton_vs_CCD",
+      "kind": "anchor",
+      "title": "Kesepakatan dua solver independen Newton-Spinu vs CCD",
+      "method": "independent_method",
+      "anchor_value": 0.0,
+      "estimate": 6.911415884047756e-13,
+      "abs_error": 6.911415884047756e-13,
+      "tolerance": 1e-10,
+      "status": "tercapai"
+    },
+    {
+      "id": "A4_MRT_Variance_Order",
+      "kind": "anchor",
+      "title": "Ketaksamaan varians Maillard-Roncalli-Teiletche",
+      "method": "analytic",
+      "anchor_value": 0.06266109428196173,
+      "estimate": 0.1185650691736039,
+      "abs_error": 0.0,
+      "tolerance": 1e-12,
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_ERC_WeightStability",
+      "title": "ERC lebih stabil bobotnya dibanding GMV (BLOCK_ASYM N=16, T=120)",
+      "status": "tercapai",
+      "measured": 0.6873576927970615,
+      "threshold": 0.0,
+      "se": 0.029965457063238922,
+      "t_stat": 22.93833500842206,
+      "cohen_d": 4.054963058396005
+    },
+    {
+      "id": "H2_ERC_vs_EW_RiskAndVar",
+      "title": "ERC menurunkan konsentrasi risiko & varians OOS dibanding EW",
+      "status": "tercapai",
+      "measured": 0.04199854583112109,
+      "threshold": 0.0,
+      "se": 0.00010089413658164314,
+      "t_stat": 61.06192142796972,
+      "cohen_d": 10.794324678499384
+    },
+    {
+      "id": "H3_SampleConsistency_T",
+      "title": "Konsistensi galat bobot & rc_dev ERC dari T=60 ke T=500 (N=8)",
+      "status": "tercapai",
+      "measured": 0.0528393176746101,
+      "threshold": 0.0,
+      "se": 0.0029056696575724215,
+      "t_stat": 7.304022606488272,
+      "cohen_d": 1.826005651622068
+    },
+    {
+      "id": "H4_Diversification_HHI",
+      "title": "Konsentrasi bobot HHI ERC lebih rendah dibanding GMV (N=16, T=120)",
+      "status": "tercapai",
+      "measured": 0.910926798495017,
+      "threshold": 0.0,
+      "se": 0.030737381443326547,
+      "t_stat": 29.635797056251523,
+      "cohen_d": 5.2389182660859435
+    },
+    {
+      "id": "H5_PlaceboIsotropic",
+      "title": "Kontrol negatif plasebo ISO_PLB (N=8, T=250)",
+      "status": "tercapai",
+      "measured": 0.003747015055373171,
+      "threshold": 0.05,
+      "se": 0.002955705992962135,
+      "t_stat": 24.11259072501711,
+      "cohen_d": 4.262544103408862
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 13,
+    "sebagian": 1,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "title": "Jangkar A1: Dua aset tertutup invarian terhadap rho",
+      "status": "tercapai",
+      "measured": "max_err=1.110e-16",
+      "threshold": "<= 1e-11",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 0.7000000000000001,
+      "estimate": 0.7000000000000002,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-11
+    },
+    {
+      "id": "K02",
+      "title": "Jangkar A2: Kovarian korelasi seragam = inverse-volatility",
+      "status": "tercapai",
+      "measured": "max_err=2.776e-17",
+      "threshold": "<= 1e-11",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 0.2244761868383741,
+      "estimate": 0.2244761868383741,
+      "abs_error": 2.7755575615628914e-17,
+      "tolerance": 1e-11
+    },
+    {
+      "id": "K03",
+      "title": "Jangkar A3: Kesepakatan Newton-Spinu vs CCD",
+      "status": "tercapai",
+      "measured": "diff=6.911e-13, rc=2.469e-14",
+      "threshold": "<= 1e-10",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 0.0,
+      "estimate": 6.911415884047756e-13,
+      "abs_error": 6.911415884047756e-13,
+      "tolerance": 1e-10
+    },
+    {
+      "id": "K04",
+      "title": "Jangkar A4: Ketaksamaan varians sigma_GMV <= sigma_ERC <= sigma_EW",
+      "status": "tercapai",
+      "measured": "inequality=true",
+      "threshold": "sigma_GMV <= sigma_ERC <= sigma_EW",
+      "kind": "anchor",
+      "method": "analytic",
+      "anchor_value": 0.06266109428196173,
+      "estimate": 0.1185650691736039,
+      "abs_error": 0.0,
+      "tolerance": 1e-12
+    },
+    {
+      "id": "K05",
+      "title": "Uji keunikan global 32-start & konveksitas ketat Spinu",
+      "status": "sebagian",
+      "measured": "multi_diff=1.70e-09, conv=144/144",
+      "threshold": "<= 1e-10 & 100% convex"
+    },
+    {
+      "id": "K06",
+      "title": "H1: Stabilitas bobot ERC vs GMV (BLOCK_ASYM N=16, T=120)",
+      "status": "tercapai",
+      "measured": "diff=0.6874",
+      "threshold": "t >= 2.5758",
+      "se": 0.029965457063238922,
+      "se_floor": 1e-12,
+      "t_stat": 22.93833500842206,
+      "cohen_d": 4.054963058396005
+    },
+    {
+      "id": "K07",
+      "title": "H2: ERC menurunkan rc_max_dev & varians OOS vs EW",
+      "status": "tercapai",
+      "measured": "rc_diff=0.0420, min_t=61.06",
+      "threshold": "min_t >= 2.5758",
+      "se": 0.00010089413658164314,
+      "se_floor": 1e-12,
+      "t_stat": 61.06192142796972,
+      "cohen_d": 10.794324678499384
+    },
+    {
+      "id": "K08",
+      "title": "H3: Konsistensi galat sampel ERC (T=60 -> T=500, N=8)",
+      "status": "tercapai",
+      "measured": "l1_decay=0.0528, min_t=7.30",
+      "threshold": "min_t >= 2.5758",
+      "se": 0.0029056696575724215,
+      "se_floor": 1e-12,
+      "t_stat": 7.304022606488272,
+      "cohen_d": 1.826005651622068
+    },
+    {
+      "id": "K09",
+      "title": "H4: Diversifikasi bobot HHI ERC < GMV (N=16, T=120)",
+      "status": "tercapai",
+      "measured": "hhi_diff=0.9109",
+      "threshold": "t >= 2.5758",
+      "se": 0.030737381443326547,
+      "se_floor": 1e-12,
+      "t_stat": 29.635797056251523,
+      "cohen_d": 5.2389182660859435
+    },
+    {
+      "id": "K10",
+      "title": "H5: Kontrol negatif plasebo ISO_PLB (N=8, T=250)",
+      "status": "tercapai",
+      "measured": "pop_err=0.00e+00, rel_vol=0.00375",
+      "threshold": "pop_err <= 1e-12 & rel_vol <= 0.05",
+      "se": 0.002955705992962135,
+      "se_floor": 1e-12,
+      "t_stat": 24.11259072501711,
+      "cohen_d": 4.262544103408862
+    },
+    {
+      "id": "K11",
+      "title": "Peta lengkap 36 sel (N, T) & struktur bebas NaN/Inf",
+      "status": "tercapai",
+      "measured": "36/36 finite",
+      "threshold": "36/36 finite"
+    },
+    {
+      "id": "K12",
+      "title": "Detektor hampa teruji (se < se_floor, |t| > 1e3, |d| > 50)",
+      "status": "tercapai",
+      "measured": "3/3 triggers detected",
+      "threshold": "3/3 triggers detected"
+    },
+    {
+      "id": "K13",
+      "title": "Paritas deterministik multi-worker (1/2/4/8)",
+      "status": "tercapai",
+      "measured": "bit-identical",
+      "threshold": "bit-identical checksum"
+    },
+    {
+      "id": "K14",
+      "title": "Kelengkapan skema results.json & kepatuhan standar Ruby",
+      "status": "tercapai",
+      "measured": "complete",
+      "threshold": "QNT-11..17 & RB-01..07"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 6.004013,
+    "mode": "full",
+    "max_multistart_diff": 0.0000000016978699002301312,
+    "max_solver_diff": 6.911415884047756e-13,
+    "convex_passed": 144,
+    "convex_total": 144
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1040,
+  "logic_lines_catalog": 4,
+  "logic_lines_non_catalog": 1036,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "null_reasons": {}
+}
