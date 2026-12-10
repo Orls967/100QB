@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021p] — 2026-12-10
+
+### Ringkasan Sesi 21p — `Jiaozi` (`day021p_jiaozi_ts`, Konsep S46, Sim Skala `11e15` Ukuran `day020a`)
+
+- **Proyek:** `projects/typescript/day021p_jiaozi_ts` (TypeScript `5.8.2`, `@types/node 22.13.10`, `ES2022`/`NodeNext`/`strict: true`, `0` dependensi runtime, Node `v24.21.0 arm64`, `logic_lines_total = 4.862`, `catalog = 29`, `non_catalog = 4.833` dari `src/` tanpa `tests/`, `theory_items_total = theory_items_unique = 36`, `1` `test()` `node:test`, `27` berkas terlacak, `dist/` tak terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day021p/results.json`):** `97.200` skenario (`40` kolom domain moneter S46, `scenarios_all.csv.gz` `8,3 MB`), `1.039.380` pasangan berarah/skenario (`101.027.736.000` total, `missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), `3` neraca independen (token, cadangan, pembayaran) residu nol, `6.555` SVG unik (`6` struktur grafik, `663`–`3.526` B, `svgs_all.tar.gz` `735 KB`), `23.040` rekaman trace sentinel (`321 KB`), `127.020` entri manifest logis, runtime full run `78,88 dtk` / `81,36 dtk` (8 worker, puncak RSS `255,3 MB`), `det_csv_fnv1a = run1_hash = run2_hash = 3f60d780ac0a93ed`, paritas worker `1/2/4/8` & `node --no-opt` bit-identik `ed755094d8d69011`.
+- **Kriteria & CRN:** `15/15` kriteria `tercapai` (seluruhnya terukur nyata di `make verify` tanpa literal boolean), `8/8` tuas kebijakan aktif, `3/3` hipotesis trade-off moneter `tercapai` dan non-hampa (`H1` demurrage `+36,69%` velocity / `-12,60%` trust; `H2` tarif berjenjang `-26,35%` run peak / `+22,64%` small-holder discount; `H3` kliring `+24,36%` acceptance / `+76,11%` lag), interaksi `POL_2 × POL_5` bersifat `sub_additive_substitution` (`+46.661,1`), plasebo bit-identik & tak signifikan (`t = +0,231`), `vacuous_flags = []`, `0` pelanggaran standar dan `0` peringatan `SIM-THEORY-DUP`.
+
+---
+
 ## [day021-fixes] — 2026-12-10
 
 ### Perbaikan Audit Day 21 (`21a`–`21o`, bukan sesi baru)

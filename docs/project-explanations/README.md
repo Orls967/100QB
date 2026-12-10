@@ -151,6 +151,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `21n` (`day021n`) | `konsep Q06` | `quant` | `go` | [Cynefin: Model Lompatan Eksponensial Ganda Kou (2002) vs Merton (1976) (Go 1.22+, 540 Sel × 480 Rep, 12/14 Tercapai, 2/14 Sebagian)](day021n_quant_cynefin-kou.md) |
 
 | `21o` (`day021o`) | `konsep Q10` | `cpp` | [Symposion: Replikasi Variance Swap dengan Strike Diskret terhadap Varians Wajar Heston (C++20, 500 Sel, 9/14 Tercapai, 2/14 Sebagian, 3/14 Belum)](day021o_quant_symposion-varswap.md) |
+| `21p` (`day021p`) | `konsep S46` | `sim` | `typescript` | [Jiaozi: Simulasi Federasi Mata Uang Lokal dan Sirkulasi Token Komunitas Sintetis (TypeScript, Skala 11e15, Ukuran 20a, 165 Tahap, 15/15 Tercapai)](day021p_sim_jiaozi-ts.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

@@ -725,6 +725,11 @@
    "summary_en": "Symposion (Q10) in zero-dependency C++20 studies discrete-strike variance swap replication against closed-form Heston fair variance across 500 cells (P1-P5, T=0.25..2.0) and 20 Andersen QE MC benchmarks (R=48). Results achieve 8/14 criteria with 3 partial (K05, K08, and K14 since -O0/-O2 parity is selftest-only) and 3 unmet (K03: A3=1.97e-7; K07/K12: P2 Feller violation keeps wing bias at L=3.0, slope -0.075, L_min 1.5->3.0); H8_Placebo_P0 is hampa.",
    "summary_id": "Symposion (Q10) dalam C++20 pustaka standar murni mengkaji replikasi variance swap strike diskret terhadap varians wajar Heston pada 500 sel (P1-P5, T=0,25..2,0) dan 20 pembanding MC QE Andersen (R=48). Hasil mencatat 8/14 kriteria tercapai, 3 sebagian (K05, K08, K14 karena -O0/-O2 hanya di selftest), dan 3 belum tercapai (K03: A3=1,97e-7; K07/K12: P2 melanggar Feller dengan slope -0,075 dan L_min 1,5->3,0); H8_Placebo_P0 berstatus hampa.",
    "title_en": "Symposion: Discrete-Strike Variance Swap Replication Bias Against Closed-Form Heston Fair Variance (C++20, Concept Q10)"
+  },
+  "021p": {
+   "summary_en": "Jiaozi (concept S46) in zero-dependency TypeScript (Node v24) models a synthetic local currency federation at 11e15 scale (97,200 scenarios, 1,039,380 directed pairs, 127,020 manifest entries, 23,040 traces, 4,833 src/ logic lines). Three independent ledgers show zero residual, all 15/15 criteria pass with live archive/no-opt verification, and all three monetary trade-off hypotheses (demurrage, tiered fees, clearing) hold non-vacuously.",
+   "summary_id": "Jiaozi (konsep S46) dalam TypeScript tanpa dependensi (Node v24) memodelkan federasi mata uang lokal sintetis skala 11e15 (97.200 skenario, 1.039.380 pasangan berarah, 127.020 entri manifest, 23.040 trace, 4.833 baris logika src/). Tiga neraca independen berresidu nol, 15/15 kriteria tercapai lewat verifikasi arsip dan --no-opt nyata, serta ketiga hipotesis trade-off moneter (demurrage, tarif berjenjang, kliring) terbukti non-hampa.",
+   "title_en": "Jiaozi: Synthetic Local Currency & Community Token Circulation Federation (TypeScript, Concept S46)"
   }
  }
 }
