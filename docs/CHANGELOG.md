@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021-fixes] — 2026-12-10
+
+### Perbaikan Audit Day 21 (`21a`–`21o`, bukan sesi baru)
+
+- **Standar & Guard (`fb1b3998f8`):** memperketat `scripts/check_project_standard.py`, `docs/standar/QUANT.md` (`QNT-18`, `QNT-19`), `docs/standar/SIM.md` (`SIM-10` baris logika produksi non-tes), `scripts/preflight.py`, dan `tests/test_standar_gate.py` (`13 passed`), serta memperbarui `docs/standar/STANDAR.lock` (`versi_standar`: `8c9a0e68c766f9c1c646c40e3fafead95932770ab4249e54e3b4ca4a54f96499` → `847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Perbaikan Quant (`21f`–`21o`, `1341c2f479`..`329cc65f8e`):** menegakkan status `hampa` pada `21o` `H8_Placebo_P0` (`F-01`), mengganti seluruh argumen literal `true`/cek paritas trivial di jalur `run` dengan verifikasi nyata atau label jujur `selftest_only` (`F-02`; `21n` `12/14` → `11/14`, `21o` `9/14` → `8/14`), memperbaiki identitas jangkar `QNT-13` pada `21j` `K03`, `21l` `K04`, dan `21m` `A4` (`F-03`), memformat jangkar ilmiah di `21o` (`F-10`), menghapus *dead code* `forwardPair` di `21m` (`F-11`), menghilangkan `se`/`t_stat`/`cohen_d` dari plasebo analitik `21m`/`21n` (`F-12`), dan menambah catatan errata `F-07`/`F-09`.
+- **Perbaikan Sim (`21a`–`21c`, `e23fd4bf5e`):** mengecualikan `tests/`/`*_test.go` dari `logic_lines_non_catalog` tanpa *padding* (`F-05`: `21a` `3.058`, `21b` `2.733 < 2.775`, `21c` `2.716 < 2.775`), menginisialisasi `vacuous_flags = []` di `21a` (`F-06`), mengganti cek `C04`/`C07`/`C14`/`C15` menjadi verifikasi nyata (`F-02`/`F-08`; `21a` `14/15` + `1 sebagian`, `21b`/`21c` `14/15` + `1 belum tercapai`), menulis ulang butir teori Bagian 9 hingga `0` peringatan `SIM-THEORY-DUP` (`F-04`), dan mencatat penyebab nilai `no_show` identik di errata.
+- **Arsip & Verifikasi:** laporan rinci di `docs/analisis/day021_fixes.md` (tetap menjaga `docs/analisis/day021_review.md`); seluruh 15 proyek Day 21 mencatat `0` pelanggaran `check_project_standard.py`, `check_docs.py` `0` pelanggaran, `build_book_data.py --check` `0` galat, dan seluruh 15 checksum serta 18 arsip identik bit-demi-bit.
+
+---
+
 ## [day021o] — 2026-12-10
 
 ### Ringkasan Sesi 21o — `Symposion` (`day021o_symposion_varswap`, Konsep Q10, Quant Penuh)
