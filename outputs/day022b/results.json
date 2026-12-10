@@ -8,23 +8,23 @@
   "data_source": "synthetic",
   "seed": 2026121147,
   "run_completed_without_errors": true,
-  "runtime_seconds": 0.200551625,
+  "runtime_seconds": 0.181673583,
   "tests_count": 1,
   "scenarios_count": 97200,
   "pairs_per_scenario": 1039380,
-  "grid_checksum_fnv1a": "924032c9704705b4",
-  "det_csv_fnv1a": "924032c9704705b4",
-  "run1_hash": "924032c9704705b4",
-  "run2_hash": "924032c9704705b4",
+  "grid_checksum_fnv1a": "49e2fc1cbbb3bbff",
+  "det_csv_fnv1a": "49e2fc1cbbb3bbff",
+  "run1_hash": "49e2fc1cbbb3bbff",
+  "run2_hash": "49e2fc1cbbb3bbff",
   "worker_parity": {
-    "1": "5d9ef4c5ad32898d",
-    "2": "5d9ef4c5ad32898d",
-    "4": "5d9ef4c5ad32898d",
-    "8": "5d9ef4c5ad32898d"
+    "1": "2bc1d5cf08e73726",
+    "2": "2bc1d5cf08e73726",
+    "4": "2bc1d5cf08e73726",
+    "8": "2bc1d5cf08e73726"
   },
-  "logic_lines_total": 3137,
+  "logic_lines_total": 3167,
   "logic_lines_catalog": 44,
-  "logic_lines_non_catalog": 3093,
+  "logic_lines_non_catalog": 3123,
   "vacuous_flags": [],
   "criteria_summary": {
     "belum diketahui": 0,
@@ -135,7 +135,7 @@
     {
       "id": "C15",
       "description": "No-opt portability parity \u0026 \u003e=3,071 Go logic lines",
-      "measured": 3093,
+      "measured": 3123,
       "threshold": 3071,
       "status": "tercapai"
     }
@@ -423,5 +423,33 @@
   "trace_records": 23040,
   "stages_count": 165,
   "loop_allocs": 0,
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "hole_detected": true,
+    "missing_pairs": 0,
+    "observed_pairs": 1039380,
+    "self_pairs": 0
+  },
+  "determinism": {
+    "det_csv_fnv1a": "49e2fc1cbbb3bbff",
+    "run1_hash": "49e2fc1cbbb3bbff",
+    "run2_hash": "49e2fc1cbbb3bbff",
+    "small_csv_fnv1a": "2bc1d5cf08e73726",
+    "worker_parity": {
+      "1": "2bc1d5cf08e73726",
+      "2": "2bc1d5cf08e73726",
+      "4": "2bc1d5cf08e73726",
+      "8": "2bc1d5cf08e73726"
+    }
+  },
+  "counts": {
+    "catalog_lines": 44,
+    "logical_lines": 3123,
+    "logical_manifest_entries": 127029,
+    "manifest_entries": 127029,
+    "svg_count": 6555,
+    "total_lines": 3167,
+    "trace_records": 23040
+  },
   "null_reasons": {}
 }

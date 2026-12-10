@@ -301,6 +301,29 @@ func runVerify(args []string) {
 		TraceRecords:         traceRows,
 		StagesCount:          len(stagesList),
 		LoopAllocs:           allocs,
+		AllPairsAudit: map[string]any{
+			"observed_pairs": cleanPairRes.PairsEvaluated,
+			"expected_pairs": registry.TotalPairs,
+			"missing_pairs":  cleanPairRes.MissingPairs,
+			"self_pairs":     cleanPairRes.SelfPairs,
+			"hole_detected":  cleanPairRes.HoleDetected,
+		},
+		Determinism: map[string]any{
+			"det_csv_fnv1a":   cache.DetCSVFNV1a,
+			"run1_hash":       cache.Run1Hash,
+			"run2_hash":       cache.Run2Hash,
+			"small_csv_fnv1a": h1,
+			"worker_parity":   workerHashes,
+		},
+		Counts: map[string]int{
+			"logical_lines":            nonCatLines,
+			"total_lines":              totLines,
+			"catalog_lines":            catLines,
+			"manifest_entries":         manifest.TotalLogicalEntries,
+			"logical_manifest_entries": manifest.TotalLogicalEntries,
+			"svg_count":                svgCount,
+			"trace_records":            traceRows,
+		},
 		NullReasons:          map[string]string{},
 	}
 

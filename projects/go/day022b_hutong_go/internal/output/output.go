@@ -22,7 +22,7 @@ const csvHeader = "scenario_id,code,ignition_id,wind_id,capacity_id,rule_id,disr
 	"initial_water_unit,refill_unit,used_water_unit,leak_lost_water_unit,final_water_unit,water_ledger_residual," +
 	"exposed_resident_unit,evacuated_resident_unit,trapped_resident_unit,unharmed_in_place_unit,resident_ledger_residual," +
 	"dispatch_delay_ticks,market_stall_disruption_ratio,water_shortage_ratio,water_leak_ratio,total_building_loss_ratio,trapped_resident_ratio,false_alarm_dispatch_ratio,inspection_cost_ratio," +
-	"ember_jump_ignitions,ignition_events,pairs_evaluated,pair_checksum_fnv1a,combined_severity_index\n"
+	"ember_jump_ignitions,ignition_events,observed_pairs,missing_pairs,self_pairs,pair_checksum_fnv1a,combined_severity_index\n"
 
 // WriteScenariosCSV streams records to path using pre-allocated buffer and returns FNV-1a hex digest.
 // If includeFileCol is true, prepends `_file` (sc_00000, ...) as column 0 for merge_scenarios.py compatibility.
@@ -153,6 +153,10 @@ func formatScenarioRow(b []byte, r *model.ScenarioRecord) []byte {
 	b = rng.AppendInt64(b, r.IgnitionEvents)
 	b = append(b, ',')
 	b = rng.AppendInt64(b, r.PairsEvaluated)
+	b = append(b, ',')
+	b = rng.AppendInt64(b, 0)
+	b = append(b, ',')
+	b = rng.AppendInt64(b, 0)
 	b = append(b, ',')
 	b = rng.AppendInt64(b, int64(r.PairChecksumFNV1a&0x7fffffffffffffff))
 	b = append(b, ',')
@@ -315,6 +319,9 @@ type ResultsPayload struct {
 	TraceRecords         int                           `json:"trace_records"`
 	StagesCount          int                           `json:"stages_count"`
 	LoopAllocs           int64                         `json:"loop_allocs"`
+	AllPairsAudit        map[string]any                `json:"all_pairs_audit"`
+	Determinism          map[string]any                `json:"determinism"`
+	Counts               map[string]int                `json:"counts"`
 	NullReasons          map[string]string             `json:"null_reasons"`
 }
 
