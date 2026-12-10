@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021g] — 2026-12-10
+
+### Ringkasan Sesi 21g — `Nomos` (`day021g_nomos_leland`, Konsep Q12, Quant Penuh)
+
+- **Proyek:** `projects/ruby/day021g_nomos_leland` (Ruby 4.0.9 stdlib murni, `0` gem eksternal, `logic_lines_total = 944`, `catalog = 13`, `non_catalog = 931`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`).
+- **Hasil Biner (`outputs/day021g/results.json`):** `50` baris grid (`25` sel $(k,N) \times 2$ strategi, `R = 32`, `M = 200`, `9,91 dtk` / `9,61 dtk`, 4 worker), `spec_sha256 = c31ae449f3d3e52450d59596d5388170e758c43448baa1966948b1ae158a5368`, `grid_checksum_fnv1a = 0x85b31d5f86e6a200` (deterministik penuh & paritas worker `1/2/4/8` identik pada mode `small`: `0x758b9d951911c99d`).
+- **Kriteria (`criteria_summary`):** `14/14 tercapai`, `0 sebagian`, `0 belum tercapai`, `0 hampa`, `0 belum diketahui`. Pada $k=0.01, N=52$ (interior), `HEDGE_LELAND` memberi `mean_int = +0,0095` vs `-1,0695` pada `HEDGE_BS` (`t = 181,80`), skala $TC_{\text{pv}}$ ($\alpha_N = 0,4871$, $\alpha_k = 0,9187$), rezim $Le = 2,533 > 1$ (`long` NaN, `t = 4,77`), serta audit interior vs penuh (`-0,6386`).
+
+---
+
 ## [day021f] — 2026-12-10
 
 ### Ringkasan Sesi 21f — `Metis` (`day021f_metis_rannacher`, Konsep Q03, Quant Penuh)

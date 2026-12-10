@@ -680,6 +680,11 @@
    "summary_en": "Metis (concept Q03) in Python 3.11+ solves the 1D log-price Black-Scholes PDE using a custom Thomas tridiagonal solver across 106 grid cells and 32 PCG64 synthetic contracts to study Crank-Nicolson oscillations on discontinuous payoffs. All 14/14 criteria are achieved: 4-step Rannacher startup damps Gamma total-variation excess by a factor of 0.9998 at mesh ratios >= 4 while preserving second-order temporal convergence (slope 1.8774 vs 0.9973 for Implicit Euler).",
    "summary_id": "Metis (konsep Q03) dalam Python 3.11+ menyelesaikan PDE Black-Scholes 1D koordinat log-harga dengan solver tridiagonal Thomas buatan sendiri pada 106 sel grid dan 32 kontrak sintetis PCG64 untuk menguji osilasi Crank-Nicolson pada payoff diskontinu. Seluruh 14/14 kriteria tercapai: startup Rannacher 4-langkah meredam kelebihan variasi total Gamma sebesar rasio 0,9998 pada rasio mesh >= 4 sambil mempertahankan konvergensi temporal orde kedua (kemiringan 1,8774 dibanding 0,9973 pada Implicit Euler).",
    "title_en": "Metis: Crank-Nicolson Oscillations on Discontinuous Payoffs and Rannacher Startup (Python, Concept Q03)"
+  },
+  "021g": {
+   "summary_en": "Nomos (concept Q12) in zero-gem Ruby evaluates discrete delta-hedging under proportional transaction costs across 25 (k, N) cells with 32 CRN replications each, comparing Leland modified volatility against standard Black-Scholes under interior and full cost accounting. All 14/14 criteria are achieved: Leland eliminates the interior replication deficit (+0.0095 vs -1.0695), transaction costs scale as k*sqrt(N) (exponents 0.4871 and 0.9187), and the long-call domain fails for Leland numbers above 1.",
+   "summary_id": "Nomos (konsep Q12) dalam Ruby tanpa gem eksternal mengevaluasi delta-hedging diskret di bawah biaya transaksi pada 25 sel (k, N) dengan 32 replikasi CRN per sel, membandingkan volatilitas modifikasi Leland terhadap Black-Scholes pada akuntansi biaya interior dan penuh. Seluruh 14/14 kriteria tercapai: Leland menghilangkan defisit interior (+0,0095 vs -1,0695), biaya berskala k*sqrt(N) (eksponen 0,4871 dan 0,9187), dan domain long-call gagal saat Le >= 1.",
+   "title_en": "Nomos: Discrete Delta-Hedging with Transaction Costs and Leland Modified Volatility (Ruby, Concept Q12)"
   }
  }
 }
