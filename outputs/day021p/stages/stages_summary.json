@@ -1,0 +1,1322 @@
+[
+  {
+    "stage_id": "S001",
+    "group": "A_Foundation",
+    "title": "Init SplitMix64 32-bit limb seeder",
+    "artifact": "src/rng.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S002",
+    "group": "A_Foundation",
+    "title": "Init xoshiro256++ per-worker PRNG",
+    "artifact": "src/rng.ts",
+    "records": 8,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S003",
+    "group": "A_Foundation",
+    "title": "Verify FNV-1a 64-bit C-parity hasher",
+    "artifact": "src/rng.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S004",
+    "group": "A_Foundation",
+    "title": "Verify locale-independent CSV formatters",
+    "artifact": "src/rng.ts",
+    "records": 40,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S005",
+    "group": "A_Foundation",
+    "title": "Load 22 canonical S46 role families",
+    "artifact": "src/registry.ts",
+    "records": 22,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S006",
+    "group": "A_Foundation",
+    "title": "Expand 330 canonical roles (22x15)",
+    "artifact": "src/registry.ts",
+    "records": 330,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S007",
+    "group": "A_Foundation",
+    "title": "Register 4 locked core token ecosystems",
+    "artifact": "src/registry.ts",
+    "records": 4,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S008",
+    "group": "A_Foundation",
+    "title": "Register 26 synthetic S46 federation components",
+    "artifact": "src/registry.ts",
+    "records": 26,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S009",
+    "group": "A_Foundation",
+    "title": "Instantiate 1,020 entities ENT_0000..ENT_1019",
+    "artifact": "src/registry.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S010",
+    "group": "A_Foundation",
+    "title": "Verify >=3x entity coverage across 330 roles",
+    "artifact": "src/registry.ts",
+    "records": 330,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S011",
+    "group": "A_Foundation",
+    "title": "Assign 10 deterministic clusters CLU_0..CLU_9",
+    "artifact": "src/registry.ts",
+    "records": 10,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S012",
+    "group": "A_Foundation",
+    "title": "Populate SoA entity liquidity & trust priors",
+    "artifact": "src/registry.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S013",
+    "group": "A_Foundation",
+    "title": "Build explicit 1020x1020 directed route matrix",
+    "artifact": "src/registry.ts",
+    "records": 1039380,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S014",
+    "group": "A_Foundation",
+    "title": "Classify payment, clearing, reserve, trust, redemption edges",
+    "artifact": "src/registry.ts",
+    "records": 6,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S015",
+    "group": "A_Foundation",
+    "title": "Verify zero self-loops in route topology",
+    "artifact": "src/registry.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S016",
+    "group": "A_Foundation",
+    "title": "Lock 4 synthetic capacity classes CAP_0..CAP_3",
+    "artifact": "src/scenarios.ts",
+    "records": 4,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S017",
+    "group": "A_Foundation",
+    "title": "Lock 10 disruption windows D0..D9",
+    "artifact": "src/scenarios.ts",
+    "records": 10,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S018",
+    "group": "A_Foundation",
+    "title": "Lock 9 spending & 5 trust regime schedules",
+    "artifact": "src/scenarios.ts",
+    "records": 14,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S019",
+    "group": "B_CoreProcesses",
+    "title": "Calibrate RULE_0 FullReserve issuance function",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S020",
+    "group": "B_CoreProcesses",
+    "title": "Calibrate RULE_1 FractionalReserve leverage rule",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S021",
+    "group": "B_CoreProcesses",
+    "title": "Calibrate RULE_2 DemurrageDecay replenishment",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S022",
+    "group": "B_CoreProcesses",
+    "title": "Calibrate RULE_3 WorkBackedIssue cycle rule",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S023",
+    "group": "B_CoreProcesses",
+    "title": "Calibrate RULE_4 TieredConversion adaptive throttle",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S024",
+    "group": "B_CoreProcesses",
+    "title": "Calibrate RULE_5 TrustLinkedCap nonlinear gate",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S025",
+    "group": "B_CoreProcesses",
+    "title": "Wire POL_2 extra full-reserve backing & idle reserve",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S026",
+    "group": "B_CoreProcesses",
+    "title": "Wire POL_5 trust-linked issuance cap",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S027",
+    "group": "B_CoreProcesses",
+    "title": "Wire POL_6 partial payroll token tranche",
+    "artifact": "src/issuance.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S028",
+    "group": "B_CoreProcesses",
+    "title": "Wire D2 reserve freeze & D7 payroll injection",
+    "artifact": "src/issuance.ts",
+    "records": 2,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S029",
+    "group": "B_CoreProcesses",
+    "title": "Model Poisson payment arrival & Lognormal ticket size",
+    "artifact": "src/payments.ts",
+    "records": 2,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S030",
+    "group": "B_CoreProcesses",
+    "title": "Model POL_1 demurrage spending boost & token expiry",
+    "artifact": "src/payments.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S031",
+    "group": "B_CoreProcesses",
+    "title": "Model POL_4 cross-network clearing & Gamma lag",
+    "artifact": "src/payments.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S032",
+    "group": "B_CoreProcesses",
+    "title": "Model POL_7 QR/mobile acceptance & access spread",
+    "artifact": "src/payments.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S033",
+    "group": "B_CoreProcesses",
+    "title": "Model D4 merchant exit, D5 fake tokens, D6 flood cut",
+    "artifact": "src/payments.ts",
+    "records": 3,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S034",
+    "group": "B_CoreProcesses",
+    "title": "Isolate internal clearing transfers from mint/redeem",
+    "artifact": "src/payments.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S035",
+    "group": "B_CoreProcesses",
+    "title": "Enforce independent payment ledger zero residual",
+    "artifact": "src/payments.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S036",
+    "group": "B_CoreProcesses",
+    "title": "Model harvest & low-trust redemption surges (D3/D9)",
+    "artifact": "src/conversion.ts",
+    "records": 2,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S037",
+    "group": "B_CoreProcesses",
+    "title": "Model categorical small-holder vs bulk ticket shares",
+    "artifact": "src/conversion.ts",
+    "records": 4,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S038",
+    "group": "B_CoreProcesses",
+    "title": "Model POL_3 tiered bulk deterrence & small discount",
+    "artifact": "src/conversion.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S039",
+    "group": "B_CoreProcesses",
+    "title": "Model D8 conversion fee spike & desk capacity cap",
+    "artifact": "src/conversion.ts",
+    "records": 2,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S040",
+    "group": "B_CoreProcesses",
+    "title": "Enforce independent token & reserve ledger transitions",
+    "artifact": "src/conversion.ts",
+    "records": 2,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S041",
+    "group": "B_CoreProcesses",
+    "title": "Model trust index feedback from reserve & refusals",
+    "artifact": "src/trust.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S042",
+    "group": "B_CoreProcesses",
+    "title": "Model heavy-tail jump shocks (TRU_3 / D1 / D9)",
+    "artifact": "src/trust.ts",
+    "records": 3,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S043",
+    "group": "B_CoreProcesses",
+    "title": "Model asymmetric merchant acceptance hysteresis",
+    "artifact": "src/trust.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S044",
+    "group": "B_CoreProcesses",
+    "title": "Track shock dip spells for median_recovery_tick",
+    "artifact": "src/model.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S045",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_00 MarketTokens",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S046",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_01 FarmTokens",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S047",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_02 SchoolTokens",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S048",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_03 RepairTokens",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S049",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_04 TokenMints",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S050",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_05 ReserveVaults",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S051",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_06 MerchantNetworks",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S052",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_07 FarmerCooperatives",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S053",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_08 SchoolCanteens",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S054",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_09 RepairWorkshops",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S055",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_10 ClearingHouses",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S056",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_11 ConversionDesks",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S057",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_12 TrustCouncils",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S058",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_13 AcceptanceRegistries",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S059",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_14 PayrollDesks",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S060",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_15 DemurrageRules",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S061",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_16 WalletOperators",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S062",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_17 QRTerminals",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S063",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_18 FraudWatchers",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S064",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_19 DisputeMediators",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S065",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_20 ExpiryAuditors",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S066",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_21 PriceBoards",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S067",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_22 BarterBoards",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S068",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_23 ExchangeRateKeepers",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S069",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_24 LiquidityPools",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S070",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_25 LedgerAuditors",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S071",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_26 HouseholdWallets",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S072",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_27 SeasonalMarkets",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S073",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_28 LocalGovDesks",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S074",
+    "group": "C_Ecosystems",
+    "title": "Control benchmark ecosystem ECO_29 RedemptionQueues",
+    "artifact": "src/ecosystems.ts",
+    "records": 34,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S075",
+    "group": "D_AllPairs",
+    "title": "Allocate 32,513-word bit-packed Uint32Array pair bitmap",
+    "artifact": "src/pairs.ts",
+    "records": 32513,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S076",
+    "group": "D_AllPairs",
+    "title": "Verify zero hot-loop heap allocations (loop_allocs=0)",
+    "artifact": "src/pairs.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S077",
+    "group": "D_AllPairs",
+    "title": "Evaluate ROUTE_PAYMENT directed pairs",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S078",
+    "group": "D_AllPairs",
+    "title": "Evaluate ROUTE_CLEARING directed pairs",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S079",
+    "group": "D_AllPairs",
+    "title": "Evaluate ROUTE_RESERVE directed pairs",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S080",
+    "group": "D_AllPairs",
+    "title": "Evaluate ROUTE_TRUST directed pairs",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S081",
+    "group": "D_AllPairs",
+    "title": "Evaluate ROUTE_REDEMPTION directed pairs",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S082",
+    "group": "D_AllPairs",
+    "title": "Evaluate ROUTE_NONE no_process_route pairs explicitly",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S083",
+    "group": "D_AllPairs",
+    "title": "Verify directional asymmetry (i->j != j->i)",
+    "artifact": "src/pairs.ts",
+    "records": 1039380,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S084",
+    "group": "D_AllPairs",
+    "title": "Verify deterministic 32-bit Math.imul pair noise",
+    "artifact": "src/pairs.ts",
+    "records": 1039380,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S085",
+    "group": "D_AllPairs",
+    "title": "Scan diagonal bitmap for self_pairs == 0",
+    "artifact": "src/pairs.ts",
+    "records": 1020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S086",
+    "group": "D_AllPairs",
+    "title": "Compute SWAR popcount across 32,513 bitmap words",
+    "artifact": "src/pairs.ts",
+    "records": 32513,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S087",
+    "group": "D_AllPairs",
+    "title": "Verify missing_pairs == 0 on nominal run",
+    "artifact": "src/pairs.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S088",
+    "group": "D_AllPairs",
+    "title": "Run negative-control hole test (hole 42->777, missing=1)",
+    "artifact": "src/pairs.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S089",
+    "group": "D_AllPairs",
+    "title": "Run entity attribute perturbation sensitivity test",
+    "artifact": "src/pairs.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S090",
+    "group": "D_AllPairs",
+    "title": "Accumulate BigInt cross-scenario pair total outside loop",
+    "artifact": "src/audit.ts",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S091",
+    "group": "D_AllPairs",
+    "title": "Verify pair columns observed/missing/self in CSV schema",
+    "artifact": "src/output.ts",
+    "records": 3,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S092",
+    "group": "D_AllPairs",
+    "title": "Audit pair_failures == 0 across full scenario table",
+    "artifact": "src/audit.ts",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S093",
+    "group": "E_GridAndPolicies",
+    "title": "Decode 97,200 6-axis factorial scenario coordinates",
+    "artifact": "src/scenarios.ts",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S094",
+    "group": "E_GridAndPolicies",
+    "title": "Assign CRN shared seeds across POL_0..POL_8 blocks",
+    "artifact": "src/scenarios.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S095",
+    "group": "E_GridAndPolicies",
+    "title": "Execute 180-scenario small verification grid",
+    "artifact": "out/small_scenarios.csv",
+    "records": 180,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S096",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_0 baseline control dynamics",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S097",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_1 demurrage lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S098",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_2 full-reserve lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S099",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_3 tiered conversion fee lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S100",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_4 cross-network clearing lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S101",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_5 trust-linked issuance cap lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S102",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_6 partial wage token lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S103",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_7 QR/mobile wallet lever activity",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S104",
+    "group": "E_GridAndPolicies",
+    "title": "Verify POL_8 shared-budget POL_2+POL_3 package",
+    "artifact": "src/model.ts",
+    "records": 10800,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S105",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D0_Nominal scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S106",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D1_TrustShock scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S107",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D2_ReserveFreeze scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S108",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D3_HarvestCashCrunch scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S109",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D4_MerchantExit scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S110",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D5_FakeTokenWave scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S111",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D6_FloodCut scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S112",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D7_PayrollInjection scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S113",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D8_ConversionFeeSpike scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S114",
+    "group": "E_GridAndPolicies",
+    "title": "Execute D9_CompoundTrustHarvest scenarios",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 9720,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S115",
+    "group": "E_GridAndPolicies",
+    "title": "Run 630-tick three-season horizon per scenario",
+    "artifact": "src/model.ts",
+    "records": 630,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S116",
+    "group": "E_GridAndPolicies",
+    "title": "Transfer worker Float64Array buffers zero-copy",
+    "artifact": "src/worker.ts",
+    "records": 8,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S117",
+    "group": "E_GridAndPolicies",
+    "title": "Merge worker slices in strict ascending scenario_id order",
+    "artifact": "src/runner.ts",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S118",
+    "group": "E_GridAndPolicies",
+    "title": "Stream 40-column domain CSV with FNV-1a digest",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S119",
+    "group": "F_CRNAndSensitivity",
+    "title": "Compute 9-policy CRN summary table",
+    "artifact": "src/stats.ts",
+    "records": 9,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S120",
+    "group": "F_CRNAndSensitivity",
+    "title": "Compute sentinel CI95 velocity half-widths",
+    "artifact": "src/stats.ts",
+    "records": 9,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S121",
+    "group": "F_CRNAndSensitivity",
+    "title": "Verify 8/8 live policy levers vs POL_0",
+    "artifact": "src/stats.ts",
+    "records": 8,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S122",
+    "group": "F_CRNAndSensitivity",
+    "title": "Compute exact Acklam inverse normal critical value",
+    "artifact": "src/stats.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S123",
+    "group": "F_CRNAndSensitivity",
+    "title": "Evaluate H1_POL1_DemurrageVelocityTrust primary (+10%)",
+    "artifact": "src/stats.ts",
+    "records": 96,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S124",
+    "group": "F_CRNAndSensitivity",
+    "title": "Evaluate H1_POL1_DemurrageVelocityTrust tradeoff (-3%)",
+    "artifact": "src/stats.ts",
+    "records": 96,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S125",
+    "group": "F_CRNAndSensitivity",
+    "title": "Evaluate H2_POL3_TieredRunSmallHolder primary (-8%)",
+    "artifact": "src/stats.ts",
+    "records": 96,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S126",
+    "group": "F_CRNAndSensitivity",
+    "title": "Evaluate H2_POL3_TieredRunSmallHolder tradeoff (+4%)",
+    "artifact": "src/stats.ts",
+    "records": 96,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S127",
+    "group": "F_CRNAndSensitivity",
+    "title": "Evaluate H3_POL4_ClearingAcceptanceLag primary (+6%)",
+    "artifact": "src/stats.ts",
+    "records": 120,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S128",
+    "group": "F_CRNAndSensitivity",
+    "title": "Evaluate H3_POL4_ClearingAcceptanceLag tradeoff (+4%)",
+    "artifact": "src/stats.ts",
+    "records": 120,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S129",
+    "group": "F_CRNAndSensitivity",
+    "title": "Run POL_2 x POL_5 CRN interaction on 40 sentinel cells",
+    "artifact": "src/runner.ts",
+    "records": 40,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S130",
+    "group": "F_CRNAndSensitivity",
+    "title": "Classify POL_2 x POL_5 substitution vs complementarity",
+    "artifact": "src/runner.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S131",
+    "group": "F_CRNAndSensitivity",
+    "title": "Run zero-label placebo bit-identity check vs POL_0",
+    "artifact": "src/stats.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S132",
+    "group": "F_CRNAndSensitivity",
+    "title": "Run randomized-label placebo two-sample significance test",
+    "artifact": "src/stats.ts",
+    "records": 200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S133",
+    "group": "F_CRNAndSensitivity",
+    "title": "Verify SE floor >= 1e-6 across paired hypotheses",
+    "artifact": "src/stats.ts",
+    "records": 6,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S134",
+    "group": "F_CRNAndSensitivity",
+    "title": "Verify |t| <= 1e3 and |d| <= 50 anti-vacuous bounds",
+    "artifact": "src/stats.ts",
+    "records": 6,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S135",
+    "group": "F_CRNAndSensitivity",
+    "title": "Run isolated 3-trigger vacuous detector self-probe",
+    "artifact": "src/stats.ts",
+    "records": 4,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S136",
+    "group": "F_CRNAndSensitivity",
+    "title": "Confirm empty vacuous_flags array []",
+    "artifact": "src/stats.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S137",
+    "group": "G_VisualsAndAudit",
+    "title": "Generate t0 token circulation chord/arc SVGs",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1093,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S138",
+    "group": "G_VisualsAndAudit",
+    "title": "Generate t1 trust hysteresis band SVGs",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1093,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S139",
+    "group": "G_VisualsAndAudit",
+    "title": "Generate t2 redemption stress heatmap SVGs",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1093,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S140",
+    "group": "G_VisualsAndAudit",
+    "title": "Generate t3 inter-network clearing ribbon SVGs",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1092,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S141",
+    "group": "G_VisualsAndAudit",
+    "title": "Generate t4 tiered conversion discount bar SVGs",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1092,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S142",
+    "group": "G_VisualsAndAudit",
+    "title": "Generate t5 recovery duration fan quantile SVGs",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1092,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S143",
+    "group": "G_VisualsAndAudit",
+    "title": "Verify 6,555 unique SVG FNV-1a hashes and <=15,360B",
+    "artifact": "src/svg.ts",
+    "records": 6555,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S144",
+    "group": "G_VisualsAndAudit",
+    "title": "Write 60 tracked sample CSVs sc_00000..sc_00059",
+    "artifact": "outputs/day021p/samples",
+    "records": 60,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S145",
+    "group": "G_VisualsAndAudit",
+    "title": "Write 23,040 sentinel trace records (360 x 64 ticks)",
+    "artifact": "outputs/day021p/traces/trace_sentinel_021p.csv.gz",
+    "records": 23040,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S146",
+    "group": "G_VisualsAndAudit",
+    "title": "Verify monotonic ticks in trace_sentinel_021p.csv.gz",
+    "artifact": "src/audit.ts",
+    "records": 23040,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S147",
+    "group": "G_VisualsAndAudit",
+    "title": "Verify zero non-finite and zero out-of-bounds metrics",
+    "artifact": "src/audit.ts",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S148",
+    "group": "G_VisualsAndAudit",
+    "title": "Verify zero triple-ledger residuals across 97,200 rows",
+    "artifact": "src/audit.ts",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S149",
+    "group": "G_VisualsAndAudit",
+    "title": "Verify zero constant metric columns (audit cols excluded)",
+    "artifact": "src/audit.ts",
+    "records": 26,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S150",
+    "group": "G_VisualsAndAudit",
+    "title": "Run live hand-calculated S46 domain fixtures",
+    "artifact": "src/audit.ts",
+    "records": 5,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S151",
+    "group": "G_VisualsAndAudit",
+    "title": "Count production src/ TypeScript logic lines (no tests/)",
+    "artifact": "src/audit.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S152",
+    "group": "G_VisualsAndAudit",
+    "title": "Write logical manifest summary (>=127,020 entries)",
+    "artifact": "outputs/day021p/manifest_summary.json",
+    "records": 127020,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S153",
+    "group": "H_BenchAndReports",
+    "title": "Run single-scenario timing benchmark (median & MAD)",
+    "artifact": "src/runner.ts",
+    "records": 5,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S154",
+    "group": "H_BenchAndReports",
+    "title": "Execute Full Run #1 (97,200 scenarios, 8 workers)",
+    "artifact": "outputs/day021p/run1_hash.txt",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S155",
+    "group": "H_BenchAndReports",
+    "title": "Execute Full Run #2 (97,200 scenarios, 8 workers)",
+    "artifact": "outputs/day021p/run2_hash.txt",
+    "records": 97200,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S156",
+    "group": "H_BenchAndReports",
+    "title": "Verify run1_hash === run2_hash === det_csv_fnv1a",
+    "artifact": "src/main.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S157",
+    "group": "H_BenchAndReports",
+    "title": "Verify worker parity 1/2/4/8 on small mode",
+    "artifact": "outputs/day021p/worker_parity.json",
+    "records": 4,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S158",
+    "group": "H_BenchAndReports",
+    "title": "Verify node --no-opt portability hash parity",
+    "artifact": "src/main.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S159",
+    "group": "H_BenchAndReports",
+    "title": "Verify tsc --noEmit strict compilation clean",
+    "artifact": "src/main.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S160",
+    "group": "H_BenchAndReports",
+    "title": "Verify dist/ untracked in git ls-files",
+    "artifact": "src/main.ts",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S161",
+    "group": "H_BenchAndReports",
+    "title": "Compress deterministic scenarios_all.csv.gz (gzip -n -9)",
+    "artifact": "outputs/day021p/scenarios_all.csv.gz",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S162",
+    "group": "H_BenchAndReports",
+    "title": "Bundle deterministic svgs_all.tar.gz via bundle_svgs.py",
+    "artifact": "outputs/day021p/svgs_all.tar.gz",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S163",
+    "group": "H_BenchAndReports",
+    "title": "Verify bit-level integrity via merge_scenarios.py & bundle_svgs.py",
+    "artifact": "src/main.ts",
+    "records": 2,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S164",
+    "group": "H_BenchAndReports",
+    "title": "Compute full SHA-256 spec_lock_hash of SPEC.md",
+    "artifact": "projects/typescript/day021p_jiaozi_ts/SPEC.md",
+    "records": 1,
+    "status": "completed"
+  },
+  {
+    "stage_id": "S165",
+    "group": "H_BenchAndReports",
+    "title": "Evaluate 15 criteria from measured values and emit results.json",
+    "artifact": "outputs/day021p/results.json",
+    "records": 15,
+    "status": "completed"
+  }
+]
