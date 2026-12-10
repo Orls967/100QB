@@ -1,0 +1,12 @@
+{
+  "total_logical_entries": 127029,
+  "breakdown": {
+    "policies": 9,
+    "samples": 60,
+    "scenarios": 97200,
+    "stages": 165,
+    "svgs": 6555,
+    "traces": 23040
+  },
+  "stages_count": 165
+}
