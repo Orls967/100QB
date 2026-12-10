@@ -1,0 +1,22 @@
+{
+  "name": "day021p_jiaozi_ts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/selftest.test.js",
+    "small": "node dist/src/main.js small",
+    "run": "node dist/src/main.js run",
+    "workers": "node dist/src/main.js workers",
+    "verify": "node dist/src/main.js verify"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "typescript": "5.8.2"
+  }
+}
