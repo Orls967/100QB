@@ -720,6 +720,11 @@
    "summary_en": "Cynefin (Q06) in zero-dependency Go 1.22+ evaluates Kou (2002) double-exponential jump-diffusion across 540 cells (R=480 CRN replications) via four independent engines (Gil-Pelaez inversion, COS, 1D IMEX Rannacher PIDE, exact MC) against moment-matched Merton (1976). Results achieve 12/14 criteria with 2 partial (K02: PIDE parity 4.82e-4 vs 3.03e-11 analytic; K07: H1 wing put K=75 t=-1.37 while call K=125 gives t=-13.87 and digital K=125 t=-17.39), 0 unmet, and 0 vacuous.",
    "summary_id": "Cynefin (Q06) dalam Go 1.22+ stdlib murni mengkaji model lompatan eksponensial ganda Kou (2002) pada 540 sel (R=480 replikasi CRN) lewat empat mesin independen (Gil-Pelaez, COS, PIDE 1D IMEX Rannacher, MC eksak) terhadap Merton (1976) ber-momen cocok. Hasil mencatat 12/14 kriteria tercapai dan 2 sebagian (K02: paritas PIDE 4,82e-4 vs 3,03e-11 analitik; K07: H1 put K=75 t=-1,37, call K=125 t=-13,87, digital K=125 t=-17,39), 0 belum tercapai, dan 0 hampa.",
    "title_en": "Cynefin: Kou Double-Exponential Jump-Diffusion, Four Independent Pricing Engines, and Divergence from Moment-Matched Merton (Go, Concept Q06)"
+  },
+  "021o": {
+   "summary_en": "Symposion (Q10) in zero-dependency C++20 studies discrete-strike variance swap replication against closed-form Heston fair variance across 500 cells (P1-P5, T=0.25..2.0) and 20 Andersen QE MC benchmarks (R=48). Results achieve 9/14 criteria with 2 partial (K05, K08) and 3 unmet (K03: A3=1.97e-7; K07/K12: Feller-violated P2 at T=2.0 retains L=3.0 wing truncation bias, flattening dK slope to -0.075 and doubling L_min from 1.5 to 3.0).",
+   "summary_id": "Symposion (Q10) dalam C++20 pustaka standar murni mengkaji replikasi variance swap strike diskret terhadap varians wajar Heston pada 500 sel (P1-P5, T=0,25..2,0) dan 20 pembanding MC QE Andersen (R=48). Hasil mencatat 9/14 kriteria tercapai, 2 sebagian (K05, K08), dan 3 belum tercapai (K03: A3=1,97e-7; K07/K12: pelanggaran Feller P2 di T=2,0 menyisakan bias ekor L=3,0 sehingga slope -0,075 dan L_min naik dari 1,5 ke 3,0).",
+   "title_en": "Symposion: Discrete-Strike Variance Swap Replication Bias Against Closed-Form Heston Fair Variance (C++20, Concept Q10)"
   }
  }
 }

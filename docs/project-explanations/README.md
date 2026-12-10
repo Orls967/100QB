@@ -150,6 +150,8 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `21m` (`day021m`) | `konsep Q11` | `quant` | `typescript` | [Oikos: Penyesuaian Quanto dan Compo Lintas Mata Uang — Skala 3× (TypeScript, 108 Sel × 96 Rep, 3.019 Baris, 14/14 Tercapai)](day021m_quant_oikos-quanto.md) |
 | `21n` (`day021n`) | `konsep Q06` | `quant` | `go` | [Cynefin: Model Lompatan Eksponensial Ganda Kou (2002) vs Merton (1976) (Go 1.22+, 540 Sel × 480 Rep, 12/14 Tercapai, 2/14 Sebagian)](day021n_quant_cynefin-kou.md) |
 
+| `21o` (`day021o`) | `konsep Q10` | `cpp` | [Symposion: Replikasi Variance Swap dengan Strike Diskret terhadap Varians Wajar Heston (C++20, 500 Sel, 9/14 Tercapai, 2/14 Sebagian, 3/14 Belum)](day021o_quant_symposion-varswap.md) |
+
 ## Sesi yang Tidak Ada di Repositori
 
 Sesuai pemeriksaan artefak repositori (`days/`, folder bahasa `projects/rust/`, `projects/go/`, `projects/typescript/`, `projects/cpp/`, `projects/c/`, `projects/ruby/`, serta `outputs/`), sesi berikut **tidak pernah ada** di dalam repositori ini dan oleh karena itu tidak dibuatkan dokumen penjelasan:

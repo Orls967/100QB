@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021o] — 2026-12-10
+
+### Ringkasan Sesi 21o — `Symposion` (`day021o_symposion_varswap`, Konsep Q10, Quant Penuh)
+
+- **Proyek:** `projects/cpp/day021o_symposion_varswap` (C++20 stdlib murni, `0` pustaka eksternal, `-ffp-contract=off`, `logic_lines_total = 1.743`, `catalog = 6`, `non_catalog = 1.737`, `theory_items_total = theory_items_unique = 18`, `tests_count = 1`, `loop_allocs = 0`).
+- **Hasil Biner (`outputs/day021o/results.json`):** `500` sel replikasi + `20` kombinasi MC QE (`R = 48, M = 2000`, `13,77 dtk`, 8 worker), `spec_sha256 = e3e2cfdb5aa81de73073329fb9afdb8c2d9987e7460a7402b76c903649f3c093`, `grid_checksum_fnv1a = 0xc481b485acd75ed8` (paritas `1/2/4/8` worker & `-O0/-O2` bit-identik: `0x2cb0c2448213781a`).
+- **Kriteria (`criteria_summary`):** `9/14 tercapai`, `2 sebagian` (`K05`: `fine=3.78e-6` di `P2 T=2.0`; `K08`: `max_rel=0.2657, mono=true`), `3 belum_tercapai` (`K03`: `A3=1.97e-7`; `K07`: `H1` `P2/P3 T=2.0` `-0.075/0.491` akibat ekor `L=3`; `K12`: `fail=true`), `0 hampa` (`P0` tercatat di `vacuous_flags`).
+
+---
+
 ## [day021n] — 2026-12-10
 
 ### Ringkasan Sesi 21n — `Cynefin` (`day021n_cynefin_kou`, Konsep Q06, Quant Penuh)

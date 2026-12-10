@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 152/200 sesi (76%)** · quant: 62 · sim: 90
+**Progres: 153/200 sesi (76%)** · quant: 63 · sim: 90
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -220,6 +220,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 21l | 150 | `quant` | `ruby` | Harmonia: Risk Parity / Equal Risk Contribution — Keunikan, Konveksitas Spinu, dan Stabilitas Estimasi | 2026-12-10 | [day021l_harmonia_riskparity](projects/ruby/day021l_harmonia_riskparity) |
 | 21m | 151 | `quant` | `typescript` | Oikos: Penyesuaian Quanto dan Compo Lintas Mata Uang — Drift Kuanto, PDE 2D ADI, Girsanov MC, dan Dynamic Hedging | 2026-12-10 | [day021m_oikos_quanto](projects/typescript/day021m_oikos_quanto) |
 | 21n | 152 | `quant` | `go` | Cynefin: Model Kou, Empat Mesin Harga Independen, dan Divergensi terhadap Merton pada Momen Dicocokkan | 2026-12-10 | [day021n_cynefin_kou](projects/go/day021n_cynefin_kou) |
+| 21o | 153 | `quant` | `cpp` | Symposion: Replikasi Variance Swap dengan Strike Diskret terhadap Varians Wajar Heston | 2026-12-10 | [day021o_symposion_varswap](projects/cpp/day021o_symposion_varswap) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
