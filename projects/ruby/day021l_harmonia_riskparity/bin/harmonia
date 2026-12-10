@@ -42,11 +42,32 @@ checksum = Harmonia::Grid.compute_grid_checksum(cells)
 elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
 
 spec_sha = Harmonia::IOOut.spec_sha256(project_dir)
+
+# Real runtime checks (QNT-18): 1 vs 4 small-mode worker parity and 3-trigger vacuous detector
+ck_p1 = Harmonia::Grid.compute_grid_checksum(Harmonia::Grid.run_grid(small_mode: true, workers: 1, seed: seed))
+ck_p4 = Harmonia::Grid.compute_grid_checksum(Harmonia::Grid.run_grid(small_mode: true, workers: 4, seed: seed))
+parity_verified = !ck_p1.empty? && ck_p1 == ck_p4
+
+tmp_flags = []
+s_v1 = Harmonia::Eval.evaluate_criterion(
+  condition_met: true, partial_met: false, is_stochastic: true,
+  se: 1e-13, se_floor: 1e-12, t_stat: 5.0, cohen_d: 1.0, id: "T1", vacuous_flags: tmp_flags
+)
+s_v2 = Harmonia::Eval.evaluate_criterion(
+  condition_met: true, partial_met: false, is_stochastic: true,
+  se: 1e-3, se_floor: 1e-12, t_stat: 1500.0, cohen_d: 1.0, id: "T2", vacuous_flags: tmp_flags
+)
+s_v3 = Harmonia::Eval.evaluate_criterion(
+  condition_met: true, partial_met: false, is_stochastic: true,
+  se: 1e-3, se_floor: 1e-12, t_stat: 5.0, cohen_d: 60.0, id: "T3", vacuous_flags: tmp_flags
+)
+vacuous_verified = (s_v1 == "hampa" && s_v2 == "hampa" && s_v3 == "hampa" && tmp_flags.length == 3)
+
 eval_bundle = Harmonia::Eval.evaluate_all(
   cells: cells,
   seed: seed,
-  parity_ok: true,
-  vacuous_detector_ok: true,
+  parity_ok: parity_verified,
+  vacuous_detector_ok: vacuous_verified,
   schema_ok: !spec_sha.empty?
 )
 

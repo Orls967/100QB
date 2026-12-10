@@ -46,8 +46,8 @@
       "kind": "anchor",
       "title": "Ketaksamaan varians Maillard-Roncalli-Teiletche",
       "method": "analytic",
-      "anchor_value": 0.06266109428196173,
-      "estimate": 0.1185650691736039,
+      "anchor_value": 0.0,
+      "estimate": 0.0,
       "abs_error": 0.0,
       "tolerance": 1e-12,
       "status": "tercapai"
@@ -157,12 +157,12 @@
       "id": "K04",
       "title": "Jangkar A4: Ketaksamaan varians sigma_GMV <= sigma_ERC <= sigma_EW",
       "status": "tercapai",
-      "measured": "inequality=true",
+      "measured": "viol=0.00e+00 (gmv=0.06266<=erc=0.11857<=ew=0.14855)",
       "threshold": "sigma_GMV <= sigma_ERC <= sigma_EW",
       "kind": "anchor",
       "method": "analytic",
-      "anchor_value": 0.06266109428196173,
-      "estimate": 0.1185650691736039,
+      "anchor_value": 0.0,
+      "estimate": 0.0,
       "abs_error": 0.0,
       "tolerance": 1e-12
     },
@@ -258,7 +258,7 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 6.004013,
+    "elapsed_sec": 7.995376,
     "mode": "full",
     "max_multistart_diff": 0.0000000016978699002301312,
     "max_solver_diff": 6.911415884047756e-13,
@@ -266,9 +266,9 @@
     "convex_total": 144
   },
   "vacuous_flags": [],
-  "logic_lines_total": 1040,
+  "logic_lines_total": 1062,
   "logic_lines_catalog": 4,
-  "logic_lines_non_catalog": 1036,
+  "logic_lines_non_catalog": 1058,
   "theory_items_total": 15,
   "theory_items_unique": 15,
   "null_reasons": {}

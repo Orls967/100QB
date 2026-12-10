@@ -163,13 +163,18 @@ EvalBundle evaluate_all(const std::vector<CellResult>& cells,
     double k03_max_err = 0.0;
     double k03_max_z = 0.0;
     double k03_min_se = 1.0;
+    double k03_anchor_val = 0.0;
+    double k03_estimate = 0.0;
     bool k03_ok = false;
     if (doc90_64 && uoc125_64) {
         const StatTest t1 = one_sample_t_test(doc90_64->rep_means, doc90_64->disc_quad_price);
         const StatTest t2 = one_sample_t_test(uoc125_64->rep_means, uoc125_64->disc_quad_price);
         const double e1 = std::abs(doc90_64->mc_mean - doc90_64->disc_quad_price);
         const double e2 = std::abs(uoc125_64->mc_mean - uoc125_64->disc_quad_price);
-        k03_max_err = std::max(e1, e2);
+        const CellResult* worst = (e2 > e1) ? uoc125_64 : doc90_64;
+        k03_anchor_val = worst->disc_quad_price;
+        k03_estimate = worst->mc_mean;
+        k03_max_err = std::abs(k03_estimate - k03_anchor_val);
         k03_max_z = std::max(std::abs(t1.t_stat), std::abs(t2.t_stat));
         k03_min_se = std::min(t1.se, t2.se);
         k03_ok = (e1 <= 2e-2 && e2 <= 2e-2 && std::abs(t1.t_stat) <= 3.0 &&
@@ -182,8 +187,8 @@ EvalBundle evaluate_all(const std::vector<CellResult>& cells,
         "A3_MC_vs_Quad",
         "MC diskret vs kuadratur diskret (DOC H=90 & UOC H=125, m=64)",
         "independent_method",
-        doc90_64 ? doc90_64->disc_quad_price : 0.0,
-        doc90_64 ? doc90_64->mc_mean : 0.0,
+        k03_anchor_val,
+        k03_estimate,
         k03_max_err,
         2e-2,
         k03_st,
@@ -201,8 +206,8 @@ EvalBundle evaluate_all(const std::vector<CellResult>& cells,
         0.0,
         true,
         "independent_method",
-        doc90_64 ? doc90_64->disc_quad_price : 0.0,
-        doc90_64 ? doc90_64->mc_mean : 0.0,
+        k03_anchor_val,
+        k03_estimate,
         k03_max_err,
         2e-2,
     });

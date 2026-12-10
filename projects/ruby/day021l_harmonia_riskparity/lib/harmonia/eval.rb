@@ -160,15 +160,16 @@ module Harmonia
       }
 
       # K04: Maillard-Roncalli-Teiletche variance inequality sigma_GMV <= sigma_ERC <= sigma_EW
-      mrt_ok = true
+      max_viol = 0.0
       %w[BLOCK_ASYM FACTOR_HET].each do |st|
         [8, 16].each do |n|
           c = find_cell(cells, st, n, 120)
-          unless c[:pop_vol_gmv] <= c[:pop_vol_erc] + 1e-12 && c[:pop_vol_erc] <= c[:pop_vol_ew] + 1e-12
-            mrt_ok = false
-          end
+          v1 = [0.0, c[:pop_vol_gmv] - c[:pop_vol_erc]].max
+          v2 = [0.0, c[:pop_vol_erc] - c[:pop_vol_ew]].max
+          max_viol = [max_viol, v1, v2].max
         end
       end
+      mrt_ok = max_viol <= 1e-12
       ba16 = find_cell(cells, "BLOCK_ASYM", 16, 120)
       k04_st = evaluate_criterion(
         condition_met: mrt_ok, partial_met: false,
@@ -178,15 +179,19 @@ module Harmonia
       anchors << {
         id: "A4_MRT_Variance_Order", kind: "anchor",
         title: "Ketaksamaan varians Maillard-Roncalli-Teiletche",
-        method: "analytic", anchor_value: ba16[:pop_vol_gmv], estimate: ba16[:pop_vol_erc],
-        abs_error: 0.0, tolerance: 1e-12, status: k04_st
+        method: "analytic", anchor_value: 0.0, estimate: max_viol,
+        abs_error: max_viol, tolerance: 1e-12, status: k04_st
       }
       criteria << {
         id: "K04", title: "Jangkar A4: Ketaksamaan varians sigma_GMV <= sigma_ERC <= sigma_EW",
-        status: k04_st, measured: mrt_ok ? "inequality=true" : "violated",
+        status: k04_st,
+        measured: format(
+          "viol=%.2e (gmv=%.5f<=erc=%.5f<=ew=%.5f)",
+          max_viol, ba16[:pop_vol_gmv], ba16[:pop_vol_erc], ba16[:pop_vol_ew]
+        ),
         threshold: "sigma_GMV <= sigma_ERC <= sigma_EW",
-        kind: "anchor", method: "analytic", anchor_value: ba16[:pop_vol_gmv],
-        estimate: ba16[:pop_vol_erc], abs_error: 0.0, tolerance: 1e-12
+        kind: "anchor", method: "analytic", anchor_value: 0.0,
+        estimate: max_viol, abs_error: max_viol, tolerance: 1e-12
       }
 
       # K05: Global multi-start uniqueness & strict convexity
