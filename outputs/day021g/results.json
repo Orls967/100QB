@@ -1,0 +1,201 @@
+{
+  "project": "day021g_nomos_leland",
+  "seed": 2026121051,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "c31ae449f3d3e52450d59596d5388170e758c43448baa1966948b1ae158a5368",
+  "grid_checksum_fnv1a": "0x85b31d5f86e6a200",
+  "anchors": {
+    "k01_limit_parity_err": 0.0,
+    "k02_quadrature_max_err": 0.00000005511947165359743,
+    "k03_k0_bs_err": 0.0008016619320323375,
+    "k04_ref_leland_err": 0.00946900069394637
+  },
+  "hypotheses": {
+    "m_hypotheses": 5,
+    "alpha_family": 0.05,
+    "alpha_adj": 0.01,
+    "z_crit_bonf": 2.5758293035489004,
+    "H1_t_stat": 181.80354166465867,
+    "H2_alpha_N": 0.48711145259838956,
+    "H2_alpha_k": 0.9186959710490663,
+    "H3_sd_tradeoff_t_stat": 81.01099768457777,
+    "H4_high_le_t_stat": 4.7709357086365625,
+    "H4_le_k04_n252": 2.533204947386851,
+    "H5_placebo_k0_crn_diff": 0.0,
+    "H5_placebo_k0_bs_z": 0.07384679695793374
+  },
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "name": "Jangkar A1: Limit k=0 & Put-Call Parity",
+      "status": "tercapai",
+      "measured": 0.0,
+      "threshold": 1e-12,
+      "kind": "anchor",
+      "anchor_value": 10.450583572185565,
+      "estimate": 10.450583572185565,
+      "abs_error": 0.0,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K02",
+      "name": "Jangkar A2: Harga Leland tertutup vs kuadratur independen",
+      "status": "tercapai",
+      "measured": 0.00000005511947165359743,
+      "threshold": 0.00001,
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 0.00000005511947165359743,
+      "abs_error": 0.00000005511947165359743,
+      "tolerance": 0.00001,
+      "method": "independent_method"
+    },
+    {
+      "id": "K03",
+      "name": "Jangkar A3: Hedging diskret k=0, N=52 vs BS",
+      "status": "tercapai",
+      "measured": 0.0008016619320323375,
+      "threshold": 0.15,
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 0.0008016619320323375,
+      "abs_error": 0.0008016619320323375,
+      "tolerance": 0.15,
+      "method": "independent_method",
+      "detail": "z=0.074"
+    },
+    {
+      "id": "K04",
+      "name": "Jangkar A4: Klaim harga Leland (k=0.01, N=52, interior)",
+      "status": "tercapai",
+      "measured": 0.00946900069394637,
+      "threshold": 0.08949200595843484,
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 0.00946900069394637,
+      "abs_error": 0.00946900069394637,
+      "tolerance": 0.08949200595843484,
+      "method": "analytic",
+      "detail": "mean_int=0.0095, se=0.0132"
+    },
+    {
+      "id": "K05",
+      "name": "H1: HEDGE_LELAND menghilangkan defisit HEDGE_BS",
+      "status": "tercapai",
+      "measured": 181.80354166465867,
+      "threshold": 2.5758293035489004,
+      "se": 0.005934900769696477,
+      "se_floor": 1e-12,
+      "t_stat": 181.80354166465867,
+      "cohen_d": 32.13862928870279,
+      "detail": "bs_mean=-1.0695, lel_mean=0.0095"
+    },
+    {
+      "id": "K06",
+      "name": "H2: Hukum skala biaya transaksi ~ k * sqrt(N)",
+      "status": "tercapai",
+      "measured": 0.48711145259838956,
+      "threshold": 0.5,
+      "se": 0.007891002742158138,
+      "se_floor": 1e-12,
+      "t_stat": 205.34608916555507,
+      "cohen_d": 36.30040303477536,
+      "detail": "alpha_N=0.4871, alpha_k=0.9187"
+    },
+    {
+      "id": "K07",
+      "name": "H3: Trade-off SD(E_T) vs TC_pv (N=12 -> 252)",
+      "status": "tercapai",
+      "measured": 81.01099768457777,
+      "threshold": 2.5758293035489004,
+      "se": 0.017289419421995588,
+      "se_floor": 1e-12,
+      "t_stat": 81.01099768457777,
+      "cohen_d": 14.320856453363161
+    },
+    {
+      "id": "K08",
+      "name": "H4: Rezim Le >= 1 & galat short call membesar",
+      "status": "tercapai",
+      "measured": 4.7709357086365625,
+      "threshold": 2.5758293035489004,
+      "se": 0.005119060291408969,
+      "se_floor": 1e-12,
+      "t_stat": 4.7709357086365625,
+      "cohen_d": 0.8433902480454898,
+      "detail": "le_hi=2.5332, long_nan=true"
+    },
+    {
+      "id": "K09",
+      "name": "H5: Kontrol negatif plasebo k=0",
+      "status": "tercapai",
+      "measured": 0.0,
+      "threshold": 1e-12,
+      "se": 0.010855744122375383,
+      "se_floor": 1e-12,
+      "t_stat": 0.07384679695793374,
+      "cohen_d": 0.0
+    },
+    {
+      "id": "K10",
+      "name": "Distribusi penuh & pergeseran ekor CVaR 5%",
+      "status": "tercapai",
+      "measured": 1.5338910625875046,
+      "threshold": 0.0,
+      "detail": "cvar5_lel=-2.1072, cvar5_bs=-3.6411"
+    },
+    {
+      "id": "K11",
+      "name": "Audit biaya interior vs biaya penuh",
+      "status": "tercapai",
+      "measured": -0.6386186215859856,
+      "threshold": 0.0
+    },
+    {
+      "id": "K12",
+      "name": "Detektor hampa QNT-14 teruji",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0
+    },
+    {
+      "id": "K13",
+      "name": "Paritas deterministik multi-worker (FNV-1a)",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0,
+      "detail": "checksum=0x85b31d5f86e6a200"
+    },
+    {
+      "id": "K14",
+      "name": "Kelengkapan skema results.json & standar QNT-11..17",
+      "status": "tercapai",
+      "measured": 1.0,
+      "threshold": 1.0
+    }
+  ],
+  "runtime": {
+    "seconds": 9.523219999999128,
+    "mode": "full",
+    "total_rows": 50
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 944,
+  "logic_lines_catalog": 13,
+  "logic_lines_non_catalog": 931,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "data_source": "synthetic",
+  "null_reasons": {}
+}
