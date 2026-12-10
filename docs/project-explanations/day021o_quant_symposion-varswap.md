@@ -56,7 +56,7 @@ $$dS_t = (r - q) S_t\,dt + \sqrt{v_t} S_t\,dW_{1,t}, \qquad dv_t = \kappa(\theta
 | `H5` | $K_{\text{var}} - \sigma_{\text{ATM}}^2$ lebih besar pada `P1` vs `P4` | `min_diff = 5.64e-04` | `> 0` | `tercapai` |
 | `H6` | $K_{\text{var}}(T)$ monoton menuju $\theta$ saat $T$ naik | `1.0` | `1.0` | `tercapai` |
 | `H7` | $L_{\min}(\text{P2}) \ge L_{\min}(\text{P1})$ pada $T=2.0$ | `3.0 >= 1.5` (`+1.5`) | `>= 0` | `tercapai` |
-| `H8` | Plasebo `P0` ($\xi=0$): `se=0` memicu `hampa` | `err=0.00, flag=1` | `<=1e-12 & hampa` | `tercapai` |
+| `H8` | Plasebo `P0` ($\xi=0$): `se=0` memicu `hampa` | `err=0.00, flag=1` | `<=1e-12 & hampa` | `hampa` |
 
 **Jawaban Jujur Pertanyaan Tunggal:**
 Pada jarak strike moderat ($\Delta K/S_0 \le 0.04$) dan parameter Feller-terpenuhi (`P1`, `P4`, `P5`), aturan trapesium pada simpul pisah $K_0$ menghasilkan konvergensi orde-2 yang bersih (`slope = 1.73..2.37`). Namun ketika vol-of-vol tinggi melanggar kondisi Feller (`P2`: $\xi=0.80, \rho=-0.7$) atau reversi rata-rata lambat (`P3`: $\kappa=0.5$) pada tenor panjang $T = 2.0$, ekor kiri yang sangat tebal menyebabkan pemotongan $L = 3.0$ masih menyisakan bias sayap negatif (`~3.8e-6` bahkan di $L = 4.0$), sehingga mengalahkan galat diskretisasi pada $\Delta K$ halus dan menurunkan kemiringan empiris ke `-0.075` (`P2`) dan `0.491` (`P3`). Kebutuhan pemotongan sayap $L_{\min}$ naik dua kali lipat dari `1.5` (`P1`) menjadi `3.0` (`P2` dan `P3`).
@@ -78,13 +78,22 @@ Pada jarak strike moderat ($\Delta K/S_0 \le 0.04$) dan parameter Feller-terpenu
 | `K11` — Plasebo `H8` (`P0` $\xi=0$) & simetri put/call: `p0=hampa_ok, sym=0.00e+00` | `tercapai` |
 | `K12` — Bagian unik (`QNT-06`): peta `500` sel & syarat gagal `(a)-(c)`: `500 sel, fail=true` | `belum tercapai` |
 | `K13` — Detektor `hampa` teruji & `P0 SE=0` tercatat: `det=true, flags=1` | `tercapai` |
-| `K14` — Determinisme, paritas `1/2/4/8`, `-O0/-O2`, `loop_allocs==0`: `parity=true, o0_o2=true, alloc0=true` | `tercapai` |
+| `K14` — Determinisme, paritas `1/2/4/8`, `-O0/-O2`, `loop_allocs==0`: `parity=true, o0_o2=selftest_only, alloc0=true` | `sebagian` |
+
+Ringkasan akhir kriteria (`results.json`): **`8/14 tercapai`**, **`3 sebagian`** (`K05`, `K08`, `K14`), **`3 belum tercapai`** (`K03`, `K07`, `K12`), **`0 hampa`** pada `criteria` (`H8_Placebo_P0` di `hypotheses` berstatus `hampa` sesuai `vacuous_flags`).
 
 ## 8. Deviasi & Batas Model (BATAS MODEL)
 
 1. **Pencarian Keunikan:** `git grep -ilE "variance swap|varswap|log contract" -- docs projects` hanya menemukan penyebutan sekunder pada `day004h_rough-bergomi` (forward variance), sedangkan `day006d_heston_adi_cpp` dan `day005g_mlmc_heston` membahas harga opsi Heston ADI/MLMC — belum ada studi replikasi variance swap diskret Demeterfi–Derman–Kamal–Zou.
 2. **Temuan Negatif Jujur (`K03`, `K07`, `K12`):** `A3` (`1.97e-7` vs `1e-7` pada `P2 T=1.0 K=1.8F`), `H1` (`P2 T=2.0` dan `P3 T=2.0` mengalami saturasi ekor pada `L=3.0` sehingga `slope = -0.075` dan `0.491`), serta `H2` (`max_rel = 26.57%` di sel kasar `dK=4, L=0.5`) dilaporkan apa adanya tanpa penyesuaian ambang pasca-run.
 3. **Batas Model:** Heston tanpa lompatan meremehkan risiko gap jangka pendek; replikasi statis mengasumsikan likuiditas OTM kontinu hingga $F e^{\pm 3}$ tanpa biaya transaksi.
+
+### Errata / Catatan Audit Day 21
+
+1. **`F-01` (`QNT-14`):** `H8_Placebo_P0` (`xi=0`, `se=0 < se_floor`) kini mempertahankan status `hampa` sesuai entri `vacuous_flags`; `K11` menilai secara terpisah bahwa detektor `hampa` menyala tepat pada `P0` dan simetri put/call `<= 1e-10`.
+2. **`F-02` (`QNT-18`):** Jalur `run` kini menjalankan uji paritas mode `small` (`1` vs `4` worker) dan hook `loop_allocs == 0` secara nyata (tanpa literal `true`); karena perbandingan `-O0` vs `-O2` membutuhkan kompilasi terpisah di luar biner berjalan, `K14` kini berstatus jujur `sebagian` (`o0_o2=selftest_only`), mengubah ringkasan dari `9/14` menjadi `8/14 tercapai` (`3 sebagian`, `3 belum tercapai`).
+3. **`F-07`:** Jangkar `A3` menguji independensi metode inversi Fourier (COS Fang–Oosterlee vs kuadratur Gil–Pelaez) di atas fungsi karakteristik Heston `char_func_log_fwd` yang sama; validasi independen terhadap CF tetap dibuktikan oleh rumus tertutup `fair_variance` (`A4`) dan MC QE Andersen (`A7`).
+4. **`F-10`:** Pemformatan `estimate` dan `abs_error` di `src/io_out.cpp` diubah ke notasi ilmiah `%.12e` sehingga galat `< 5e-13` pada `A4` (`8.72e-15`) dan `A8` (`3.92e-14`) tidak terbulatkan menjadi `0.0`.
 
 ## 9. Daftar Teori & Implementasi Kode (18 Item Unik)
 

@@ -8,14 +8,14 @@
   "grid_checksum_fnv1a": "0xc481b485acd75ed8",
   "data_source": "synthetic",
   "anchors": [
-    {"id": "A1_CharFunc_Martingale", "kind": "anchor", "title": "phi(0)=1 dan E[S_T]=F dari CF Heston", "method": "exact", "anchor_value": 0.000000000000e+00, "estimate": 0.000000000000e+00, "abs_error": 0.000000000000e+00, "tolerance": 1.000000000000e-10, "status": "tercapai"},
-    {"id": "A2_PutCall_Parity", "kind": "anchor", "title": "Paritas put-call Gil-Pelaez & COS", "method": "exact", "anchor_value": 0.000000000000e+00, "estimate": 8.969038844953e-10, "abs_error": 8.969038844953e-10, "tolerance": 1.000000000000e-08, "status": "tercapai"},
-    {"id": "A3_GP_vs_COS", "kind": "anchor", "title": "Gil-Pelaez vs COS di seluruh set, T, dan strike", "method": "independent_method", "anchor_value": 0.000000000000e+00, "estimate": 1.967623896950e-07, "abs_error": 1.967623896950e-07, "tolerance": 1.000000000000e-07, "status": "belum tercapai"},
-    {"id": "A4_Kvar_Closed_vs_CF", "kind": "anchor", "title": "K_var tertutup vs turunan fungsi karakteristik", "method": "independent_method", "anchor_value": 0.000000000000e+00, "estimate": 0.000000000000e+00, "abs_error": 0.000000000000e+00, "tolerance": 1.000000000000e-08, "status": "tercapai"},
-    {"id": "A5_Fine_Replication", "kind": "anchor", "title": "Replikasi sangat halus (dK/S0=0.0005, L=4) vs K_var", "method": "analytic", "anchor_value": 0.000000000000e+00, "estimate": 3.781275586118e-06, "abs_error": 3.781275586118e-06, "tolerance": 1.000000000000e-06, "status": "sebagian"},
-    {"id": "A6_Placebo_BS_Limit", "kind": "anchor", "title": "P0 (xi=0): K_var=v0 tepat & replikasi BS sesuai prediksi", "method": "exact", "anchor_value": 0.000000000000e+00, "estimate": 7.745508723665e-08, "abs_error": 7.745508723665e-08, "tolerance": 1.000000000000e-06, "status": "tercapai"},
-    {"id": "A7_MC_vs_Kvar", "kind": "anchor", "title": "MC QE varians terintegrasi vs K_var tertutup (20 kombinasi)", "method": "independent_method", "anchor_value": 0.000000000000e+00, "estimate": 2.685483186721e+00, "abs_error": 2.685483186721e+00, "tolerance": 3.023341439739e+00, "status": "tercapai"},
-    {"id": "A8_IV_RoundTrip", "kind": "anchor", "title": "Solver IV bolak-balik sigma -> harga -> IV", "method": "exact", "anchor_value": 0.000000000000e+00, "estimate": 0.000000000000e+00, "abs_error": 0.000000000000e+00, "tolerance": 1.000000000000e-10, "status": "tercapai"}
+    {"id": "A1_CharFunc_Martingale", "kind": "anchor", "title": "phi(0)=1 dan E[S_T]=F dari CF Heston", "method": "exact", "anchor_value": 0.0, "estimate": 0.0, "abs_error": 0.0, "tolerance": 1.000000000000e-10, "status": "tercapai"},
+    {"id": "A2_PutCall_Parity", "kind": "anchor", "title": "Paritas put-call Gil-Pelaez & COS", "method": "exact", "anchor_value": 0.0, "estimate": 8.969038844953e-10, "abs_error": 8.969038844953e-10, "tolerance": 1.000000000000e-08, "status": "tercapai"},
+    {"id": "A3_GP_vs_COS", "kind": "anchor", "title": "Gil-Pelaez vs COS di seluruh set, T, dan strike", "method": "independent_method", "anchor_value": 0.0, "estimate": 1.967623896950e-07, "abs_error": 1.967623896950e-07, "tolerance": 1.000000000000e-07, "status": "belum tercapai"},
+    {"id": "A4_Kvar_Closed_vs_CF", "kind": "anchor", "title": "K_var tertutup vs turunan fungsi karakteristik", "method": "independent_method", "anchor_value": 0.0, "estimate": 8.715250743307e-15, "abs_error": 8.715250743307e-15, "tolerance": 1.000000000000e-08, "status": "tercapai"},
+    {"id": "A5_Fine_Replication", "kind": "anchor", "title": "Replikasi sangat halus (dK/S0=0.0005, L=4) vs K_var", "method": "analytic", "anchor_value": 0.0, "estimate": 3.781275586118e-06, "abs_error": 3.781275586118e-06, "tolerance": 1.000000000000e-06, "status": "sebagian"},
+    {"id": "A6_Placebo_BS_Limit", "kind": "anchor", "title": "P0 (xi=0): K_var=v0 tepat & replikasi BS sesuai prediksi", "method": "exact", "anchor_value": 0.0, "estimate": 7.745508723665e-08, "abs_error": 7.745508723665e-08, "tolerance": 1.000000000000e-06, "status": "tercapai"},
+    {"id": "A7_MC_vs_Kvar", "kind": "anchor", "title": "MC QE varians terintegrasi vs K_var tertutup (20 kombinasi)", "method": "independent_method", "anchor_value": 0.0, "estimate": 2.685483186721e+00, "abs_error": 2.685483186721e+00, "tolerance": 3.023341439739e+00, "status": "tercapai"},
+    {"id": "A8_IV_RoundTrip", "kind": "anchor", "title": "Solver IV bolak-balik sigma -> harga -> IV", "method": "exact", "anchor_value": 0.0, "estimate": 3.920475055708e-14, "abs_error": 3.920475055708e-14, "tolerance": 1.000000000000e-10, "status": "tercapai"}
   ],
   "hypotheses": [
     {"id": "H1_dK_Order", "title": "Orde empiris terhadap dK di L=3.0 dalam [1.7, 2.3]", "status": "belum tercapai", "measured": -7.4573330499e-02, "threshold": 1.7000000000e+00},
@@ -25,16 +25,16 @@
     {"id": "H5_Corr_Skew_Effect", "title": "K_var - sigma_ATM^2 lebih besar pada P1 (rho=-0.7) vs P4 (rho=0)", "status": "tercapai", "measured": 5.6396075056e-04, "threshold": 0.0000000000e+00},
     {"id": "H6_Term_Structure", "title": "K_var(T) bergerak monoton menuju theta saat T naik", "status": "tercapai", "measured": 1.0000000000e+00, "threshold": 1.0000000000e+00},
     {"id": "H7_VolOfVol_Wing", "title": "L_min(P2 xi=0.8) >= L_min(P1 xi=0.3) pada T=2.0", "status": "tercapai", "measured": 1.5000000000e+00, "threshold": 0.0000000000e+00},
-    {"id": "H8_Placebo_P0", "title": "P0 (xi=0): K_var=0.04, replikasi BS & detektor hampa menyala", "status": "tercapai", "measured": 0.0000000000e+00, "threshold": 1.0000000000e-12, "se": 0.0000000000e+00, "se_floor": 1.0000e-12, "t_stat": 0.00000000e+00, "cohen_d": 0.00000000e+00}
+    {"id": "H8_Placebo_P0", "title": "P0 (xi=0): K_var=0.04, replikasi BS & detektor hampa menyala", "status": "hampa", "measured": 0.0000000000e+00, "threshold": 1.0000000000e-12, "se": 0.0000000000e+00, "se_floor": 1.0000e-12, "t_stat": 0.00000000e+00, "cohen_d": 0.00000000e+00}
   ],
-  "criteria_summary": {"total": 14, "tercapai": 9, "sebagian": 2, "belum_tercapai": 3, "hampa": 0, "belum_diketahui": 0},
+  "criteria_summary": {"total": 14, "tercapai": 8, "sebagian": 3, "belum_tercapai": 3, "hampa": 0, "belum_diketahui": 0},
   "criteria": [
     {"id": "K01", "title": "Struktur grid: 500 sel replikasi, 20 kombinasi MC (R=48)", "status": "tercapai", "measured": "500 sel / 20 MC", "threshold": "500 sel / 20 MC"},
-    {"id": "K02", "title": "Jangkar A1 & A2: phi(0)=1, martingale, paritas put-call", "status": "tercapai", "measured": "a1=0.00e+00, a2=8.97e-10", "threshold": "a1<=1e-10, a2<=1e-8", "kind": "anchor", "method": "exact", "anchor_value": 0.000000000000e+00, "estimate": 8.969038844953e-10, "abs_error": 8.969038844953e-10, "tolerance": 1.000000000000e-08},
-    {"id": "K03", "title": "Jangkar A3: Gil-Pelaez vs COS di seluruh harga", "status": "belum tercapai", "measured": "max_diff=1.97e-07", "threshold": "<=1e-7", "kind": "anchor", "method": "independent_method", "anchor_value": 0.000000000000e+00, "estimate": 1.967623896950e-07, "abs_error": 1.967623896950e-07, "tolerance": 1.000000000000e-07},
-    {"id": "K04", "title": "Jangkar A4 & A8: K_var vs turunan phi, dan solver IV", "status": "tercapai", "measured": "cf=8.72e-15, iv=3.92e-14", "threshold": "cf<=1e-8, iv<=1e-10", "kind": "anchor", "method": "independent_method", "anchor_value": 0.000000000000e+00, "estimate": 0.000000000000e+00, "abs_error": 0.000000000000e+00, "tolerance": 1.000000000000e-08},
-    {"id": "K05", "title": "Jangkar A5 & A6: Replikasi halus vs K_var & limit xi=0", "status": "sebagian", "measured": "fine=3.78e-06, p0=7.75e-08", "threshold": "fine<=1e-6, p0<=1e-8", "kind": "anchor", "method": "analytic", "anchor_value": 0.000000000000e+00, "estimate": 3.781275586118e-06, "abs_error": 3.781275586118e-06, "tolerance": 1.000000000000e-06},
-    {"id": "K06", "title": "Jangkar A7 & H4: MC QE varians terintegrasi tak bias (20 kombinasi)", "status": "tercapai", "measured": "max|t|=2.6855 (<3.0233)", "threshold": "|t|<3.0233", "kind": "anchor", "method": "independent_method", "anchor_value": 0.000000000000e+00, "estimate": 2.685483186721e+00, "abs_error": 2.685483186721e+00, "tolerance": 3.023341439739e+00, "se": 3.9102164495e-05, "se_floor": 1.0000e-12, "t_stat": 2.68548319e+00, "cohen_d": 3.87616110e-01},
+    {"id": "K02", "title": "Jangkar A1 & A2: phi(0)=1, martingale, paritas put-call", "status": "tercapai", "measured": "a1=0.00e+00, a2=8.97e-10", "threshold": "a1<=1e-10, a2<=1e-8", "kind": "anchor", "method": "exact", "anchor_value": 0.0, "estimate": 8.969038844953e-10, "abs_error": 8.969038844953e-10, "tolerance": 1.000000000000e-08},
+    {"id": "K03", "title": "Jangkar A3: Gil-Pelaez vs COS di seluruh harga", "status": "belum tercapai", "measured": "max_diff=1.97e-07", "threshold": "<=1e-7", "kind": "anchor", "method": "independent_method", "anchor_value": 0.0, "estimate": 1.967623896950e-07, "abs_error": 1.967623896950e-07, "tolerance": 1.000000000000e-07},
+    {"id": "K04", "title": "Jangkar A4 & A8: K_var vs turunan phi, dan solver IV", "status": "tercapai", "measured": "cf=8.72e-15, iv=3.92e-14", "threshold": "cf<=1e-8, iv<=1e-10", "kind": "anchor", "method": "independent_method", "anchor_value": 0.0, "estimate": 3.920475055708e-14, "abs_error": 3.920475055708e-14, "tolerance": 1.000000000000e-08},
+    {"id": "K05", "title": "Jangkar A5 & A6: Replikasi halus vs K_var & limit xi=0", "status": "sebagian", "measured": "fine=3.78e-06, p0=7.75e-08", "threshold": "fine<=1e-6, p0<=1e-8", "kind": "anchor", "method": "analytic", "anchor_value": 0.0, "estimate": 3.781275586118e-06, "abs_error": 3.781275586118e-06, "tolerance": 1.000000000000e-06},
+    {"id": "K06", "title": "Jangkar A7 & H4: MC QE varians terintegrasi tak bias (20 kombinasi)", "status": "tercapai", "measured": "max|t|=2.6855 (<3.0233)", "threshold": "|t|<3.0233", "kind": "anchor", "method": "independent_method", "anchor_value": 0.0, "estimate": 2.685483186721e+00, "abs_error": 2.685483186721e+00, "tolerance": 3.023341439739e+00, "se": 3.9102164495e-05, "se_floor": 1.0000e-12, "t_stat": 2.68548319e+00, "cohen_d": 3.87616110e-01},
     {"id": "K07", "title": "Hipotesis H1 (unik): Orde empiris terhadap dK di [1.7, 2.3]", "status": "belum tercapai", "measured": "slope=[-0.0746, 2.6121]", "threshold": "[1.7000, 2.3000]"},
     {"id": "K08", "title": "Hipotesis H2 & H3 (unik): Bias pemotongan <=20% & monoton", "status": "sebagian", "measured": "max_rel=0.2657, mono=true", "threshold": "rel<=0.20 & mono"},
     {"id": "K09", "title": "Hipotesis H5 & H6: Efek korelasi & struktur jangka K_var", "status": "tercapai", "measured": "min_gap_diff=5.64e-04, term=true", "threshold": "diff>0 & mono"},
@@ -42,7 +42,7 @@
     {"id": "K11", "title": "Plasebo H8 (P0 xi=0) & simetri put/call <= 1e-10", "status": "tercapai", "measured": "p0=hampa_ok, sym=0.00e+00", "threshold": "hampa_ok & sym<=1e-10"},
     {"id": "K12", "title": "Bagian unik (QNT-06): Peta 500 sel & syarat gagal (a)-(c)", "status": "belum tercapai", "measured": "500 sel, fail=true", "threshold": "500 sel & fail=false"},
     {"id": "K13", "title": "Detektor hampa (QNT-14) teruji & P0 SE=0 tercatat", "status": "tercapai", "measured": "det=true, flags=1", "threshold": "det=true & flags>=1"},
-    {"id": "K14", "title": "Determinisme, paritas 1/2/4/8, -O0/-O2, loop_allocs==0", "status": "tercapai", "measured": "parity=true, o0_o2=true, alloc0=true", "threshold": "all true"}
+    {"id": "K14", "title": "Determinisme, paritas 1/2/4/8, -O0/-O2, loop_allocs==0", "status": "sebagian", "measured": "parity=true, o0_o2=selftest_only, alloc0=true", "threshold": "all true"}
   ],
   "combos": [
     {"set_id": "P1", "T": 2.5000e-01, "kvar_closed": 5.5738773611e-02, "atm_iv2": 5.3833843398e-02, "slope_dK": 2.137833e+00, "l_min": 5.0000e-01, "mc_mean": 5.5798244861e-02, "mc_se": 5.4805230043e-05, "mc_t": 1.085138e+00},
@@ -66,11 +66,11 @@
     {"set_id": "P5", "T": 1.0000e+00, "kvar_closed": 3.1353352832e-02, "atm_iv2": 2.8456395201e-02, "slope_dK": 2.360030e+00, "l_min": 1.0000e+00, "mc_mean": 3.1357165970e-02, "mc_se": 4.7695147332e-05, "mc_t": 7.994813e-02},
     {"set_id": "P5", "T": 2.0000e+00, "kvar_closed": 3.5091578194e-02, "atm_iv2": 3.1887519965e-02, "slope_dK": 1.729931e+00, "l_min": 1.5000e+00, "mc_mean": 3.5113488476e-02, "mc_se": 5.2108746646e-05, "mc_t": 4.204723e-01}
   ],
-  "runtime": {"elapsed_sec": 1.376820e+01, "mode": "full", "z_crit": 3.02334144e+00, "peak_rss_bytes": 10371072, "p0_mc_mean": 4.0000000000e-02, "p0_mc_se": 0.0000000000e+00},
+  "runtime": {"elapsed_sec": 1.316285e+01, "mode": "full", "z_crit": 3.02334144e+00, "peak_rss_bytes": 10403840, "p0_mc_mean": 4.0000000000e-02, "p0_mc_se": 0.0000000000e+00},
   "vacuous_flags": [{"criterion": "H8_Placebo_P0", "trigger": "se_below_floor"}],
-  "logic_lines_total": 1755,
+  "logic_lines_total": 1796,
   "logic_lines_catalog": 6,
-  "logic_lines_non_catalog": 1749,
+  "logic_lines_non_catalog": 1790,
   "theory_items_total": 18,
   "theory_items_unique": 18,
   "null_reasons": {}

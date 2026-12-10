@@ -164,6 +164,13 @@ static std::string json_escape(const std::string& s) {
     return out;
 }
 
+static std::string fmt_sci_json(double v) {
+    char buf[48];
+    if (v == 0.0) return "0.0";
+    std::snprintf(buf, sizeof(buf), "%.12e", v);
+    return std::string(buf);
+}
+
 bool write_outputs(
     const std::string& out_dir,
     const GridOutput& g,
@@ -207,9 +214,9 @@ bool write_outputs(
     for (size_t i = 0; i < b.anchors.size(); ++i) {
         const auto& a = b.anchors[i];
         js << "    {\"id\": \"" << a.id << "\", \"kind\": \"anchor\", \"title\": \"" << json_escape(a.title)
-           << "\", \"method\": \"" << a.method << "\", \"anchor_value\": " << fmt_double(a.anchor_value, 12)
-           << ", \"estimate\": " << fmt_double(a.estimate, 12) << ", \"abs_error\": " << fmt_double(a.abs_error, 12)
-           << ", \"tolerance\": " << fmt_double(a.tolerance, 12) << ", \"status\": \"" << a.status << "\"}";
+           << "\", \"method\": \"" << a.method << "\", \"anchor_value\": " << fmt_sci_json(a.anchor_value)
+           << ", \"estimate\": " << fmt_sci_json(a.estimate) << ", \"abs_error\": " << fmt_sci_json(a.abs_error)
+           << ", \"tolerance\": " << fmt_sci_json(a.tolerance) << ", \"status\": \"" << a.status << "\"}";
         js << (i + 1 < b.anchors.size() ? ",\n" : "\n");
     }
     js << "  ],\n";
@@ -241,9 +248,9 @@ bool write_outputs(
         js << "    {\"id\": \"" << c.id << "\", \"title\": \"" << json_escape(c.title) << "\", \"status\": \"" << c.status
            << "\", \"measured\": \"" << json_escape(c.measured) << "\", \"threshold\": \"" << json_escape(c.threshold) << "\"";
         if (c.is_anchor) {
-            js << ", \"kind\": \"anchor\", \"method\": \"" << c.method << "\", \"anchor_value\": " << fmt_double(c.anchor_value, 12)
-               << ", \"estimate\": " << fmt_double(c.estimate, 12) << ", \"abs_error\": " << fmt_double(c.abs_error, 12)
-               << ", \"tolerance\": " << fmt_double(c.tolerance, 12);
+            js << ", \"kind\": \"anchor\", \"method\": \"" << c.method << "\", \"anchor_value\": " << fmt_sci_json(c.anchor_value)
+               << ", \"estimate\": " << fmt_sci_json(c.estimate) << ", \"abs_error\": " << fmt_sci_json(c.abs_error)
+               << ", \"tolerance\": " << fmt_sci_json(c.tolerance);
         }
         if (c.is_stochastic) {
             js << ", \"se\": " << fmt_double(c.se, 10) << ", \"se_floor\": " << fmt_double(c.se_floor, 4)
