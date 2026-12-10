@@ -1,0 +1,119 @@
+{
+  "project_id": "day022c_catasto_cpp",
+  "project_title": "Catasto: Federasi Pendaftaran Tanah dan Sengketa Batas Sintetis",
+  "day": 22,
+  "session": "c",
+  "spec_lock_hash": "ab2e26970693b1419431a7f1a5558169b0fff76761a669f11348a6b4a5308200",
+  "synthetic_scope_disclaimer": "Seluruh entitas, parameter, distribusi, kebijakan, dan hasil adalah asumsi model sintetis, bukan data pertanahan, hukum agraria, atau prosedur kantor pertanahan dunia nyata.",
+  "run_completed_without_errors": true,
+  "runtime": {
+    "language": "C++20",
+    "compiler": "Apple clang 16.0.0",
+    "arch": "arm64",
+    "workers": 8,
+    "peak_rss_bytes": 33456128,
+    "sim_seconds": 59.785,
+    "total_seconds": 61.363,
+    "trace_records": 23040,
+    "manifest_entries": 127050
+  },
+  "counts": {
+    "entities": 1020,
+    "roles": 330,
+    "ecosystems": 30,
+    "entities_per_eco": 34,
+    "directed_pairs": 1039380,
+    "steps": 630,
+    "stages_completed": 165,
+    "scenario_rows": 97200,
+    "svg_files": 6555,
+    "svg_chart_types": 6,
+    "svg_unique_hashes": 6555,
+    "min_svg_bytes": 634,
+    "med_svg_bytes": 1181,
+    "max_svg_bytes": 2100,
+    "manifest_entries": 127050,
+    "logical_manifest_entries": 127050,
+    "trace_records": 23040,
+    "logical_lines": 3117,
+    "logic_lines_total": 3271,
+    "logic_lines_catalog": 154,
+    "logic_lines_non_catalog": 3117,
+    "total_lines": 3757,
+    "theory_items_total": 36,
+    "theory_items_unique": 36
+  },
+  "determinism": {
+    "det_csv_fnv1a": "44bf1b20204b32dc",
+    "det_svg_fnv1a": "f87d7288d7011be4",
+    "worker_parity_fnv1a": "6ed1bd154ab2aaea",
+    "run1_hash": "44bf1b20204b32dc",
+    "run2_hash": "44bf1b20204b32dc",
+    "small_csv_fnv1a": "6ed1bd154ab2aaea"
+  },
+  "all_pairs_audit": {
+    "expected_pairs": 1039380,
+    "observed_pairs": 1039380,
+    "missing_pairs": 0,
+    "self_pairs": 0,
+    "pair_failures": 0,
+    "ledger_failures": 0,
+    "non_finite_count": 0,
+    "loop_allocs": 0,
+    "constant_columns": 1,
+    "hole_neg_ctrl_ok": true,
+    "sensitivity_pair_ok": true
+  },
+  "vacuous_flags": [],
+  "schema_audit": {
+    "excluded_audit_columns": ["_scenario", "area_ledger_residual", "case_ledger_residual", "budget_ledger_residual", "observed_pairs", "missing_pairs", "self_pairs"],
+    "metric_columns_checked": 15,
+    "constant_columns": 1
+  },
+  "hypotheses": [
+    {"id": "H1_POL2_MediationCourtTime", "passed": false, "vacuous": false, "effect_a_pct": 47.9585, "effect_b_pct": -30.3394, "se": 1.196730e-01, "t_stat": -46.1674, "cohens_d": -1.4048, "detail": "H1_POL2_MediationCourtTime"},
+    {"id": "H2_POL3_SurveyBiasByTerrain", "passed": true, "vacuous": false, "effect_a_pct": 21.4432, "effect_b_pct": 26.5609, "se": 3.883030e-04, "t_stat": -103.5300, "cohens_d": -0.9962, "detail": "H2_POL3_SurveyBiasByTerrain"},
+    {"id": "H3_POL5_FeeWaiverAccessBudget", "passed": false, "vacuous": false, "effect_a_pct": 7.8068, "effect_b_pct": 0.0000, "se": 2.704110e-03, "t_stat": 20.2375, "cohens_d": 0.6158, "detail": "H3_POL5_FeeWaiverAccessBudget"}
+  ],
+  "interaction_pol2_6": {
+    "pol2_effect_court": -3.7167,
+    "pol6_effect_court": 1.5583,
+    "combined_pol2_pol6_court": -3.7167,
+    "interaction_gap_court": -1.5583
+  },
+  "placebo_control": {
+    "zero_label_bit_identical": true,
+    "mean_diff_court": 0.000000e+00,
+    "se": 0.000000e+00,
+    "t_stat": 0.0000,
+    "significant": false
+  },
+  "criteria": [
+    {"id": "C01_ExactDimensions", "description": "1020 entities, 330 roles, 30 ecosystems, 630 ticks, 165 stages, 97200 scenarios", "status": "tercapai", "measured": "sc=97200 stages=165", "threshold": "exact 11e15 dimensions"},
+    {"id": "C02_RoleCoverage", "description": "All 330 roles used >=3x; 1 role & 1 ecosystem per entity", "status": "tercapai", "measured": "unused=0 min_role=3", "threshold": "unused=0 min>=3"},
+    {"id": "C03_AllPairsBitmap", "description": "1039380 directed pairs/scenario, missing=0, self_pairs=0, hole & sensitivity", "status": "tercapai", "measured": "pair_fail=0 self=0 hole=true sens=true", "threshold": "fail=0 self=0 hole=true sens=true"},
+    {"id": "C04_ReferenceTrace", "description": "Reference & sentinel trace valid with non-decreasing ticks", "status": "tercapai", "measured": "trace_valid=true records=23040", "threshold": "trace_valid=true"},
+    {"id": "C05_IndependentLedgers", "description": "Area, case, and budget ledgers residual=0", "status": "tercapai", "measured": "ledger_fail=0", "threshold": "ledger_fail=0"},
+    {"id": "C06_FiniteBounds", "description": "All scenario metrics finite and within locked bounds", "status": "tercapai", "measured": "non_finite=0", "threshold": "non_finite=0"},
+    {"id": "C07_HandFixtures", "description": "Hand-calculated fixtures for overlap, mediation, court cost, boundary error, and ledgers", "status": "tercapai", "measured": "fixtures=5/5", "threshold": "fixtures=5/5"},
+    {"id": "C08_EcosystemDistinctness", "description": "30 ecosystems substantively distinct on control benchmarks", "status": "tercapai", "measured": "distinct=30/30", "threshold": "30/30 distinct"},
+    {"id": "C09_DeterminismParity", "description": "2 full runs identical; worker 1/2/4/8 hash parity", "status": "tercapai", "measured": "run_eq=true parity=true", "threshold": "run1==run2 and parity=true"},
+    {"id": "C10_OutputScaleTargets", "description": "97200 scenarios, >=6555 SVGs (>=6 types, <=15360B), >=127020 manifest entries", "status": "tercapai", "measured": "rows=97200 svg=6555 types=6 man=127050", "threshold": "rows=97200 svg>=6555 man>=127020"},
+    {"id": "C11_NoConstantMetrics", "description": "Zero constant metric columns (audit columns excluded explicitly)", "status": "belum tercapai", "measured": "constant_columns=1", "threshold": "constant_columns=0"},
+    {"id": "C12_AntiVacuousAudit", "description": "No vacuous flags; 3/3 isolated vacuous probes triggered", "status": "tercapai", "measured": "vacuous_flags=0 probes=3/3", "threshold": "vacuous_flags=0 probes=3/3"},
+    {"id": "C13_CRNHypothesesPlacebo", "description": "9 active policies, H1-H3 trade-offs, POL_2xPOL_6 interaction, placebo control", "status": "belum tercapai", "measured": "active=9/9 hyp=1/3 placebo_bit=true", "threshold": "9/9 active, 3/3 hyp, placebo_bit=true"},
+    {"id": "C14_ArchiveAndSpecLock", "description": "CSV/SVG archives verified bit-by-bit and SPEC SHA-256 locked", "status": "tercapai", "measured": "archive=true hash_len=64", "threshold": "archive=true hash_len=64"},
+    {"id": "C15_PortabilityAndLogicLines", "description": "C++20 -O0 vs -O2 & /tmp portability (selftest_only), loop_allocs=0, >=3071 non-catalog lines", "status": "sebagian", "measured": "port=selftest_only allocs=0 non_cat=3117", "threshold": "port=true allocs=0 non_cat>=3071"}
+  ],
+  "policy_crn_summary": [
+    {"policy_id": 0, "policy_name": "POL_0_Control", "n": 10800, "mean_overlap_area_ratio": 0.137550, "mean_boundary_error_ratio": 0.212280, "mean_court_case_unit": 11.5100, "mean_resolution_time_tick": 27.8179, "mean_survey_cost_unit": 954.13, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.703282, "mean_owner_loss_unit": 136.52, "diff_court_vs_control": 0.0000, "se_court": 0.000000e+00, "ci95_low": 0.0000, "ci95_high": 0.0000, "t_stat": 0.0000, "cohens_d": 0.0000},
+    {"policy_id": 1, "policy_name": "POL_1_CommunityMapping", "n": 10800, "mean_overlap_area_ratio": 0.203443, "mean_boundary_error_ratio": 0.269804, "mean_court_case_unit": 15.4153, "mean_resolution_time_tick": 28.7599, "mean_survey_cost_unit": 607.24, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.703149, "mean_owner_loss_unit": 190.77, "diff_court_vs_control": 3.9053, "se_court": 4.474610e-02, "ci95_low": 3.8176, "ci95_high": 3.9930, "t_stat": 87.2765, "cohens_d": 0.8398},
+    {"policy_id": 2, "policy_name": "POL_2_MandatoryMediation", "n": 10800, "mean_overlap_area_ratio": 0.137512, "mean_boundary_error_ratio": 0.212296, "mean_court_case_unit": 6.0081, "mean_resolution_time_tick": 19.3498, "mean_survey_cost_unit": 954.46, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.703345, "mean_owner_loss_unit": 75.59, "diff_court_vs_control": -5.5019, "se_court": 3.774320e-02, "ci95_low": -5.5759, "ci95_high": -5.4280, "t_stat": -145.7730, "cohens_d": -1.4027},
+    {"policy_id": 3, "policy_name": "POL_3_SatelliteDrone", "n": 10800, "mean_overlap_area_ratio": 0.139476, "mean_boundary_error_ratio": 0.215682, "mean_court_case_unit": 11.3511, "mean_resolution_time_tick": 27.8826, "mean_survey_cost_unit": 635.75, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.703178, "mean_owner_loss_unit": 134.59, "diff_court_vs_control": -0.1589, "se_court": 3.588210e-02, "ci95_low": -0.2292, "ci95_high": -0.0886, "t_stat": -4.4281, "cohens_d": -0.0426},
+    {"policy_id": 4, "policy_name": "POL_4_TitleInsuranceFund", "n": 10800, "mean_overlap_area_ratio": 0.137429, "mean_boundary_error_ratio": 0.212511, "mean_court_case_unit": 12.5882, "mean_resolution_time_tick": 27.7320, "mean_survey_cost_unit": 954.69, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.704264, "mean_owner_loss_unit": 103.44, "diff_court_vs_control": 1.0782, "se_court": 3.478770e-02, "ci95_low": 1.0101, "ci95_high": 1.1464, "t_stat": 30.9949, "cohens_d": 0.2982},
+    {"policy_id": 5, "policy_name": "POL_5_SmallholderFeeWaiver", "n": 10800, "mean_overlap_area_ratio": 0.137480, "mean_boundary_error_ratio": 0.212408, "mean_court_case_unit": 11.5314, "mean_resolution_time_tick": 27.8826, "mean_survey_cost_unit": 914.37, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.756744, "mean_owner_loss_unit": 131.75, "diff_court_vs_control": 0.0214, "se_court": 4.082190e-02, "ci95_low": -0.0586, "ci95_high": 0.1014, "t_stat": 0.5240, "cohens_d": 0.0050},
+    {"policy_id": 6, "policy_name": "POL_6_CustomaryCouncil", "n": 10800, "mean_overlap_area_ratio": 0.184139, "mean_boundary_error_ratio": 0.229913, "mean_court_case_unit": 14.2663, "mean_resolution_time_tick": 27.9747, "mean_survey_cost_unit": 956.04, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.702937, "mean_owner_loss_unit": 174.52, "diff_court_vs_control": 2.7563, "se_court": 4.431210e-02, "ci95_low": 2.6694, "ci95_high": 2.8432, "t_stat": 62.2019, "cohens_d": 0.5985},
+    {"policy_id": 7, "policy_name": "POL_7_ArchiveDigitization", "n": 10800, "mean_overlap_area_ratio": 0.138498, "mean_boundary_error_ratio": 0.216573, "mean_court_case_unit": 11.5828, "mean_resolution_time_tick": 27.8782, "mean_survey_cost_unit": 953.33, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.703796, "mean_owner_loss_unit": 137.49, "diff_court_vs_control": 0.0728, "se_court": 2.398680e-02, "ci95_low": 0.0258, "ci95_high": 0.1198, "t_stat": 3.0341, "cohens_d": 0.0292},
+    {"policy_id": 8, "policy_name": "POL_8_PackagePOL2POL3", "n": 10800, "mean_overlap_area_ratio": 0.139656, "mean_boundary_error_ratio": 0.215956, "mean_court_case_unit": 5.9827, "mean_resolution_time_tick": 19.4463, "mean_survey_cost_unit": 635.58, "mean_budget_deficit_unit": 0.00, "mean_smallholder_filing_ratio": 0.703534, "mean_owner_loss_unit": 75.52, "diff_court_vs_control": -5.5273, "se_court": 3.869930e-02, "ci95_low": -5.6032, "ci95_high": -5.4515, "t_stat": -142.8270, "cohens_d": -1.3744}
+  ]
+}

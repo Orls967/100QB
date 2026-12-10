@@ -740,6 +740,11 @@
    "summary_en": "Hutong (S47) in zero-dependency Go 1.22+ models dense-city fire safety across 97,200 scenarios and 1,039,380 directed pairs/scenario (127,020 manifest entries, 23,040 traces, 6,555 SVGs, 3,123 non-catalog lines). All three ledgers (building, water, resident) conserve with zero residual, 15/15 criteria pass with live archive and -gcflags=all=-N -l parity, and POL_3 firebreak demolition proves density sign reversal (high-density loss 0.3057 to 0.1490 vs low-density 0.0091 to 0.0258).",
    "summary_id": "Hutong (konsep S47) dalam Go 1.22+ stdlib murni memodelkan keselamatan kebakaran kota padat pada 97.200 skenario dan 1.039.380 pasangan berarah/skenario (127.020 entri manifest, 23.040 trace, 6.555 SVG, 3.123 baris logika non-katalog). Ketiga neraca (bangunan, air, penghuni) berresidu nol, 15/15 kriteria tercapai lewat verifikasi arsip dan portabilitas -gcflags=all=-N -l nyata, serta POL_3 membuktikan pembalikan tanda kepadatan (rugi kepadatan tinggi 0,3057 ke 0,1490 vs rendah 0,0091 ke 0,0258).",
    "title_en": "Hutong: Synthetic Dense-City Fire Safety, Narrow Alleys & Evacuation Federation (Go, Concept S47)"
+  },
+  "022c": {
+   "summary_en": "Catasto (S42) in zero-dependency C++20 models synthetic land registration and boundary disputes across 97,200 scenarios and 1,039,380 directed pairs/scenario (127,050 manifest entries, 23,040 traces, 6,555 SVGs, 3,117 non-catalog lines). All three ledgers conserve with zero residual and H2 proves terrain sign reversal (open error down 0.214x vs forest/coastal up 0.266x), with 12/15 criteria met, C15 partial (selftest_only), and C11/C13 honestly unmet.",
+   "summary_id": "Catasto (konsep S42) dalam C++20 stdlib murni memodelkan pendaftaran tanah dan sengketa batas sintetis pada 97.200 skenario dan 1.039.380 pasangan berarah/skenario (127.050 entri manifest, 23.040 trace, 6.555 SVG, 3.117 baris logika non-katalog). Ketiga neraca berresidu nol dan H2 membuktikan pembalikan tanda medan, dengan 12/15 kriteria tercapai, C15 sebagian (selftest_only), serta C11/C13 jujur belum tercapai.",
+   "title_en": "Catasto: Synthetic Land Registration and Boundary Dispute Federation (C++20, Concept S42)"
   }
  }
 }

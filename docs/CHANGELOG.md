@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022c] — 2026-12-11
+
+### Ringkasan Sesi 22c — `Catasto` (`day022c_catasto_cpp`, Konsep S42, Sim Skala `11e15` Ukuran `day020a`)
+
+- **Proyek:** `projects/cpp/day022c_catasto_cpp` (C++20 `Apple clang 16.0.0`, `arm64`, stdlib murni, `logic_lines_total = 3.271`, `catalog = 154`, `non_catalog = 3.117` di luar `tests/`, `theory_items_total = theory_items_unique = 36`, `1` `int main(` di `tests/selftest.cpp`, `35` berkas terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022c/results.json`):** `97.200` skenario (`scenarios_all.csv.gz`), `1.039.380` pasangan berarah/skenario (`missing_pairs = 0`, `self_pairs = 0`, `loop_allocs = 0`), `3` neraca independen (luas terdaftar, perkara, anggaran) residu nol, `6.555` SVG unik (`6` tipe grafik, `svgs_all.tar.gz`), `23.040` rekaman trace sentinel (`trace_sentinel_022c.csv.gz`), `127.050` entri manifest logis, runtime full run `61,36 dtk` (8 worker, RSS `31,9 MiB`), `spec_lock_hash = ab2e26970693b1419431a7f1a5558169b0fff76761a669f11348a6b4a5308200`, `det_csv_fnv1a = run1_hash = run2_hash = 44bf1b20204b32dc`, paritas worker `1/2/4/8` & `-O0/-O2` bit-identik `6ed1bd154ab2aaea`.
+- **Kriteria & CRN:** **`12/15` `tercapai`**, **`1/15` `sebagian`** (`C15`: portabilitas `-O0`/`-O2` & `/tmp` hanya diuji di selftest `selftest_only`), **`2/15` `belum tercapai`** secara jujur (`C11`: `budget_deficit_unit` konstan `0`; `C13`: `H2` pembalikan tanda medan lulus `+21,44%` terbuka vs `+26,56%` hutan/pesisir, sedangkan `H1` dan `H3` gagal ambang).
+
+---
+
 ## [day022b] — 2026-12-11
 
 ### Ringkasan Sesi 22b — `Hutong` (`day022b_hutong_go`, Konsep S47, Sim Skala `11e15` Ukuran `day020a`)

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f0fdf4"/>
+<text x="20" y="26" font-size="14" font-family="monospace" fill="#14532d">Policy Survey Cost &amp; Deficit #22</text>
+<rect x="55" y="86" width="42" height="209" fill="#16a34a"/>
+<text x="61" y="315" font-size="10" font-family="monospace">P0</text>
+<rect x="117" y="162" width="42" height="133" fill="#16a34a"/>
+<text x="123" y="315" font-size="10" font-family="monospace">P1</text>
+<rect x="179" y="86" width="42" height="209" fill="#16a34a"/>
+<text x="185" y="315" font-size="10" font-family="monospace">P2</text>
+<rect x="241" y="156" width="42" height="139" fill="#16a34a"/>
+<text x="247" y="315" font-size="10" font-family="monospace">P3</text>
+<rect x="303" y="86" width="42" height="209" fill="#16a34a"/>
+<text x="309" y="315" font-size="10" font-family="monospace">P4</text>
+<rect x="365" y="95" width="42" height="200" fill="#16a34a"/>
+<text x="371" y="315" font-size="10" font-family="monospace">P5</text>
+<rect x="427" y="85" width="42" height="210" fill="#16a34a"/>
+<text x="433" y="315" font-size="10" font-family="monospace">P6</text>
+<rect x="489" y="86" width="42" height="209" fill="#16a34a"/>
+<text x="495" y="315" font-size="10" font-family="monospace">P7</text>
+<rect x="551" y="156" width="42" height="139" fill="#16a34a"/>
+<text x="557" y="315" font-size="10" font-family="monospace">P8</text>
+</svg>

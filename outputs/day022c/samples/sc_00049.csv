@@ -1,0 +1,2 @@
+disturbance,claim_regime,data_quality,capacity,rule,policy,overlap_area_ratio,dispute_open_peak_unit,resolution_time_tick,court_case_unit,mediation_success_ratio,boundary_error_ratio,survey_cost_unit,smallholder_filing_ratio,budget_deficit_unit,duplicate_title_unit,owner_loss_unit,backlog_clear_tick,registered_area_total,opened_cases_total,fee_income_total,area_ledger_residual,case_ledger_residual,budget_ledger_residual,observed_pairs,missing_pairs,self_pairs
+0,0,0,0,5,4,0.085322,1,26.2143,5,0.615385,0.123609,530,0.629630,0,2,80,595,1383,14,567,0,0,0,1039380,0,0

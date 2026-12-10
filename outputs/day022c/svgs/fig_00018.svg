@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f8fafc"/>
+<text x="20" y="28" font-size="15" font-family="monospace" fill="#0f172a">Catasto Dispute Flow #18 (SC=18)</text>
+<polygon points="40,90 190,70 190,270 40,250" fill="#3b82f6" opacity="0.78"/>
+<path d="M190,100 C290,100 300,70 420,70 L420,145 C300,145 290,150 190,150 Z" fill="#10b981" opacity="0.75"/>
+<path d="M190,170 C290,170 300,210 420,210 L420,275 C300,275 290,240 190,240 Z" fill="#ef4444" opacity="0.75"/>
+<text x="432" y="98" font-size="12" font-family="monospace" fill="#065f46">Mediation=5</text>
+<text x="432" y="235" font-size="12" font-family="monospace" fill="#991b1b">Court=5</text>
+</svg>

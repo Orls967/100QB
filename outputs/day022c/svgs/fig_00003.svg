@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#fffbeb"/>
+<text x="20" y="26" font-size="14" font-family="monospace" fill="#78350f">Terrain Boundary Error #3 (POL=3)</text>
+<rect x="140" y="273" width="120" height="27" fill="#0ea5e9"/>
+<rect x="360" y="161" width="120" height="139" fill="#d97706"/>
+<line x1="80" y1="300" x2="560" y2="300" stroke="#451a03" stroke-width="2"/>
+<text x="150" y="322" font-size="12" font-family="monospace">Open (0.0308)</text>
+<text x="355" y="322" font-size="12" font-family="monospace">Forest/Coast (0.1548)</text>
+</svg>

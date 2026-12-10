@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#ffffff"/>
+<text x="20" y="26" font-size="14" font-family="monospace" fill="#1e293b">Overlap Heatmap #1 (err=0.1617)</text>
+<rect x="60" y="55" width="95" height="58" rx="4" fill="#f0e098" stroke="#334155"/>
+<rect x="165" y="55" width="95" height="58" rx="4" fill="#f0dd96" stroke="#334155"/>
+<rect x="270" y="55" width="95" height="58" rx="4" fill="#f0da95" stroke="#334155"/>
+<rect x="375" y="55" width="95" height="58" rx="4" fill="#f0d793" stroke="#334155"/>
+<rect x="480" y="55" width="95" height="58" rx="4" fill="#f0d492" stroke="#334155"/>
+<rect x="60" y="123" width="95" height="58" rx="4" fill="#f0dc96" stroke="#334155"/>
+<rect x="165" y="123" width="95" height="58" rx="4" fill="#f0d994" stroke="#334155"/>
+<rect x="270" y="123" width="95" height="58" rx="4" fill="#f0d693" stroke="#334155"/>
+<rect x="375" y="123" width="95" height="58" rx="4" fill="#f0d391" stroke="#334155"/>
+<rect x="480" y="123" width="95" height="58" rx="4" fill="#f0d090" stroke="#334155"/>
+<rect x="60" y="191" width="95" height="58" rx="4" fill="#f0d894" stroke="#334155"/>
+<rect x="165" y="191" width="95" height="58" rx="4" fill="#f0d592" stroke="#334155"/>
+<rect x="270" y="191" width="95" height="58" rx="4" fill="#f0d291" stroke="#334155"/>
+<rect x="375" y="191" width="95" height="58" rx="4" fill="#f0cf8f" stroke="#334155"/>
+<rect x="480" y="191" width="95" height="58" rx="4" fill="#f0cc8e" stroke="#334155"/>
+<rect x="60" y="259" width="95" height="58" rx="4" fill="#f0d492" stroke="#334155"/>
+<rect x="165" y="259" width="95" height="58" rx="4" fill="#f0d190" stroke="#334155"/>
+<rect x="270" y="259" width="95" height="58" rx="4" fill="#f0ce8f" stroke="#334155"/>
+<rect x="375" y="259" width="95" height="58" rx="4" fill="#f0cb8d" stroke="#334155"/>
+<rect x="480" y="259" width="95" height="58" rx="4" fill="#f0c78b" stroke="#334155"/>
+<text x="60" y="342" font-size="11" font-family="monospace" fill="#475569">Terrains: Rural/Urban/Forest/Coastal x DAT_0..4</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#faf5ff"/>
+<text x="20" y="26" font-size="14" font-family="monospace" fill="#4c1d95">30 Ecosystem Benchmarks #5</text>
+<path d="M 40,290 L 40,167 L 59,165 L 78,92 L 97,101 L 116,124 L 135,130 L 154,105 L 173,138 L 192,131 L 211,134 L 230,126 L 249,116 L 268,135 L 287,131 L 306,130 L 325,134 L 344,155 L 363,91 L 382,80 L 401,135 L 420,139 L 439,140 L 458,150 L 477,101 L 496,137 L 515,129 L 534,122 L 553,122 L 572,124 L 591,139 L 591,290 Z" fill="#8b5cf6" opacity="0.45" stroke="#5b21b6" stroke-width="2"/>
+</svg>

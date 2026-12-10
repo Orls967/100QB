@@ -154,6 +154,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `21p` (`day021p`) | `konsep S46` | `sim` | `typescript` | [Jiaozi: Simulasi Federasi Mata Uang Lokal dan Sirkulasi Token Komunitas Sintetis (TypeScript, Skala 11e15, Ukuran 20a, 165 Tahap, 15/15 Tercapai)](day021p_sim_jiaozi-ts.md) |
 | `22a` (`day022a`) | `konsep Q27` | `quant` | `python` | [Isegoria: Ekuilibrium Kyle (1985), Konvergensi Dampak Harga Multi-Lelang, dan Efisiensi Informasi (Python, Skala Setengah, 90+90 Sel, 9/10 Tercapai, 1/10 Belum)](day022a_quant_isegoria-kyle.md) |
 | `22b` (`day022b`) | `konsep S47` | `sim` | `go` | [Hutong: Simulasi Federasi Keselamatan Kebakaran Kota Padat Sintetis (Go 1.22+, Skala 11e15, Ukuran 20a, 165 Tahap, 15/15 Tercapai)](day022b_sim_hutong-go.md) |
+| `22c` (`day022c`) | `konsep S42` | `sim` | `cpp` | [Catasto: Simulasi Federasi Pendaftaran Tanah dan Sengketa Batas Sintetis (C++20, Skala 11e15, Ukuran 20a, 165 Tahap, 12/15 Tercapai, 1 Sebagian, 2 Belum)](day022c_sim_catasto-cpp.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
