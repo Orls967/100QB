@@ -35,14 +35,15 @@ type AnchorEntry struct {
 }
 
 type HypothesisEntry struct {
-	ID        string
-	Title     string
-	Status    string
-	Measured  float64
-	Threshold float64
-	SE        float64
-	TStat     float64
-	CohenD    float64
+	ID           string
+	Title        string
+	Status       string
+	Measured     float64
+	Threshold    float64
+	SE           float64
+	TStat        float64
+	CohenD       float64
+	IsStochastic bool
 }
 
 type CriterionEntry struct {
@@ -288,22 +289,22 @@ func EvaluateAll(
 	// H1: Heavy cell K=75 put Kou != Merton
 	h1 := metrics.PairedTTest(heavyPut.RepKouOpt, heavyPut.RepMerOpt)
 	h1St := EvaluateCriterion(math.Abs(h1.TStat) >= b.ZCrit && math.Abs(heavyPut.CosKou-heavyPut.CosMerton) > 1e-6, math.Abs(h1.TStat) >= 2.0, true, h1.SE, SeFloor, h1.TStat, h1.CohenD, "K07", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H1_Heavy_WingPut75", "Sel berat put K=75: Kou != Merton", h1St, h1.MeanDiff, 0.0, h1.SE, h1.TStat, h1.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H1_Heavy_WingPut75", "Sel berat put K=75: Kou != Merton", h1St, h1.MeanDiff, 0.0, h1.SE, h1.TStat, h1.CohenD, true})
 
 	// H2: Heavy cell K=125 call Kou != Merton
 	h2 := metrics.PairedTTest(heavyCall.RepKouOpt, heavyCall.RepMerOpt)
 	h2St := EvaluateCriterion(math.Abs(h2.TStat) >= b.ZCrit, math.Abs(h2.TStat) >= 2.0, true, h2.SE, SeFloor, h2.TStat, h2.CohenD, "K07", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H2_Heavy_WingCall125", "Sel berat call K=125: Kou != Merton", h2St, h2.MeanDiff, 0.0, h2.SE, h2.TStat, h2.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H2_Heavy_WingCall125", "Sel berat call K=125: Kou != Merton", h2St, h2.MeanDiff, 0.0, h2.SE, h2.TStat, h2.CohenD, true})
 
 	// H3: Excess kurtosis Kou > Merton on heavy cell
 	h3 := metrics.PairedTTest(heavyAtm.RepKouKurt, heavyAtm.RepMerKurt)
 	h3St := EvaluateCriterion(h3.TStat >= b.ZCrit && heavyAtm.KouKurtAnal > heavyAtm.MerKurtAnal, h3.MeanDiff > 0, true, h3.SE, SeFloor, h3.TStat, h3.CohenD, "K08", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H3_ExcessKurtosis", "Excess kurtosis Kou > Merton pada sel berat", h3St, h3.MeanDiff, 0.0, h3.SE, h3.TStat, h3.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H3_ExcessKurtosis", "Excess kurtosis Kou > Merton pada sel berat", h3St, h3.MeanDiff, 0.0, h3.SE, h3.TStat, h3.CohenD, true})
 
 	// H4: Left-tail CVaR 1% Kou more extreme (more negative) than Merton -> MertonCVaR1 - KouCVaR1 > 0
 	h4 := metrics.PairedTTest(heavyAtm.RepMerCVaR1, heavyAtm.RepKouCVaR1)
 	h4St := EvaluateCriterion(h4.TStat >= b.ZCrit, h4.MeanDiff > 0, true, h4.SE, SeFloor, h4.TStat, h4.CohenD, "K08", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H4_CVaR1_LeftTail", "CVaR 1% sisi kiri Kou lebih ekstrem daripada Merton", h4St, h4.MeanDiff, 0.0, h4.SE, h4.TStat, h4.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H4_CVaR1_LeftTail", "CVaR 1% sisi kiri Kou lebih ekstrem daripada Merton", h4St, h4.MeanDiff, 0.0, h4.SE, h4.TStat, h4.CohenD, true})
 
 	// H5: Skewness Kou increases monotonically with p (0.2 -> 0.4 -> 0.7) and stays negative across all p
 	cP2 := findCell(cells, 4.0, 0.20, 6.0, 4.0, 1.00, 0.25)
@@ -318,7 +319,7 @@ func EvaluateAll(
 	monoSkew := cP2.KouSkewAnal < cP4.KouSkewAnal && cP4.KouSkewAnal < cP7.KouSkewAnal
 	h5 := metrics.TwoSampleTTest(cP7.RepKouSkew, cP2.RepKouSkew)
 	h5St := EvaluateCriterion(allNegSkew && monoSkew && h5.TStat >= b.ZCrit, allNegSkew && monoSkew, true, h5.SE, SeFloor, h5.TStat, h5.CohenD, "K09", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H5_Skewness_MonotoneNeg", "Skewness Kou naik dengan p namun tetap negatif di seluruh grid", h5St, h5.MeanDiff, 0.0, h5.SE, h5.TStat, h5.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H5_Skewness_MonotoneNeg", "Skewness Kou naik dengan p namun tetap negatif di seluruh grid", h5St, h5.MeanDiff, 0.0, h5.SE, h5.TStat, h5.CohenD, true})
 
 	// H6: IV slope IV(K=75) - IV(K=125) greater at p=0.2 than p=0.7
 	p2Put := findCell(cells, 4.0, 0.20, 6.0, 4.0, 0.75, 0.25)
@@ -336,7 +337,7 @@ func EvaluateAll(
 	}
 	h6 := metrics.TwoSampleTTest(s2Arr, s7Arr)
 	h6St := EvaluateCriterion(slopeP2 > slopeP7 && h6.TStat >= b.ZCrit, slopeP2 > slopeP7, true, h6.SE, SeFloor, h6.TStat, h6.CohenD, "K09", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H6_IVSlope_p02_gt_p07", "Kemiringan IV (K=75 - K=125) lebih besar pada p=0.2 vs p=0.7", h6St, slopeP2 - slopeP7, 0.0, h6.SE, h6.TStat, h6.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H6_IVSlope_p02_gt_p07", "Kemiringan IV (K=75 - K=125) lebih besar pada p=0.2 vs p=0.7", h6St, slopeP2 - slopeP7, 0.0, h6.SE, h6.TStat, h6.CohenD, true})
 
 	// H7: Heavier tails (15,10) -> (6,4) increases |C_Kou - C_Merton| on put K=75, lam=4, p=0.2, T=0.25
 	thinPut := findCell(cells, 4.0, 0.20, 15.0, 10.0, 0.75, 0.25)
@@ -348,7 +349,7 @@ func EvaluateAll(
 	}
 	h7 := metrics.TwoSampleTTest(absDiffHeavy, absDiffThin)
 	h7St := EvaluateCriterion(h7.TStat >= b.ZCrit, h7.MeanDiff > 0, true, h7.SE, SeFloor, h7.TStat, h7.CohenD, "K10", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H7_TailThickness_Divergence", "Penebalan ekor (15,10)->(6,4) memperbesar |Kou-Merton| put K=75", h7St, h7.MeanDiff, 0.0, h7.SE, h7.TStat, h7.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H7_TailThickness_Divergence", "Penebalan ekor (15,10)->(6,4) memperbesar |Kou-Merton| put K=75", h7St, h7.MeanDiff, 0.0, h7.SE, h7.TStat, h7.CohenD, true})
 
 	// H8: Increasing lambda 1.5 -> 4.0 increases |C_Kou - C_Merton| on put K=75
 	lam15Put := findCell(cells, 1.5, 0.20, 6.0, 4.0, 0.75, 0.25)
@@ -358,7 +359,7 @@ func EvaluateAll(
 	}
 	h8 := metrics.TwoSampleTTest(absDiffHeavy, absDiffLam15)
 	h8St := EvaluateCriterion(h8.TStat >= b.ZCrit, h8.MeanDiff > 0, true, h8.SE, SeFloor, h8.TStat, h8.CohenD, "K10", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H8_Intensity_Divergence", "Kenaikan lambda 1.5 -> 4.0 memperbesar |Kou-Merton| put K=75", h8St, h8.MeanDiff, 0.0, h8.SE, h8.TStat, h8.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H8_Intensity_Divergence", "Kenaikan lambda 1.5 -> 4.0 memperbesar |Kou-Merton| put K=75", h8St, h8.MeanDiff, 0.0, h8.SE, h8.TStat, h8.CohenD, true})
 
 	// H9: Relative divergence |Kou - Merton|/Merton on put K=75 larger at T=0.10 than T=1.00
 	t01Put := findCell(cells, 4.0, 0.20, 6.0, 4.0, 0.75, 0.10)
@@ -371,12 +372,12 @@ func EvaluateAll(
 	}
 	h9 := metrics.TwoSampleTTest(relT01, relT10)
 	h9St := EvaluateCriterion(h9.TStat >= b.ZCrit, h9.MeanDiff > 0, true, h9.SE, SeFloor, h9.TStat, h9.CohenD, "K10", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H9_Tenor_Smoothing", "Rasio |Kou-Merton|/Merton lebih besar pada T=0.10 vs T=1.00", h9St, h9.MeanDiff, 0.0, h9.SE, h9.TStat, h9.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H9_Tenor_Smoothing", "Rasio |Kou-Merton|/Merton lebih besar pada T=0.10 vs T=1.00", h9St, h9.MeanDiff, 0.0, h9.SE, h9.TStat, h9.CohenD, true})
 
 	// H10: Digital call K=125 on heavy cell: Kou != Merton
 	h10 := metrics.PairedTTest(heavyCall.RepKouDig, heavyCall.RepMerDig)
 	h10St := EvaluateCriterion(math.Abs(h10.TStat) >= b.ZCrit, math.Abs(h10.TStat) >= 2.0, true, h10.SE, SeFloor, h10.TStat, h10.CohenD, "K07", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H10_DigitalCall125", "Digital call K=125 pada sel berat: Kou != Merton", h10St, h10.MeanDiff, 0.0, h10.SE, h10.TStat, h10.CohenD})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H10_DigitalCall125", "Digital call K=125 pada sel berat: Kou != Merton", h10St, h10.MeanDiff, 0.0, h10.SE, h10.TStat, h10.CohenD, true})
 
 	// H11 (Placebo): lambda=0 -> |CosKou - CosMerton| <= 1e-12 across all 180 placebo cells
 	var maxPlbDiff float64
@@ -389,7 +390,7 @@ func EvaluateAll(
 		}
 	}
 	h11St := EvaluateCriterion(maxPlbDiff <= 1e-12, maxPlbDiff <= 1e-9, false, 0, SeFloor, 0, 0, "K11", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H11_Placebo_AnalyticEqual", "Plasebo lambda=0: |Kou-Merton| <= 1e-12 di 180 sel", h11St, maxPlbDiff, 1e-12, 0, 0, 0})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H11_Placebo_AnalyticEqual", "Plasebo lambda=0: |Kou-Merton| <= 1e-12 di 180 sel", h11St, maxPlbDiff, 1e-12, 0, 0, 0, false})
 
 	// H12 (Placebo): lambda=0 -> MC vs BS does not reject H0 & excess kurtosis consistent with 0
 	plbAtm := findCell(cells, 0.0, 0.20, 6.0, 4.0, 1.00, 0.25)
@@ -398,7 +399,7 @@ func EvaluateAll(
 	h12Kurt := metrics.OneSampleTTest(plbAtm.RepKouKurt, 0.0)
 	maxAbsT12 := math.Max(math.Abs(h12Price.TStat), math.Abs(h12Kurt.TStat))
 	h12St := EvaluateCriterion(maxAbsT12 < b.ZCrit, maxAbsT12 < 3.5, true, math.Min(h12Price.SE, h12Kurt.SE), SeFloor, maxAbsT12, 0.0, "K11", &b.VacuousFlags)
-	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H12_Placebo_MC_BS", "Plasebo lambda=0: MC vs BS & excess kurtosis ~ 0", h12St, maxAbsT12, b.ZCrit, math.Min(h12Price.SE, h12Kurt.SE), maxAbsT12, 0.0})
+	b.Hypotheses = append(b.Hypotheses, HypothesisEntry{"H12_Placebo_MC_BS", "Plasebo lambda=0: MC vs BS & excess kurtosis ~ 0", h12St, maxAbsT12, b.ZCrit, math.Min(h12Price.SE, h12Kurt.SE), maxAbsT12, 0.0, true})
 
 	// CRN Placebo: Kou - Kou bit-by-bit exact 0
 	crnPlb := mc.SimulateCRNRep(100, 75, 0.05, 0.01, 0.16, 4.0, 0.20, 6.0, 4.0, 0.25, false, 64, seed^777, true)
@@ -476,8 +477,13 @@ func EvaluateAll(
 
 	// K14: Determinism, parity, package independence, standards
 	k14OK := parityOK && pkgIndepOK && raceVetOK && schemaOK
-	k14St := EvaluateCriterion(k14OK, false, false, 0, SeFloor, 0, 0, "K14", &b.VacuousFlags)
-	b.Criteria = append(b.Criteria, CriterionEntry{ID: "K14", Title: "Determinisme, paritas 1/2/4/8, independensi paket & standar Go", Status: k14St, Measured: fmt.Sprintf("parity=%v, indep=%v, vet=%v", parityOK, pkgIndepOK, raceVetOK), Threshold: "all true"})
+	k14Partial := parityOK && pkgIndepOK && schemaOK
+	vetLabel := "selftest_only"
+	if raceVetOK {
+		vetLabel = "true"
+	}
+	k14St := EvaluateCriterion(k14OK, k14Partial, false, 0, SeFloor, 0, 0, "K14", &b.VacuousFlags)
+	b.Criteria = append(b.Criteria, CriterionEntry{ID: "K14", Title: "Determinisme, paritas 1/2/4/8, independensi paket & standar Go", Status: k14St, Measured: fmt.Sprintf("parity=%v, indep=%v, vet=%s", parityOK, pkgIndepOK, vetLabel), Threshold: "all true"})
 
 	b.Summary.Total = len(b.Criteria)
 	for _, cr := range b.Criteria {

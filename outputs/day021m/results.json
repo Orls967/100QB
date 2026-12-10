@@ -48,7 +48,7 @@
       "title": "Tanda berlawanan sensitivitas korelasi cega Quanto (<0) vs Compo (>0)",
       "method": "analytic",
       "anchor_value": 0,
-      "estimate": -5.977650004859022,
+      "estimate": 0,
       "abs_error": 0,
       "tolerance": 1e-12,
       "status": "tercapai"
@@ -194,10 +194,7 @@
       "title": "Kontrol negatif plasebo PLB_ZERO_FXVOL (sigmaX=0) invarian terhadap rho",
       "status": "tercapai",
       "measured": 0,
-      "threshold": 1e-12,
-      "se": 0,
-      "t_stat": 0,
-      "cohen_d": 0
+      "threshold": 1e-12
     }
   ],
   "criteria_summary": {
@@ -331,7 +328,7 @@
       "id": "K11",
       "title": "Peta 3x: 108 sel x 96 replikasi bebas NaN/Inf & >= 3000 baris logika",
       "status": "tercapai",
-      "measured": "108/108 finite, lines=3019 (non_cat=3015)",
+      "measured": "108/108 finite, lines=3022 (non_cat=3018)",
       "threshold": "108/108 finite & >= 3000 (>= 2800 non_cat)"
     },
     {
@@ -357,13 +354,13 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 2.344379,
+    "elapsed_sec": 2.684591,
     "mode": "full"
   },
   "vacuous_flags": [],
-  "logic_lines_total": 3019,
+  "logic_lines_total": 3022,
   "logic_lines_catalog": 4,
-  "logic_lines_non_catalog": 3015,
+  "logic_lines_non_catalog": 3018,
   "theory_items_total": 15,
   "theory_items_unique": 15,
   "null_reasons": {}

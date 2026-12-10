@@ -1,8 +1,9 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluateAll } from "./eval.js";
+import { evaluateAll, evaluateCriterion, SE_FLOOR } from "./eval.js";
 import { computeGridChecksum, runGrid } from "./grid.js";
 import { computeSpecSha256, countLogicLines, writeOutputs } from "./io_out.js";
+import { VacuousFlag } from "./types.js";
 
 function parseArgs(argv: string[]): {
   mode: "small" | "full";
@@ -61,10 +62,22 @@ async function main(): Promise<void> {
 
   const specSha = computeSpecSha256(projectDir);
   const logicLines = countLogicLines(projectDir);
+
+  // Real runtime checks (QNT-18): 1 vs 4 small-mode worker parity & 3-trigger vacuous detector
+  const ckP1 = computeGridChecksum(await runGrid(true, 1, seed));
+  const ckP4 = computeGridChecksum(await runGrid(true, 4, seed));
+  const parityVerified = Boolean(ckP1) && ckP1 === ckP4;
+
+  const tmpFlags: VacuousFlag[] = [];
+  const v1 = evaluateCriterion(true, false, true, 1e-13, SE_FLOOR, 5.0, 1.0, "T1", tmpFlags);
+  const v2 = evaluateCriterion(true, false, true, 1e-3, SE_FLOOR, 1500.0, 1.0, "T2", tmpFlags);
+  const v3 = evaluateCriterion(true, false, true, 1e-3, SE_FLOOR, 5.0, 60.0, "T3", tmpFlags);
+  const vacuousVerified = v1 === "hampa" && v2 === "hampa" && v3 === "hampa" && tmpFlags.length === 3;
+
   const evalBundle = evaluateAll(
     cells,
-    true,
-    true,
+    parityVerified,
+    vacuousVerified,
     Boolean(specSha),
     logicLines.total,
     logicLines.nonCatalog

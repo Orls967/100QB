@@ -51,6 +51,13 @@ go run ./cmd/cynefin --workers 8 --out ../../../outputs/day021n
 
 - **Skala Grid:** `540` sel (`360` nontrivial + `180` plasebo $\lambda = 0$) $\times R = 480$ replikasi CRN per sel (`259.200` sel-replikasi), `runtime = 1.878s` (`workers=8`), `grid_checksum_fnv1a = 0x1f218cbcf9cf7fae` (bit-identik `1/2/4/8` worker).
 - **Rute Mesin 1:** Laplace–Stehfest (`N = 14`, 160-bit `math/big.Float`) menghasilkan galat `1.843e-07 > 1e-8` pada batas $\lambda = 0$, sehingga rute cadangan **Gil–Pelaez** aktif (`transform_route = "gil_pelaez"`).
-- **Kriteria (`criteria_summary`):** `12/14 tercapai`, `2 sebagian` (`K02`: paritas PIDE `4.82e-4 > 1e-4` meski COS/Transform/Merton `3.03e-11`; `K07`: `H1` put sayap `K=75` di sel berat memberi `t = -1.37` belum signifikan sedangkan `H2` call `K=125` `t = -13.87` dan `H10` digital `K=125` `t = -17.39`), `0 belum_tercapai`, `0 hampa`.
+- **Kriteria (`criteria_summary`):** `11/14 tercapai`, `3 sebagian` (`K02`: paritas PIDE `4.82e-4 > 1e-4` meski COS/Transform/Merton `3.03e-11`; `K07`: `H1` put sayap `K=75` di sel berat memberi `t = -1.37` belum signifikan sedangkan `H2` call `K=125` `t = -13.87` dan `H10` digital `K=125` `t = -17.39`; `K14`: paritas `1/2/4/8` dan independensi paket diverifikasi nyata di jalur `run`, sedangkan `go vet`/`go test -race` hanya dibuktikan di luar biner), `0 belum_tercapai`, `0 hampa`.
+
+## Errata / Catatan Audit Day 21
+
+- **F-02 (`QNT-18`):** Jalur `run` kini memverifikasi paritas `1/2/4/8` mode `small`, independensi paket `pide`/`mc`, dan detektor `hampa` (3/3 pemicu) secara nyata; karena `go vet`/`go test -race` tidak dijalankan dari dalam biner, `K14` jujur berstatus `sebagian` (`vet=selftest_only`).
+- **F-07:** Jangkar `A5` menguji independensi metode inversi Fourier (COS Fang–Oosterlee vs kuadratur Gil–Pelaez) di atas fungsi karakteristik `kou.Params.CharFunc` yang sama; independensi penuh terhadap CF dibuktikan oleh `internal/pide` (`A6`) dan `internal/mc` (`A7`) yang tidak mengimpor `kou`, `cos`, maupun `transform`.
+- **F-09:** `SPEC.md:41` menulis `z_crit_A = 3.914` untuk `m_A = 540`, sedangkan nilai eksak $\Phi^{-1}(1 - 0{,}05/1080) = 3{,}909225$ yang dipakai langsung oleh kode (`results.json`); tidak ada keputusan hipotesis yang berubah.
+- **F-12:** Bidang `se`/`t_stat`/`cohen_d` dihilangkan dari hipotesis analitik deterministik `H11_Placebo_AnalyticEqual`.
 - **Kesepakatan 4 Mesin:** `A5` (COS vs Gil–Pelaez) `1.09e-07`, `A6` (COS vs PIDE) `3.34e-03`, `A7` (MC vs COS) `max|z| = 2.84 < 3.909`.
 - **Pencocokan Momen (`A9`):** varians log-return identik (`err = 0.00`), selisih mean $= -\lambda T(\zeta_K - \zeta_M)$ (`err = 0.00`), kumulan ke-4 vs turunan numerik $\psi$ (`err = 1.17e-08`).

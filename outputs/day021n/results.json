@@ -30,13 +30,13 @@
     {"id": "H8_Intensity_Divergence", "title": "Kenaikan lambda 1.5 -> 4.0 memperbesar |Kou-Merton| put K=75", "status": "tercapai", "measured": 0.576175484639, "threshold": 0, "se": 7.493988280228e-02, "t_stat": 7.68850261161, "cohen_d": 0.496290709534},
     {"id": "H9_Tenor_Smoothing", "title": "Rasio |Kou-Merton|/Merton lebih besar pada T=0.10 vs T=1.00", "status": "tercapai", "measured": 0.409179897864, "threshold": 0, "se": 3.066120265930e-02, "t_stat": 13.3452005262, "cohen_d": 0.861428989832},
     {"id": "H10_DigitalCall125", "title": "Digital call K=125 pada sel berat: Kou != Merton", "status": "tercapai", "measured": -0.0262887938266, "threshold": 0, "se": 1.512058807993e-03, "t_stat": -17.3860921861, "cohen_d": -0.793562906434},
-    {"id": "H11_Placebo_AnalyticEqual", "title": "Plasebo lambda=0: |Kou-Merton| <= 1e-12 di 180 sel", "status": "tercapai", "measured": 0, "threshold": 1e-12, "se": 0.000000000000e+00, "t_stat": 0, "cohen_d": 0},
+    {"id": "H11_Placebo_AnalyticEqual", "title": "Plasebo lambda=0: |Kou-Merton| <= 1e-12 di 180 sel", "status": "tercapai", "measured": 0, "threshold": 1e-12},
     {"id": "H12_Placebo_MC_BS", "title": "Plasebo lambda=0: MC vs BS & excess kurtosis ~ 0", "status": "tercapai", "measured": 1.57397289984, "threshold": 2.86526023853, "se": 9.530775734959e-03, "t_stat": 1.57397289984, "cohen_d": 0}
   ],
   "criteria_summary": {
     "total": 14,
-    "tercapai": 12,
-    "sebagian": 2,
+    "tercapai": 11,
+    "sebagian": 3,
     "belum_tercapai": 0,
     "hampa": 0,
     "belum_diketahui": 0
@@ -55,13 +55,13 @@
     {"id": "K11", "title": "H11, H12 & Plasebo CRN: Kontrol negatif lambda=0 & CRN identik", "status": "tercapai", "measured": "an=0.00e+00, |t|=1.57, crn0=true", "threshold": "an<=1e-12, |t|<z_crit, crn=0"},
     {"id": "K12", "title": "Bagian unik: Peta 360 sel nontrivial & syarat gagal (a)-(c)", "status": "tercapai", "measured": "360/360 mapped, fail=false", "threshold": "360 nontrivial & fail=false"},
     {"id": "K13", "title": "Detektor hampa (QNT-14) teruji & lantai SE pada sel sayap", "status": "tercapai", "measured": "vacDet=true, lowSE_cells=0", "threshold": "vacDet=true"},
-    {"id": "K14", "title": "Determinisme, paritas 1/2/4/8, independensi paket & standar Go", "status": "tercapai", "measured": "parity=true, indep=true, vet=true", "threshold": "all true"}
+    {"id": "K14", "title": "Determinisme, paritas 1/2/4/8, independensi paket & standar Go", "status": "sebagian", "measured": "parity=true, indep=true, vet=selftest_only", "threshold": "all true"}
   ],
-  "runtime": {"elapsed_sec": 1.911739, "mode": "full", "go_version": "go1.27.4", "arch": "arm64", "transform_route": "gil_pelaez", "pide_order": 0.4723, "z_crit": 2.865260, "z_crit_a": 3.909225, "sel_nontrivial": 360, "sel_plasebo": 180, "peak_rss_bytes": 53008664},
+  "runtime": {"elapsed_sec": 1.958726, "mode": "full", "go_version": "go1.27.4", "arch": "arm64", "transform_route": "gil_pelaez", "pide_order": 0.4723, "z_crit": 2.865260, "z_crit_a": 3.909225, "sel_nontrivial": 360, "sel_plasebo": 180, "peak_rss_bytes": 57268504},
   "vacuous_flags": [],
-  "logic_lines_total": 2308,
+  "logic_lines_total": 2344,
   "logic_lines_catalog": 8,
-  "logic_lines_non_catalog": 2300,
+  "logic_lines_non_catalog": 2336,
   "theory_items_total": 20,
   "theory_items_unique": 20,
   "null_reasons": {}

@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"time"
 )
 
@@ -75,7 +76,37 @@ func main() {
 	var ms runtime.MemStats
 	runtime.ReadMemStats(&ms)
 
-	eb := eval.EvaluateAll(cells, true, true, true, specSHA != "", true, seed)
+	// Real runtime checks (QNT-18): 1/2/4/8 small-mode parity, PIDE/MC package independence, 3-trigger vacuous detector.
+	parityVerified := true
+	var refPar uint64
+	for i, w := range []int{1, 2, 4, 8} {
+		pcfg := grid.Config{SmallMode: true, Workers: w, Seed: seed, R: 480, MCPairs: 128}
+		ck := grid.ComputeChecksum(grid.RunGrid(pcfg))
+		if i == 0 {
+			refPar = ck
+		} else if ck != refPar {
+			parityVerified = false
+		}
+	}
+
+	pideSrc, errPide := os.ReadFile(filepath.Join(projDir, "internal", "pide", "pide.go"))
+	mcSrc, errMC := os.ReadFile(filepath.Join(projDir, "internal", "mc", "mc.go"))
+	pkgIndepVerified := errPide == nil && errMC == nil &&
+		!strings.Contains(string(pideSrc), "internal/cos") &&
+		!strings.Contains(string(pideSrc), "internal/transform") &&
+		!strings.Contains(string(mcSrc), "internal/cos") &&
+		!strings.Contains(string(mcSrc), "internal/transform")
+
+	var tmpVac []eval.VacuousFlag
+	v1 := eval.EvaluateCriterion(true, false, true, 1e-13, eval.SeFloor, 5.0, 1.0, "T1", &tmpVac)
+	v2 := eval.EvaluateCriterion(true, false, true, 1e-3, eval.SeFloor, 1500.0, 1.0, "T2", &tmpVac)
+	v3 := eval.EvaluateCriterion(true, false, true, 1e-3, eval.SeFloor, 5.0, 60.0, "T3", &tmpVac)
+	vacDetVerified := v1 == "hampa" && v2 == "hampa" && v3 == "hampa" && len(tmpVac) == 3
+
+	// go vet / go test -race require external toolchain invocation outside this binary
+	raceVetInRun := false
+
+	eb := eval.EvaluateAll(cells, parityVerified, pkgIndepVerified, raceVetInRun, specSHA != "", vacDetVerified, seed)
 	meta := ioout.Meta{
 		Workers:     *workers,
 		Seed:        seed,

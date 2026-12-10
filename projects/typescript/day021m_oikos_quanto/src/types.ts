@@ -158,9 +158,9 @@ export interface HypothesisEntry {
   status: CriterionStatus;
   measured: number;
   threshold: number;
-  se: number;
-  t_stat: number;
-  cohen_d: number;
+  se?: number;
+  t_stat?: number;
+  cohen_d?: number;
 }
 
 export interface CriterionEntry {

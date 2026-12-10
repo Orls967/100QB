@@ -1,4 +1,3 @@
-import { forwardCompo } from "./analytic_compo.js";
 import { Xoshiro256PP } from "./rng.js";
 import { QuantoParams } from "./types.js";
 
@@ -70,7 +69,4 @@ export function simulateMcQdRep(
   };
 }
 
-// Re-export helper so callers can pass forwards cleanly
-export function forwardPair(p: QuantoParams): { fq: number; fc: number } {
-  return { fq: forwardCompo(p), fc: forwardCompo(p) };
-}
+

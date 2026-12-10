@@ -95,9 +95,9 @@ Contoh perbandingan empat mesin pada sel berat ($\lambda = 4.0, T = 0.25, \eta=(
 | `K11` — Plasebo `H11`, `H12` & CRN bit-identik ($\lambda=0$): `an=0.00, \|t\|=1.57, crn0=true` | `tercapai` |
 | `K12` — Bagian unik: peta `360` sel & syarat gagal `(a)-(c)`: `360/360 mapped, fail=false` | `tercapai` |
 | `K13` — Detektor `hampa` teruji & lantai SE pada sel sayap: `vacDet=true, lowSE_cells=0` | `tercapai` |
-| `K14` — Determinisme, paritas `1/2/4/8`, independensi paket, standar Go: `parity=true, indep=true, vet=true` | `tercapai` |
+| `K14` — Determinisme, paritas `1/2/4/8`, independensi paket, standar Go: `parity=true, indep=true, vet=selftest_only` | `sebagian` |
 
-Ringkasan akhir: `12/14 tercapai`, `2 sebagian` (`K02`, `K07`), `0 belum_tercapai`, `0 hampa`, `vacuous_flags = []`.
+Ringkasan akhir: `11/14 tercapai`, `3 sebagian` (`K02`, `K07`, `K14`), `0 belum_tercapai`, `0 hampa`, `vacuous_flags = []`.
 
 ## 8. Deviasi & Catatan Keterbatasan
 
@@ -105,6 +105,12 @@ Ringkasan akhir: `12/14 tercapai`, `2 sebagian` (`K02`, `K07`), `0 belum_tercapa
 2. **Paritas PIDE (`K02`):** Selisih paritas put-call PIDE maksimum `4.82e-4` sedikit di atas batas `1e-4` pada tenor panjang dengan ekor tebal akibat pemotongan domain $[-2.5, 2.5]$, sehingga `A2` dan `K02` berstatus `sebagian`.
 3. **Sinyal Put `K=75` pada `H1`:** Pada sel berat $(\eta_1=6, \eta_2=4, p=0.20, \lambda=4, T=0.25)$, selisih harga Put $K=75$ Kou vs Merton (`-0.172` secara analitik) tertutupi oleh galat baku MC (`SE = 0.1028`, `t = -1.37`) sehingga `H1` berstatus `belum tercapai` dan `K07` berstatus `sebagian` (dilaporkan apa adanya tanpa menyetel parameter).
 4. **Pencarian Keunikan:** `git grep -ilE "\b(kou|double exponential)\b" -- docs projects` menghasilkan `0` kecocokan; `day005d` hanya membahas Merton dan `day021e`/`day021j` membahas konstanta jembatan/barrier Broadie–Glasserman–Kou.
+
+### Errata / Catatan Audit Day 21
+
+1. **`F-09` (typo `z_crit_A` di `SPEC.md`):** `SPEC.md:41` menulis `z_crit_A = 3.914` untuk $m_A = 540$, padahal nilai eksak $\Phi^{-1}(1 - 0{,}05/(2 \cdot 540)) = 3{,}909225264$ (dan kode di `internal/eval/eval.go` serta `outputs/day021n/results.json` menggunakan nilai eksak `3.909225`); `SPEC.md` tetap terkunci dan tidak ada keputusan hipotesis yang berubah.
+2. **`F-07` (pembagian fungsi karakteristik `A5`):** Jangkar `A5` (COS vs Transformasi Gil–Pelaez) menguji independensi metode inversi Fourier di atas fungsi karakteristik `kou.Params.CharFunc` yang sama; independensi penuh terhadap CF dibuktikan oleh `internal/pide` (`A6`, hanya impor `"math"`) dan `internal/mc` (`A7`, hanya impor `internal/rng`).
+3. **`F-02` & `F-12` (`QNT-18`, `QNT-14`):** Jalur `run` kini memverifikasi paritas `1/2/4/8` mode `small`, independensi paket `pide`/`mc`, dan detektor `hampa` (3/3 pemicu) secara nyata; karena `go vet`/`go test -race` dijalankan di luar biner, `K14` jujur berstatus `sebagian` (`11/14 tercapai`, `3 sebagian`), dan bidang `se`/`t_stat`/`cohen_d` dihapus dari hipotesis analitik `H11_Placebo_AnalyticEqual`.
 
 ## 9. Daftar Teori & Implementasi Kode (20 Item Unik)
 

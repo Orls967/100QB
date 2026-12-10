@@ -135,8 +135,13 @@ func WriteOutputs(outDir, projectDir string, cells []grid.CellResult, eb eval.Bu
 		if i == len(eb.Hypotheses)-1 {
 			comma = ""
 		}
-		fmt.Fprintf(&js, "    {\"id\": \"%s\", \"title\": \"%s\", \"status\": \"%s\", \"measured\": %.12g, \"threshold\": %.12g, \"se\": %.12e, \"t_stat\": %.12g, \"cohen_d\": %.12g}%s\n",
-			jsonEscape(h.ID), jsonEscape(h.Title), h.Status, h.Measured, h.Threshold, h.SE, h.TStat, h.CohenD, comma)
+		if h.IsStochastic {
+			fmt.Fprintf(&js, "    {\"id\": \"%s\", \"title\": \"%s\", \"status\": \"%s\", \"measured\": %.12g, \"threshold\": %.12g, \"se\": %.12e, \"t_stat\": %.12g, \"cohen_d\": %.12g}%s\n",
+				jsonEscape(h.ID), jsonEscape(h.Title), h.Status, h.Measured, h.Threshold, h.SE, h.TStat, h.CohenD, comma)
+		} else {
+			fmt.Fprintf(&js, "    {\"id\": \"%s\", \"title\": \"%s\", \"status\": \"%s\", \"measured\": %.12g, \"threshold\": %.12g}%s\n",
+				jsonEscape(h.ID), jsonEscape(h.Title), h.Status, h.Measured, h.Threshold, comma)
+		}
 	}
 	js.WriteString("  ],\n")
 

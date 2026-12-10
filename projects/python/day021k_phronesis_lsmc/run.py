@@ -12,7 +12,7 @@ import argparse
 import time
 from pathlib import Path
 
-from phronesis.eval import evaluate_all
+from phronesis.eval import SE_FLOOR, evaluate_all, evaluate_criterion
 from phronesis.grid import compute_grid_checksum, run_grid
 from phronesis.io_out import compute_spec_sha256, write_outputs
 
@@ -47,10 +47,22 @@ def main() -> int:
     elapsed = time.perf_counter() - t0
 
     spec_sha = compute_spec_sha256(project_dir)
+
+    # Real runtime checks (QNT-18): 1 vs 4 small-mode worker parity and 3-trigger vacuous detector
+    ck_p1 = compute_grid_checksum(run_grid(small_mode=True, workers=1, seed=seed))
+    ck_p4 = compute_grid_checksum(run_grid(small_mode=True, workers=4, seed=seed))
+    parity_verified = bool(ck_p1) and (ck_p1 == ck_p4)
+
+    tmp_flags: list[dict[str, str]] = []
+    v1 = evaluate_criterion(True, False, True, 1e-13, SE_FLOOR, 5.0, 1.0, "T1", tmp_flags)
+    v2 = evaluate_criterion(True, False, True, 1e-3, SE_FLOOR, 1500.0, 1.0, "T2", tmp_flags)
+    v3 = evaluate_criterion(True, False, True, 1e-3, SE_FLOOR, 5.0, 60.0, "T3", tmp_flags)
+    vacuous_verified = (v1 == "hampa" and v2 == "hampa" and v3 == "hampa" and len(tmp_flags) == 3)
+
     eval_bundle = evaluate_all(
         cells=cells,
-        parity_ok=True,
-        vacuous_detector_ok=True,
+        parity_ok=parity_verified,
+        vacuous_detector_ok=vacuous_verified,
         schema_ok=bool(spec_sha),
     )
 

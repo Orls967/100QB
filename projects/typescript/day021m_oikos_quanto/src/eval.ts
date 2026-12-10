@@ -194,6 +194,7 @@ export function evaluateAll(
   });
 
   const oppSign = verifyOppositeCorrelationSign(baseP);
+  const a4Viol = oppSign.valid ? 0.0 : 1.0;
   const a4St = evaluateCriterion(oppSign.valid, false, false, 0, SE_FLOOR, 0, 0, "K02", vacuousFlags);
   anchors.push({
     id: "A4_Opposite_Cega_Sign",
@@ -201,8 +202,8 @@ export function evaluateAll(
     title: "Tanda berlawanan sensitivitas korelasi cega Quanto (<0) vs Compo (>0)",
     method: "analytic",
     anchor_value: 0.0,
-    estimate: oppSign.cegaQuanto,
-    abs_error: oppSign.valid ? 0.0 : 1.0,
+    estimate: a4Viol,
+    abs_error: a4Viol,
     tolerance: 1e-12,
     status: a4St,
   });
@@ -595,9 +596,6 @@ export function evaluateAll(
     status: h10St,
     measured: plb2MaxDiff,
     threshold: 1e-12,
-    se: 0.0,
-    t_stat: 0.0,
-    cohen_d: 0.0,
   });
   criteria.push({
     id: "K10",
