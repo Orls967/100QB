@@ -701,3 +701,106 @@ def test_sim_makefile_and_multilang_test_counts(tmp_path: Path) -> None:
     (ts_proj / "tests").mkdir(parents=True)
     (ts_proj / "tests" / "selftest.test.ts").write_text('import test from "node:test";\ntest("selftest", () => {});\n', encoding="utf-8")
     assert check_project_standard._count_test_functions(ts_proj, "typescript") == 1
+
+
+def test_day21_tightened_guards_qnt13_14_18_sim10_and_theory_warn(tmp_path: Path) -> None:
+    repo = _init_temp_repo(tmp_path)
+    proj = repo / "projects" / "python" / "day021z_guardtest"
+    (proj / "tests").mkdir(parents=True)
+    spec_text = "# SPEC\n"
+    (proj / "SPEC.md").write_text(spec_text, encoding="utf-8")
+    (proj / "README.md").write_text("# GuardTest\n\nHasil: 14/14 tercapai.\n", encoding="utf-8")
+    (proj / "run.py").write_text(
+        "def run_all():\n    parity_ok = check_parity()\n    return evaluate_all(cells, parity_ok=parity_ok)\n",
+        encoding="utf-8",
+    )
+    # Selftest boleh meneruskan literal true (pengecualian eksplisit jalur selftest)
+    (proj / "tests" / "test_selftest.py").write_text(
+        "def test_selftest():\n    evaluate_all([], parity_ok=True)\n    assert True\n",
+        encoding="utf-8",
+    )
+    (proj / "meta.json").write_text(
+        json.dumps(
+            {
+                "day": 21,
+                "session": "z",
+                "topic_no": None,
+                "type": "quant",
+                "language": "python",
+                "topic": "Guard test",
+                "date": "2026-12-10",
+            }
+        ),
+        encoding="utf-8",
+    )
+    out_dir = repo / "outputs" / "day021z"
+    out_dir.mkdir(parents=True)
+    res_path = out_dir / "results.json"
+    spec_sha = hashlib.sha256(spec_text.encode("utf-8")).hexdigest()
+
+    def _errs(data: dict) -> list[str]:
+        res_path.write_text(json.dumps(data), encoding="utf-8")
+        return check_project_standard.check_project(proj, "quant", "python", root=repo)
+
+    # Positif: patuh seluruh guard baru
+    assert _errs(_quant_results_ok(spec_sha)) == []
+
+    # Negatif 1 (QNT-13): abs_error != |estimate - anchor_value| pada criteria & anchors
+    d = _quant_results_ok(spec_sha)
+    d["criteria"][0]["estimate"] = d["criteria"][0]["anchor_value"] + 0.05
+    d["criteria"][0]["abs_error"] = 0.0
+    d["anchors"] = [{"id": "A1", "anchor_value": 1.0, "estimate": 1.2, "abs_error": 0.0, "tolerance": 1e-6, "status": "tercapai"}]
+    errs = _errs(d)
+    assert any("QNT-13" in e and "kriteria jangkar C01" in e for e in errs)
+    assert any("QNT-13" in e and "jangkar A1" in e for e in errs)
+
+    # Negatif 2 (QNT-14): vacuous_flags merujuk hipotesis non-hampa, dan hipotesis se==0 berstatus tercapai
+    d = _quant_results_ok(spec_sha)
+    d["hypotheses"] = [{"id": "H8_Placebo", "status": "tercapai", "se": 0.0, "se_floor": 1e-12}]
+    d["vacuous_flags"] = [{"criterion": "H8_Placebo", "trigger": "se_below_floor"}]
+    errs = _errs(d)
+    assert any("QNT-14: hipotesis H8_Placebo disebut di vacuous_flags" in e for e in errs)
+    assert any("QNT-14: hipotesis H8_Placebo memenuhi pemicu hampa" in e for e in errs)
+
+    # Negatif 3 (QNT-18): literal boolean True pada pemanggilan evaluate_all di jalur run
+    (proj / "run.py").write_text(
+        "def run_all():\n    return evaluate_all(cells, parity_ok=True)\n",
+        encoding="utf-8",
+    )
+    errs = _errs(_quant_results_ok(spec_sha))
+    assert any("QNT-18" in e and "parity_ok=True" in e for e in errs)
+
+    # Negatif 4 (QNT-18): cek paritas trivial berdasarkan checksum saja
+    (proj / "run.py").write_text(
+        'c = {"id": "K13", "name": "Paritas deterministik", "status": eval_c(1.0 if checksum else 0.0)}\n',
+        encoding="utf-8",
+    )
+    errs = _errs(_quant_results_ok(spec_sha))
+    assert any("QNT-18" in e and "paritas" in e for e in errs)
+
+    # Negatif 5 (SIM-10): counts.logic_lines_non_catalog melebihi baris produksi non-tes & vacuous_flags null
+    sim_proj = _make_sim_mock(repo, "day021y_simtest_c", 21, "y")
+    (sim_proj / "src").mkdir(parents=True, exist_ok=True)
+    (sim_proj / "src" / "main.c").write_text("int main(void) {\n    return 0;\n}\n", encoding="utf-8")
+    sim_res_p = repo / "outputs" / "day021y" / "results.json"
+    sim_res = json.loads(sim_res_p.read_text(encoding="utf-8"))
+    sim_res["vacuous_flags"] = None
+    sim_res["counts"]["logic_lines_non_catalog"] = 2800
+    sim_res_p.write_text(json.dumps(sim_res), encoding="utf-8")
+    sim_errs = check_project_standard.check_project(sim_proj, "sim", "c", root=repo)
+    assert any("SIM-08" in e and "vacuous_flags" in e for e in sim_errs)
+    assert any("SIM-10" in e and "baris logika produksi non-tes" in e for e in sim_errs)
+
+    # Peringatan (bukan gagal): Jaccard Bagian 9 antar dokumen penjelasan sim >= 0.50
+    expl_dir = repo / "docs" / "project-explanations"
+    expl_dir.mkdir(parents=True, exist_ok=True)
+    (expl_dir / "day021y_sim_alpha.md").write_text(
+        "## 9. Teori\n\n1. **PRNG SplitMix64 Seeder**: menginisialisasi status xoshiro256 untuk skenario deterministik.\n\n## 10. Akhir\n",
+        encoding="utf-8",
+    )
+    (expl_dir / "day020z_sim_beta.md").write_text(
+        "## 9. Teori\n\n1. **PRNG SplitMix64 Seeder**: menginisialisasi status xoshiro256 untuk skenario deterministik.\n\n## 10. Akhir\n",
+        encoding="utf-8",
+    )
+    warns = check_project_standard.warn_sim_theory_overlap(sim_proj, {"day": 21, "session": "y"}, repo)
+    assert any("SIM-THEORY-DUP" in w for w in warns)

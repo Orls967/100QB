@@ -41,8 +41,8 @@ LANG_FILES = {
     "ruby": "BAHASA_RUBY.md",
     "typescript": "BAHASA_TYPESCRIPT.md",
 }
-# Pelajaran Day 18: ID wajib quant yang harus disebut prompt (atau lewat `Ikuti standar <versi_standar>`)
-QUANT_DAY18_RULE_IDS = tuple(f"QNT-{i}" for i in range(11, 18))
+# Pelajaran Day 18 & Day 21: ID wajib quant yang harus disebut prompt (atau lewat `Ikuti standar <versi_standar>`)
+QUANT_DAY18_RULE_IDS = tuple(f"QNT-{i}" for i in range(11, 20))
 
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
