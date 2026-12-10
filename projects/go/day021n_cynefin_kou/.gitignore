@@ -1,6 +1,6 @@
 *.exe
 *.test
 *.out
-cynefin
+/cynefin
 build/
 out/
