@@ -1,0 +1,370 @@
+{
+  "project": "day021m_oikos_quanto",
+  "seed": 2026121013,
+  "workers": 4,
+  "node_major_version": 24,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "64b1607b329acca30df55cb8051818ab85e226cc1b496a60a1631b1ab349ba38",
+  "grid_checksum_fnv1a": "0x7de6e3bc8fe8eed3",
+  "data_source": "synthetic",
+  "anchors": [
+    {
+      "id": "A1_Forwards_Invariance",
+      "kind": "anchor",
+      "title": "Forward Quanto eksak & Forward Compo invarian terhadap rho",
+      "method": "exact",
+      "anchor_value": 135.41088345936984,
+      "estimate": 135.41088345936984,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "status": "tercapai"
+    },
+    {
+      "id": "A2_PutCall_Parity",
+      "kind": "anchor",
+      "title": "Put-Call Parity Quanto & Compo tertutup",
+      "method": "exact",
+      "anchor_value": 0,
+      "estimate": 7.105427357601002e-15,
+      "abs_error": 7.105427357601002e-15,
+      "tolerance": 1e-11,
+      "status": "tercapai"
+    },
+    {
+      "id": "A3_Greeks_FiniteDiff",
+      "kind": "anchor",
+      "title": "Greeks analitik Quanto & Compo vs beda hingga sentral",
+      "method": "analytic",
+      "anchor_value": 0,
+      "estimate": 1.122092601810306e-8,
+      "abs_error": 1.122092601810306e-8,
+      "tolerance": 0.00001,
+      "status": "tercapai"
+    },
+    {
+      "id": "A4_Opposite_Cega_Sign",
+      "kind": "anchor",
+      "title": "Tanda berlawanan sensitivitas korelasi cega Quanto (<0) vs Compo (>0)",
+      "method": "analytic",
+      "anchor_value": 0,
+      "estimate": -5.977650004859022,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "status": "tercapai"
+    },
+    {
+      "id": "A5_PDE2D_ADI_Quanto",
+      "kind": "anchor",
+      "title": "PDE 2D ADI Craig-Sneyd Quanto Call vs rumus tertutup",
+      "method": "independent_method",
+      "anchor_value": 9.00064457980032,
+      "estimate": 9.007436123894749,
+      "abs_error": 0.0067915440944297245,
+      "tolerance": 0.02,
+      "status": "tercapai"
+    },
+    {
+      "id": "A6_PDE2D_ADI_Compo",
+      "kind": "anchor",
+      "title": "PDE 2D ADI Craig-Sneyd Compo Call vs rumus tertutup",
+      "method": "independent_method",
+      "anchor_value": 22.72550236620083,
+      "estimate": 22.739370847538833,
+      "abs_error": 0.013868481338004557,
+      "tolerance": 0.02,
+      "status": "tercapai"
+    },
+    {
+      "id": "A7_Girsanov_RadonNikodym",
+      "kind": "anchor",
+      "title": "Ekspektasi turunan Radon-Nikodym E^{Q_f}[Lambda_T] = 1",
+      "method": "independent_method",
+      "anchor_value": 1,
+      "estimate": 1.0022504198645288,
+      "abs_error": 0.0022504198645287854,
+      "tolerance": 0.0036051877422137927,
+      "status": "tercapai"
+    },
+    {
+      "id": "A8_Girsanov_Quanto_Price",
+      "kind": "anchor",
+      "title": "Harga Quanto MC Girsanov (Q_f) vs tertutup & MC (Q_d)",
+      "method": "independent_method",
+      "anchor_value": 12.516192586339502,
+      "estimate": 12.617381892301916,
+      "abs_error": 0.10118930596241427,
+      "tolerance": 0.4569390105656318,
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_Quanto_CorrSign_Price",
+      "title": "F_Q(-0.8) > F_Q(+0.8) & C_Q(-0.8) > C_Q(+0.8) pada sigmaX=0.25, T=2",
+      "status": "tercapai",
+      "measured": 12.005558195218695,
+      "threshold": 0,
+      "se": 0.19868241602528758,
+      "t_stat": 60.425871777654805,
+      "cohen_d": 8.721723334211703
+    },
+    {
+      "id": "H2_Quanto_DriftSignFlip",
+      "title": "Pembalikan tanda rho membalik drift kuanto & harga MC Girsanov",
+      "status": "tercapai",
+      "measured": 11.788257090168797,
+      "threshold": 0,
+      "se": 0.3470072317381038,
+      "t_stat": 33.97121446467642,
+      "cohen_d": 4.903322453969861
+    },
+    {
+      "id": "H3_Compo_OppositeCorr",
+      "title": "Compo Call meningkat terhadap rho (+0.8 > -0.8), berlawanan dengan Quanto",
+      "status": "tercapai",
+      "measured": 19.042447532873112,
+      "threshold": 0,
+      "se": 0.3429081184802977,
+      "t_stat": 55.53221550211628,
+      "cohen_d": 8.015384892210784
+    },
+    {
+      "id": "H4_FxVol_Amplification",
+      "title": "Selisih korelasi Quanto tumbuh signifikan saat sigmaX: 0.12 -> 0.25",
+      "status": "tercapai",
+      "measured": 6.20641234199536,
+      "threshold": 0,
+      "se": 0.26782809212188563,
+      "t_stat": 23.17311934242839,
+      "cohen_d": 3.344751672578588
+    },
+    {
+      "id": "H5_Digital_Quanto_Direction",
+      "title": "Digital Quanto Call mengikuti arah korelasi yang sama (-0.8 > +0.8)",
+      "status": "tercapai",
+      "measured": 0.2506380502636633,
+      "threshold": 0,
+      "se": 0.00439105035449784,
+      "t_stat": 57.07929311421579,
+      "cohen_d": 8.238686311161509
+    },
+    {
+      "id": "H6_Tenor_Amplification",
+      "title": "Penyesuaian drift kuanto tumbuh saat tenor T: 0.5 -> 2.0",
+      "status": "tercapai",
+      "measured": 5.356785772384523,
+      "threshold": 0,
+      "se": 0.24842450831273064,
+      "t_stat": 21.563032604017884,
+      "cohen_d": 3.1123556696186006
+    },
+    {
+      "id": "H7_Hedging_FlipDeficit",
+      "title": "Dynamic hedging FLIP mengalami defisit P&L signifikan vs terkalibrasi",
+      "status": "tercapai",
+      "measured": 9.001093922934649,
+      "threshold": 0,
+      "se": 0.10125889814182748,
+      "t_stat": 88.89188099131137,
+      "cohen_d": 12.830437854776449
+    },
+    {
+      "id": "H8_Hedging_FlipCVaR",
+      "title": "CVaR 5% P&L memburuk tajam pada skenario salah tanda korelasi FLIP",
+      "status": "tercapai",
+      "measured": 18.934360297006847,
+      "threshold": 0,
+      "se": 0.4386550512572271,
+      "t_stat": 43.164578277941104,
+      "cohen_d": 6.230270222056492
+    },
+    {
+      "id": "H9_Placebo_ZeroCorr",
+      "title": "Kontrol negatif plasebo PLB_ZERO_CORR (rho=0) tanpa drift kuanto",
+      "status": "tercapai",
+      "measured": 0.5784844958042027,
+      "threshold": 2.807033768343804,
+      "se": 0.14675243434922822,
+      "t_stat": 0.5784844958042027,
+      "cohen_d": 0
+    },
+    {
+      "id": "H10_Placebo_ZeroFxVol",
+      "title": "Kontrol negatif plasebo PLB_ZERO_FXVOL (sigmaX=0) invarian terhadap rho",
+      "status": "tercapai",
+      "measured": 0,
+      "threshold": 1e-12,
+      "se": 0,
+      "t_stat": 0,
+      "cohen_d": 0
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "title": "Jangkar A1-A2: Forward Quanto/Compo & Put-Call Parity eksak",
+      "status": "tercapai",
+      "measured": "max_err=7.105e-15",
+      "threshold": "<= 1e-11 (fwd <= 1e-12)",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 0,
+      "estimate": 7.105427357601002e-15,
+      "abs_error": 7.105427357601002e-15,
+      "tolerance": 1e-11
+    },
+    {
+      "id": "K02",
+      "title": "Jangkar A3-A4: Greeks beda hingga & tanda berlawanan dV/drho",
+      "status": "tercapai",
+      "measured": "rel_err=1.122e-8, cegaQ=-5.98, cegaC=8.23",
+      "threshold": "rel_err <= 1e-5 & cegaQ < 0 < cegaC",
+      "kind": "anchor",
+      "method": "analytic",
+      "anchor_value": 0,
+      "estimate": 1.122092601810306e-8,
+      "abs_error": 1.122092601810306e-8,
+      "tolerance": 0.00001
+    },
+    {
+      "id": "K03",
+      "title": "Jangkar A5-A6: Solver PDE 2D ADI Craig-Sneyd vs analitik",
+      "status": "tercapai",
+      "measured": "max_err=0.01387",
+      "threshold": "<= 2e-2",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 0,
+      "estimate": 0.013868481338004557,
+      "abs_error": 0.013868481338004557,
+      "tolerance": 0.02
+    },
+    {
+      "id": "K04",
+      "title": "Jangkar A7-A8: Perubahan ukuran Girsanov Q_f -> Q_d independen",
+      "status": "tercapai",
+      "measured": "z_lam=1.87, z_q=0.66, z_qd_qf=0.45",
+      "threshold": "all |z| <= 3.0",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 12.516192586339502,
+      "estimate": 12.617381892301916,
+      "abs_error": 0.10118930596241427,
+      "tolerance": 0.4569390105656318,
+      "se": 0.15231300352187727,
+      "se_floor": 1e-12,
+      "t_stat": 0.6643510640762861,
+      "cohen_d": 0
+    },
+    {
+      "id": "K05",
+      "title": "H1-H2: Kontribusi drift kuanto & deteksi tanda korelasi",
+      "status": "tercapai",
+      "measured": "diff_Qd=12.01, t1=60.43, t2=33.97",
+      "threshold": "t >= 2.8070 & drift flipped",
+      "se": 0.19868241602528758,
+      "se_floor": 1e-12,
+      "t_stat": 33.97121446467642,
+      "cohen_d": 4.903322453969861
+    },
+    {
+      "id": "K06",
+      "title": "H3-H4: Arah berlawanan Compo & amplifikasi sigmaX",
+      "status": "tercapai",
+      "measured": "t_compo=55.53, t_amp=23.17",
+      "threshold": "min_t >= 2.8070",
+      "se": 0.26782809212188563,
+      "se_floor": 1e-12,
+      "t_stat": 23.17311934242839,
+      "cohen_d": 3.344751672578588
+    },
+    {
+      "id": "K07",
+      "title": "H5-H6: Digital Quanto & efek tenor T pada penyesuaian drift",
+      "status": "tercapai",
+      "measured": "t_dig=57.08, t_tenor=21.56",
+      "threshold": "min_t >= 2.8070",
+      "se": 0.00439105035449784,
+      "se_floor": 1e-12,
+      "t_stat": 21.563032604017884,
+      "cohen_d": 3.1123556696186006
+    },
+    {
+      "id": "K08",
+      "title": "H7-H8: Dynamic hedging FLIP defisit P&L & memburuknya CVaR 5%",
+      "status": "tercapai",
+      "measured": "pnl_flip=-9.04, t_pnl=88.89, t_cvar=43.16",
+      "threshold": "min_t >= 2.8070",
+      "se": 0.10125889814182748,
+      "se_floor": 1e-12,
+      "t_stat": 43.164578277941104,
+      "cohen_d": 6.230270222056492
+    },
+    {
+      "id": "K09",
+      "title": "H9: Kontrol negatif plasebo PLB_ZERO_CORR (rho=0)",
+      "status": "tercapai",
+      "measured": "fwd_err=0.00e+0, |t|=0.578",
+      "threshold": "<= 1e-12 & |t| < 2.8070",
+      "se": 0.14675243434922822,
+      "se_floor": 1e-12,
+      "t_stat": 0.5784844958042027,
+      "cohen_d": 0
+    },
+    {
+      "id": "K10",
+      "title": "H10: Kontrol negatif plasebo PLB_ZERO_FXVOL (sigmaX=0)",
+      "status": "tercapai",
+      "measured": "max_diff=0.000e+0",
+      "threshold": "<= 1e-12"
+    },
+    {
+      "id": "K11",
+      "title": "Peta 3x: 108 sel x 96 replikasi bebas NaN/Inf & >= 3000 baris logika",
+      "status": "tercapai",
+      "measured": "108/108 finite, lines=3019 (non_cat=3015)",
+      "threshold": "108/108 finite & >= 3000 (>= 2800 non_cat)"
+    },
+    {
+      "id": "K12",
+      "title": "Detektor hampa teruji (se < se_floor, |t| > 1e3, |d| > 50)",
+      "status": "tercapai",
+      "measured": "3/3 triggers detected",
+      "threshold": "3/3 triggers detected"
+    },
+    {
+      "id": "K13",
+      "title": "Paritas deterministik multi-worker (1/2/4/8)",
+      "status": "tercapai",
+      "measured": "bit-identical",
+      "threshold": "bit-identical checksum"
+    },
+    {
+      "id": "K14",
+      "title": "Kelengkapan skema results.json & kepatuhan standar TypeScript",
+      "status": "tercapai",
+      "measured": "complete",
+      "threshold": "QNT-11..17 & TS-01..07"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 2.344379,
+    "mode": "full"
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 3019,
+  "logic_lines_catalog": 4,
+  "logic_lines_non_catalog": 3015,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "null_reasons": {}
+}
