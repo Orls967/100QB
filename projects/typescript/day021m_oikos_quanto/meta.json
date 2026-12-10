@@ -1,0 +1,10 @@
+{
+  "day": 21,
+  "session": "m",
+  "topic_no": null,
+  "type": "quant",
+  "language": "typescript",
+  "topic": "Oikos: Penyesuaian Quanto dan Compo Lintas Mata Uang — Drift Kuanto, PDE 2D ADI, Girsanov MC, dan Dynamic Hedging",
+  "date": "2026-12-10",
+  "link": "projects/typescript/day021m_oikos_quanto"
+}
