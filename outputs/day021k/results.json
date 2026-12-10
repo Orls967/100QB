@@ -1,0 +1,271 @@
+{
+  "project": "day021k_phronesis_lsmc",
+  "seed": 2026121011,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "654f4e9947b16f305850e44df073591465b68c1485241e4f775ff9a06d477596",
+  "grid_checksum_fnv1a": "0xa4a530b515cd69c6",
+  "data_source": "synthetic",
+  "anchors": [
+    {
+      "id": "A1_PDE_M1_vs_BS",
+      "kind": "anchor",
+      "title": "PDE Bermudan M=1 vs Black-Scholes European Put",
+      "method": "exact",
+      "anchor_value": 3.8443077915968438,
+      "estimate": 3.843872278071026,
+      "abs_error": 0.0004355135258178322,
+      "tolerance": 0.0005,
+      "status": "tercapai"
+    },
+    {
+      "id": "A2_PDE_Grid_Convergence",
+      "kind": "anchor",
+      "title": "Konvergensi grid PDE Bermudan (nx=401 vs nx=801)",
+      "method": "independent_method",
+      "anchor_value": 0.0,
+      "estimate": 0.00047352983977688723,
+      "abs_error": 0.00047352983977688723,
+      "tolerance": 0.001,
+      "status": "tercapai"
+    },
+    {
+      "id": "A3_PDE_Bracketing",
+      "kind": "anchor",
+      "title": "Pengapitan harga PDE oleh batas L_OOS dan Dual U (S0=36, B=6)",
+      "method": "independent_method",
+      "anchor_value": 4.442090259407902,
+      "estimate": 4.457689212436219,
+      "abs_error": 0.015598953028317375,
+      "tolerance": 0.03262215967633966,
+      "status": "tercapai"
+    },
+    {
+      "id": "A4_Placebo_Call_PDE",
+      "kind": "anchor",
+      "title": "Identitas plasebo PLB_CALL di PDE vs Black-Scholes Call",
+      "method": "exact",
+      "anchor_value": 4.395819661050393,
+      "estimate": 4.395280534313062,
+      "abs_error": 0.0005391267373306974,
+      "tolerance": 0.001,
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_DualityGapNarrows",
+      "title": "Duality gap menyempit dari B=2 ke B=6 pada BERM_PUT S0=36",
+      "status": "tercapai",
+      "measured": 0.028811314125377824,
+      "threshold": 0.0,
+      "se": 0.0012716074421406794,
+      "t_stat": 22.657396591573576,
+      "cohen_d": 4.005299693483661
+    },
+    {
+      "id": "H2_InSampleForesightBias",
+      "title": "Bias in-sample positif pada N_train=250 (S0=36, B=6)",
+      "status": "tercapai",
+      "measured": 0.23649644971961603,
+      "threshold": 0.0,
+      "se": 0.016417262509991936,
+      "t_stat": 14.405352267205247,
+      "cohen_d": 2.546530568380459
+    },
+    {
+      "id": "H3_InSampleBiasDecay",
+      "title": "Peluruhan bias in-sample dari N_train=250 ke N_train=4000",
+      "status": "tercapai",
+      "measured": 0.22529136090172347,
+      "threshold": 0.0,
+      "se": 0.0172689277827881,
+      "t_stat": 13.04605379879293,
+      "cohen_d": 3.2615134496982323
+    },
+    {
+      "id": "H4_BoundsValidityAcrossMoneyness",
+      "title": "Ketakbiasan L_OOS & U lintas S0={36,40,44} (B=6)",
+      "status": "tercapai",
+      "measured": 18.189663420074677,
+      "threshold": 2.5758293035489004,
+      "se": 0.0004544639617854949,
+      "t_stat": 18.189663420074677,
+      "cohen_d": 3.215508587958923
+    },
+    {
+      "id": "H5_PlaceboBermudanCall",
+      "title": "Kontrol negatif plasebo PLB_CALL tanpa premi eksekusi awal",
+      "status": "tercapai",
+      "measured": -0.008085564832966241,
+      "threshold": 0.0,
+      "se": 0.005641244355866188,
+      "t_stat": -1.433294557531135,
+      "cohen_d": -0.2533730752670094
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "title": "Jangkar A1: PDE M=1 vs Black-Scholes European Put",
+      "status": "tercapai",
+      "measured": "abs_err=4.355e-04",
+      "threshold": "<= 5e-4",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 3.8443077915968438,
+      "estimate": 3.843872278071026,
+      "abs_error": 0.0004355135258178322,
+      "tolerance": 0.0005
+    },
+    {
+      "id": "K02",
+      "title": "Jangkar A2: Konvergensi grid PDE Bermudan M=10",
+      "status": "tercapai",
+      "measured": "max_diff=4.735e-04",
+      "threshold": "<= 1e-3 & V_PDE > P_BS",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 0.0,
+      "estimate": 0.00047352983977688723,
+      "abs_error": 0.00047352983977688723,
+      "tolerance": 0.001
+    },
+    {
+      "id": "K03",
+      "title": "Jangkar A3: Pengapitan PDE oleh L_OOS dan U (S0=36, B=6)",
+      "status": "tercapai",
+      "measured": "[4.4335, 4.4818] vs 4.4421",
+      "threshold": "L_OOS-3*SE <= V_PDE <= U+3*SE",
+      "kind": "anchor",
+      "method": "independent_method",
+      "anchor_value": 4.442090259407902,
+      "estimate": 4.457689212436219,
+      "abs_error": 0.015598953028317375,
+      "tolerance": 0.03262215967633966
+    },
+    {
+      "id": "K04",
+      "title": "Jangkar A4: Identitas plasebo PLB_CALL di PDE vs C_BS",
+      "status": "tercapai",
+      "measured": "abs_err=5.391e-04",
+      "threshold": "<= 1e-3",
+      "kind": "anchor",
+      "method": "exact",
+      "anchor_value": 4.395819661050393,
+      "estimate": 4.395280534313062,
+      "abs_error": 0.0005391267373306974,
+      "tolerance": 0.001
+    },
+    {
+      "id": "K05",
+      "title": "H1: Penyempitan duality gap (B=2 vs B=6, S0=36)",
+      "status": "tercapai",
+      "measured": "diff=0.0288",
+      "threshold": "t >= 2.5758",
+      "se": 0.0012716074421406794,
+      "se_floor": 1e-12,
+      "t_stat": 22.657396591573576,
+      "cohen_d": 4.005299693483661
+    },
+    {
+      "id": "K06",
+      "title": "H2: Bias in-sample positif pada N_train=250",
+      "status": "tercapai",
+      "measured": "bias=0.2365",
+      "threshold": "t >= 2.5758",
+      "se": 0.016417262509991936,
+      "se_floor": 1e-12,
+      "t_stat": 14.405352267205247,
+      "cohen_d": 2.546530568380459
+    },
+    {
+      "id": "K07",
+      "title": "H3: Peluruhan bias in-sample (N_train 250 -> 4000)",
+      "status": "tercapai",
+      "measured": "decay=0.2253",
+      "threshold": "t >= 2.5758",
+      "se": 0.0172689277827881,
+      "se_floor": 1e-12,
+      "t_stat": 13.04605379879293,
+      "cohen_d": 3.2615134496982323
+    },
+    {
+      "id": "K08",
+      "title": "H4: Ketakbiasan L_OOS & U lintas moneyness (B=6)",
+      "status": "tercapai",
+      "measured": "min_t=18.19",
+      "threshold": "bounds valid & min_t >= 2.5758",
+      "se": 0.0004544639617854949,
+      "se_floor": 1e-12,
+      "t_stat": 18.189663420074677,
+      "cohen_d": 3.215508587958923
+    },
+    {
+      "id": "K09",
+      "title": "H5: Kontrol negatif plasebo PLB_CALL (S0=40, B=6)",
+      "status": "tercapai",
+      "measured": "t_oos=-1.433, t_dual=-0.528",
+      "threshold": "|t_oos| <= 3 & |t_dual| <= 3",
+      "se": 0.005641244355866188,
+      "se_floor": 1e-12,
+      "t_stat": -1.433294557531135,
+      "cohen_d": -0.2533730752670094
+    },
+    {
+      "id": "K10",
+      "title": "Ketajaman celah dual pada B=6 (duality_gap / pde_ref <= 0.03)",
+      "status": "tercapai",
+      "measured": "max_rel_gap=0.00828",
+      "threshold": "<= 0.03"
+    },
+    {
+      "id": "K11",
+      "title": "Kelengkapan peta 17 sel grid bebas NaN/Inf",
+      "status": "tercapai",
+      "measured": "17/17 finite",
+      "threshold": "17/17 finite"
+    },
+    {
+      "id": "K12",
+      "title": "Detektor hampa teruji (se < se_floor, |t| > 1e3, |d| > 50)",
+      "status": "tercapai",
+      "measured": "3/3 triggers detected",
+      "threshold": "3/3 triggers detected"
+    },
+    {
+      "id": "K13",
+      "title": "Paritas deterministik multi-worker (1/2/4/8)",
+      "status": "tercapai",
+      "measured": "bit-identical",
+      "threshold": "bit-identical checksum"
+    },
+    {
+      "id": "K14",
+      "title": "Kelengkapan skema results.json & kepatuhan standar Python",
+      "status": "tercapai",
+      "measured": "complete",
+      "threshold": "QNT-11..17 & PY-01..07"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 14.822259,
+    "mode": "full"
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1178,
+  "logic_lines_catalog": 19,
+  "logic_lines_non_catalog": 1159,
+  "theory_items_total": 15,
+  "theory_items_unique": 15,
+  "null_reasons": {}
+}
