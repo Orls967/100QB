@@ -147,6 +147,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `21j` (`day021j`) | `konsep Q01` | `quant` | `cpp` | [Eunomia: Opsi Barrier dengan Monitoring Diskret, Rumus Reiner–Rubinstein, dan Koreksi Pergeseran BGK (C++20, 48 Sel, 13/14 Tercapai, 1/14 Belum Tercapai)](day021j_quant_eunomia-barrier.md) |
 | `21k` (`day021k`) | `konsep Q07` | `quant` | `python` | [Phronesis: Bias Longstaff–Schwartz dan Batas Atas Dual Martingale pada Opsi Bermudan (Python 3.11+, 17 Sel, 14/14 Tercapai)](day021k_quant_phronesis-lsmc.md) |
 | `21l` (`day021l`) | `konsep Q16` | `quant` | `ruby` | [Harmonia: Risk Parity / Equal Risk Contribution — Keunikan, Konveksitas Spinu, dan Stabilitas Estimasi (Ruby 3.3+, 36 Sel, 13/14 Tercapai, 1/14 Sebagian)](day021l_quant_harmonia-riskparity.md) |
+| `21m` (`day021m`) | `konsep Q11` | `quant` | `typescript` | [Oikos: Penyesuaian Quanto dan Compo Lintas Mata Uang — Skala 3× (TypeScript, 108 Sel × 96 Rep, 3.019 Baris, 14/14 Tercapai)](day021m_quant_oikos-quanto.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

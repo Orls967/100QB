@@ -710,6 +710,11 @@
    "summary_en": "Harmonia (Q16) in zero-gem Ruby 3.3+ tests Equal Risk Contribution (ERC) global uniqueness under Spinu's strictly convex formulation across 32 random starts, two solvers (Newton-Spinu vs CCD), and 36 finite-sample cells (R=32). Results achieve 13/14 criteria with 1 partial (K05: multistart diff 1.70e-9 <= 1e-8, 144/144 strictly convex), confirming exact 2-asset and uniform-correlation anchors, superior ERC weight stability over GMV (t=22.94), and zero isotropic placebo bias.",
    "summary_id": "Harmonia (Q16) dalam Ruby 3.3+ tanpa gem menguji keunikan global Equal Risk Contribution (ERC) pada formulasi konveks ketat Spinu lintas 32 titik awal acak, dua solver (Newton-Spinu vs CCD), dan 36 sel sampel terbatas (R=32). Hasil mencatat 13/14 tercapai dan 1 sebagian (K05: selisih multi-start 1,70e-9 <= 1e-8, 144/144 konveks ketat), membuktikan jangkar eksak 2-aset & korelasi seragam, stabilitas bobot ERC atas GMV (t=22,94), dan plasebo isotropik.",
    "title_en": "Harmonia: Risk Parity / Equal Risk Contribution, Spinu Convexity, and Estimation Stability (Ruby, Concept Q16)"
+  },
+  "021m": {
+   "summary_en": "Oikos (Q11) at 3x scale in zero-dependency TypeScript (108 cells, R=96, 3,019 logic lines) studies cross-currency quanto and compo options via closed-form Greeks, a Craig-Sneyd 2D ADI PDE solver, Girsanov Q_f-to-Q_d MC, and 52-step dynamic hedging. All 14/14 criteria pass: cega signs oppose (-5.98 vs +8.23), 2D ADI matches analytics (0.01387), Girsanov matches Q_d (z=0.45), and flipped-correlation hedging incurs a -9.04 P&L deficit (t=88.89).",
+   "summary_id": "Oikos (Q11) berskala 3x dalam TypeScript tanpa dependensi runtime (108 sel, R=96, 3.019 baris logika) mengkaji opsi quanto dan compo lintas mata uang lewat Greeks tertutup, PDE 2D ADI Craig-Sneyd, MC Girsanov Q_f ke Q_d, dan dynamic hedging 52-langkah. Seluruh 14/14 kriteria tercapai: tanda cega berlawanan (-5,98 vs +8,23), PDE 2D ADI cocok (0,01387), Girsanov setara Q_d (z=0,45), dan hedging FLIP defisit -9,04 (t=88,89).",
+   "title_en": "Oikos: Cross-Currency Quanto and Compo Adjustments, 2D ADI PDE, Girsanov MC, and Dynamic Hedging (TypeScript, Concept Q11)"
   }
  }
 }

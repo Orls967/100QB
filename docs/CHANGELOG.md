@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021m] — 2026-12-10
+
+### Ringkasan Sesi 21m — `Oikos` (`day021m_oikos_quanto`, Konsep Q11, Quant Penuh Skala 3×)
+
+- **Proyek:** `projects/typescript/day021m_oikos_quanto` (TypeScript Node 24, `0` runtime dependencies, skala **3×** dari `day021l`: `logic_lines_total = 3.019`, `catalog = 4`, `non_catalog = 3.015`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `dist/` tidak terlacak).
+- **Hasil Biner (`outputs/day021m/results.json`):** `108` sel grid $\times$ `R = 96` replikasi (`10.368` sel-replikasi, `2,34 dtk`, 4 worker), `grid_checksum_fnv1a = 0x7de6e3bc8fe8eed3` (paritas `1/2/4/8` worker bit-identik pada mode `small`: `0xef2039b95097c9fd`).
+- **Kriteria (`criteria_summary`):** `14/14 tercapai`, `0 sebagian`, `0 belum_tercapai`, `0 hampa`, `0 belum_diketahui`. `8` jangkar (`A1`–`A8`: PDE 2D ADI `0.01387`, Girsanov `z=0.66`, `cegaQ=-5.98 < 0 < cegaC=8.23`) dan `10` hipotesis Bonferroni ($z_{\text{crit}}=2.8070$, defisit hedging `FLIP` `-9.04` dengan `t=88.89`) seluruhnya `tercapai`.
+
+---
+
 ## [day021l] — 2026-12-10
 
 ### Ringkasan Sesi 21l — `Harmonia` (`day021l_harmonia_riskparity`, Konsep Q16, Quant Penuh)
