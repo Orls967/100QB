@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021h] — 2026-12-10
+
+### Ringkasan Sesi 21h — `Techne` (`day021h_techne_breeden`, Konsep Q14, Quant Penuh)
+
+- **Proyek:** `projects/typescript/day021h_techne_breeden` (TypeScript `ES2022` Node `v24.21.0`, `0` runtime dependencies, `logic_lines_total = 1.364`, `catalog = 6`, `non_catalog = 1.358`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `dist/` tidak terlacak).
+- **Hasil Biner (`outputs/day021h/results.json`):** `120` sel grid (`2` model $\times$ `5` $\sigma_\varepsilon$ $\times$ `4` $\Delta K$ $\times$ `3` estimator, `R = 32`, `0,08 dtk` / `0,06 dtk`, 4 worker), `spec_sha256 = 34d73223e9a96f3dd1d258b37da2881dd9028e0ee02b3111ce9efa205968bdab`, `grid_checksum_fnv1a = 0xdb4cacc100cf1824` (deterministik penuh & paritas worker `1/2/4/8` identik pada mode `small`: `0x454787783e51b63d`).
+- **Kriteria (`criteria_summary`):** `14/14 tercapai`, `0 sebagian`, `0 belum tercapai`, `0 hampa`, `0 belum diketahui`. Rasio amplifikasi `FD_RAW` `1,0244`, hukum pangkat (`slope_eps = 1,0012`, `slope_dk = -2,0036`), `CONVEX_PROJ` `neg_rate = 0`, `TIKHONOV` menurunkan $L_2$ hingga `33x` (`t = 73,69`), dan plasebo $\sigma_\varepsilon=0$ (`slope = 1,9981`).
+
+---
+
 ## [day021g] — 2026-12-10
 
 ### Ringkasan Sesi 21g — `Nomos` (`day021g_nomos_leland`, Konsep Q12, Quant Penuh)
