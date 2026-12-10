@@ -715,6 +715,11 @@
    "summary_en": "Oikos (Q11) at 3x scale in zero-dependency TypeScript (108 cells, R=96, 3,019 logic lines) studies cross-currency quanto and compo options via closed-form Greeks, a Craig-Sneyd 2D ADI PDE solver, Girsanov Q_f-to-Q_d MC, and 52-step dynamic hedging. All 14/14 criteria pass: cega signs oppose (-5.98 vs +8.23), 2D ADI matches analytics (0.01387), Girsanov matches Q_d (z=0.45), and flipped-correlation hedging incurs a -9.04 P&L deficit (t=88.89).",
    "summary_id": "Oikos (Q11) berskala 3x dalam TypeScript tanpa dependensi runtime (108 sel, R=96, 3.019 baris logika) mengkaji opsi quanto dan compo lintas mata uang lewat Greeks tertutup, PDE 2D ADI Craig-Sneyd, MC Girsanov Q_f ke Q_d, dan dynamic hedging 52-langkah. Seluruh 14/14 kriteria tercapai: tanda cega berlawanan (-5,98 vs +8,23), PDE 2D ADI cocok (0,01387), Girsanov setara Q_d (z=0,45), dan hedging FLIP defisit -9,04 (t=88,89).",
    "title_en": "Oikos: Cross-Currency Quanto and Compo Adjustments, 2D ADI PDE, Girsanov MC, and Dynamic Hedging (TypeScript, Concept Q11)"
+  },
+  "021n": {
+   "summary_en": "Cynefin (Q06) in zero-dependency Go 1.22+ evaluates Kou (2002) double-exponential jump-diffusion across 540 cells (R=480 CRN replications) via four independent engines (Gil-Pelaez inversion, COS, 1D IMEX Rannacher PIDE, exact MC) against moment-matched Merton (1976). Results achieve 12/14 criteria with 2 partial (K02: PIDE parity 4.82e-4 vs 3.03e-11 analytic; K07: H1 wing put K=75 t=-1.37 while call K=125 gives t=-13.87 and digital K=125 t=-17.39), 0 unmet, and 0 vacuous.",
+   "summary_id": "Cynefin (Q06) dalam Go 1.22+ stdlib murni mengkaji model lompatan eksponensial ganda Kou (2002) pada 540 sel (R=480 replikasi CRN) lewat empat mesin independen (Gil-Pelaez, COS, PIDE 1D IMEX Rannacher, MC eksak) terhadap Merton (1976) ber-momen cocok. Hasil mencatat 12/14 kriteria tercapai dan 2 sebagian (K02: paritas PIDE 4,82e-4 vs 3,03e-11 analitik; K07: H1 put K=75 t=-1,37, call K=125 t=-13,87, digital K=125 t=-17,39), 0 belum tercapai, dan 0 hampa.",
+   "title_en": "Cynefin: Kou Double-Exponential Jump-Diffusion, Four Independent Pricing Engines, and Divergence from Moment-Matched Merton (Go, Concept Q06)"
   }
  }
 }

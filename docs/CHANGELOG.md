@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021n] — 2026-12-10
+
+### Ringkasan Sesi 21n — `Cynefin` (`day021n_cynefin_kou`, Konsep Q06, Quant Penuh)
+
+- **Proyek:** `projects/go/day021n_cynefin_kou` (Go 1.22+ stdlib murni, `0` `require` eksternal, `logic_lines_total = 2.300`, `catalog = 8`, `non_catalog = 2.292`, `theory_items_total = theory_items_unique = 20`, `tests_count = 1`, `route = gil_pelaez`).
+- **Hasil Biner (`outputs/day021n/results.json`):** `540` sel grid (`360` nontrivial + `180` plasebo $\lambda = 0$) $\times R = 480$ replikasi CRN (`259.200` sel-replikasi, `1,88 dtk`, 8 worker), `spec_sha256 = 26daaa54e8e266e8495d6d88ae25a65f02b20a53b4e415b67c498cb3d26bead0`, `grid_checksum_fnv1a = 0x1f218cbcf9cf7fae` (paritas `1/2/4/8` worker bit-identik pada mode `small`: `0x5edfdb004de6a22f`).
+- **Kriteria (`criteria_summary`):** `12/14 tercapai`, `2 sebagian` (`K02`: paritas PIDE `4.82e-4` meski COS/Transform/Merton `3.03e-11`; `K07`: `H1` Put `K=75` `t = -1.37` belum signifikan sedangkan `H2` Call `K=125` `t = -13.87` dan `H10` Digital `K=125` `t = -17.39`), `0 belum_tercapai`, `0 hampa`, `0 belum_diketahui`.
+
+---
+
 ## [day021m] — 2026-12-10
 
 ### Ringkasan Sesi 21m — `Oikos` (`day021m_oikos_quanto`, Konsep Q11, Quant Penuh Skala 3×)
