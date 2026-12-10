@@ -1,0 +1,57 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "optparse"
+require_relative "../lib/nomos"
+
+options = {
+  mode: "full",
+  workers: 4,
+  out: "out",
+  seed: 0,
+  check_parity: false
+}
+
+OptionParser.new do |opts|
+  opts.on("--mode MODE", "full or small") { |v| options[:mode] = v }
+  opts.on("--workers N", Integer, "number of forked workers") { |v| options[:workers] = v }
+  opts.on("--out DIR", "output directory") { |v| options[:out] = v }
+  opts.on("--seed N", Integer, "override seed") { |v| options[:seed] = v }
+  opts.on("--check-parity", "check 1/2/4/8 worker parity") { options[:check_parity] = true }
+end.parse!
+
+proj_dir = File.expand_path("..", __dir__)
+doc_path = File.expand_path("../../../docs/project-explanations/day021g_quant_nomos-leland.md", proj_dir)
+
+if options[:check_parity]
+  checksums = {}
+  [1, 2, 4, 8].each do |w|
+    cfg = Nomos::GridRunner.small_config
+    cfg.workers = w
+    cfg.write_outputs = false
+    cfg.project_dir = proj_dir
+    cfg.spec_path = File.join(proj_dir, "SPEC.md")
+    cfg.doc_path = doc_path
+    rep = Nomos::GridRunner.run_pipeline(cfg)
+    checksums[w] = rep["grid_checksum_fnv1a"]
+    puts format("workers=%d checksum=%s time=%.3fs", w, checksums[w], rep["runtime"]["seconds"])
+  end
+  uniq = checksums.values.uniq
+  raise "PARITY FAILURE: #{checksums}" unless uniq.size == 1
+
+  puts "PARITY PASS: all workers (1,2,4,8) identical #{uniq.first}"
+  exit 0
+end
+
+cfg = options[:mode] == "small" ? Nomos::GridRunner.small_config : Nomos::GridRunner.default_config
+cfg.workers = options[:workers]
+cfg.out_dir = options[:out]
+cfg.seed = options[:seed] unless options[:seed].zero?
+cfg.project_dir = proj_dir
+cfg.spec_path = File.join(proj_dir, "SPEC.md")
+cfg.doc_path = doc_path
+
+rep = Nomos::GridRunner.run_pipeline(cfg)
+cs = rep["criteria_summary"]
+puts format("Nomos (%s) completed in %.3fs | workers=%d | checksum=%s", cfg.mode, rep["runtime"]["seconds"], rep["workers"], rep["grid_checksum_fnv1a"])
+puts "Criteria summary: total=#{cs['total']} tercapai=#{cs['tercapai']} sebagian=#{cs['sebagian']} belum_tercapai=#{cs['belum_tercapai']} hampa=#{cs['hampa']} belum_diketahui=#{cs['belum_diketahui']}"
