@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day021l] — 2026-12-10
+
+### Ringkasan Sesi 21l — `Harmonia` (`day021l_harmonia_riskparity`, Konsep Q16, Quant Penuh)
+
+- **Proyek:** `projects/ruby/day021l_harmonia_riskparity` (Ruby 3.3+ stdlib murni, `0` gem eksternal, `logic_lines_total = 1.040`, `catalog = 4`, `non_catalog = 1.036`, `theory_items_total = theory_items_unique = 15`, `tests_count = 1`, `Process.fork` + `IO.pipe`).
+- **Hasil Biner (`outputs/day021l/results.json`):** `36` sel grid (`3` struktur $\times$ `3` $N$ $\times$ `4` $T$, `R = 32`, `6,00 dtk`, 4 worker), `spec_sha256 = 980d0aa55b0817ee331d0f11cd837e60ab34d248b300178f2084a20523e2244c`, `grid_checksum_fnv1a = 0x9fb09adb7cc007a4` (paritas `1/2/4/8` worker bit-identik pada mode `small`: `0x6cad068ced286da6`).
+- **Kriteria (`criteria_summary`):** `13/14 tercapai`, `1 sebagian` (`K05`: `multi_diff = 1.70e-9 <= 1e-8`, `conv = 144/144`), `0 belum_tercapai`, `0 hampa`, `0 belum_diketahui`. `ERC` lebih stabil bobotnya dibanding `GMV` (`t = 22.94`), menurunkan `rc_max_dev` & varians OOS dibanding `EW` (`min_t = 61.06`), dan bebas bias pada plasebo `ISO_PLB`.
+
+---
+
 ## [day021k] — 2026-12-10
 
 ### Ringkasan Sesi 21k — `Phronesis` (`day021k_phronesis_lsmc`, Konsep Q07, Quant Penuh)

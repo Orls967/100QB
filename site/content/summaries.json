@@ -705,6 +705,11 @@
    "summary_en": "Phronesis (Q07) in Python 3.11+ evaluates Longstaff-Schwartz in-sample vs out-of-sample bounds and Andersen-Broadie martingale dual upper bounds on Bermudan options across 17 grid cells (R=32) against a 1D Rannacher PDE reference. All 14/14 criteria pass: duality gap narrows from 0.0614 to 0.0326 (t=22.66) bracketing PDE 4.4421, in-sample foresight bias decays from +0.2365 to +0.0112 as training size rises, and the dividend-free Bermudan call placebo shows zero early-exercise premium.",
    "summary_id": "Phronesis (Q07) dalam Python 3.11+ menguji batas bawah Longstaff-Schwartz in-sample vs out-of-sample dan batas atas dual martingale Andersen-Broadie pada opsi Bermudan di 17 sel grid (R=32) terhadap referensi PDE Rannacher 1D. Seluruh 14/14 kriteria tercapai: duality gap menyempit dari 0,0614 ke 0,0326 (t=22,66) mengapit PDE 4,4421, foresight bias meluruh dari +0,2365 ke +0,0112, dan plasebo call tanpa dividen bebas premi eksekusi awal.",
    "title_en": "Phronesis: Longstaff-Schwartz Bias and Martingale Dual Upper Bounds on Bermudan Options (Python, Concept Q07)"
+  },
+  "021l": {
+   "summary_en": "Harmonia (Q16) in zero-gem Ruby 3.3+ tests Equal Risk Contribution (ERC) global uniqueness under Spinu's strictly convex formulation across 32 random starts, two solvers (Newton-Spinu vs CCD), and 36 finite-sample cells (R=32). Results achieve 13/14 criteria with 1 partial (K05: multistart diff 1.70e-9 <= 1e-8, 144/144 strictly convex), confirming exact 2-asset and uniform-correlation anchors, superior ERC weight stability over GMV (t=22.94), and zero isotropic placebo bias.",
+   "summary_id": "Harmonia (Q16) dalam Ruby 3.3+ tanpa gem menguji keunikan global Equal Risk Contribution (ERC) pada formulasi konveks ketat Spinu lintas 32 titik awal acak, dua solver (Newton-Spinu vs CCD), dan 36 sel sampel terbatas (R=32). Hasil mencatat 13/14 tercapai dan 1 sebagian (K05: selisih multi-start 1,70e-9 <= 1e-8, 144/144 konveks ketat), membuktikan jangkar eksak 2-aset & korelasi seragam, stabilitas bobot ERC atas GMV (t=22,94), dan plasebo isotropik.",
+   "title_en": "Harmonia: Risk Parity / Equal Risk Contribution, Spinu Convexity, and Estimation Stability (Ruby, Concept Q16)"
   }
  }
 }
