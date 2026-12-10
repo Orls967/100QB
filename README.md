@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 154/200 sesi (77%)** · quant: 63 · sim: 91
+**Progres: 155/200 sesi (78%)** · quant: 64 · sim: 91
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -222,6 +222,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 21n | 152 | `quant` | `go` | Cynefin: Model Kou, Empat Mesin Harga Independen, dan Divergensi terhadap Merton pada Momen Dicocokkan | 2026-12-10 | [day021n_cynefin_kou](projects/go/day021n_cynefin_kou) |
 | 21o | 153 | `quant` | `cpp` | Symposion: Replikasi Variance Swap dengan Strike Diskret terhadap Varians Wajar Heston | 2026-12-10 | [day021o_symposion_varswap](projects/cpp/day021o_symposion_varswap) |
 | 21p | 154 | `sim` | `typescript` | Jiaozi: Federasi Mata Uang Lokal dan Sirkulasi Token Komunitas Sintetis | 2026-12-10 | [day021p_jiaozi_ts](projects/typescript/day021p_jiaozi_ts) |
+| 22a | 155 | `quant` | `python` | Isegoria: Ekuilibrium Kyle (1985), Konvergensi Dampak Harga Multi-Lelang, dan Efisiensi Informasi | 2026-12-11 | [day022a_isegoria_kyle](projects/python/day022a_isegoria_kyle) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

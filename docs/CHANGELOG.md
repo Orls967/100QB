@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022a] — 2026-12-11
+
+### Ringkasan Sesi 22a — `Isegoria` (`day022a_isegoria_kyle`, Konsep Q27, Quant Setengah)
+
+- **Proyek:** `projects/python/day022a_isegoria_kyle` (Python `3.11.18`, `numpy 2.4.6`, `scipy 1.17.1`, `logic_lines_total = 1.249`, `catalog = 3`, `non_catalog = 1.246`, `theory_items_total = theory_items_unique = 24`, `tests_count = 1`, `16` berkas terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022a/results.json`):** `90` sel nontrivial + `90` sel plasebo (`R = 400`, `seed = 2026121101`, `0,74 dtk` pada 8 worker, puncak RSS `95,05 MB`), `spec_sha256 = 1d0351446045a39599e4898260a7b22116c142881e79b96e590be964629a2502`, `grid_checksum_fnv1a = 6623c719dc32e628` (identik pada 2× full run; paritas worker `1/2/4/8` = `27f983ac75c8869d`).
+- **Kriteria (`criteria_summary`):** **`9/10` `tercapai`**, `1/10` `belum tercapai` (`K07_H4PlaceboControl`: sinyal derau $v' \perp v$ menimbulkan kerugian dampak harga $-\lambda \beta^2 \Sigma_0 = -0,2572$, $t = -8,3526$), `0` `hampa`, `vacuous_flags = []`. Jangkar `A1`–`A5` (`A3 = 8,47e-13`, `A4 = 1,41e-14`), hipotesis `H1`–`H3` (`N=32` vs `N=1` laba MC $t = +6,48$), dan bagian unik `QNT-06` ($p = 0,2558$, $R^2 = 0,9960$, `p_spread = 0`) seluruhnya `tercapai`.
+
+---
+
 ## [day021p] — 2026-12-10
 
 ### Ringkasan Sesi 21p — `Jiaozi` (`day021p_jiaozi_ts`, Konsep S46, Sim Skala `11e15` Ukuran `day020a`)
