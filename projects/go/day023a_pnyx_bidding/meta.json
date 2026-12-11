@@ -1,0 +1,10 @@
+{
+  "day": 23,
+  "session": "a",
+  "topic_no": null,
+  "date": "2026-12-12",
+  "type": "quant",
+  "language": "go",
+  "topic": "Pnyx: Lelang Harga Pertama, Ekuilibrium Bayes–Nash Tertutup, dan Kegagalan Konvergensi Dinamika Respons Terbaik",
+  "link": "projects/go/day023a_pnyx_bidding"
+}
