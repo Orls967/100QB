@@ -750,6 +750,11 @@
    "summary_en": "Utsuroi (Q19, full scale) in zero-dependency C++20 maps the BBP spike phase transition and Marchenko-Pastur spectral denoising across 672 cells (576 nontrivial, 96 placebo) using four independent engines. At the heavy cell (c=0.50, N=150, rho=1.40), M2 cuts Frobenius loss from 0.4968 to 0.0119 and GMV risk ratio from 1.9815 to 1.0050; results achieve 7/14 criteria, 1 partial (K14), 5 unmet (A10, A11, H10, H13, K12), and 1 hampa (K13: H4 and H12).",
    "summary_id": "Utsuroi (Q19, skala penuh) dalam C++20 stdlib murni memetakan transisi fase BBP dan denoising Marchenko-Pastur pada 672 sel (576 nontrivial, 96 plasebo) dengan empat mesin independen. Di sel berat, M2 memangkas rugi Frobenius dari 0,4968 ke 0,0119 dan rasio risiko GMV dari 1,9815 ke 1,0050; hasil mencatat 7/14 tercapai, 1 sebagian (K14), 5 belum tercapai (K06, K07, K09, K10, K12), dan 1 hampa (K13).",
    "title_en": "Utsuroi: Sample Covariance Spike Phase Transition and Marchenko-Pastur Denoising for GMV Portfolios (C++20, Concept Q19)"
+  },
+  "022e": {
+   "summary_en": "Lagom (Q23, full scale) in Python (numpy/scipy) evaluates Fernholz stochastic portfolio theory across 480 cells (R=500 paths/cell) for equal-weight and diversity-weighted portfolios against the market. Under mean reversion (kappa=0.15), EW grows +0.7498 above market (t=682.08), under momentum (kappa=-0.03) it drops -0.5744 (t=-32.85), symmetric GBM is neutral (t=2.80), and all 14/14 criteria pass.",
+   "summary_id": "Lagom (Q23, skala penuh) dalam Python (numpy/scipy) menguji teori portofolio stokastik Fernholz pada 480 sel (R=500 lintasan/sel) untuk portofolio bobot sama dan bobot diversitas terhadap pasar. Pada pasar stabil (kappa=0,15) EW tumbuh +0,7498 di atas pasar, pada momentum (kappa=-0,03) turun -0,5744, GBM simetris netral (t=2,80), dan seluruh 14/14 kriteria tercapai.",
+   "title_en": "Lagom: Fernholz Stochastic Portfolio Theory, Diversity Weights, and Relative Growth Sign (Python, Concept Q23)"
   }
  }
 }

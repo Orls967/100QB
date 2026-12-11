@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 158/200 sesi (79%)** · quant: 65 · sim: 93
+**Progres: 159/200 sesi (80%)** · quant: 66 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -226,6 +226,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 22b | 156 | `sim` | `go` | Hutong: Federasi Keselamatan Kebakaran Kota Padat Sintetis | 2026-12-11 | [day022b_hutong_go](projects/go/day022b_hutong_go) |
 | 22c | 157 | `sim` | `cpp` | Catasto: Federasi Pendaftaran Tanah dan Sengketa Batas Sintetis | 2026-12-11 | [day022c_catasto_cpp](projects/cpp/day022c_catasto_cpp) |
 | 22d | 158 | `quant` | `cpp` | Utsuroi: Transisi Fase Spike Kovarian Sampel dan Denoising Marchenko–Pastur untuk Portofolio Varians Minimum | 2026-12-11 | [day022d_utsuroi_marchenko](projects/cpp/day022d_utsuroi_marchenko) |
+| 22e | 159 | `quant` | `python` | Lagom: Teori Portofolio Stokastik, Bobot Diversitas, dan Tanda Pertumbuhan Relatif terhadap Pasar | 2026-12-11 | [day022e_lagom_spt](projects/python/day022e_lagom_spt) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

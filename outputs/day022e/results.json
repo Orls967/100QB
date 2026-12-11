@@ -1,0 +1,373 @@
+{
+  "project": "day022e_lagom_spt",
+  "concept": "Q23",
+  "data_source": "synthetic",
+  "seed": 2026121123,
+  "workers": 8,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "8d9a6347f1e18cbd1266b3cc2a7f1f32efe31448b235379c4e62af819e3de63f",
+  "grid_checksum_fnv1a": "47c7589fc3f1dd60",
+  "logic_lines_total": 983,
+  "logic_lines_catalog": 0,
+  "logic_lines_non_catalog": 983,
+  "theory_items_total": 22,
+  "theory_items_unique": 22,
+  "runtime": {
+    "language": "Python",
+    "python_version": "3.11.18",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.17.1",
+    "arch": "arm64",
+    "workers": 8,
+    "peak_rss_bytes": 105201664,
+    "sim_seconds": 62.29,
+    "total_seconds": 66.575
+  },
+  "vacuous_flags": [],
+  "unique_section": {
+    "cells_total": 480,
+    "neutral_gbm_cells": 96,
+    "identity_conv": {
+      "err_coarse": 0.00427625752052198,
+      "err_fine": 0.0008316499138876702,
+      "err_ultra": 0.0004272762834338967,
+      "emp_order": 0.5256477993403039,
+      "ew_err_fine": 0.0008316499138876702,
+      "dw_err_fine": 0.0006322992796178936
+    },
+    "crn_bit_ok": true,
+    "fail_conditions": {
+      "fail_a_sign": false,
+      "fail_b_identity": false,
+      "fail_c_stationary": false,
+      "fail_d_placebo": false
+    }
+  },
+  "anchors": [
+    {
+      "id": "A1_MasterIdentity",
+      "kind": "anchor",
+      "description": "Pathwise master identity at fine dt & order >= 0.5",
+      "anchor_value": 0.0,
+      "estimate": 0.0008316499138876702,
+      "abs_error": 0.0008316499138876702,
+      "tolerance": 0.005,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A2_EWIdentity",
+      "kind": "anchor",
+      "description": "Closed-form gamma*_EW vs numerical & fine-dt residual",
+      "anchor_value": 0.0,
+      "estimate": 3.469446951953614e-18,
+      "abs_error": 3.469446951953614e-18,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A3_WeightsLimits",
+      "kind": "anchor",
+      "description": "Weights sum=1, softmax stable, DW limits",
+      "anchor_value": 0.0,
+      "estimate": 3.5517172536359e-14,
+      "abs_error": 3.5517172536359e-14,
+      "tolerance": 1e-13,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A4_MarketPlacebo",
+      "kind": "anchor",
+      "description": "Delta_M identically 0 across all 480 cells",
+      "anchor_value": 0.0,
+      "estimate": 0.0,
+      "abs_error": 0.0,
+      "tolerance": 0.0,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A5_PermutationInvariance",
+      "kind": "anchor",
+      "description": "Random stock label permutation invariance",
+      "anchor_value": 0.0,
+      "estimate": 1.2878587085651816e-14,
+      "abs_error": 1.2878587085651816e-14,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A6_StationaryVariance",
+      "kind": "anchor",
+      "description": "Cross-sec variance at kappa=0.30, T=20, N=50",
+      "anchor_value": 0.10208333333333333,
+      "estimate": 0.10345395231389823,
+      "abs_error": 0.0013706189805648972,
+      "tolerance": 0.01685838471604612,
+      "method": "independent_method",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A7_GeneratorCorr",
+      "kind": "anchor",
+      "description": "Empirical shock correlation vs rho=0.6 (n=20000)",
+      "anchor_value": 0.6,
+      "estimate": 0.591561383126087,
+      "abs_error": 0.008438616873913007,
+      "tolerance": 0.018213863677184493,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A8_WealthConservation",
+      "kind": "anchor",
+      "description": "Discrete wealth conservation residual across 480 cells",
+      "anchor_value": 0.0,
+      "estimate": 4.440892098500626e-16,
+      "abs_error": 4.440892098500626e-16,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_StablePositive",
+      "description": "Delta_EW > 0 at heavy cell (kappa=0.15)",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.0010992530303120457,
+      "t_stat": 682.0840350645251,
+      "cohen_d": 30.503725375432563,
+      "detail": "mean=0.7498"
+    },
+    {
+      "id": "H2_MomentumNegative",
+      "description": "Delta_EW < 0 at momentum (kappa=-0.03)",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.017482437767792066,
+      "t_stat": -32.85461659502654,
+      "cohen_d": -1.4693031216234405,
+      "detail": "mean=-0.5744"
+    },
+    {
+      "id": "H3_GBMNeutral",
+      "description": "|Delta_EW| indistinguishable from 0 at kappa=0",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.009501386663177626,
+      "t_stat": 2.8030142125375503,
+      "cohen_d": 0.12535460642264012,
+      "detail": "mean=0.0266"
+    },
+    {
+      "id": "H4_DiversityOrdering",
+      "description": "EW > DW25 > DW50 > DW75 > 0 at heavy cell (Wilson > 0.5)",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "w_lo=(0.984,0.984,0.984) t_dw75=721.47"
+    },
+    {
+      "id": "H5_KappaMonotone",
+      "description": "Delta_EW increases across kappa -0.03..0.30",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.001204404545040421,
+      "t_stat": 30.205311930833037,
+      "cohen_d": 0.0,
+      "detail": "min_t=30.21"
+    },
+    {
+      "id": "H6_CorrDampens",
+      "description": "Delta_EW(rho=0) > Delta_EW(rho=0.6)",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.001215042081800281,
+      "t_stat": 102.5639788213782,
+      "cohen_d": 0.0,
+      "detail": "diff=0.1246"
+    },
+    {
+      "id": "H7_StocksIncrease",
+      "description": "Delta_EW(N=100) > Delta_EW(N=10)",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.0023191554507740945,
+      "t_stat": 174.18916757308253,
+      "cohen_d": 0.0,
+      "detail": "n100=0.8676 n10=0.4637"
+    },
+    {
+      "id": "H8_PlaceboControl",
+      "description": "Delta_M==0 everywhere & permutation invariance",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "a4=True a5=True"
+    },
+    {
+      "id": "H9_HorizonIncreases",
+      "description": "Delta_EW(T=20) > Delta_EW(T=2)",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.002223667892946822,
+      "t_stat": 350.1685296715582,
+      "cohen_d": 0.0,
+      "detail": "t20=1.0719 t2=0.2932"
+    },
+    {
+      "id": "H10_HeterogSign",
+      "description": "Both homog & heterog > 0 and |t_diff| < z_crit",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.0015788074759683212,
+      "t_stat": -0.6523491004331814,
+      "cohen_d": 0.0,
+      "detail": "het=0.7488 hom=0.7498"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01_GridStructure",
+      "description": "480 cells, R=500, finite & positive wealth",
+      "status": "tercapai",
+      "measured": "cells=480 bounds=ok",
+      "threshold": "cells=480 bounds=ok"
+    },
+    {
+      "id": "K02_MasterIdentity",
+      "description": "A1 pathwise master identity & convergence >= 0.5",
+      "status": "tercapai",
+      "measured": "err_fine=8.32e-04 order=0.53",
+      "threshold": "err<=5.0e-03",
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 0.0008316499138876702,
+      "abs_error": 0.0008316499138876702,
+      "tolerance": 0.005,
+      "method": "exact"
+    },
+    {
+      "id": "K03_EWAndWeights",
+      "description": "A2 EW identity & A3 weight limits",
+      "status": "tercapai",
+      "measured": "a2=True a3=True",
+      "threshold": "A2,A3 pass",
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 3.469446951953614e-18,
+      "abs_error": 3.469446951953614e-18,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K04_PlaceboStationary",
+      "description": "A4 market placebo, A5 permutation, A6 stationary var",
+      "status": "tercapai",
+      "measured": "a4=True a5=True a6=True",
+      "threshold": "A4,A5,A6 pass",
+      "kind": "anchor",
+      "anchor_value": 0.10208333333333333,
+      "estimate": 0.10345395231389823,
+      "abs_error": 0.0013706189805648972,
+      "tolerance": 0.01685838471604612,
+      "method": "independent_method"
+    },
+    {
+      "id": "K05_GeneratorWealth",
+      "description": "A7 generator correlation & A8 wealth conservation",
+      "status": "tercapai",
+      "measured": "a7=True a8=True",
+      "threshold": "A7,A8 pass",
+      "kind": "anchor",
+      "anchor_value": 0.0,
+      "estimate": 4.440892098500626e-16,
+      "abs_error": 4.440892098500626e-16,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K06_SignStability",
+      "description": "H1 positive stable & H2 negative momentum",
+      "status": "tercapai",
+      "measured": "h1=True h2=True",
+      "threshold": "H1,H2 pass"
+    },
+    {
+      "id": "K07_GBMNeutrality",
+      "description": "H3 symmetric GBM kappa=0 indistinguishable from 0",
+      "status": "tercapai",
+      "measured": "t=2.803",
+      "threshold": "|t|<2.8070"
+    },
+    {
+      "id": "K08_DiversityOrdering",
+      "description": "H4 EW > DW25 > DW50 > DW75 > 0 (Wilson > 0.5)",
+      "status": "tercapai",
+      "measured": "w_lo=(0.984,0.984,0.984) t_dw75=721.47",
+      "threshold": "Wilson>0.5 & t_dw75>=z_crit"
+    },
+    {
+      "id": "K09_KappaAndCorr",
+      "description": "H5 monotonicity in kappa & H6 correlation dampens",
+      "status": "tercapai",
+      "measured": "h5=True h6=True",
+      "threshold": "H5,H6 pass"
+    },
+    {
+      "id": "K10_NHorizonHeterog",
+      "description": "H7 N=100>N=10, H9 T=20>T=2, H10 heterog sign",
+      "status": "tercapai",
+      "measured": "h7=True h9=True h10=True",
+      "threshold": "H7,H9,H10 pass"
+    },
+    {
+      "id": "K11_PlaceboCRN",
+      "description": "H8 placebo & two-path CRN bit-identical",
+      "status": "tercapai",
+      "measured": "h8=True crn=True",
+      "threshold": "H8,CRN pass"
+    },
+    {
+      "id": "K12_UniqueSection",
+      "description": "480-cell map & fail conditions (a)-(d) false",
+      "status": "tercapai",
+      "measured": "fail_a=False fail_b=False fail_c=False fail_d=False",
+      "threshold": "all fail_cond=false"
+    },
+    {
+      "id": "K13_VacuousDetector",
+      "description": "Vacuous detector 3/3 probes & zero vacuous flags",
+      "status": "tercapai",
+      "measured": "probes=3/3 flags=0",
+      "threshold": "probes=3/3 flags=0"
+    },
+    {
+      "id": "K14_DeterminismIntegrity",
+      "description": "2x run parity, 1v4 parity, SPEC sha256, <=60 files",
+      "status": "tercapai",
+      "measured": "run_eq=True p1v4=True sha=64 files=15",
+      "threshold": "all true & files<=60"
+    }
+  ]
+}

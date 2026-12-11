@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022e] — 2026-12-11
+
+### Ringkasan Sesi 22e — `Lagom` (`day022e_lagom_spt`, Konsep Q23, Quant Penuh)
+
+- **Proyek:** `projects/python/day022e_lagom_spt` (Python `3.11.18`, `numpy 2.4.6`, `scipy 1.17.1`, `logic_lines_total = 983`, `catalog = 0`, `non_catalog = 983` di luar `tests/`, `theory_items_total = theory_items_unique = 22`, `1` `test_lagom_selftest`, `14` berkas terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022e/results.json`):** `480` sel (`R = 500`, `seed = 2026121123`, `66,58 dtk` pada `8` worker, RSS `100,3 MiB`), `spec_sha256 = 8d9a6347f1e18cbd1266b3cc2a7f1f32efe31448b235379c4e62af819e3de63f`, `grid_checksum_fnv1a = 47c7589fc3f1dd60` (identik 2× full run; paritas worker `1/2/4/8` = `4fcc7bacdd3be5fd`).
+- **Kriteria (`criteria_summary`):** **`14/14` `tercapai`** (`0` `sebagian`, `0` `belum tercapai`, `0` `hampa`, `vacuous_flags = []`). Jangkar `A1`–`A8` (`8/8` `tercapai`; `A1` orde `0,53`, galat `8,32e-4`), hipotesis `H1`–`H10` (`10/10` `tercapai`: stabil `kappa=0,15` `Delta_EW=+0,7498`, momentum `kappa=-0,03` `Delta_EW=-0,5744`, netral GBM `kappa=0` `t=2,803`), `0` pelanggaran standar dan `0` peringatan duplikasi teori.
+
+---
+
 ## [day022d] — 2026-12-11
 
 ### Ringkasan Sesi 22d — `Utsuroi` (`day022d_utsuroi_marchenko`, Konsep Q19, Quant Penuh)
