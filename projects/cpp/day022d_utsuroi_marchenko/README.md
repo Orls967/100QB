@@ -21,5 +21,5 @@ make run
 
 ## Ringkasan Hasil (`outputs/day022d/results.json`)
 
-- **Determinisme:** `grid_checksum_fnv1a = 0478fe3c9e948640` (identik 2× full run), paritas worker `1/2/4/8` & `-O0/-O2` `5abf724191c930fe`.
-- **Kriteria (`criteria_summary`):** **`7/14` `tercapai`**, **`1/14` `sebagian`** (`K14`: `o0_o2=selftest_only`), **`5/14` `belum tercapai`** (`K06`, `K07`, `K09`, `K10`, `K12`), **`1/14` `hampa`** (`K13`: `vacuous_flags` mencatat `H4` dengan `cohen_d = 51,15` dan `H12` dengan `se = 0`).
+- **Determinisme:** `grid_checksum_fnv1a = 1cc53cd1bae9dee0` (identik 2× full run, `110,35 s` pada `4` worker, RSS `26,0 MiB`), paritas worker `1/2/4/8` & `-O0/-O2` `16d2134932a4a93e`.
+- **Kriteria (`criteria_summary`):** **`7/14` `tercapai`**, **`1/14` `sebagian`** (`K14`: `o0_o2=selftest_only`), **`5/14` `belum tercapai`** (`K06`: `A11` `tercapai` `0,0216` namun `A10` terbentur selisih 1-df internal `SPEC.md`; `K07`: `H10`; `K09`: `H4` `hampa`; `K10`: `H12` kini `tercapai` namun `H13` invarian ortogonal; `K12`: `fail_b=0`, `fail_c=1`), **`1/14` `hampa`** (`K13`: `vacuous_flags` hanya `H4` `|d| > 50`).

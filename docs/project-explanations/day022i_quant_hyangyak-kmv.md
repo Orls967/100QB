@@ -6,7 +6,7 @@
 - **Bahasa & lingkungan:** Go `1.22+` (`go1.27.4`, arsitektur `arm64`, standard library murni, `0` baris `require` eksternal).
 - **Kunci spesifikasi (`SPEC.md`):** `spec_sha256 = a156e2087c4f93010c598c50c6f297751cdaf7f7217955ada4ffd137e43a15f2`, `seed = 2026121135`, `data_source = "synthetic"`.
 - **Skala eksperimen:** `43.200` set parameter ($30 \times 24 \times 12 \times 5$), masing-masing `1` penyelesaian tanpa derau ($\nu = 0$) dan `5 × 124 = 620` penyelesaian dengan derau pengukuran lognormal ($\nu \in \{0,005; 0,01; 0,02; 0,05; 0,10\}$), menghasilkan tepat **`26.827.200` penyelesaian titik tetap** (`>= 26.747.280`).
-- **Ringkasan hasil (`outputs/day022i/results.json`):** `8/14` kriteria `tercapai`, `6/14` `belum tercapai` (`K03`, `K06`, `K07`, `K10`, `K11`, `K12`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Syarat gagal (a), (c), dan (d) aktif secara jujur akibat `108` set *deep out-of-the-money* ($L \ge 1,2, \sigma_V \le 0,10$) dan non-monotonitas `H3`/`H4` untuk $L < 1$.
+- **Ringkasan hasil (`outputs/day022i/results.json`):** `9/14` kriteria `tercapai`, `5/14` `belum tercapai` (`K03`, `K06`, `K07`, `K11`, `K12`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Setelah perbaikan `F-02` & optimasi `F-08`, runtime turun dari `80,21 s` menjadi `36,75 s` (`4` worker), `A5 = 4,44e-5` (`tercapai`), `H2 = 1,0` (`tercapai`), `H8 = 0` (`K10` `tercapai`), Newton 2D log-domain lulus `43.200/43.200` (`max_err = 1,49e-9`), dan `diagnostics.json` mengonfirmasi seluruh `108/108` set lambat sah konvergen dalam `1.002`–`5.701` iterasi.
 
 ## 2. Masalah dan Pertanyaan Tunggal
 
@@ -16,24 +16,24 @@ Dalam model kredit struktural Merton/KMV, nilai aset $V$ dan volatilitas aset $\
 
 ## 3. Arsitektur Kode dan Fungsi Utama
 
-Seluruh logika produksi berada di `projects/go/day022i_hyangyak_kmv/` (`logic_lines_total = 1.506`, `catalog = 264`, `non_catalog = 1.242`):
+Seluruh logika produksi berada di `projects/go/day022i_hyangyak_kmv/` (`logic_lines_total = 1.979`, `catalog = 274`, `non_catalog = 1.705`):
 
 - `internal/rng/rng.go`: `SplitMix64`, `Xoshiro256PP`, `SeedFrom4`, `NormPair` (Box–Muller), `MulNoFMA` (`//go:noinline`), `InvNormCDF`, `FNV1a64`, `FormatFloatDet`.
-- `internal/special/special.go`: `NormCDF`, `NormPDF`, `NormCDFTaylorCF` (deret Taylor + pecahan lanjutan Lentz untuk `A1`), dan `MertonLognormalQuad4000` (kuadratur Gauss–Legendre 4.000 titik untuk `A2`).
-- `internal/merton/merton.go`: `Forward` dan `BSCall`.
-- `internal/fixedpoint/fixedpoint.go`: `SolveVGivenSigV` (Newton 1D terdamping), `OneStep`, `Solve` (iterasi titik tetap KMV hingga 1.000 langkah), dan `ContractionRateTheory` (`|g'(sigV*)|`).
-- `internal/newton2d/newton2d.go`: `Solve2D` (Newton 2D independen dengan Jacobian analitik).
+- `internal/special/special.go`: `NormCDF`, `NormPDF`, `Erfcx`, `InvMills`, `NormCDFTaylorCF` (deret Taylor + pecahan lanjutan Lentz untuk `A1`), dan `MertonLognormalQuad4000` (kuadratur Gauss–Legendre 4.000 titik untuk `A2`).
+- `internal/merton/merton.go`: `Forward` dan `BSCall` (cabang `erfcx` bebas pembatalan untuk $d_1 < -4$).
+- `internal/fixedpoint/fixedpoint.go`: `SolveVGivenSigV` / `solveVFast` (Newton 1D + Newton domain-log untuk $d_1 < -4$, normalisasi tak berdimensi $u = V/D$, prediktor warm-start garis singgung), `OneStep`, `Solve` (`1.000` iterasi sesuai SPEC), `SolveWithMaxIter` (untuk `diagnostics.json` hingga `100.000`), dan `ContractionRateAnalytic` ($|g'(\sigma_V^*)| = h(d_1)(h(d_1)+d_1)$).
+- `internal/newton2d/newton2d.go`: `Solve2D` (Newton 2D independen dalam koordinat log $(\log V, \log \sigma_V)$ ber-Jacobian analitik dengan proyeksi manifold $F_1 = 0$).
 - `internal/noise/noise.go`, `internal/grid/grid.go`, `internal/eval/eval.go`, `internal/ioout/ioout.go`, `cmd/hyangyak/main.go`, `selftest_test.go`.
 
 ## 4. Hasil Jangkar `A1`–`A10` dan Hipotesis `H1`–`H10`
 
-- **Jangkar (`8/10` `tercapai`, `2` `belum tercapai`):**
-  - `A1 = 1,388e-16 <= 1e-12`; `A2 = 2,730e-10 <= 1e-9`; `A3 = 1,761e-8 <= 1e-6`; `A6 = 9,704e-9 <= 1e-6`; `A7 = 1,110e-16 <= 1e-12`; `A8 max|z| = 2,164 <= 2,7344`; `A9 = 0`; `A10 = 0`.
-  - `A4 = 1` (`belum tercapai`) dan `A5 = 5,281` (`belum tercapai`) karena pada `108` set *deep-OTM* ($E \ll 10^{-12}$), Newton 2D maupun titik tetap tidak konvergen.
-- **Hipotesis (`3/10` `tercapai`, `7` `belum tercapai`):**
-  - `H1 = 108` gagal (`belum tercapai`); `H2 = 0,9833 < 0,99` (`belum tercapai`); `H3 = 0,2233 < 0,99` (`belum tercapai`); `H4 = 0,4247 < 0,99` (`belum tercapai`).
-  - `H5 = 0,9983 >= 0,90` (`tercapai`); `H6 = 0,9919 >= 0,97` (`tercapai`); `H7 = 0` pelanggaran (`tercapai`).
-  - `H8 = 2` pelanggaran (`belum tercapai`, pada set gagal konvergen); `H9`: `14.497` gagal bernoise, `max_wilson = 6,572e-4 > 1e-4` (`belum tercapai`); `H10 = 100` pelanggaran (`belum tercapai`, pada set *deep-OTM*).
+- **Jangkar (`9/10` `tercapai`, `1` `belum tercapai`):**
+  - `A1 = 1,388e-16 <= 1e-12`; `A2 = 2,730e-10 <= 1e-9`; `A3 = 1,353e-8 <= 1e-6`; `A5 = 4,441e-5 <= 5e-3` (`tercapai`); `A6 = 9,704e-9 <= 1e-6`; `A7 = 1,110e-16 <= 1e-12`; `A8 max|z| = 2,164 <= 2,7344`; `A9 = 0`; `A10 = 0`.
+  - `A4 = 0,12822` (`belum tercapai`, `convergence_failures = 108`, tanpa sentinel `1`): Newton 2D log-domain berhasil pada seluruh `43.200/43.200` set (`max_newton2d_err = 1,493e-9 <= 1e-8`), sedangkan residu `0,12822` murni berasal dari `108` set *deep-OTM* yang secara matematis belum selesai pada plafon `1.000` iterasi SPEC.
+- **Hipotesis (`5/10` `tercapai`, `5` `belum tercapai`):**
+  - `H1 = 108` gagal pada plafon `1.000` (`belum tercapai`; seluruh `108/108` konvergen dalam `1.002`–`5.701` iterasi pada `diagnostics.json`); `H2 = 1,0 >= 0,99` (`tercapai`); `H3 = 0,2639 < 0,99` (`belum tercapai`); `H4 = 0,4361 < 0,99` (`belum tercapai`).
+  - `H5 = 0,9977 >= 0,90` (`tercapai`); `H6 = 0,9934 >= 0,97` (`tercapai`); `H7 = 0` pelanggaran (`tercapai`); `H8 = 0` pelanggaran (`tercapai`).
+  - `H9`: `58.386` gagal bernoise pada plafon `1.000`, `max_wilson = 2,575e-3 > 1e-4` (`belum tercapai`); `H10 = 2` pelanggaran (`L28_S01_T00_R02/R03` pada iterasi ke-1000 tak konvergen, turun dari `100`, `0` pelanggaran pada `43.092` set konvergen).
 
 ## 5. Tabel Iterasi Titik Tetap (`σ_V = 0,25`, `T = 1`, `r = 0,03`) & Perambatan Derau
 
@@ -58,25 +58,32 @@ Seluruh logika produksi berada di `projects/go/day022i_hyangyak_kmv/` (`logic_li
 | Kriteria | Status | Nilai Terukur | Ambang |
 |---|---|---|---|
 | `K01` | `tercapai` | `sets=43200`, `solves=26827200`, `nan=0` | `43.200` set, `>=26.747.280` |
-| `K02` | `tercapai` | `A1=1,39e-16`, `A2=2,73e-10`, `A3=1,76e-8` | `1e-12, 1e-9, 1e-6` |
-| `K03` | `belum tercapai` | `A4=1`, `A5=5,281` | `A4<=1e-8, A5<=5e-3` |
+| `K02` | `tercapai` | `A1=1,39e-16`, `A2=2,73e-10`, `A3=1,35e-8` | `1e-12, 1e-9, 1e-6` |
+| `K03` | `belum tercapai` | `A4=0,1282` (`108` lambat sah), `A5=4,44e-5` (`tercapai`) | `A4<=1e-8, A5<=5e-3` |
 | `K04` | `tercapai` | `A6=9,70e-9`, `A7=1,11e-16` | `A6<=1e-6, A7<=1e-12` |
 | `K05` | `tercapai` | `A8=2,164`, `A9=0`, `A10=0` | `A8<=2,7344, A9==0, A10==0` |
-| `K06` | `belum tercapai` | `H1=108` gagal tanpa derau | `0` gagal |
-| `K07` | `belum tercapai` | `H2=0,9833`, `H3=0,2233`, `H4=0,4247` | Semua `>= 0,99` |
-| `K08` | `tercapai` | `H5=0,9983` | `>= 0,90` |
-| `K09` | `tercapai` | `H6=0,9919` | `>= 0,97` |
-| `K10` | `belum tercapai` | `H7_viol=0`, `H8_viol=2` | `0` pelanggaran |
-| `K11` | `belum tercapai` | `H9_wilson=6,57e-4`, `H10_viol=100` | `H9<=1e-4 & H10==0` |
+| `K06` | `belum tercapai` | `H1=108` tak konvergen di plafon `1.000` | `0` gagal |
+| `K07` | `belum tercapai` | `H2=1,0`, `H3=0,2639`, `H4=0,4361` | Semua `>= 0,99` |
+| `K08` | `tercapai` | `H5=0,9977` | `>= 0,90` |
+| `K09` | `tercapai` | `H6=0,9934` | `>= 0,97` |
+| `K10` | `tercapai` | `H7_viol=0`, `H8_viol=0` | `0` pelanggaran |
+| `K11` | `belum tercapai` | `H9_wilson=2,58e-3`, `H10_viol=2` | `H9<=1e-4 & H10==0` |
 | `K12` | `belum tercapai` | `main_claim_failed=true`, `sets=43200` | `43.200` set & 0 syarat gagal |
 | `K13` | `tercapai` | `detector_3_probes=true`, `vacuous_flags=[]` | `3` probe lulus |
-| `K14` | `tercapai` | Paritas `f79b63d6046c2261`, checksum `e0e1aef9e0647251` | Paritas & `spec_sha256` cocok |
+| `K14` | `tercapai` | Paritas `44e450930e97ed36`, checksum `e96fc4e6adf9b410` | Paritas & `spec_sha256` cocok |
 
-## 8. Deviasi, Pencarian Keunikan, & Keputusan Arsip
+## 8. Deviasi, Errata Audit (`F-02` & `F-03a`), & Keputusan Arsip
 
-- **Deviasi 1 (`meta.json` & nama dokumen):** Prompt menyebut `session: "g"` pada contoh `meta.json` untuk sesi `day022i`; diperbaiki menjadi `"session": "i"`. Nama dokumen mengikuti instruksi eksplisit bagian Verifikasi (`day022i_quant_hyangyak-migration.md`).
-- **Deviasi 2 (Arsip `grid.csv.gz`):** Ukuran `11.690.328` byte (`> 8 MiB`), sehingga tidak dilacak di Git (`grid_csv_gz_tracked: false`) sesuai aturan ukuran berkas; hash checksum `e0e1aef9e0647251` tercatat di `results.json`.
-- **Deviasi 3 (Full run kedua):** Sesuai instruksi *"dua full run identik hanya bila run pertama lulus"*, karena run pertama mencatat `6` kriteria `belum tercapai` (secara jujur), tidak dijalankan full run kedua (80 dtk), sedangkan paritas worker `1/2/4/8` pada grid mini diverifikasi identik.
+- **Deviasi 1 (`meta.json`):** Prompt menyebut `session: "g"` pada contoh `meta.json` untuk sesi `day022i`; diperbaiki menjadi `"session": "i"`.
+- **Errata `F-03a` (ganti nama berkas):** dokumen diganti namanya dari `day022i_quant_hyangyak-migration.md` menjadi `day022i_quant_hyangyak-kmv.md` via `git mv` beserta seluruh tautannya.
+- **Errata `F-02` (diagnosis & perbaikan solver + `diagnostics.json` + optimasi `F-08`):**
+  - *(a) `H1` & `A4`:* Diagnosis membuktikan seluruh `108` set *deep-OTM* ($L \in [1,20; 1,50], \sigma_V \in \{0,05; 0,10\}, T \in [0,25; 1,5], d_1 \in [-16,21; -6,15]$) memang secara matematis membutuhkan `> 1.000` iterasi karena $|g'(\sigma^*)| = h(d_1)(h(d_1)+d_1) \in [0,977; 0,9963]$, namun pada kode awal `82` dari `108` set secara keliru melaporkan konvergensi palsu (`nd1 < 1e-12` osilasi `v*=2/0,5` dan `nd1*v <= 0` mengembalikan `sigV`). Diperbaiki dengan Newton domain-log `erfcx` (`d1 < -4`) tanpa mengubah batas `1.000` SPEC; ditambahkan `outputs/day022i/diagnostics.json` (`108/108` konvergen dalam `1.002`–`5.701` iterasi pada batas `100.000`, `max_err_100k = 2,84e-9`). Newton 2D domain-log dengan proyeksi manifold kini lulus `43.200/43.200` set (`max_newton2d_err = 1,49e-9`), dan sentinel `1` pada `A4` diganti pelaporan jujur (`0,12822`, `convergence_failures = 108`).
+  - *(b) `A5`:* Rumus analitik eksak $g'(\sigma^*) = h(d_1)(h(d_1)+d_1)$ dan pencatatan rasio kontraksi pada jendela asimtotik bersih (`prevDiff > 1e-9 && diff > 1e-10`) menurunkan galat `A5` dari `5,281` menjadi `4,44e-5 <= 5e-3` (`tercapai`).
+  - *(c) `H10` (`100 -> 2` pelanggaran):* Normalisasi tak berdimensi $u = V/D$, $e_{\text{norm}} = E/D$, $df = e^{-rT}$ serta penghapusan sentinel `!rs.Converged -> 1` menurunkan pelanggaran invarian skala dari `100` menjadi `2` (`L28_S01_T00_R02/R03`, keduanya pada iterasi ke-1000 tak konvergen akibat amplifikasi 1-ULP $7,3E/(7,3D)$); seluruh `43.092` set konvergen memiliki `0` pelanggaran.
+  - *(d) `H9`:* Setelah bug konvergensi palsu `nd1 < 1e-12` diperbaiki, seluruh `82` set ekstrem yang sebelumnya tertutup konvergensi palsu kini melapor jujur saat melebihi plafon `1.000` iterasi di bawah derau (`58.386` dari `26.784.000` penyelesaian, `max_wilson = 2,58e-3`, terkonsentrasi pada $L \ge 1,20, \sigma_V \le 0,10, T \le 1,5$).
+  - *(e) `H2`/`H3`/`H4` & `H8`:* Perbaikan bug `nd1 < 1e-12` membuat `H2` naik dari `98,33%` ke `100%` (`tercapai`) dan `H8` turun dari `2` ke `0` pelanggaran (`K10` `tercapai`). Sebaliknya, `H3` (`26,39%`) dan `H4` (`43,61%`) tetap gagal secara jujur (dugaan hipotesis yang meleset untuk $L < 1$ karena $\partial d_1/\partial \sigma_V < 0$ saat $d_2 > 0$ dan $\partial d_1/\partial T < 0$ saat $L < 1$ kecil).
+  - *(f) Optimasi `F-08`:* Penjaga langkah `|dv| <= 1e-14*v` (menghapus siklus 100 langkah 1-ULP), prediktor warm-start garis singgung $V$, `NormCDF(-dd)`, short-circuit $d_2 > 8,5$, dan buffer byte formatting memangkas runtime 4 worker dari `80,21 s` menjadi **`36,75 s`** (`<= 45 s`, percepatan `2,18×`) dengan dua full run identik (`e96fc4e6adf9b410`).
+- **Deviasi 2 (Arsip `grid.csv.gz`):** Ukuran `11.715.777` byte (`> 8 MiB`), tetap tak terlacak di Git (`grid_csv_gz_tracked: false`); `diagnostics.json` (`~32 KB`) terlacak di Git.
 - **Pencarian keunikan:** `day021n_cynefin_kou` memakai Merton hanya sebagai pembanding harga opsi lompatan; belum ada proyek Q35 KMV/jarak ke gagal bayar di repo.
 
 ## 9. Landasan Teori & Pemetaan Fungsi (`20` Butir Unik)
@@ -104,10 +111,10 @@ Seluruh logika produksi berada di `projects/go/day022i_hyangyak_kmv/` (`logic_li
 
 ## 10. Kesimpulan
 
-Sesi **Hyangyak (`day022i`)** menjalankan **`26.827.200` penyelesaian titik tetap** dalam `80,21` detik (`4` worker). Hasilnya menunjukkan secara jujur bahwa iterasi titik tetap KMV **tidak selalu konvergen** di seluruh grid (gagal pada `108` set *deep-OTM* dan `14.497` replikasi bernoise), jumlah iterasinya naik terhadap leverage $L$ namun tidak monoton turun terhadap $\sigma_V$ atau $T$ untuk $L < 1$, dan galat pengukuran $(E, \sigma_E)$ merambat secara linier (`slope ≈ 1,0003`) dan tak bias pada orde utama ke jarak ke gagal bayar $d_2$.
+Sesi **Hyangyak (`day022i`)** menjalankan **`26.827.200` penyelesaian titik tetap** dalam `36,75` detik (`4` worker, dua full run identik). Hasilnya menunjukkan secara jujur bahwa iterasi titik tetap KMV konvergen secara global pada seluruh `43.200` set (`diagnostics.json`: maks `5.701` iterasi), namun tepat `108` set *deep-OTM* secara sah melampaui plafon `1.000` iterasi SPEC; jumlah iterasi selalu tak turun terhadap leverage $L$ (`100%`) namun tidak monoton turun terhadap $\sigma_V$ atau $T$ untuk $L < 1$; dan galat pengukuran $(E, \sigma_E)$ merambat secara linier dan tak bias pada orde utama ke jarak ke gagal bayar $d_2$.
 
 ## 11. Jejak Bukti
 
 - **Kode sumber:** `projects/go/day022i_hyangyak_kmv/` (`go.mod`, `SPEC.md`, `meta.json`, `README.md`, `cmd/hyangyak/main.go`, `internal/{rng,special,merton,fixedpoint,newton2d,noise,grid,eval,ioout}`, `selftest_test.go`).
-- **Keluaran biner:** `outputs/day022i/results.json` (`11 KB`, terlacak), `outputs/day022i/grid.csv.gz` (`11.690.328` byte, tak terlacak karena `> 8 MiB`, FNV-1a `e0e1aef9e0647251`).
-- **Verifikasi:** `go test ./...` (`0,35s`), `go vet ./...` (bersih), `go test -race ./...` (`1,58s`), `--check-parity` (`f79b63d6046c2261`), uji salinan `/tmp` (`0,38s`).
+- **Keluaran biner:** `outputs/day022i/results.json` (terlacak), `outputs/day022i/diagnostics.json` (terlacak), `outputs/day022i/grid.csv.gz` (`11.715.777` byte, tak terlacak karena `> 8 MiB`, FNV-1a `e96fc4e6adf9b410`).
+- **Verifikasi:** `go test ./...` (`0,47s`), `go vet ./...` (bersih), `go test -race ./...` (`1,71s`), `--check-parity` (`44e450930e97ed36`), dua full run identik (`e96fc4e6adf9b410`, `36,80s` & `36,75s`, RSS `87,41 MB`).

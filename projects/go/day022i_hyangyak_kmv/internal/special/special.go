@@ -6,6 +6,7 @@ const (
 	invSqrt2Pi    = 0.39894228040143267793994605993438
 	invSqrt2      = 1.0 / math.Sqrt2
 	twoOverSqrtPi = 2.0 / math.SqrtPi
+	sqrtTwoOverPi = 0.79788456080286535587989211986876
 )
 
 // NormCDF returns the standard normal CDF using math.Erfc.
@@ -16,6 +17,44 @@ func NormCDF(x float64) float64 {
 // NormPDF returns the standard normal PDF.
 func NormPDF(x float64) float64 {
 	return invSqrt2Pi * math.Exp(-0.5*x*x)
+}
+
+// Erfcx returns exp(x^2) * erfc(x) without underflow/overflow for x >= 0.
+func Erfcx(x float64) float64 {
+	if x <= 20.0 {
+		return math.Exp(x*x) * math.Erfc(x)
+	}
+	// Lentz continued fraction for exp(x^2)*erfc(x) = (1/sqrt(pi)) / (x + (1/2)/(x + (2/2)/(x + ...)))
+	const tiny = 1e-300
+	f := x
+	c := f
+	d := 0.0
+	for n := 1; n <= 40; n++ {
+		an := 0.5 * float64(n)
+		d = x + an*d
+		if math.Abs(d) < tiny {
+			d = tiny
+		}
+		c = x + an/c
+		if math.Abs(c) < tiny {
+			c = tiny
+		}
+		d = 1.0 / d
+		delta := c * d
+		f *= delta
+		if math.Abs(delta-1.0) < 1e-15 {
+			break
+		}
+	}
+	return (0.5 * twoOverSqrtPi) / f
+}
+
+// InvMills returns the inverse Mills ratio h(x) = phi(x) / N(x) stably for all x.
+func InvMills(x float64) float64 {
+	if x >= -4.0 {
+		return NormPDF(x) / NormCDF(x)
+	}
+	return sqrtTwoOverPi / Erfcx(-x*invSqrt2)
 }
 
 // NormCDFTaylorCF computes N(x) independently via Taylor series (|x|<=2.5)

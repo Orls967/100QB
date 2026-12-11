@@ -5,17 +5,17 @@
   "tests_count": 1,
   "run_completed_without_errors": true,
   "spec_sha256": "d3d26a4905031f9815a1648e46401e617fc4890d052e1b11c1d49db7774ffa61",
-  "grid_checksum_fnv1a": "42cbbe2612a86a11",
+  "grid_checksum_fnv1a": "53eeac84480c13f6",
   "anchors": [
     {
       "id": "A1",
       "description": "max|log(exp(hQ)) - hQ| across 768 cells",
       "anchor_value": 0,
-      "estimate": 1,
-      "abs_error": 1,
+      "estimate": 4.645173135031655e-11,
+      "abs_error": 4.645173135031655e-11,
       "tolerance": 1e-8,
       "method": "analytic",
-      "status": "belum tercapai"
+      "status": "tercapai"
     },
     {
       "id": "A2",
@@ -31,8 +31,8 @@
       "id": "A3",
       "description": "Closed-form 2-state exp(hQ) and logm recovery",
       "anchor_value": 0,
-      "estimate": 1.942890293094024e-15,
-      "abs_error": 1.942890293094024e-15,
+      "estimate": 2.886579864025407e-15,
+      "abs_error": 2.886579864025407e-15,
       "tolerance": 1e-12,
       "method": "exact",
       "status": "tercapai"
@@ -71,11 +71,11 @@
       "id": "A7",
       "description": "log(P^2)=2log(P) \u0026 exp(log P)=P on 100 matrices",
       "anchor_value": 0,
-      "estimate": 1,
-      "abs_error": 1,
+      "estimate": 4.291322852623125e-10,
+      "abs_error": 4.291322852623125e-10,
       "tolerance": 1e-8,
       "method": "independent_method",
-      "status": "belum tercapai"
+      "status": "tercapai"
     },
     {
       "id": "A8",
@@ -185,10 +185,11 @@
       "claim": "Population P(h) embeddable in all 768 cells",
       "stat_type": "exact_bound",
       "measured": {
-        "max_logerr": 1,
-        "min_margin": -1
+        "convergence_failures": 0,
+        "max_logerr": 4.645173135031655e-11,
+        "min_margin": -4.15609834273512e-14
       },
-      "status": "belum tercapai"
+      "status": "tercapai"
     },
     {
       "id": "H10",
@@ -196,17 +197,17 @@
       "stat_type": "exact_consistency",
       "measured": {
         "lu_disagree": 0,
-        "max_rt_err": 3.704411777327721e-12
+        "max_rt_err": 5.684341886080802e-14
       },
       "status": "tercapai"
     }
   ],
   "criteria_summary": {
     "belum_diketahui": 0,
-    "belum_tercapai": 5,
+    "belum_tercapai": 2,
     "hampa": 0,
     "sebagian": 0,
-    "tercapai": 9,
+    "tercapai": 12,
     "total": 14
   },
   "criteria": [
@@ -223,18 +224,18 @@
     },
     {
       "id": "K02",
-      "status": "belum tercapai",
+      "status": "tercapai",
       "measured": {
-        "A1": 1,
+        "A1": 4.645173135031655e-11,
         "A2": 6.8833827526759706e-15,
-        "A3": 1.942890293094024e-15,
-        "max": 1
+        "A3": 2.886579864025407e-15,
+        "max": 4.645173135031655e-11
       },
       "threshold": "A1\u003c=1e-8, A2\u003c=1e-10, A3\u003c=1e-12",
       "kind": "anchor",
       "anchor_value": 0,
-      "estimate": 1,
-      "abs_error": 1,
+      "estimate": 4.645173135031655e-11,
+      "abs_error": 4.645173135031655e-11,
       "tolerance": 1e-8,
       "method": "analytic"
     },
@@ -270,17 +271,17 @@
     },
     {
       "id": "K05",
-      "status": "belum tercapai",
+      "status": "tercapai",
       "measured": {
         "A10": 0,
-        "A7": 1,
+        "A7": 4.291322852623125e-10,
         "A8": 1.1102230246251565e-16
       },
       "threshold": "A7\u003c=1e-8, A8\u003c=1e-12, A10==0",
       "kind": "anchor",
       "anchor_value": 0,
-      "estimate": 1,
-      "abs_error": 1,
+      "estimate": 4.291322852623125e-10,
+      "abs_error": 4.291322852623125e-10,
       "tolerance": 1e-8,
       "method": "independent_method"
     },
@@ -323,10 +324,10 @@
     },
     {
       "id": "K11",
-      "status": "belum tercapai",
+      "status": "tercapai",
       "measured": {
         "H10": "tercapai",
-        "H9": "belum tercapai"
+        "H9": "tercapai"
       },
       "threshold": "all pass"
     },
@@ -359,16 +360,16 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 2.710346917,
-    "peak_rss_mb": 14.6875,
+    "elapsed_sec": 2.885310875,
+    "peak_rss_mb": 15.453125,
     "go_version": "go1.27.4",
     "arch": "arm64",
     "workers": 2
   },
   "vacuous_flags": [],
-  "logic_lines_total": 2265,
-  "logic_lines_catalog": 410,
-  "logic_lines_non_catalog": 1855,
+  "logic_lines_total": 2353,
+  "logic_lines_catalog": 409,
+  "logic_lines_non_catalog": 1944,
   "theory_items_total": 20,
   "theory_items_unique": 20,
   "data_source": "synthetic",
@@ -766,11 +767,11 @@
       "total_failed": 148372,
       "overall_fail_rate": 0.6439756944444445,
       "det_nonpos_count": 9134,
-      "log_nonreal_count": 670,
-      "offdiag_neg_count": 138568
+      "log_nonreal_count": 669,
+      "offdiag_neg_count": 138569
     },
     "failure_conditions": {
-      "a_pop_recovery_failed": true,
+      "a_pop_recovery_failed": false,
       "b_det_necessary_viol": false,
       "c_not_monotone_in_N": true,
       "d_inconsistent_embed": false

@@ -31,14 +31,15 @@ const (
 )
 
 type AnchorEntry struct {
-	ID          string  `json:"id"`
-	Description string  `json:"description"`
-	AnchorValue float64 `json:"anchor_value"`
-	Estimate    float64 `json:"estimate"`
-	AbsError    float64 `json:"abs_error"`
-	Tolerance   float64 `json:"tolerance"`
-	Method      string  `json:"method"`
-	Status      string  `json:"status"`
+	ID                  string  `json:"id"`
+	Description         string  `json:"description"`
+	AnchorValue         float64 `json:"anchor_value"`
+	Estimate            float64 `json:"estimate"`
+	AbsError            float64 `json:"abs_error"`
+	Tolerance           float64 `json:"tolerance"`
+	Method              string  `json:"method"`
+	Status              string  `json:"status"`
+	ConvergenceFailures int     `json:"convergence_failures,omitempty"`
 }
 
 type HypothesisEntry struct {
@@ -210,13 +211,16 @@ func CountLogicLines() (total, catalog, nonCatalog int) {
 func runAnchors(cells []grid.CellResult, lat lattice.Summary, seed uint64) []AnchorEntry {
 	// A1: max |log(exp(hQ)) - hQ| across 768 cells
 	maxA1 := 0.0
+	a1FailCount := 0
 	maxA2 := 0.0
 	maxA4 := 0.0
 	maxA5 := 0.0
 	maxA9Elem := 0.0
 	var maxA9Row int64
 	for _, c := range cells {
-		if c.PopulationLogErr > maxA1 {
+		if !c.PopulationLogExists {
+			a1FailCount++
+		} else if c.PopulationLogErr > maxA1 {
 			maxA1 = c.PopulationLogErr
 		}
 		if c.PopulationExpUnifErr > maxA2 {
@@ -245,6 +249,7 @@ func runAnchors(cells []grid.CellResult, lat lattice.Summary, seed uint64) []Anc
 	expW := expm.NewWork(8)
 	logW := logm.NewWork(8)
 	a3Max := 0.0
+	a3FailCount := 0
 	for _, pair := range [][3]float64{{0.10, 0.08, 1.0}, {0.25, 0.15, 2.0}, {0.05, 0.30, 5.0}} {
 		a, b, h := pair[0], pair[1], pair[2]
 		hq := []float64{-a * h, a * h, b * h, -b * h}
@@ -255,7 +260,7 @@ func runAnchors(cells []grid.CellResult, lat lattice.Summary, seed uint64) []Anc
 		}
 		recL := make([]float64, 4)
 		if !logm.LogmDB(recL, exactP, 2, logW) {
-			a3Max = 1.0
+			a3FailCount++
 		} else if d := linalg.MaxAbsDiff(recL, hq, 2); d > a3Max {
 			a3Max = d
 		}
@@ -294,6 +299,7 @@ func runAnchors(cells []grid.CellResult, lat lattice.Summary, seed uint64) []Anc
 
 	// A7: log(P^2) = 2 log(P) and exp(log P) = P on 100 embeddable matrices
 	a7Max := 0.0
+	a7FailCount := 0
 	embW := embed.NewWork(8)
 	for i := 0; i < 100; i++ {
 		fam := generator.AllFamilies[i%4]
@@ -313,8 +319,8 @@ func runAnchors(cells []grid.CellResult, lat lattice.Summary, seed uint64) []Anc
 		copy(l1, embW.L)
 		res2 := embed.Evaluate(p2, k, embW)
 		if !res1.LogExists || !res2.LogExists {
-			a7Max = 1.0
-			break
+			a7FailCount++
+			continue
 		}
 		if res1.RoundtripErr > a7Max {
 			a7Max = res1.RoundtripErr
@@ -348,35 +354,36 @@ func runAnchors(cells []grid.CellResult, lat lattice.Summary, seed uint64) []Anc
 		a10Err = 1.0
 	}
 
-	mk := func(id, desc string, anchor, est, tol float64, method string) AnchorEntry {
+	mk := func(id, desc string, anchor, est, tol float64, method string, convFails int) AnchorEntry {
 		absErr := math.Abs(est - anchor)
 		st := "belum tercapai"
-		if absErr <= tol {
+		if convFails == 0 && absErr <= tol {
 			st = "tercapai"
 		}
 		return AnchorEntry{
-			ID:          id,
-			Description: desc,
-			AnchorValue: anchor,
-			Estimate:    est,
-			AbsError:    absErr,
-			Tolerance:   tol,
-			Method:      method,
-			Status:      st,
+			ID:                  id,
+			Description:         desc,
+			AnchorValue:         anchor,
+			Estimate:            est,
+			AbsError:            absErr,
+			Tolerance:           tol,
+			Method:              method,
+			Status:              st,
+			ConvergenceFailures: convFails,
 		}
 	}
 
 	return []AnchorEntry{
-		mk("A1", "max|log(exp(hQ)) - hQ| across 768 cells", 0, maxA1, 1e-8, "analytic"),
-		mk("A2", "ExpmTaylor vs ExpmUniformize across 768 cells", 0, maxA2, 1e-10, "independent_method"),
-		mk("A3", "Closed-form 2-state exp(hQ) and logm recovery", 0, a3Max, 1e-12, "exact"),
-		mk("A4", "Stochasticity of P(h) and generator property of Q", 0, maxA4, 1e-12, "exact"),
-		mk("A5", "Liouville identity |det P(h) - exp(h*tr Q)|/exp(h*tr Q)", 0, maxA5, 1e-10, "exact"),
-		mk("A6", "Binomial/multinomial sampler max |z| across 12 tests", 0, maxZ6, zCritA, "exact"),
-		mk("A7", "log(P^2)=2log(P) & exp(log P)=P on 100 matrices", 0, a7Max, 1e-8, "independent_method"),
-		mk("A8", "3x3 lattice partition (53361) & det vs LU", 0, a8Err, 1e-12, "exact"),
-		mk("A9", "Largest remainder row sum exact & elem err <= 1/N", 0, a9Err, 1e-15, "exact"),
-		mk("A10", "PRNG SplitMix64/xoshiro256++ & CRN bit-exact placebo", 0, a10Err, 0, "exact"),
+		mk("A1", "max|log(exp(hQ)) - hQ| across 768 cells", 0, maxA1, 1e-8, "analytic", a1FailCount),
+		mk("A2", "ExpmTaylor vs ExpmUniformize across 768 cells", 0, maxA2, 1e-10, "independent_method", 0),
+		mk("A3", "Closed-form 2-state exp(hQ) and logm recovery", 0, a3Max, 1e-12, "exact", a3FailCount),
+		mk("A4", "Stochasticity of P(h) and generator property of Q", 0, maxA4, 1e-12, "exact", 0),
+		mk("A5", "Liouville identity |det P(h) - exp(h*tr Q)|/exp(h*tr Q)", 0, maxA5, 1e-10, "exact", 0),
+		mk("A6", "Binomial/multinomial sampler max |z| across 12 tests", 0, maxZ6, zCritA, "exact", 0),
+		mk("A7", "log(P^2)=2log(P) & exp(log P)=P on 100 matrices", 0, a7Max, 1e-8, "independent_method", a7FailCount),
+		mk("A8", "3x3 lattice partition (53361) & det vs LU", 0, a8Err, 1e-12, "exact", 0),
+		mk("A9", "Largest remainder row sum exact & elem err <= 1/N", 0, a9Err, 1e-15, "exact", 0),
+		mk("A10", "PRNG SplitMix64/xoshiro256++ & CRN bit-exact placebo", 0, a10Err, 0, "exact", 0),
 	}
 }
 
@@ -522,7 +529,12 @@ func EvaluateAll(cells []grid.CellResult, lat lattice.Summary, checksum string, 
 	// H9: population P(h) embeddable across all 768 cells
 	maxPopLogErr := 0.0
 	minPopMargin := math.Inf(1)
+	popLogFailCount := 0
 	for _, c := range cells {
+		if !c.PopulationLogExists {
+			popLogFailCount++
+			continue
+		}
 		if c.PopulationLogErr > maxPopLogErr {
 			maxPopLogErr = c.PopulationLogErr
 		}
@@ -530,8 +542,11 @@ func EvaluateAll(cells []grid.CellResult, lat lattice.Summary, checksum string, 
 			minPopMargin = c.PopulationMargin
 		}
 	}
+	if math.IsInf(minPopMargin, 1) {
+		minPopMargin = 0.0
+	}
 	h9Status := "belum tercapai"
-	if minPopMargin >= -1e-12 && maxPopLogErr <= 1e-8 {
+	if popLogFailCount == 0 && minPopMargin >= -1e-12 && maxPopLogErr <= 1e-8 {
 		h9Status = "tercapai"
 	}
 
@@ -557,7 +572,7 @@ func EvaluateAll(cells []grid.CellResult, lat lattice.Summary, checksum string, 
 		h6Entry,
 		h7Entry,
 		h8Entry,
-		{ID: "H9", Claim: "Population P(h) embeddable in all 768 cells", StatType: "exact_bound", Measured: map[string]any{"max_logerr": maxPopLogErr, "min_margin": minPopMargin}, Status: h9Status},
+		{ID: "H9", Claim: "Population P(h) embeddable in all 768 cells", StatType: "exact_bound", Measured: map[string]any{"max_logerr": maxPopLogErr, "min_margin": minPopMargin, "convergence_failures": popLogFailCount}, Status: h9Status},
 		{ID: "H10", Claim: "Embeddable roundtrip <=1e-9 & det<=0 LU agreement", StatType: "exact_consistency", Measured: map[string]any{"max_rt_err": estMaxRT, "lu_disagree": estDetLUDisagree}, Status: h10Status},
 	}
 

@@ -423,7 +423,7 @@ export function evaluateAll(
 
   const failA = !(hMap.get("H1_BarbellConvexDominance")!.passed && hMap.get("H2_BulletMinimal")!.passed);
   const failB = !(aMap.get("A3_ConvexityVarIdentity")!.passed && aMap.get("A5_TaylorRemainderBound")!.passed && aMap.get("A6_CashflowMatchingA5")!.passed);
-  const failC = hMap.get("H4_SlopeFailureA3")!.passed && !hMap.get("H6_KrdDetectorAccuracy")!.passed;
+  const failC = hMap.get("H4_SlopeFailureA3")!.passed && acc100 < 0.95;
   const failD = !(hMap.get("H5_CashflowMatchedImmune")!.passed && hMap.get("H10_PlaceboMatched")!.passed);
 
   const bounds = checkPhysicalBounds(results);

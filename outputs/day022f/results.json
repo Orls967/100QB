@@ -19,9 +19,9 @@
     "node_major": 24,
     "arch": "arm64",
     "workers": 2,
-    "peak_rss_bytes": 201097216,
-    "sim_seconds": 0.189,
-    "total_seconds": 2.288
+    "peak_rss_bytes": 181993472,
+    "sim_seconds": 0.182,
+    "total_seconds": 2.18
   },
   "vacuous_flags": [],
   "unique_section": {
@@ -35,7 +35,7 @@
     "fail_conditions": {
       "fail_a": false,
       "fail_b": false,
-      "fail_c": true,
+      "fail_c": false,
       "fail_d": false
     }
   },
@@ -244,9 +244,9 @@
   ],
   "criteria_summary": {
     "total": 14,
-    "tercapai": 12,
+    "tercapai": 13,
     "sebagian": 0,
-    "belum_tercapai": 2,
+    "belum_tercapai": 1,
     "hampa": 0,
     "belum_diketahui": 0
   },
@@ -355,8 +355,8 @@
     {
       "id": "K12_UniqueSection",
       "description": "720-cell map & fail conditions (a)-(d) false",
-      "status": "belum tercapai",
-      "measured": "fail_a=false fail_b=false fail_c=true fail_d=false",
+      "status": "tercapai",
+      "measured": "fail_a=false fail_b=false fail_c=false fail_d=false",
       "threshold": "all fail_cond=false"
     },
     {
@@ -370,7 +370,7 @@
       "id": "K14_DeterminismIntegrity",
       "description": "2x run parity, 1v4 parity, SPEC sha256, tsc clean, <=60 files",
       "status": "tercapai",
-      "measured": "run_eq=true p1v4=true sha=64 tsc=true files=19",
+      "measured": "run_eq=true p1v4=true sha=64 tsc=true files=21",
       "threshold": "all true & files<=60"
     }
   ]

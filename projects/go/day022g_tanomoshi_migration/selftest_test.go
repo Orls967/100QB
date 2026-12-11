@@ -120,6 +120,17 @@ func TestTanomoshiSelftest(t *testing.T) {
 				t.Fatalf("K=%d recovery failed: emb=%v diff=%e", k, res.Embeddable, linalg.MaxAbsDiff(embW.L, q, k))
 			}
 		}
+		// Ill-conditioned population case G4_K8_h5_d3 (cond ~ 7.85e12)
+		q4 := generator.BuildQ(generator.G4, 8, 3.0)
+		hq4 := make([]float64, 64)
+		for i := range hq4 {
+			hq4[i] = 5.0 * q4[i]
+		}
+		p4 := expm.ExpmTaylor(hq4, 8, expW)
+		res4 := embed.Evaluate(p4, 8, embW)
+		if !res4.Embeddable || linalg.MaxAbsDiff(embW.L, hq4, 8) > 1e-8 {
+			t.Fatalf("G4_K8_h5_d3 recovery failed: emb=%v logExists=%v diff=%e margin=%e", res4.Embeddable, res4.LogExists, linalg.MaxAbsDiff(embW.L, hq4, 8), res4.Margin)
+		}
 	})
 
 	t.Run("Liouville_Identity", func(t *testing.T) {

@@ -114,34 +114,54 @@ func DetLU(a []float64, n int, work []float64) (float64, bool) {
 	return det, !math.IsNaN(det) && !math.IsInf(det, 0)
 }
 
-// InvertGJ computes inv = a^{-1} via Gauss-Jordan elimination with partial pivoting.
-// work must have length >= n*n.
-func InvertGJ(a, inv []float64, n int, work []float64) bool {
+// InvertGJFullDet computes inv = a^{-1} via Gauss-Jordan elimination with full pivoting
+// (row + column) and returns (|det(a)|, ok). work must have length >= n*n and colPerm >= n.
+func InvertGJFullDet(a, inv []float64, n int, work []float64, colPerm []int) (float64, bool) {
 	copy(work[:n*n], a[:n*n])
 	SetIdentity(inv, n)
+	for j := 0; j < n; j++ {
+		colPerm[j] = j
+	}
+	absDet := 1.0
 	for k := 0; k < n; k++ {
-		piv := k
-		maxV := math.Abs(work[k*n+k])
-		for i := k + 1; i < n; i++ {
-			v := math.Abs(work[i*n+k])
-			if v > maxV {
-				maxV = v
-				piv = i
+		pivR, pivC := k, k
+		maxV := 0.0
+		for i := k; i < n; i++ {
+			row := work[i*n : i*n+n]
+			for j := k; j < n; j++ {
+				v := math.Abs(row[j])
+				if v > maxV {
+					maxV = v
+					pivR = i
+					pivC = j
+				}
 			}
 		}
 		if math.IsNaN(maxV) || maxV < 1e-30 {
-			return false
+			return 0, false
 		}
-		if piv != k {
+		if pivR != k {
+			for j := k; j < n; j++ {
+				work[k*n+j], work[pivR*n+j] = work[pivR*n+j], work[k*n+j]
+			}
 			for j := 0; j < n; j++ {
-				work[k*n+j], work[piv*n+j] = work[piv*n+j], work[k*n+j]
-				inv[k*n+j], inv[piv*n+j] = inv[piv*n+j], inv[k*n+j]
+				inv[k*n+j], inv[pivR*n+j] = inv[pivR*n+j], inv[k*n+j]
 			}
 		}
+		if pivC != k {
+			for i := 0; i < n; i++ {
+				work[i*n+k], work[i*n+pivC] = work[i*n+pivC], work[i*n+k]
+			}
+			colPerm[k], colPerm[pivC] = colPerm[pivC], colPerm[k]
+		}
 		diag := work[k*n+k]
+		absDet *= math.Abs(diag)
 		invDiag := 1.0 / diag
-		for j := 0; j < n; j++ {
+		work[k*n+k] = 1.0
+		for j := k + 1; j < n; j++ {
 			work[k*n+j] *= invDiag
+		}
+		for j := 0; j < n; j++ {
 			inv[k*n+j] *= invDiag
 		}
 		for i := 0; i < n; i++ {
@@ -152,11 +172,37 @@ func InvertGJ(a, inv []float64, n int, work []float64) bool {
 			if f == 0 {
 				continue
 			}
-			for j := 0; j < n; j++ {
+			work[i*n+k] = 0
+			for j := k + 1; j < n; j++ {
 				work[i*n+j] -= f * work[k*n+j]
+			}
+			for j := 0; j < n; j++ {
 				inv[i*n+j] -= f * inv[k*n+j]
 			}
 		}
 	}
-	return !HasNaNInf(inv[:n*n])
+	if HasNaNInf(inv[:n*n]) {
+		return 0, false
+	}
+	// Unpermute rows of inv according to colPerm using work as scratch: final[colPerm[r], :] = inv[r, :]
+	copy(work[:n*n], inv[:n*n])
+	for r := 0; r < n; r++ {
+		dstRow := colPerm[r]
+		copy(inv[dstRow*n:dstRow*n+n], work[r*n:r*n+n])
+	}
+	return absDet, true
+}
+
+// InvertGJ computes inv = a^{-1} via Gauss-Jordan elimination with full pivoting.
+// work must have length >= n*n.
+func InvertGJ(a, inv []float64, n int, work []float64) bool {
+	var permBuf [16]int
+	var colPerm []int
+	if n <= len(permBuf) {
+		colPerm = permBuf[:n]
+	} else {
+		colPerm = make([]int, n)
+	}
+	_, ok := InvertGJFullDet(a, inv, n, work, colPerm)
+	return ok
 }

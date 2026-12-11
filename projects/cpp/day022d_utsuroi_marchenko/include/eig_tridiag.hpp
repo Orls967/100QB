@@ -9,9 +9,11 @@ namespace utsuroi {
 struct EigWorkspace {
     std::vector<double> d;
     std::vector<double> e;
+    std::vector<double> g;
     void reserve_for(int n) {
         if (static_cast<int>(d.size()) < n) d.resize(n, 0.0);
         if (static_cast<int>(e.size()) < n) e.resize(n, 0.0);
+        if (static_cast<int>(g.size()) < n) g.resize(n, 0.0);
     }
 };
 

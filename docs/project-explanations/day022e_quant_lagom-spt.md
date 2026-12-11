@@ -61,7 +61,7 @@
 | `K11_PlaceboCRN` | `tercapai` | `h8=True crn=True` | `H8,CRN pass` |
 | `K12_UniqueSection` | `tercapai` | `fail_a=False fail_b=False fail_c=False fail_d=False` | `all fail_cond=false` |
 | `K13_VacuousDetector` | `tercapai` | `probes=3/3 flags=0` | `probes=3/3 flags=0` |
-| `K14_DeterminismIntegrity` | `tercapai` | `run_eq=True p1v4=True sha=64 files=14` | `all true & files<=60` |
+| `K14_DeterminismIntegrity` | `tercapai` | `run_eq=True p1v4=True sha=64 files=15` | `all true & files<=60` |
 
 ## 8. Kontrol Plasebo & Penjaga Ledakan Numerik
 
@@ -105,5 +105,6 @@
 
 ## 11. Berkas Terlacak & Ringkasan Volume
 
-- **Berkas terlacak dalam proyek:** `14` berkas (`<= 60`), `1` fungsi tes (`tests/test_selftest.py`).
+- **Berkas terlacak dalam proyek:** `16` berkas terlacak di git (`files=15` saat run sebelum `README.md` ditambahkan, `<= 60`), `1` fungsi tes (`tests/test_selftest.py`).
+- **Errata audit (`F-07`):** Verifikasi silang `results.json` terhadap dokumen penjelasan, README proyek, CHANGELOG, dan `summaries.json` memastikan seluruh `14/14` kriteria, `spec_sha256`, `grid_checksum_fnv1a`, runtime (`62,290 s` sim / `66,575 s` total), dan `logic_lines_total = 983` konsisten; hanya jumlah berkas pada tabel `K14` dan Bagian 11 diselaraskan dari `14` menjadi `15` (nilai `results.json`) / `16` (terlacak git).
 - **Baris logika produksi (`run.py` + `lagom/`, tanpa `tests/`):** `logic_lines_total = 983`, `logic_lines_catalog = 0`, `logic_lines_non_catalog = 983`, `theory_items_total = theory_items_unique = 22`.

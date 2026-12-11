@@ -9,7 +9,6 @@ import (
 	"tanomoshi/internal/expm"
 	"tanomoshi/internal/generator"
 	"tanomoshi/internal/linalg"
-	"tanomoshi/internal/logm"
 	"tanomoshi/internal/metrics"
 	"tanomoshi/internal/repair"
 	"tanomoshi/internal/rng"
@@ -51,6 +50,7 @@ type CellResult struct {
 	RoundEmbeddable       bool     `json:"round_embeddable"`
 	PopulationLogErr      float64  `json:"population_logerr"`
 	PopulationMargin      float64  `json:"population_margin"`
+	PopulationLogExists   bool     `json:"-"`
 	PopulationExpUnifErr  float64  `json:"-"`
 	PopulationStochErr    float64  `json:"-"`
 	PopulationLiouville   float64  `json:"-"`
@@ -134,7 +134,7 @@ func BuildMiniSpecs() []CellSpec {
 	return specs
 }
 
-func runCell(spec CellSpec, reps int, seed uint64, expW *expm.Work, embW *embed.Work, repW *repair.Work, logW *logm.Work) CellResult {
+func runCell(spec CellSpec, reps int, seed uint64, expW *expm.Work, embW *embed.Work, repW *repair.Work) CellResult {
 	k := spec.K
 	sz := k * k
 	q := generator.BuildQ(spec.Family, k, spec.DScale)
@@ -192,7 +192,7 @@ func runCell(spec CellSpec, reps int, seed uint64, expW *expm.Work, embW *embed.
 
 	// Population recovery (A1, H9)
 	popRes := embed.Evaluate(popP, k, embW)
-	popLogErr := 1.0
+	popLogErr := 0.0
 	if popRes.LogExists {
 		popLogErr = linalg.MaxAbsDiff(embW.L, hq, k)
 	}
@@ -282,8 +282,6 @@ func runCell(spec CellSpec, reps int, seed uint64, expW *expm.Work, embW *embed.
 			}
 		}
 	}
-	_ = logW
-
 	invReps := 1.0 / float64(reps)
 	return CellResult{
 		Spec:                  spec,
@@ -308,6 +306,7 @@ func runCell(spec CellSpec, reps int, seed uint64, expW *expm.Work, embW *embed.
 		RoundEmbeddable:       roundRes.Embeddable,
 		PopulationLogErr:      popLogErr,
 		PopulationMargin:      popRes.Margin,
+		PopulationLogExists:   popRes.LogExists,
 		PopulationExpUnifErr:  popExpUnifErr,
 		PopulationStochErr:    stochErr,
 		PopulationLiouville:   liouvilleErr,
@@ -337,9 +336,8 @@ func RunGrid(specs []CellSpec, reps, workers int, seed uint64) []CellResult {
 			expW := expm.NewWork(8)
 			embW := embed.NewWork(8)
 			repW := repair.NewWork(8)
-			logW := logm.NewWork(8)
 			for idx := wid; idx < len(specs); idx += workers {
-				results[idx] = runCell(specs[idx], reps, seed, expW, embW, repW, logW)
+				results[idx] = runCell(specs[idx], reps, seed, expW, embW, repW)
 			}
 		}(w)
 	}

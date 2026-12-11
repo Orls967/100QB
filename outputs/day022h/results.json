@@ -91,11 +91,11 @@
       "id": "A9",
       "description": "MC truncation remainder c*exp(-delta*T)/delta <= 1e-6",
       "anchor_value": 0,
-      "estimate": 0.0000010000000000000025,
-      "abs_error": 0.0000010000000000000025,
+      "estimate": 9.999999999868288e-7,
+      "abs_error": 9.999999999868288e-7,
       "tolerance": 0.000001,
       "method": "analytic",
-      "status": "belum tercapai"
+      "status": "tercapai"
     },
     {
       "id": "A10",
@@ -203,9 +203,9 @@
   ],
   "criteria_summary": {
     "total": 14,
-    "tercapai": 12,
+    "tercapai": 13,
     "sebagian": 0,
-    "belum_tercapai": 2,
+    "belum_tercapai": 1,
     "hampa": 0,
     "belum_diketahui": 0
   },
@@ -267,19 +267,19 @@
     },
     {
       "id": "K05",
-      "status": "belum tercapai",
+      "status": "tercapai",
       "measured": {
         "A8_max_z": 1.2913485181269533,
-        "A9": 0.0000010000000000000025,
+        "A9": 9.999999999868288e-7,
         "A10": 0
       },
       "threshold": "A8<=z_crit_A, A9<=1e-6, A10==0",
       "kind": "anchor",
       "anchor_value": 0,
-      "estimate": 0.0000010000000000000025,
-      "abs_error": 0.0000010000000000000025,
-      "tolerance": 0.000001,
-      "method": "analytic"
+      "estimate": 1.2913485181269533,
+      "abs_error": 1.2913485181269533,
+      "tolerance": 2.7343687815001805,
+      "method": "exact"
     },
     {
       "id": "K06",
@@ -361,8 +361,8 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 3.8602090839999996,
-    "peak_rss_mb": 216.6875,
+    "elapsed_sec": 3.84459975,
+    "peak_rss_mb": 223.46875,
     "node_version": "v24.21.0",
     "node_major_version": 24,
     "arch": "arm64",

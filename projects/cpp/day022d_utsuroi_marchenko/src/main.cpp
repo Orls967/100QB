@@ -136,7 +136,7 @@ int main(int argc, char** argv) {
 
         std::string spec_sha = sha256_file_hex("SPEC.md");
         bool has_nf = check_has_non_finite(g.cells);
-        EvalSummary ev = evaluate_all_results(g.cells, kFinalSeed, ".", parity_1v4, runs_equal, has_nf, spec_sha, 32);
+        EvalSummary ev = evaluate_all_results(g.cells, kFinalSeed, ".", parity_1v4, runs_equal, has_nf, spec_sha, 35);
 
         auto wall1 = std::chrono::steady_clock::now();
         double total_sec = std::chrono::duration<double>(wall1 - wall0).count();

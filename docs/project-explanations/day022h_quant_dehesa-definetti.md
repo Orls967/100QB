@@ -6,7 +6,7 @@
 - **Bahasa & lingkungan:** TypeScript (`Node v24.21.0`, `"strict": true`, `"target": "ES2022"`, `"module": "NodeNext"`, `0` dependensi runtime, arsitektur `arm64`).
 - **Kunci spesifikasi (`SPEC.md`):** `spec_sha256 = e46e13cd02c4fa2587d56d11492c6b8baabb37291ac06efcd9c8b9352691ad04`, `seed = 2026121138`, `data_source = "synthetic"`.
 - **Skala eksperimen:** `720` set parameter, `922.320` evaluasi permukaan nilai deterministik (`61` penghalang $\times$ `21` surplus awal per set, masing-masing lewat bentuk tertutup dan solusi ODE RK4 independen), `R = 400` lintasan MC per set, serta `R = 20.000` lintasan CRN pada `REF = (lambda=1, beta=1, theta=0.2, delta=0.05)`.
-- **Ringkasan hasil (`outputs/day022h/results.json`):** `12/14` kriteria `tercapai`, `2/14` `belum tercapai` (`K05` dan `K08`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Seluruh syarat gagal (a)–(d) bernilai `false`.
+- **Ringkasan hasil (`outputs/day022h/results.json`):** `13/14` kriteria `tercapai`, `1/14` `belum tercapai` (`K08`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Seluruh syarat gagal (a)–(d) bernilai `false`.
 
 ## 2. Masalah dan Pertanyaan Tunggal
 
@@ -28,7 +28,7 @@ Seluruh logika produksi berada di `projects/typescript/day022h_dehesa_definetti/
 
 ## 4. Hasil Jangkar `A1`–`A10` dan Hipotesis `H1`–`H10`
 
-- **Jangkar (`9/10` `tercapai`, `1` `belum tercapai`):** `A1 = 0`, `A2 = 6,661e-16`, `A3 = 3,486e-13`, `A4 = 1,102e-10`, `A5 = 2,298e-14`, `A6 = 0`, `A7 = 8,105e-9`, `A8 max|z| = 1,291 <= 2,7344`, `A10 = 0`; `A9 = 1,0000000000000025e-6 > 1e-6` (`belum tercapai` akibat pembulatan `float64` sebesar `2,5e-21` pada $T = \ln(c/(\delta \cdot 10^{-6}))/\delta$).
+- **Jangkar (`10/10` `tercapai`):** `A1 = 0`, `A2 = 6,661e-16`, `A3 = 3,486e-13`, `A4 = 1,102e-10`, `A5 = 2,298e-14`, `A6 = 0`, `A7 = 8,105e-9`, `A8 max|z| = 1,291 <= 2,7344`, `A9 = 9,999999999868e-7 <= 1e-6`, `A10 = 0`.
 - **Hipotesis (`9/10` `tercapai`, `1` `belum tercapai`):** `H1 = 0` pelanggaran; `H2 max_resid = 1,259e-16` (`0` pelanggaran); `H3` (`237` set sudut, `0` pelanggaran); `H4 = 1,0` (`72/72`); `H5 = 0,7667` (`69/90`, `belum tercapai`); `H6 = 0` pelanggaran; `H7 = 0,9855` (`476/483 >= 0,98`); `H8` pada `REF` ($V_{\text{opt}} = 2,2559$, $V_{b^*/2} = 2,2213$, $V_{2b^*} = 2,1294$, $t_1 = 2,954$, $t_2 = 10,477 \ge 2,8070$); `H9 = 0` pelanggaran; `H10 max_rel_err = 0`.
 
 ## 5. Tabel `b*` & `V(0; b*)` (`λ = 1, β = 1`) serta Analisis Unik
@@ -54,7 +54,7 @@ Seluruh logika produksi berada di `projects/typescript/day022h_dehesa_definetti/
 | `K02` | `tercapai` | `A1=0`, `A2=6,66e-16`, `A3=3,49e-13` | `A1<=1e-12, A2<=1e-12, A3<=1e-9` |
 | `K03` | `tercapai` | `A4=1,10e-10`, `A5=2,30e-14` | `A4<=1e-7, A5<=1e-8` |
 | `K04` | `tercapai` | `A6=0`, `A7=8,11e-9` | `A6<=1e-12, A7<=1e-6` |
-| `K05` | `belum tercapai` | `A8=1,291`, `A9=1,0000000000000025e-6`, `A10=0` | `A8<=2,7344, A9<=1e-6, A10==0` |
+| `K05` | `tercapai` | `A8=1,291`, `A9=9,999999999868e-7`, `A10=0` | `A8<=2,7344, A9<=1e-6, A10==0` |
 | `K06` | `tercapai` | `H1=0` pelanggaran | `0` pelanggaran |
 | `K07` | `tercapai` | `H2_viol=0`, `H3_viol=0` | `0` pelanggaran |
 | `K08` | `belum tercapai` | `H4=1,0`, `H5=0,7667` | `1,0` dan `1,0` |
@@ -68,7 +68,9 @@ Seluruh logika produksi berada di `projects/typescript/day022h_dehesa_definetti/
 ## 8. Deviasi, Pencarian Keunikan, & Keputusan Arsip
 
 - **Deviasi 1 (`meta.json`):** Prompt menyebut `session: "f"` pada baris contoh `meta.json` untuk sesi `day022h`; diperbaiki menjadi `"session": "h"` agar konsisten dengan `nomor_hari_sesi: day022h`.
-- **Deviasi 2 (`A9` & `H5`):** `A9` mencatat `1,0000000000000025e-6` (`2,5e-21` di atas `1e-6` akibat pembulatan `float64` pada $T$ eksak); `H5` mencatat `69/90` (`0,7667`) karena $b^*$ non-monoton terhadap $\theta$ saat $\delta$ kecil dan $\theta$ tinggi. Keduanya dilaporkan jujur sebagai `belum tercapai`.
+- **Errata `F-04` (`A9` & `H5`):**
+  - *Perbaikan artefak numerik `A9` (`src/montecarlo.ts:5`):* Rumus $T = \ln(c/(\delta \cdot 10^{-6}))/\delta$ tepat di batas kesamaan menghasilkan sisa `1,0000000000000025e-6` (`+12 ULP` di atas `1e-6`) pada `358/720` set akibat pembulatan `float64`. Ditambahkan margin aman ke atas `T * (1 + 1e-12)` tanpa mengubah ambang `SPEC.md`, sehingga `A9 = 9,999999999868e-7 <= 1e-6` dan `K05` `tercapai` (`13/14 tercapai`, `grid_checksum_fnv1a` tetap `42cd668aa4bbcb92`).
+  - *Verifikasi independen `H5` (bukan bug):* Pemeriksaan eksak rumus $q = \frac{(r_2+\beta)r_2^2}{(r_1+\beta)r_1^2}$ dan $b^* = \ln(q)/(r_1-r_2)$ membuktikan bahwa seluruh `21/90` kelompok pelanggar tepat bersesuaian dengan $\delta/\lambda \le 0,025$ (mis. $\lambda=1,\beta=1,\delta=0,02$: $b^*(\theta=1)=10,9250 > b^*(2)=10,7378 > b^*(4)=10,5906$, lalu naik kembali saat $\theta \ge 10$). Ini adalah sifat matematis asli model de Finetti; `H5`/`K08` tetap jujur `belum tercapai`.
 - **Keputusan `value_surface.csv.gz`:** Ukuran `8.019.906` byte (`<= 8 MiB`), FNV-1a `01bea919d811825c`, sehingga ikut dilacak di Git bersama `grid.csv.gz` dan `results.json`.
 - **Pencarian keunikan:** `day003f` (probabilitas ruin) dan `day021j` (opsi barrier Black–Scholes Q01) tidak membahas penghalang dividen optimal de Finetti (Q38).
 
@@ -103,4 +105,4 @@ Studi kuantitatif **Dehesa (`day022h`)** membuktikan bahwa strategi penghalang s
 
 - **Kode sumber:** `projects/typescript/day022h_dehesa_definetti/` (`package.json`, `package-lock.json`, `tsconfig.json`, `SPEC.md`, `meta.json`, `README.md`, `src/*.ts`, `tests/selftest.test.ts`).
 - **Keluaran biner:** `outputs/day022h/results.json` (`9,7 KB`), `outputs/day022h/grid.csv.gz` (`41 KB`, SHA-256 `a101508e68be01aabbe82da2291eb73f09550297c00eb7702f8c47015c6aa9a3`), `outputs/day022h/value_surface.csv.gz` (`8.019.906` byte, SHA-256 `454feed5f2473adc140c1e0f9682f3ef53a434c6bbd19ae291ac29564222792f`, FNV-1a `01bea919d811825c`).
-- **Verifikasi:** `tsc --noEmit` (bersih), `npm test` (`112 ms`), `--check-parity` (`e89194165d5857ff`), dua full run identik (`42cd668aa4bbcb92`), uji salinan `/tmp` (`134 ms`).
+- **Verifikasi:** `tsc --noEmit` (bersih), `npm test` (`100,8 ms`), `--check-parity` (`e89194165d5857ff`), dua full run identik (`42cd668aa4bbcb92`, `3,845 s`, RSS `223,47 MB`).

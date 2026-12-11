@@ -5,7 +5,7 @@
   "tests_count": 1,
   "run_completed_without_errors": true,
   "spec_sha256": "a156e2087c4f93010c598c50c6f297751cdaf7f7217955ada4ffd137e43a15f2",
-  "grid_checksum_fnv1a": "e0e1aef9e0647251",
+  "grid_checksum_fnv1a": "e96fc4e6adf9b410",
   "anchors": [
     {
       "id": "A1",
@@ -31,8 +31,8 @@
       "id": "A3",
       "description": "Delta N(d1) vs central FD across 43,200 sets",
       "anchor_value": 0,
-      "estimate": 1.7611111979274375e-8,
-      "abs_error": 1.7611111979274375e-8,
+      "estimate": 1.3525032249838825e-8,
+      "abs_error": 1.3525032249838825e-8,
       "tolerance": 0.000001,
       "method": "analytic",
       "status": "tercapai"
@@ -41,28 +41,29 @@
       "id": "A4",
       "description": "Noiseless recovery: fixed-point vs Newton 2D vs true",
       "anchor_value": 0,
-      "estimate": 1,
-      "abs_error": 1,
+      "estimate": 0.12822234349247208,
+      "abs_error": 0.12822234349247208,
       "tolerance": 1e-8,
       "method": "independent_method",
-      "status": "belum tercapai"
+      "status": "belum tercapai",
+      "convergence_failures": 108
     },
     {
       "id": "A5",
       "description": "Observed vs analytic contraction rate |g'| (iter\u003e=8)",
       "anchor_value": 0,
-      "estimate": 5.2812874872924365,
-      "abs_error": 5.2812874872924365,
+      "estimate": 0.00004440659743765174,
+      "abs_error": 0.00004440659743765174,
       "tolerance": 0.005,
       "method": "analytic",
-      "status": "belum tercapai"
+      "status": "tercapai"
     },
     {
       "id": "A6",
       "description": "Limit D-\u003e0 (1e-8): sigV_hat=sigE and V_hat=E",
       "anchor_value": 0,
-      "estimate": 9.704455350423302e-9,
-      "abs_error": 9.704455350423302e-9,
+      "estimate": 9.704455239401e-9,
+      "abs_error": 9.704455239401e-9,
       "tolerance": 0.000001,
       "method": "analytic",
       "status": "tercapai"
@@ -120,35 +121,35 @@
       "id": "H2",
       "claim": "\u003e=99% of 1,440 (sigV,T,r) groups iter_exact nondecreasing in L",
       "stat_type": "proportion",
-      "measured": 0.9833333333333333,
-      "status": "belum tercapai"
+      "measured": 1,
+      "status": "tercapai"
     },
     {
       "id": "H3",
       "claim": "\u003e=99% of 1,800 (L,T,r) groups iter_exact nonincreasing in sigV",
       "stat_type": "proportion",
-      "measured": 0.22333333333333333,
+      "measured": 0.2638888888888889,
       "status": "belum tercapai"
     },
     {
       "id": "H4",
       "claim": "\u003e=99% of 3,600 (L,sigV,r) groups iter_exact nonincreasing in T",
       "stat_type": "proportion",
-      "measured": 0.4247222222222222,
+      "measured": 0.4361111111111111,
       "status": "belum tercapai"
     },
     {
       "id": "H5",
       "claim": "\u003e=90% sets log-log dd_err_sd vs nu slope in [0.85, 1.15]",
       "stat_type": "proportion",
-      "measured": 0.998287037037037,
+      "measured": 0.9976851851851852,
       "status": "tercapai"
     },
     {
       "id": "H6",
       "claim": "\u003e=97% of 216,000 (set,nu) |dd_err_mean| \u003c= z_crit*SE",
       "stat_type": "proportion",
-      "measured": 0.9919281265195545,
+      "measured": 0.9934403886627664,
       "status": "tercapai"
     },
     {
@@ -162,16 +163,16 @@
       "id": "H8",
       "claim": "sigV_hat \u003c= sigE \u0026 sigE/sigV_hat increasing in L",
       "stat_type": "exact_count",
-      "measured": 2,
-      "status": "belum tercapai"
+      "measured": 0,
+      "status": "tercapai"
     },
     {
       "id": "H9",
       "claim": "Noisy failure rate Wilson upper \u003c= 1e-4 at each nu",
       "stat_type": "proportion",
       "measured": {
-        "max_wilson_upper": 0.0006572015344246726,
-        "total_noisy_fails": 14497
+        "max_wilson_upper": 0.0025750930487503394,
+        "total_noisy_fails": 58386
       },
       "status": "belum tercapai"
     },
@@ -179,16 +180,16 @@
       "id": "H10",
       "claim": "Scale invariance kappa in {7.3, 0.2} rel_err \u003c= 1e-9",
       "stat_type": "exact_count",
-      "measured": 100,
+      "measured": 2,
       "status": "belum tercapai"
     }
   ],
   "criteria_summary": {
     "belum_diketahui": 0,
-    "belum_tercapai": 6,
+    "belum_tercapai": 5,
     "hampa": 0,
     "sebagian": 0,
-    "tercapai": 8,
+    "tercapai": 9,
     "total": 14
   },
   "criteria": [
@@ -208,13 +209,13 @@
       "measured": {
         "A1": 1.3877787807814457e-16,
         "A2": 2.7302260452444216e-10,
-        "A3": 1.7611111979274375e-8
+        "A3": 1.3525032249838825e-8
       },
       "threshold": "A1\u003c=1e-12, A2\u003c=1e-9, A3\u003c=1e-6",
       "kind": "anchor",
       "anchor_value": 0,
-      "estimate": 1.7611111979274375e-8,
-      "abs_error": 1.7611111979274375e-8,
+      "estimate": 1.3525032249838825e-8,
+      "abs_error": 1.3525032249838825e-8,
       "tolerance": 0.000001,
       "method": "analytic"
     },
@@ -222,14 +223,14 @@
       "id": "K03",
       "status": "belum tercapai",
       "measured": {
-        "A4": 1,
-        "A5": 5.2812874872924365
+        "A4": 0.12822234349247208,
+        "A5": 0.00004440659743765174
       },
       "threshold": "A4\u003c=1e-8, A5\u003c=5e-3",
       "kind": "anchor",
       "anchor_value": 0,
-      "estimate": 1,
-      "abs_error": 1,
+      "estimate": 0.12822234349247208,
+      "abs_error": 0.12822234349247208,
       "tolerance": 1e-8,
       "method": "independent_method"
     },
@@ -237,7 +238,7 @@
       "id": "K04",
       "status": "tercapai",
       "measured": {
-        "A6": 9.704455350423302e-9,
+        "A6": 9.704455239401e-9,
         "A7": 1.1102230246251565e-16
       },
       "threshold": "A6\u003c=1e-6, A7\u003c=1e-12",
@@ -274,30 +275,30 @@
       "id": "K07",
       "status": "belum tercapai",
       "measured": {
-        "H2": 0.9833333333333333,
-        "H3": 0.22333333333333333,
-        "H4": 0.4247222222222222
+        "H2": 1,
+        "H3": 0.2638888888888889,
+        "H4": 0.4361111111111111
       },
       "threshold": "all \u003e= 0.99"
     },
     {
       "id": "K08",
       "status": "tercapai",
-      "measured": 0.998287037037037,
+      "measured": 0.9976851851851852,
       "threshold": "\u003e= 0.90"
     },
     {
       "id": "K09",
       "status": "tercapai",
-      "measured": 0.9919281265195545,
+      "measured": 0.9934403886627664,
       "threshold": "\u003e= 0.97"
     },
     {
       "id": "K10",
-      "status": "belum tercapai",
+      "status": "tercapai",
       "measured": {
         "H7_viol": 0,
-        "H8_viol": 2
+        "H8_viol": 0
       },
       "threshold": "0 violations"
     },
@@ -305,8 +306,8 @@
       "id": "K11",
       "status": "belum tercapai",
       "measured": {
-        "H10_viol": 100,
-        "H9_wilson": 0.0006572015344246726
+        "H10_viol": 2,
+        "H9_wilson": 0.0025750930487503394
       },
       "threshold": "H9\u003c=1e-4 \u0026 H10==0"
     },
@@ -339,16 +340,16 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 80.205893708,
-    "peak_rss_mb": 88.734375,
+    "elapsed_sec": 36.745713792,
+    "peak_rss_mb": 87.40625,
     "go_version": "go1.27.4",
     "arch": "arm64",
     "workers": 4
   },
   "vacuous_flags": [],
-  "logic_lines_total": 1506,
-  "logic_lines_catalog": 264,
-  "logic_lines_non_catalog": 1242,
+  "logic_lines_total": 1979,
+  "logic_lines_catalog": 274,
+  "logic_lines_non_catalog": 1705,
   "theory_items_total": 20,
   "theory_items_unique": 20,
   "data_source": "synthetic",
@@ -356,16 +357,16 @@
     "failure_conditions": {
       "a_noiseless_or_newton2d_failed": true,
       "b_merton_or_delta_failed": false,
-      "c_contraction_rate_failed": true,
+      "c_contraction_rate_failed": false,
       "d_scale_invariance_violated": true
     },
-    "grid_csv_gz_bytes": 11690328,
+    "grid_csv_gz_bytes": 11715777,
     "grid_csv_gz_tracked": false,
     "main_claim_failed": true,
-    "max_wilson_fail_frac": 0.0006572015344246726,
-    "mean_dd_slope": 1.0002986630827746,
+    "max_wilson_fail_frac": 0.0025750930487503394,
+    "mean_dd_slope": 1.000426634551664,
     "sets_total": 43200,
-    "total_noisy_fails": 14497,
+    "total_noisy_fails": 58386,
     "total_solves": 26827200
   }
 }

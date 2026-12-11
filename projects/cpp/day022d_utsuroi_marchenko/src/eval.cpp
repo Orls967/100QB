@@ -25,8 +25,18 @@ static constexpr double kTolL1_A11 = 0.25;
 static constexpr double kTwTol_A6 = 0.20;
 
 static const CellStats* find_cell(const std::vector<CellStats>& cells, double c, int N, double rho, StructureKind st, DistKind dk) {
+    static constexpr double kCGrid[4] = {0.10, 0.25, 0.50, 0.80};
+    int target_c_idx = 0;
+    double best_dc = std::fabs(c - kCGrid[0]);
+    for (int ci = 1; ci < 4; ++ci) {
+        double dc = std::fabs(c - kCGrid[ci]);
+        if (dc < best_dc) {
+            best_dc = dc;
+            target_c_idx = ci;
+        }
+    }
     for (const auto& cell : cells) {
-        if (std::fabs(cell.spec.c - c) < 1e-3 &&
+        if (cell.spec.c_idx == target_c_idx &&
             cell.spec.N == N &&
             std::fabs(cell.spec.rho - rho) < 1e-6 &&
             cell.spec.structure == st &&

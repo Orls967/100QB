@@ -6,7 +6,7 @@
 - **Bahasa & lingkungan:** Go `1.22+` (`go1.27.4`, arsitektur `arm64`, standard library murni, `0` baris `require` eksternal).
 - **Kunci spesifikasi (`SPEC.md`):** `spec_sha256 = 2e700696c16ea6e9382a3d3472a5801fc3a0bb1db47ae1de550ca2599f239880`, `seed = 2026121132`, `data_source = "synthetic"`.
 - **Skala eksperimen:** `9.801` sel kontrak, `117.612` konfigurasi `(sel, n_e)`, `58.806` kasus sunspot ($\pi \in \{0,05 \dots 0,5\}$), dan enumerasi profil penuh $2^{n_p}$ untuk semua konfigurasi $N \le 8$.
-- **Ringkasan hasil (`outputs/day022j/results.json`):** `12/14` kriteria `tercapai`, `2/14` `belum tercapai` (`K08` dan `K09`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Seluruh syarat gagal (a)–(d) bernilai `false`.
+- **Ringkasan hasil (`outputs/day022j/results.json`):** `13/14` kriteria `tercapai`, `1/14` `belum tercapai` (`K08`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Seluruh syarat gagal (a)–(d) bernilai `false`.
 
 ## 2. Masalah dan Pertanyaan Tunggal
 
@@ -30,10 +30,10 @@ Seluruh logika produksi berada di `projects/go/day022j_piaohao_diamond/` (`logic
 ## 4. Hasil Jangkar `A1`–`A10` dan Hipotesis `H1`–`H10`
 
 - **Jangkar (`10/10` `tercapai`):** `A1 = 0`, `A2 = 0`, `A3 = 0` (`0` selisih enumerasi $2^{n_p}$), `A4 = 0`, `A5 = 4,005e-15 <= 1e-9`, `A6 = 2,220e-15 <= 1e-12`, `A7 = 2,220e-16 <= 1e-12`, `A8 = 0`, `A9 = 0`, `A10 = 0`.
-- **Hipotesis (`8/10` `tercapai`, `2` `belum tercapai`):**
+- **Hipotesis (`9/10` `tercapai`, `1` `belum tercapai`):**
   - `H1 = 0` (`tercapai`); `H2 = 0,9653 >= 0,95` (`tercapai`); `H3 = 1,0 >= 0,99` (`tercapai`); `H4 = 0,9905 >= 0,97` (`tercapai`); `H5 = 0,9827 >= 0,97` (`tercapai`); `H6 = 0` (`tercapai`).
-  - `H7 = 572` pelanggaran (`belum tercapai`): pada `286` sel $W = 0$ dengan $n_e = 0$, penunggu memperoleh `wait(0) = R > run(1) = 0`, sehingga $k = 0$ tetap merupakan ekuilibrium ketat (`EQ_UNIQ_NORUN`) dan `g` tidak identik nol (`MX_NONE`).
-  - `H8`: `ident_viol = 0`, namun `mono_prop = 0` (`belum tercapai` di `1.672` kelompok `S_THRESH`), karena kenaikan $\pi$ menurunkan $V_0$ sehingga ambang sunspot $s^*$ justru **menurun** (tidak naik) terhadap $\pi$.
+  - `H7 = 572` pelanggaran (`belum tercapai`): pada seluruh `286` sel $W = 0$ dengan $n_e = 0$ (masing-masing melanggar klausa `EQ_NONE_STRICT` dan `MX_INDIFFERENT`, total `286 × 2 = 572`), penunggu memperoleh `wait(0) = R > run(1) = 0`, sehingga $k = 0$ merupakan ekuilibrium ketat unik (`EQ_UNIQ_NORUN`) dan `g` tidak identik nol (`MX_NONE`), sedangkan seluruh `1.078/1.078` konfigurasi $W = 0, n_e \ge 1$ memenuhi `EQ_NONE_STRICT` dan `MX_INDIFFERENT`.
+  - `H8`: `ident_viol = 0` dan `mono_prop = 1,0` (`1.672/1.672` kelompok `S_THRESH` monoton menurun dalam $\pi$, `tercapai` setelah perbaikan arah ketidaksamaan pada `eval.go:352`).
   - `H9 = 0,9991 >= 0,99` (`tercapai`: `1.078/1.079` pada $W=0$, `1` pengecualian `N04_C00_R08_L06_ne03`). `H10 = 0` (`tercapai`).
 
 ## 5. Tabel Cakupan Cabang (`24` Cabang) & Ringkasan Sunspot
@@ -75,7 +75,7 @@ Seluruh logika produksi berada di `projects/go/day022j_piaohao_diamond/` (`logic
 | `K06` | `tercapai` | `H1=0`, `H2=0,9653` | `H1==0 & H2>=0,95` |
 | `K07` | `tercapai` | `H3=1,0`, `H4=0,9905`, `H5=0,9827` | `>=0,99, >=0,97, >=0,97` |
 | `K08` | `belum tercapai` | `H6_viol=0`, `H7_viol=572` | `0` pelanggaran |
-| `K09` | `belum tercapai` | `ident_viol=0`, `mono_prop=0` | `0` & `>=0,90` |
+| `K09` | `tercapai` | `ident_viol=0`, `mono_prop=1,0` (`1.672/1.672`) | `0` & `>=0,90` |
 | `K10` | `tercapai` | `prop=0,9991`, `exceptions=1` | `>= 0,99` |
 | `K11` | `tercapai` | `H10_viol=0`, `A10=0` | `0` pelanggaran |
 | `K12` | `tercapai` | `branches=24`, `main_claim_failed=false` | `24` cabang & 0 gagal |
@@ -84,8 +84,12 @@ Seluruh logika produksi berada di `projects/go/day022j_piaohao_diamond/` (`logic
 
 ## 8. Deviasi & Pencarian Keunikan
 
-- **Deviasi 1 (`meta.json` & nama dokumen):** Prompt menyebut `session: "g"` pada contoh `meta.json`; diperbaiki menjadi `"session": "j"`. Nama dokumen mengikuti instruksi eksplisit Verifikasi (`day022j_quant_piaohao-migration.md`).
-- **Deviasi 2 (`H7` & `H8`):** `H7` mencatat `572` pelanggaran karena saat $W = 0$ dan $n_e = 0$, penunggu menerima `wait(0) = R > 0` sehingga $k=0$ adalah ekuilibrium ketat; `H8` mencatat `mono_prop = 0` karena $s^*$ menurun terhadap $\pi$. Keduanya dilaporkan jujur sebagai `belum tercapai`.
+- **Deviasi 1 (`meta.json`):** Prompt menyebut `session: "g"` pada contoh `meta.json`; diperbaiki menjadi `"session": "j"`.
+- **Errata `F-03`:**
+  - *(a) Ganti nama berkas:* dokumen diganti namanya dari `day022j_quant_piaohao-migration.md` (sisa templat) menjadi `day022j_quant_piaohao-diamond.md` via `git mv` beserta seluruh tautannya.
+  - *(b) Perbaikan bug `H8` (`internal/eval/eval.go:352`):* implementasi awal memeriksa `SStar[pi] < SStar[pi-1] - 1e-12` (nondecreasing), padahal `SPEC.md` menuntut monotonitas dalam $\pi$ dan pada model Diamond–Dybvig $s^*$ menurun tegas terhadap $\pi$ pada `1.672/1.672` kelompok (`max(s*[pi] - s*[pi-1]) = -3,86e-5`). Arah perbandingan diperbaiki ke nonincreasing (`>`), sehingga `mono_prop = 1,0` dan `H8`/`K09` menjadi `tercapai` (`13/14 tercapai`, `grid_checksum_fnv1a` tetap `ef1071e8b7460799`).
+  - *(c) Verifikasi `H7` (dugaan hipotesis yang meleset, bukan bug):* seluruh `572` pelanggaran berasal dari tepat `286` konfigurasi `W = 0, n_e = 0` (setiap konfigurasi melanggar syarat `EQ_NONE_STRICT` sekaligus `MX_INDIFFERENT` karena `wait(0) = R > 0 = run(1)` memberi `EQ_UNIQ_NORUN` dan `g(q) = -R(1-q)^{n_p-1} < 0` memberi `MX_NONE`); seluruh `1.078/1.078` konfigurasi `W = 0, n_e >= 1` lolos `0` pelanggaran. `H7`/`K08` tetap `belum tercapai` secara jujur.
+  - *(d) `MX_SKIP_NO_PATIENT` (`hits = 0`):* didokumentasikan secara resmi sebagai tak terjangkau pada grid karena `grid.go:158` mengiterasi `ne in [0, N-1]` (`n_p = N - n_e >= 1`), dan tetap diverifikasi unit-test di `selftest_test.go`.
 - **Pencarian keunikan:** `grep -rilE "diamond|dybvig|bank run|sunspot|sequential service|layanan berurutan"` tidak menemukan proyek Q32 Diamond–Dybvig sebelumnya di repo.
 
 ## 9. Landasan Teori & Pemetaan Fungsi (`20` Butir Unik)
@@ -119,4 +123,4 @@ Studi **Piaohao (`day022j`)** menunjukkan secara eksak bahwa klasifikasi bercaba
 
 - **Kode sumber:** `projects/go/day022j_piaohao_diamond/` (`go.mod`, `SPEC.md`, `meta.json`, `README.md`, `cmd/piaohao/main.go`, `internal/{rng,branches,bank,regime,equilibrium,mixed,sunspot,grid,eval,ioout}`, `selftest_test.go`).
 - **Keluaran biner:** `outputs/day022j/results.json` (`13 KB`), `outputs/day022j/grid.csv.gz` (`316.625` byte, SHA-256 `dbddf265378ae28906adcb7ed0927eaad3d0518408cc7408ad2b013da8b55bcd`), `outputs/day022j/configs.csv.gz` (`709.516` byte, SHA-256 `7b96159ce8989c35b58ea7b5f50c97b2e9916ee1f3992f41d4a1b00d6e4c5062`).
-- **Verifikasi:** `go test ./...` (`0,36s`), `go vet ./...` (bersih), `go test -race ./...` (`1,70s`), `--check-parity` (`a0ebf074a8025e44`), dua full run identik (`ef1071e8b7460799`), uji `/tmp` (`0,40s`).
+- **Verifikasi:** `go test ./...` (`0,36s`), `go vet ./...` (bersih), `go test -race ./...` (`1,70s`), `--check-parity` (`a0ebf074a8025e44`), dua full run identik (`ef1071e8b7460799`, `3,805 s`, RSS `65,03 MB`).

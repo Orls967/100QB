@@ -12,7 +12,7 @@
 **HASIL (Jawaban Jujur Pertanyaan Tunggal):**
 1. **Teorema dominansi konveks terkonfirmasi eksak pada pergeseran paralel:** di seluruh `144` sel barbell lebar `A3`, surplus paralel minimum adalah `-4,441e-16 >= -1e-12` (`H1` `tercapai`), sedangkan bullet `A1` pada kewajiban menyebar (`L2`–`L4`) selalu `<= 4,441e-16` dan tegas negatif pada `+-100bp` (`H2` `tercapai`). Pencocokan aliran kas `A5` mencatat `|S| = 0` di seluruh `144` sel (`H5` `tercapai`).
 2. **Kegagalan nyata pada pergeseran non-paralel:** barbell lebar `A3` mengalami `S < 0` pada `48,8%` guncangan kemiringan (`neg_frac_slope = 0,488`, minimum `-0,012734` pada sel referensi `L2`, `H4` `tercapai`).
-3. **Detektor KRD (`H6` `belum tercapai`):** akurasi prediksi tanda `S_hat < 0` mencapai `96,09%` pada `<= 100bp` (`>= 95%`), namun `acc50 = 0,9597 < acc200 = 0,9656` karena pada guncangan kecil (`<= 50bp`) galat interpolasi linier topi `KRD` di sekitar `S ≈ 0` (khususnya `A2`) sedikit lebih sering membalik tanda dibanding guncangan besar (`<= 200bp`). Akibatnya `K10` dan `K12` (`fail_c = true`) berstatus `belum tercapai` apa adanya. Total: **`12/14` `tercapai`, `2/14` `belum tercapai`**.
+3. **Detektor KRD (`H6` `belum tercapai`):** akurasi prediksi tanda `S_hat < 0` mencapai `96,09%` pada `<= 100bp` (`>= 95%`), namun `acc50 = 0,9597 < acc200 = 0,9656` karena pada guncangan kecil (`<= 50bp`) galat interpolasi linier topi `KRD` di sekitar `S ≈ 0` (khususnya pasangan `L2, A2`) lebih sering membalik tanda dibanding guncangan besar (`<= 200bp`) di mana suku konveksitas kuadratik mendominasi. Akibatnya `K10` berstatus `belum tercapai` apa adanya, sementara `K12` (`fail_c = false` karena `acc100 = 0,9609 >= 0,95` sesuai `SPEC.md`) berstatus `tercapai`. Total: **`13/14` `tercapai`, `1/14` `belum tercapai`**.
 
 ## 2. Pencarian Keunikan & Pembeda Konsep Q39
 
@@ -66,7 +66,7 @@
 | `K09_H4SlopeFailure` | `tercapai` | `neg_frac in [0.488, 0.488]` | `neg_frac in (0,1)` |
 | `K10_H5H6MatchedDetector` | `belum tercapai` | `h5=true acc50=0.9597 acc100=0.9609 acc200=0.9656` | `H5 pass & acc>=0.95` |
 | `K11_H7H8H9MonteCarlo` | `tercapai` | `h7=true h8=true h9=true` | `H7,H8,H9 pass` |
-| `K12_UniqueSection` | `belum tercapai` | `fail_a=false fail_b=false fail_c=true fail_d=false` | `all fail_cond=false` |
+| `K12_UniqueSection` | `tercapai` | `fail_a=false fail_b=false fail_c=false fail_d=false` | `all fail_cond=false` |
 | `K13_VacuousDetector` | `tercapai` | `probes=3/3 flags=0` | `probes=3/3 flags=0` |
 | `K14_DeterminismIntegrity` | `tercapai` | `run_eq=true p1v4=true sha=64 tsc=true files=19` | `all true & files<=60` |
 
@@ -104,14 +104,15 @@
 **BATAS MODEL:** Portofolio obligasi nol-kupon diasumsikan statis tanpa rebalancing dinamis, biaya transaksi, maupun risiko gagal bayar; guncangan suku bunga Nelson–Siegel diizinkan turun di bawah nol (`negative_rate_observed = true` pada `beta0 = 1%`).
 
 **FAKTA (Performa & Verifikasi):**
-- `Node v24.21.0`, `arm64`, `2` worker (`nice -n 10`), puncak RSS `201.097.216` byte (`~191,8 MiB`).
-- Run 1: `sim = 0,184` dtk, `total = 2,273` dtk; Run 2: `sim = 0,189` dtk, `total = 2,288` dtk (`grid_checksum_fnv1a = c497b7625c1968cb` bit-identik).
-- `npm test` (`67–81 ms <= 20 s`), `--check-parity` (`1/2/4/8` = `91318f842c88856e`), dan uji `/tmp/autarkeia_test` lulus.
+- `Node v24.21.0`, `arm64`, `2` worker (`nice -n 10`), puncak RSS `181.993.472` byte (`~173,6 MiB`).
+- Run 1: `sim = 0,182` dtk, `total = 2,365` dtk; Run 2: `sim = 0,182` dtk, `total = 2,180` dtk (`grid_checksum_fnv1a = c497b7625c1968cb` bit-identik).
+- `npm test` (`77,6 ms <= 20 s`), `--check-parity` (`1/2/4/8` = `91318f842c88856e`), dan uji `/tmp/autarkeia_test` lulus.
 
-**Deviasi yang dicatat:**
-1. **`H6` (`belum tercapai`) & `K10`/`K12` (`belum tercapai`):** `acc50 = 0,9597 < acc200 = 0,9656` dilaporkan jujur tanpa melonggarkan `SPEC.md`.
-2. **`scenarios.csv.gz` terlacak:** berukuran `2.385.549` byte (`<= 8 MB`), sehingga dilacak di git sesuai ketentuan.
-3. **Suku bunga negatif pasca-guncangan:** teramati pada sel `beta0 = 1%` saat guncangan turun besar karena tidak ada lantai nol.
+**Deviasi & Errata Audit (`F-06`):**
+1. **`H6` (`belum tercapai`) — temuan jujur (bukan bug):** verifikasi definisi akurasi (filter `|S| > 1e-6`, agregasi makro 576 sel, makro 540 sel tanpa `(L1,A1)`, mikro gabungan, serta pita terpisah) seluruhnya memberi urutan monoton naik `acc50 = 0,9597 < acc100 = 0,9609 < acc200 = 0,9656`. Penyebabnya terkonsentrasi pada `(L2, A2)` (`58,33% -> 72,51%`) dan `(L2, A1)` (`87,04% -> 91,34%`): bias kord interpolasi linier KRD pada anuitas off-knot `L2` membalik tanda suku kemiringan orde-1 saat guncangan kecil, lalu kalah oleh suku konveksitas kuadratik pada guncangan besar. `H6`/`K10` tetap `belum tercapai` tanpa melonggarkan `SPEC.md`.
+2. **Perbaikan bug `K12` syarat gagal (c) (`src/evaluate.ts:426`):** `SPEC.md` mengunci syarat gagal (c) sebagai *"H4 gagal nyata tetapi H6 < 0.95"*, namun kode awal menguji `!H6.passed` (mencampuradukkan sub-klausa monotonitas). Diperbaiki menjadi `H4.passed && acc100 < 0.95`, sehingga `fail_c = false` dan `K12` menjadi `tercapai` (`13/14 tercapai`, `grid_checksum_fnv1a` tetap `c497b7625c1968cb`).
+3. **`scenarios.csv.gz` terlacak:** berukuran `2.385.549` byte (`<= 8 MB`), sehingga dilacak di git sesuai ketentuan.
+4. **Suku bunga negatif pasca-guncangan:** teramati pada sel `beta0 = 1%` saat guncangan turun besar karena tidak ada lantai nol.
 
 ## 11. Berkas Terlacak & Ringkasan Volume
 

@@ -21,15 +21,24 @@ GridRunOutput run_grid_parallel(
     GridRunOutput out;
     out.cells.resize(n_cells);
 
-    // Dynamic work-stealing by atomic cell index, but results are stored at cells[idx] (ordered by cell_id!)
-    // Since each cell has its own deterministic seed based on cell_id, output is 100% worker-count invariant!
-    std::atomic<int> next_idx{0};
+    // Dispatch cells sorted by descending estimated work (T*N^2*R) to eliminate tail stragglers;
+    // results are written at out.cells[idx] (ordered by cell_id), so output is 100% worker-count invariant.
+    std::vector<int> order(n_cells);
+    for (int i = 0; i < n_cells; ++i) order[i] = i;
+    std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
+        int64_t wa = static_cast<int64_t>(specs[a].T) * specs[a].N * specs[a].N * specs[a].R;
+        int64_t wb = static_cast<int64_t>(specs[b].T) * specs[b].N * specs[b].N * specs[b].R;
+        return wa > wb;
+    });
+
+    std::atomic<int> next_pos{0};
     auto worker_fn = [&]() {
         ReplicationWorkspace ws;
         EigWorkspace eig_ws;
         while (true) {
-            int idx = next_idx.fetch_add(1, std::memory_order_relaxed);
-            if (idx >= n_cells) break;
+            int pos = next_pos.fetch_add(1, std::memory_order_relaxed);
+            if (pos >= n_cells) break;
+            int idx = order[pos];
             bool want_pool = (specs[idx].cell_id == a11_cell_id);
             out.cells[idx] = run_single_cell(specs[idx], base_seed, want_pool, ws, eig_ws);
         }

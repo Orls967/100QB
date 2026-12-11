@@ -6,7 +6,7 @@
 - **Bahasa & lingkungan:** Go `1.22+` (diuji pada `go1.27.4`, arsitektur `arm64`, standard library murni, `0` baris `require` eksternal).
 - **Kunci spesifikasi (`SPEC.md`):** `spec_sha256 = d3d26a4905031f9815a1648e46401e617fc4890d052e1b11c1d49db7774ffa61`, `seed = 2026121134`, `data_source = "synthetic"`.
 - **Skala eksperimen:** `768` sel (`96` kelompok `(family, K, h, dscale)` $\times$ `8` ukuran kohort $N$), `R = 300` replikasi kohort per sel (`230.400` matriks estimasi + `768` pembulatan sisa terbesar + `768` matriks populasi = `231.936` matriks), serta `53.361` matriks kisi `3×3` ($231^2$ pada simpleks langkah `0,05`).
-- **Ringkasan hasil (`outputs/day022g/results.json`):** `9/14` kriteria `tercapai`, `5/14` `belum tercapai` (`K02`, `K05`, `K07`, `K11`, `K12`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Dua syarat gagal (a) dan (c) terpenuhi secara jujur akibat batas presisi Denman–Beavers `float64` pada `G4_K8_h5_d3` dan sifat batas kerucut generator pada `G1`/`G4`.
+- **Ringkasan hasil (`outputs/day022g/results.json`):** `12/14` kriteria `tercapai`, `2/14` `belum tercapai` (`K07`, `K12`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Setelah perbaikan `LogmDB` (`F-01`), syarat gagal (a) bernilai `false` (`A1`, `A7`, `H9` seluruhnya `tercapai`); hanya syarat gagal (c) yang aktif secara jujur akibat sifat batas kerucut generator tridiagonal pada `G1`/`G4`.
 
 ## 2. Masalah dan Pertanyaan Tunggal
 
@@ -16,12 +16,12 @@ Dalam pemodelan risiko kredit sintetis, matriks transisi peringkat tahunan $\hat
 
 ## 3. Arsitektur Kode dan Fungsi Utama
 
-Seluruh logika produksi berada di `projects/go/day022g_tanomoshi_migration/` (`logic_lines_total = 2.265`, `catalog = 410`, `non_catalog = 1.855`):
+Seluruh logika produksi berada di `projects/go/day022g_tanomoshi_migration/` (`logic_lines_total = 2.353`, `catalog = 409`, `non_catalog = 1.944`):
 
 - `internal/rng/rng.go`: `SplitMix64`, `Xoshiro256PP`, `SeedFrom3`, `MulNoFMA` (`//go:noinline` mencegah kontraksi `FMADDD` pada `arm64`), dan `InvNormCDF`.
-- `internal/linalg/linalg.go`: `SetIdentity`, `MulInto`, `NormInf`, `MaxAbsDiff`, `DetLU`, `InvertGJ`, dan `HasNaNInf`.
+- `internal/linalg/linalg.go`: `SetIdentity`, `MulInto`, `NormInf`, `MaxAbsDiff`, `DetLU`, `InvertGJFullDet` / `InvertGJ` (Gauss–Jordan berpivot penuh baris+kolom), dan `HasNaNInf`.
 - `internal/expm/expm.go`: `ExpmTaylor` / `ExpmTaylorInto` (*scaling & squaring* Taylor orde 20) dan metode independen `ExpmUniformize` (uniformisasi Poisson $\Lambda = \max_i |Q_{ii}|$).
-- `internal/logm/logm.go`: `LogmDB` (*inverse scaling & squaring* memakai iterasi akar kuadrat Denman–Beavers dengan inversi `InvertGJ` dan deret Mercator 40 suku).
+- `internal/logm/logm.go`: `LogmDB` (*inverse scaling & squaring* memakai iterasi akar kuadrat Denman–Beavers bentuk produk dengan penskalaan determinan + `InvertGJFullDet` dan deret Mercator 40 suku).
 - `internal/generator/generator.go`: `BuildQ` untuk empat keluarga `G1`–`G4` pada $K \in \{4,6,8\}$ serta `Exact2x2Exp` untuk kasus 2 peringkat tertutup.
 - `internal/cohort/cohort.go`: `Binomial` (inversi eksak untuk $np < 10$ dan algoritma BTRS Hörmann 1993 untuk $np \ge 10$), `MultinomialRow`, `SampleCohortMatrix`, dan pembulatan sisa terbesar `LargestRemainderRow` / `RoundingMatrix`.
 - `internal/embed/embed.go`: `Evaluate` yang memeriksa $\det(\hat{P}) > 0$, eksistensi logaritma nyata `LogmDB` dengan verifikasi round-trip $\|\exp(L) - \hat{P}\|_\infty \le 10^{-7}$, serta syarat generator $L_{ij} \ge -10^{-12}$ ($i \neq j$) dan $|\sum_j L_{ij}| \le 10^{-9}$.
@@ -31,9 +31,9 @@ Seluruh logika produksi berada di `projects/go/day022g_tanomoshi_migration/` (`l
 
 ## 4. Uraian Metode dan Verifikasi Numerik
 
-1. **Eksponen dan logaritma matriks:** `ExpmTaylor` dan `ExpmUniformize` sepakat di seluruh `768` sel dengan galat maksimum `6,883e-15 <= 1e-10` (`A2`). Kasus 2 peringkat tertutup (`A3`) cocok hingga `1,943e-15 <= 1e-12`, sifat stokastik (`A4`) hingga `8,216e-15 <= 1e-12`, dan identitas Liouville (`A5`) hingga `5,637e-11 <= 1e-10`.
+1. **Eksponen dan logaritma matriks:** `ExpmTaylor` dan `ExpmUniformize` sepakat di seluruh `768` sel dengan galat maksimum `6,883e-15 <= 1e-10` (`A2`). Kasus 2 peringkat tertutup (`A3`) cocok hingga `2,887e-15 <= 1e-12`, sifat stokastik (`A4`) hingga `8,216e-15 <= 1e-12`, dan identitas Liouville (`A5`) hingga `5,637e-11 <= 1e-10`.
 2. **Sampler & pembulatan:** `Binomial` dan `MultinomialRow` diuji pada `12` uji mean/varians (`A6`) dengan `max |z| = 1,526 <= 2,8653`. Pembulatan sisa terbesar (`A9`) menghasilkan jumlah baris tepat $N$ dan galat elemen $\le 1/N$ di seluruh `768` sel.
-3. **Keterbatasan numerik pada sudut stres:** Pada sel `G4_K8_h5_d3`, probabilitas bertahan hidup di peringkat 6 sangat kecil ($\det P(5) \approx 1,9 \times 10^{-22}$, bilangan kondisi $\sim 10^{12}$), sehingga `LogmDB` dalam aritmetika `float64` tidak dapat memulihkan $L$ sampai batas $10^{-8}$. Hal ini memicu kegagalan jujur pada `A1`, `A7`, dan `H9`.
+3. **Pemulihan logaritma populasi pada sudut stres (`G4_K8_h5_d3`):** Meskipun $\kappa_2(P) \approx 7,85\times 10^{12}$ dan $\det P(5) \approx 4,28\times 10^{-25}$, iterasi Denman–Beavers bentuk produk dengan penskalaan determinan dan inversi Gauss–Jordan berpivot penuh memulihkan seluruh `768/768` matriks populasi (`A1 = 4,645e-11 <= 1e-8`, `H9 min_margin = -4,156e-14 >= -1e-12`) serta seluruh `100/100` matriks `A7` (`4,291e-10 <= 1e-8`) tanpa nilai sentinel.
 
 ## 5. Target dan Ringkasan Eksperimen Utama
 
@@ -41,7 +41,7 @@ Seluruh logika produksi berada di `projects/go/day022g_tanomoshi_migration/` (`l
   - `K=4`: `0,8533` ($N=250$) $\to$ `0,3233` ($1.000$) $\to$ `0,0333` ($2.500$) $\to$ `0` ($N \ge 10.000$), $N^* = 2.500$.
   - `K=6`: `0,9967` ($250$) $\to$ `0,6000` ($1.000$) $\to$ `0,1833` ($2.500$) $\to$ `0,0067` ($10.000$) $\to$ `0` ($N \ge 25.000$), $N^* = 10.000$.
   - `K=8`: `1,0` ($250$) $\to$ `1,0` ($1.000$) $\to$ `0,9900` ($2.500$) $\to$ `0,3300` ($10.000$) $\to$ `0,0467` ($25.000$) $\to$ `0` ($N \ge 100.000$), $N^* = 25.000$.
-- **Atribusi penyebab kegagalan (`230.400` matriks):** `148.372` gagal (`64,40%`): `138.568` (`93,39%` dari kegagalan) akibat luar-diagonal negatif, `9.134` (`6,16%`) akibat $\det(\hat{P}) \le 0$, dan `670` (`0,45%`) akibat logaritma tak nyata.
+- **Atribusi penyebab kegagalan (`230.400` matriks):** `148.372` gagal (`64,40%`): `138.569` (`93,39%` dari kegagalan) akibat luar-diagonal negatif, `9.134` (`6,16%`) akibat $\det(\hat{P}) \le 0$, dan `669` (`0,45%`) akibat logaritma tak nyata.
 - **Kisi `3×3` (`53.361` matriks):** `51.620` nyata, `0` kompleks, `1.741` singular; `27.337` memiliki $\det \le 0$; `14.710` embeddable pada cabang utama maupun enumerasi cabang; `0` pelanggaran $\det \le 0$.
 
 ## 6. Pemisahan FAKTA, ASUMSI, HASIL, dan BATAS MODEL
@@ -49,31 +49,34 @@ Seluruh logika produksi berada di `projects/go/day022g_tanomoshi_migration/` (`l
 - **FAKTA:** Identitas Liouville $\det\exp(hQ) = \exp(h\,\text{tr}\,Q) > 0$ adalah sifat matematis generator Markov waktu-kontinu; pada matriks `3×3` berbaris stokastik dengan `0,05` grid, seluruh spektrum blok hidup pada kisi ini bernilai eigen nyata atau singular.
 - **ASUMSI:** Struktur empat keluarga `G1`–`G4`, bobot transisi jauh, intensitas gagal bayar `base`, dan sampel multinomial i.i.d. per peringkat adalah konstruksi sintetis model, bukan kalibrasi pasar kredit nyata.
 - **HASIL:** Pada keluarga berbatas nol (`G1`, `G4`), laju kegagalan embeddability mendekati `100%` bahkan pada $N = 1.000.000$ untuk $K \ge 6$; pada keluarga interior (`G2`, `G3`), $N^*$ berlipat saat $K$ naik; dan $\det(\hat{P}) \le 0$ hanya menangkap `6,16%` kegagalan.
-- **BATAS MODEL:** Iterasi akar kuadrat Denman–Beavers dalam presisi ganda standar (`float64`) kehilangan ketelitian saat bilangan kondisi $\exp(hQ)$ melampaui $\sim 10^{11}$ (`G4_K8_h5_d3`).
+- **BATAS MODEL:** Generator tridiagonal `G1`/`G4` berada tepat di batas kerucut embeddable ($Q_{ij}=0$ untuk $|i-j|>1$), sehingga fluktuasi sampling kohort berhingga selalu mendorong sebagian entri luar-diagonal $\log(\hat{P})$ ke negatif.
 
 ## 7. Ringkasan Status `K01`–`K14`
 
 | Kriteria | Status | Nilai Terukur | Ambang |
 |---|---|---|---|
 | `K01` | `tercapai` | `768` sel, `230.400` est, `53.361` kisi, `0` NaN | Lengkap & `0` NaN |
-| `K02` | `belum tercapai` | `A1 = 1` (`G4_K8_h5_d3`), `A2 = 6,88e-15`, `A3 = 1,94e-15` | `A1<=1e-8, A2<=1e-10, A3<=1e-12` |
+| `K02` | `tercapai` | `A1 = 4,65e-11`, `A2 = 6,88e-15`, `A3 = 2,89e-15` | `A1<=1e-8, A2<=1e-10, A3<=1e-12` |
 | `K03` | `tercapai` | `A4 = 8,22e-15`, `A5 = 5,64e-11` | `A4<=1e-12, A5<=1e-10` |
 | `K04` | `tercapai` | `A6 max_z = 1,526`, `A9 = 0` | `A6<=2,8653, A9<=1e-15` |
-| `K05` | `belum tercapai` | `A7 = 1`, `A8 = 1,11e-16`, `A10 = 0` | `A7<=1e-8, A8<=1e-12, A10==0` |
+| `K05` | `tercapai` | `A7 = 4,29e-10`, `A8 = 1,11e-16`, `A10 = 0` | `A7<=1e-8, A8<=1e-12, A10==0` |
 | `K06` | `tercapai` | `H1`: `0` pelanggaran $\det \le 0$ | `0` pelanggaran |
 | `K07` | `belum tercapai` | `H2 = 0,6667`, `H3 = 0,4688` | `H2>=0,95, H3>=0,90` |
 | `K08` | `tercapai` | `H4 = 1,0` (`32/32`) | `>= 0,90` |
 | `K09` | `tercapai` | `H5 = 0,9896` (`95/96`) | `>= 0,95` |
 | `K10` | `tercapai` | `H6 z=24,495`, `H7 z=17,529`, `H8 z=7,781` | `z >= 2,8070` |
-| `K11` | `belum tercapai` | `H10` (`3,704e-12`, `0` selisih), `H9` gagal | Semua lulus |
-| `K12` | `belum tercapai` | `96` kelompok, syarat gagal (a) & (c) aktif | `96` kelompok & 0 syarat gagal |
+| `K11` | `tercapai` | `H9` (`4,65e-11`, `-4,16e-14`), `H10` (`3,70e-12`, `0`) | Semua lulus |
+| `K12` | `belum tercapai` | `96` kelompok, syarat gagal (a)=false, (c)=true | `96` kelompok & 0 syarat gagal |
 | `K13` | `tercapai` | `detector_3_probes = true`, `vacuous_flags = []` | `3` probe lulus |
-| `K14` | `tercapai` | Paritas `07eacdf323fc397b`, checksum `42cbbe2612a86a11` | Paritas & `spec_sha256` cocok |
+| `K14` | `tercapai` | Paritas `7f1f5c2896e02e7c`, checksum `53eeac84480c13f6` | Paritas & `spec_sha256` cocok |
 
-## 8. Analisis Kesalahan, Deviasi, dan Kendala
+## 8. Analisis Kesalahan, Deviasi, dan Errata (`F-01`)
 
-- **Deviasi 1 (`A1`/`A7`/`H9`):** Kegagalan pemulihan logaritma populasi pada `G4_K8_h5_d3` dilaporkan apa adanya sebagai `belum tercapai` tanpa melonggarkan toleransi `SPEC.md`.
-- **Deviasi 2 (`H2`/`H3`):** Ketidakmonotonan pada `G1`/`G4` ($1,0 \to 1,0$) dan gagalnya ambang `95%`/`90%` dilaporkan jujur sebagai `belum tercapai` sesuai aturan `keduanya 0/1 ditolak`.
+- **Errata `F-01` (perbaikan bug `internal/logm` & `internal/linalg` + penghapusan sentinel):**
+  - *Akar masalah:* Iterasi Denman–Beavers dua-matriks $(Y_k, Z_k)$ pada implementasi awal tidak stabil secara numerik pada matriks tak terkondisi baik (Higham 2008 §6.3) dan memakai Gauss–Jordan pivot parsial, sehingga gagal konvergen pada `G4_K8_h5_d3` ($\kappa_2 \approx 7,85\times 10^{12}$) serta `3` matriks $P^2$ di `A7` (`i = 71, 83, 95`), memicu sentinel `1`/`-1` pada `A1`, `A7`, dan `H9`.
+  - *Perbaikan:* Diganti ke **Denman–Beavers bentuk produk dengan penskalaan determinan** (Higham 2008 Pers. 6.29–6.30), identitas eksak iterasi awal $Y_1 = \frac{1}{2}(gP + g^{-1}I)$, dan **Gauss–Jordan berpivot penuh** (`InvertGJFullDet`) sesuai definisi `SPEC.md` (tanpa mengubah `SPEC.md`), serta penghapusan sentinel `1`/`-1` dengan pelaporan eksplisit `convergence_failures`.
+  - *Dampak terukur:* `A1` (`1 -> 4,65e-11`), `A7` (`1 -> 4,29e-10`), `H9` (`{1,-1} -> {4,65e-11, -4,16e-14, conv_fails=0}`), `K02`/`K05`/`K11` beralih menjadi `tercapai` (`9/14 -> 12/14`). Pada `230.400` matriks estimasi, `669/670` kegagalan `CauseLogNonReal` adalah matriks dengan nilai eigen negatif nyata sejati; hanya `1` replikasi (`G4_K8_h5_d3_N100000`) berpindah dari `CauseLogNonReal` (`670 -> 669`) ke `CauseOffDiagNeg` (`138.568 -> 138.569`), tanpa mengubah `total_failed` (`148.372`), `H2` (`64/96`), `H3` (`45/96`), atau `K07`. Pada `K12`, syarat gagal (a) menjadi `false`, namun (c) tetap `true` secara jujur.
+- **Deviasi (`H2`/`H3`):** Ketidakmonotonan pada `G1`/`G4` ($1,0 \to 1,0$) dan gagalnya ambang `95%`/`90%` dilaporkan jujur sebagai `belum tercapai` sesuai aturan `keduanya 0/1 ditolak`.
 - **Pencarian keunikan:** `grep -rilE "embeddab|migrasi|matrix\.log|logm"` di `docs/project-explanations/` dan `projects/` tidak menemukan proyek quant Q34 atau embeddability generator Markov sebelumnya; proyek kredit/term-structure lama (`day002d`, `day004a`) membahas Vasicek dan AFNS, bukan logaritma matriks migrasi.
 
 ## 9. Landasan Teori (20 Butir Unik)
@@ -106,5 +109,5 @@ Eksperimen **Tanomoshi (`day022g`)** menjawab pertanyaan tunggal secara kuantita
 ## 11. Jejak Bukti
 
 - **Kode sumber:** `projects/go/day022g_tanomoshi_migration/` (`go.mod`, `SPEC.md`, `meta.json`, `README.md`, `cmd/tanomoshi/main.go`, `internal/{rng,linalg,expm,logm,generator,cohort,embed,repair,lattice,metrics,grid,eval,ioout}`, `selftest_test.go`).
-- **Keluaran biner:** `outputs/day022g/results.json` (`18 KB`), `outputs/day022g/grid.csv.gz` (`26 KB`, SHA-256 `f7fa678c984343c8457174e7aca1a9583f783b5b8afe9d23914dc7e2cbc77e7f`), `outputs/day022g/lattice.csv.gz` (`213 KB`, SHA-256 `6dcd56593eb931b53498a0eca005ac30cb719a624c35e659914d00523f58219d`).
-- **Verifikasi:** `go test ./...` (`0,35s`), `go vet ./...` (bersih), `go test -race ./...` (`1,57s`), `--check-parity` (`07eacdf323fc397b`), uji salinan `/tmp` (`0,36s`).
+- **Keluaran biner:** `outputs/day022g/results.json`, `outputs/day022g/grid.csv.gz`, `outputs/day022g/lattice.csv.gz` (checksum grid final `53eeac84480c13f6`, runtime `2,885 s`, `2` worker, RSS `15,45 MB`).
+- **Verifikasi:** `go test ./...` (`0,35s`), `go vet ./...` (bersih), `go test -race ./...` (`1,56s`), `--check-parity` (`7f1f5c2896e02e7c`), dua full run identik (`53eeac84480c13f6`).

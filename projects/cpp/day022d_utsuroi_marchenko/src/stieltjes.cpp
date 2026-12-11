@@ -13,7 +13,17 @@ double silverstein_density_at(
     const std::vector<double>& pop_weights,
     double eps) {
     const std::complex<double> z(x, eps);
-    std::complex<double> m_bar(-1.0 / std::max(0.1, x), 0.1);
+    std::complex<double> m_bar(0.0, 1.0);
+    const double max_norm = 2.0 / eps;
+
+    auto eval_F = [&](const std::complex<double>& mb) -> std::complex<double> {
+        std::complex<double> st(0.0, 0.0);
+        for (std::size_t j = 0; j < pop_vals.size(); ++j) {
+            double t = pop_vals[j];
+            st += (pop_weights[j] * t) / (1.0 + t * mb);
+        }
+        return (-1.0 / mb) + c * st - z;
+    };
 
     for (int iter = 0; iter < 150; ++iter) {
         std::complex<double> sum_term(0.0, 0.0);
@@ -30,18 +40,30 @@ double silverstein_density_at(
         std::complex<double> F = (-1.0 / m_bar) + c * sum_term - z;
         std::complex<double> dF = (1.0 / (m_bar * m_bar)) + c * dsum_dm;
 
-        if (std::abs(F) < 1e-11) break;
-        std::complex<double> step = F / dF;
-        std::complex<double> cand = m_bar - step;
-        if (cand.imag() <= 0.0) {
-            // Fall back to damped fixed-point step keeping Im(m_bar) > 0
-            std::complex<double> fp = -1.0 / (z - c * sum_term);
-            cand = 0.5 * m_bar + 0.5 * fp;
+        double absF = std::abs(F);
+        if (absF < 1e-12) break;
+
+        bool accept_newton = false;
+        std::complex<double> cand(0.0, 0.0);
+        if (std::abs(dF) > 1e-14) {
+            cand = m_bar - (F / dF);
+            if (std::isfinite(cand.real()) && std::isfinite(cand.imag()) &&
+                cand.imag() > 0.0 && std::abs(cand) <= max_norm) {
+                if (std::abs(eval_F(cand)) < absF) {
+                    accept_newton = true;
+                }
+            }
         }
-        m_bar = cand;
+        if (accept_newton) {
+            m_bar = cand;
+        } else {
+            // Damped Silverstein contraction fixed-point step keeping Im(m_bar) > 0
+            std::complex<double> fp = -1.0 / (z - c * sum_term);
+            m_bar = 0.5 * m_bar + 0.5 * fp;
+        }
     }
 
-    // Companion relation: m(z) = (1/c) * m_bar(z) + (1 - 1/c) / z  (Wait: m_bar = -(1-c)/z + c*m => m = (m_bar + (1-c)/z)/c)
+    // Companion relation: m_bar = -(1-c)/z + c*m => m = (m_bar + (1-c)/z)/c
     std::complex<double> m_z = (m_bar + (1.0 - c) / z) / c;
     double dens = m_z.imag() / 3.14159265358979323846;
     return dens > 0.0 ? dens : 0.0;

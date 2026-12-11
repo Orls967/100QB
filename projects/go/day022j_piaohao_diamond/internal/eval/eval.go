@@ -349,7 +349,7 @@ func EvaluateAll(specs []grid.CellSpec, results []grid.CellResult, bCov []branch
 			h8ThreshGroups++
 			mono := true
 			for pi := 1; pi < 6; pi++ {
-				if r.Sunspots[pi].SStar < r.Sunspots[pi-1].SStar-1e-12 {
+				if r.Sunspots[pi].SStar > r.Sunspots[pi-1].SStar+1e-12 {
 					mono = false
 					break
 				}

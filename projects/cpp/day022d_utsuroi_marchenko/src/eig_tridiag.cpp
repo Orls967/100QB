@@ -23,74 +23,110 @@ void sym_eig_tridiag(const Mat& A, Mat& V, std::vector<double>& evals, EigWorksp
     V.rows = n;
     V.cols = n;
     ws.reserve_for(n);
-    double* d = ws.d.data();
-    double* e = ws.e.data();
+    double* __restrict d = ws.d.data();
+    double* __restrict e = ws.e.data();
+    double* __restrict gbuf = ws.g.data();
+    double* __restrict vp = V.data.data();
 
-    // Householder tridiagonalization (tred2)
+    // Householder tridiagonalization (tred2) with unit-stride lower-triangle accesses
     for (int i = n - 1; i >= 1; --i) {
         int l = i - 1;
         double h = 0.0;
         double scale = 0.0;
+        double* __restrict vi = vp + static_cast<std::size_t>(i) * n;
         if (l > 0) {
             for (int k = 0; k <= l; ++k) {
-                scale += std::fabs(V(i, k));
+                scale += std::fabs(vi[k]);
             }
             if (scale == 0.0) {
-                e[i] = V(i, l);
+                e[i] = vi[l];
             } else {
+                const double inv_scale = 1.0 / scale;
                 for (int k = 0; k <= l; ++k) {
-                    V(i, k) /= scale;
-                    h += V(i, k) * V(i, k);
+                    vi[k] *= inv_scale;
+                    h += vi[k] * vi[k];
                 }
-                double f = V(i, l);
+                double f = vi[l];
                 double g = (f >= 0.0) ? -std::sqrt(h) : std::sqrt(h);
                 e[i] = scale * g;
                 h -= f * g;
-                V(i, l) = f - g;
+                vi[l] = f - g;
+                const double inv_h = 1.0 / h;
+
+                // Symmetric lower-triangle matvec e[0..l] = (A_lower * vi[0..l]) / h (unit stride!)
+                for (int j = 0; j <= l; ++j) e[j] = 0.0;
+                for (int j = 0; j <= l; ++j) {
+                    const double* __restrict vj = vp + static_cast<std::size_t>(j) * n;
+                    const double vij = vi[j];
+                    vp[static_cast<std::size_t>(j) * n + i] = vij * inv_h;
+                    double s = 0.0;
+                    for (int k = 0; k < j; ++k) {
+                        const double vjk = vj[k];
+                        s += vjk * vi[k];
+                        e[k] += vjk * vij;
+                    }
+                    e[j] += s + vj[j] * vij;
+                }
                 f = 0.0;
                 for (int j = 0; j <= l; ++j) {
-                    V(j, i) = V(i, j) / h;
-                    g = 0.0;
-                    for (int k = 0; k <= j; ++k) g += V(j, k) * V(i, k);
-                    for (int k = j + 1; k <= l; ++k) g += V(k, j) * V(i, k);
-                    e[j] = g / h;
-                    f += e[j] * V(i, j);
+                    e[j] *= inv_h;
+                    f += e[j] * vi[j];
                 }
                 double hh = f / (h + h);
                 for (int j = 0; j <= l; ++j) {
-                    f = V(i, j);
-                    g = e[j] - hh * f;
-                    e[j] = g;
+                    double fj = vi[j];
+                    double gj = e[j] - hh * fj;
+                    e[j] = gj;
+                    double* __restrict vj = vp + static_cast<std::size_t>(j) * n;
                     for (int k = 0; k <= j; ++k) {
-                        V(j, k) -= (f * e[k] + g * V(i, k));
+                        vj[k] -= (fj * e[k] + gj * vi[k]);
                     }
                 }
             }
         } else {
-            e[i] = V(i, l);
+            e[i] = vi[l];
         }
         d[i] = h;
     }
     d[0] = 0.0;
     e[0] = 0.0;
 
+    // Accumulate Householder Q with unit-stride row operations (gbuf stores V(i,:) * V(0..i-1, :))
     for (int i = 0; i < n; ++i) {
+        double* __restrict vi = vp + static_cast<std::size_t>(i) * n;
         if (d[i] != 0.0) {
-            for (int j = 0; j < i; ++j) {
-                double g = 0.0;
-                for (int k = 0; k < i; ++k) g += V(i, k) * V(k, j);
-                for (int k = 0; k < i; ++k) V(k, j) -= g * V(k, i);
+            for (int j = 0; j < i; ++j) gbuf[j] = 0.0;
+            for (int k = 0; k < i; ++k) {
+                const double vik = vi[k];
+                const double* __restrict vk = vp + static_cast<std::size_t>(k) * n;
+                for (int j = 0; j < i; ++j) {
+                    gbuf[j] += vik * vk[j];
+                }
+            }
+            for (int k = 0; k < i; ++k) {
+                double* __restrict vk = vp + static_cast<std::size_t>(k) * n;
+                const double vki = vk[i];
+                for (int j = 0; j < i; ++j) {
+                    vk[j] -= vki * gbuf[j];
+                }
             }
         }
-        d[i] = V(i, i);
-        V(i, i) = 1.0;
+        d[i] = vi[i];
+        vi[i] = 1.0;
         for (int j = 0; j < i; ++j) {
-            V(j, i) = 0.0;
-            V(i, j) = 0.0;
+            vp[static_cast<std::size_t>(j) * n + i] = 0.0;
+            vi[j] = 0.0;
         }
     }
 
-    // Implicit QL (tqli)
+    // Transpose V in-place so eigenvector i is contiguous ROW i during tqli Givens rotations
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            std::swap(vp[static_cast<std::size_t>(i) * n + j], vp[static_cast<std::size_t>(j) * n + i]);
+        }
+    }
+
+    // Implicit QL (tqli) with contiguous unit-stride Givens row rotations
     for (int i = 1; i < n; ++i) e[i - 1] = e[i];
     e[n - 1] = 0.0;
 
@@ -128,10 +164,13 @@ void sym_eig_tridiag(const Mat& A, Mat& V, std::vector<double>& evals, EigWorksp
                     p = s * r;
                     d[i + 1] = g + p;
                     g = c * r - b;
+                    double* __restrict row_i = vp + static_cast<std::size_t>(i) * n;
+                    double* __restrict row_i1 = vp + static_cast<std::size_t>(i + 1) * n;
                     for (int k = 0; k < n; ++k) {
-                        f = V(k, i + 1);
-                        V(k, i + 1) = s * V(k, i) + c * f;
-                        V(k, i) = c * V(k, i) - s * f;
+                        const double fi = row_i[k];
+                        const double fi1 = row_i1[k];
+                        row_i1[k] = s * fi + c * fi1;
+                        row_i[k] = c * fi - s * fi1;
                     }
                 }
                 if (r == 0.0 && i >= l) continue;
@@ -142,7 +181,7 @@ void sym_eig_tridiag(const Mat& A, Mat& V, std::vector<double>& evals, EigWorksp
         } while (m != l);
     }
 
-    // Sort eigenvalues ascending and permute columns of V
+    // Sort eigenvalues ascending and permute contiguous rows of V^T
     for (int i = 0; i < n - 1; ++i) {
         int min_idx = i;
         double min_val = d[i];
@@ -155,11 +194,18 @@ void sym_eig_tridiag(const Mat& A, Mat& V, std::vector<double>& evals, EigWorksp
         if (min_idx != i) {
             d[min_idx] = d[i];
             d[i] = min_val;
-            for (int r = 0; r < n; ++r) {
-                double tmp = V(r, i);
-                V(r, i) = V(r, min_idx);
-                V(r, min_idx) = tmp;
+            double* __restrict ri = vp + static_cast<std::size_t>(i) * n;
+            double* __restrict rm = vp + static_cast<std::size_t>(min_idx) * n;
+            for (int k = 0; k < n; ++k) {
+                std::swap(ri[k], rm[k]);
             }
+        }
+    }
+
+    // Transpose V back in-place so columns of V are eigenvectors
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            std::swap(vp[static_cast<std::size_t>(i) * n + j], vp[static_cast<std::size_t>(j) * n + i]);
         }
     }
 

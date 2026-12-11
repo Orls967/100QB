@@ -83,7 +83,12 @@ func main() {
 		fmt.Fprintf(os.Stderr, "WriteResultsJSON error: %v\n", err)
 		os.Exit(1)
 	}
+	diag := eval.BuildSlowDiagnostics(results)
+	if err := ioout.WriteDiagnosticsJSON(*outDir, diag); err != nil {
+		fmt.Fprintf(os.Stderr, "WriteDiagnosticsJSON error: %v\n", err)
+		os.Exit(1)
+	}
 
-	fmt.Printf("Hyangyak full run complete: sets=%d checksum=%s gz_bytes=%d tracked=%t elapsed=%.3fs rss=%.2fMB criteria=%v\n",
-		len(results), checksum, gzBytes, gzTracked, elapsed, rss, rep.CriteriaSummary)
+	fmt.Printf("Hyangyak full run complete: sets=%d checksum=%s gz_bytes=%d tracked=%t elapsed=%.3fs rss=%.2fMB diag_slow=%d criteria=%v\n",
+		len(results), checksum, gzBytes, gzTracked, elapsed, rss, diag.TotalNonConverged, rep.CriteriaSummary)
 }

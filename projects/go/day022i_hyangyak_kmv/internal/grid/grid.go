@@ -8,6 +8,7 @@ import (
 	"hyangyak/internal/noise"
 	"hyangyak/internal/rng"
 	"math"
+	"strconv"
 	"sync"
 )
 
@@ -43,6 +44,7 @@ type SetResult struct {
 	ContractionRateTheory  float64
 	DeltaFDErr             float64
 	Newton2DErr            float64
+	Newton2DConverged      bool
 	NoArbErr               float64
 	ScaleInvErr            float64
 	DDSlope                float64
@@ -127,12 +129,9 @@ func runSet(spec ParamSet, noisyReps int, seed uint64, sc *noise.Scratch, fullAu
 	d := spec.L
 	e, sigE, nd1, dd, pd := merton.Forward(1.0, spec.SigV, d, spec.R, spec.T)
 
-	// Noiseless solve
+	// Noiseless solve (SPEC limit: 1000 iterations)
 	fp := fixedpoint.Solve(e, sigE, d, spec.R, spec.T)
-	cTheory := 0.0
-	if fp.Converged && fp.Iters >= 8 {
-		cTheory = fixedpoint.ContractionRateTheory(fp.SigV, e, sigE, d, spec.R, spec.T)
-	}
+	cTheory := fixedpoint.ContractionRateAnalytic(1.0, spec.SigV, d, spec.R, spec.T)
 
 	// A3: Delta central finite difference
 	const hv = 1e-6
@@ -141,15 +140,13 @@ func runSet(spec ParamSet, noisyReps int, seed uint64, sc *noise.Scratch, fullAu
 	deltaFD := (ePlus - eMinus) / (2.0 * hv)
 	deltaFDErr := math.Abs(deltaFD-nd1) / math.Max(1e-12, math.Abs(nd1))
 
-	// A4: Newton 2D comparison on noiseless
+	// A4: Newton 2D comparison on noiseless (no sentinel 1.0)
 	var newtonErr float64
+	newtonOK := true
 	if fullAudit {
 		v2d, s2d, ok2d := newton2d.Solve2D(e, sigE, d, spec.R, spec.T)
-		if !ok2d {
-			newtonErr = 1.0
-		} else {
-			newtonErr = math.Max(math.Abs(v2d-1.0), math.Abs(s2d-spec.SigV))
-		}
+		newtonOK = ok2d
+		newtonErr = math.Max(math.Abs(v2d-1.0), math.Abs(s2d-spec.SigV))
 	}
 
 	// A7: No-arbitrage bounds
@@ -166,13 +163,13 @@ func runSet(spec ParamSet, noisyReps int, seed uint64, sc *noise.Scratch, fullAu
 		noArbErr = math.Max(noArbErr, fp.SigV-sigE)
 	}
 
-	// H10: Scale invariance kappa in {7.3, 0.2}
+	// H10: Scale invariance kappa in {7.3, 0.2} (compares exact iterates honestly)
 	scaleInvErr := 0.0
 	if fullAudit {
 		for _, kappa := range []float64{7.3, 0.2} {
 			rs := fixedpoint.Solve(kappa*e, sigE, kappa*d, spec.R, spec.T)
-			if !rs.Converged {
-				scaleInvErr = 1.0
+			if rs.Converged != fp.Converged {
+				scaleInvErr = math.Max(scaleInvErr, 1.0)
 			} else {
 				eSig := math.Abs(rs.SigV-fp.SigV) / math.Max(1e-12, fp.SigV)
 				eV := math.Abs(rs.V-kappa*fp.V) / math.Max(1e-12, kappa*fp.V)
@@ -236,6 +233,7 @@ func runSet(spec ParamSet, noisyReps int, seed uint64, sc *noise.Scratch, fullAu
 		ContractionRateTheory: cTheory,
 		DeltaFDErr:            deltaFDErr,
 		Newton2DErr:           newtonErr,
+		Newton2DConverged:     newtonOK,
 		NoArbErr:              noArbErr,
 		ScaleInvErr:           scaleInvErr,
 		DDSlope:               slope,
@@ -272,23 +270,35 @@ func RunGrid(specs []ParamSet, noisyReps, workers int, seed uint64, fullAudit bo
 // ComputeGridChecksum computes canonical FNV-1a 64-bit checksum over all (set, nu) rows.
 func ComputeGridChecksum(results []SetResult) string {
 	h := rng.FNVOffset64
+	buf := make([]byte, 0, 256)
 	for _, r := range results {
 		for _, nr := range r.NuRows {
-			line := fmt.Sprintf("%s,%s,%d,%s,%d,%s,%s,%s,%s,%s,%s,%s\n",
-				r.Spec.ID,
-				rng.FormatFloatDet(nr.Nu),
-				r.IterExact,
-				rng.FormatFloatDet(nr.IterMedian),
-				nr.IterMax,
-				rng.FormatFloatDet(nr.FailFrac),
-				rng.FormatFloatDet(nr.DDErrMean),
-				rng.FormatFloatDet(nr.DDErrSD),
-				rng.FormatFloatDet(nr.DDErrRMSE),
-				rng.FormatFloatDet(nr.SigVErrSD),
-				rng.FormatFloatDet(nr.VErrSD),
-				rng.FormatFloatDet(nr.PDErrSD),
-			)
-			h = rng.FNV1a64(h, []byte(line))
+			buf = buf[:0]
+			buf = append(buf, r.Spec.ID...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.Nu)...)
+			buf = append(buf, ',')
+			buf = strconv.AppendInt(buf, int64(r.IterExact), 10)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.IterMedian)...)
+			buf = append(buf, ',')
+			buf = strconv.AppendInt(buf, int64(nr.IterMax), 10)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.FailFrac)...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.DDErrMean)...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.DDErrSD)...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.DDErrRMSE)...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.SigVErrSD)...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.VErrSD)...)
+			buf = append(buf, ',')
+			buf = append(buf, rng.FormatFloatDet(nr.PDErrSD)...)
+			buf = append(buf, '\n')
+			h = rng.FNV1a64(h, buf)
 		}
 	}
 	return fmt.Sprintf("%016x", h)

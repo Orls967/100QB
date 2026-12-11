@@ -164,10 +164,10 @@
       "stat_type": "proportion",
       "measured": {
         "ident_viol": 0,
-        "mono_prop": 0,
+        "mono_prop": 1,
         "thresh_groups": 1672
       },
-      "status": "belum tercapai"
+      "status": "tercapai"
     },
     {
       "id": "H9",
@@ -193,10 +193,10 @@
   ],
   "criteria_summary": {
     "belum_diketahui": 0,
-    "belum_tercapai": 2,
+    "belum_tercapai": 1,
     "hampa": 0,
     "sebagian": 0,
-    "tercapai": 12,
+    "tercapai": 13,
     "total": 14
   },
   "criteria": [
@@ -302,10 +302,10 @@
     },
     {
       "id": "K09",
-      "status": "belum tercapai",
+      "status": "tercapai",
       "measured": {
         "ident_viol": 0,
-        "mono_prop": 0
+        "mono_prop": 1
       },
       "threshold": "0 viol \u0026 \u003e=0.90"
     },
@@ -356,8 +356,8 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 4.102269209,
-    "peak_rss_mb": 64.359375,
+    "elapsed_sec": 3.804912417,
+    "peak_rss_mb": 65.03125,
     "go_version": "go1.27.4",
     "arch": "arm64",
     "workers": 2

@@ -2,7 +2,7 @@ import { ParamSet } from "./params.js";
 import { Xoshiro256PP } from "./rng.js";
 
 export function truncationHorizon(p: ParamSet): number {
-  return Math.log(p.c / (p.delta * 1e-6)) / p.delta;
+  return (Math.log(p.c / (p.delta * 1e-6)) / p.delta) * (1.0 + 1e-12);
 }
 
 export function simulatePath(p: ParamSet, x0: number, b: number, horizonT: number, rng: Xoshiro256PP): number {

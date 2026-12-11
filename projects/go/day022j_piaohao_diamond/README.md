@@ -16,8 +16,8 @@ Proyek **quant** skala penuh dalam **Go (`go 1.22+`, stdlib murni, `0` `require`
 - **Seed:** `2026121132` | **Spec SHA-256:** `2e700696c16ea6e9382a3d3472a5801fc3a0bb1db47ae1de550ca2599f239880`
 - **Grid Checksum (FNV-1a):** `ef1071e8b7460799` (identik 2× full run; paritas worker `1/2/4/8` = `a0ebf074a8025e44`)
 - **Arsip:** `grid.csv.gz` (`316.625` byte) dan `configs.csv.gz` (`709.516` byte), keduanya `<= 8 MiB` dan terlacak.
-- **Runtime:** `4,102 s` (`2` worker, `arm64`, `go1.27.4`, RSS puncak `64,36 MB`)
-- **Kriteria (`K01`–`K14`):** `12` `tercapai`, `2` `belum tercapai` (`K08` karena `H7` saat $W=0, n_e=0$ memberi `wait(0)=R > 0` sehingga `k=0` ketat; `K09` karena `s*` menurun terhadap $\pi$ di `S_THRESH`), `0` `sebagian`, `0` `hampa`.
+- **Runtime:** `3,805 s` (`2` worker, `arm64`, `go1.27.4`, RSS puncak `65,03 MB`)
+- **Kriteria (`K01`–`K14`):** `13` `tercapai`, `1` `belum tercapai` (`K08` karena `H7` saat $W=0, n_e=0$ memberi `wait(0)=R > 0` sehingga `k=0` ketat pada `286` konfigurasi, `572` pelanggaran; `K09` kini `tercapai` dengan `H8 mono_prop = 1,0` setelah perbaikan arah ketidaksamaan nonincreasing $s^*$ terhadap $\pi$), `0` `sebagian`, `0` `hampa`.
 
 ## Perintah
 

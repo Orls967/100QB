@@ -92,13 +92,15 @@ func meanAndSD(vals []float64) (mean, sd, rmse float64) {
 // EvalNu runs reps noisy KMV solves for a given (set, nuIdx) using pre-allocated scratch.
 func EvalNu(setIdx, nuIdx int, nu float64, reps int, seed uint64, eTrue, sigETrue, d, r, t, vTrue, sigVTrue, ddTrue, pdTrue float64, sc *Scratch) NuMetrics {
 	var failCount, convCount, iterMax int
+	df := math.Exp(-r * t)
+	sqrtT := math.Sqrt(t)
 	for rep := 0; rep < reps; rep++ {
 		prng := rng.SeedFrom4(seed, setIdx, nuIdx, rep)
 		z1, z2 := prng.NormPair()
 		eObs := eTrue * math.Exp(nu*z1)
 		sigEObs := sigETrue * math.Exp(nu*z2)
 
-		res := fixedpoint.Solve(eObs, sigEObs, d, r, t)
+		res := fixedpoint.SolvePrecomp(eObs, sigEObs, d, r, t, df, sqrtT, 1000)
 		sc.Iters[rep] = float64(res.Iters)
 		if res.Iters > iterMax {
 			iterMax = res.Iters

@@ -3,7 +3,7 @@
 - **ID Sesi:** `day022d` | **Proyek:** `projects/cpp/day022d_utsuroi_marchenko`
 - **Versi Standar:** `847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`
 - **SHA-256 `SPEC.md` (`spec_sha256`):** `a4b364b3fad9b82edef165556bb3bda76b11fe76c7a30183590f3295841d26c1`
-- **Hash Determinisme:** `grid_checksum_fnv1a = 0478fe3c9e948640` (2× full run identik), paritas worker `1/2/4/8` & `-O0/-O2` `5abf724191c930fe`
+- **Hash Determinisme:** `grid_checksum_fnv1a = 1cc53cd1bae9dee0` (2× full run identik), paritas worker `1/2/4/8` & `-O0/-O2` `16d2134932a4a93e`
 
 ## 1. Ringkasan Eksekutif & Jawaban atas Pertanyaan Tunggal
 
@@ -13,7 +13,7 @@
 1. **Ambang deteksi BBP:** pada sel acuan (`c = 0,50`, `S1`, Gauss), spike subkritis (`rho = 0,70; 0,95`) hampir tidak terdeteksi (`0,00%–1,25%`), tepat di atas ambang (`rho = 1,05`) masih rendah (`3,75%–4,60%`) karena ambang deteksi `b_N + 3 sigma_NT`, lalu melonjak tajam pada `rho = 1,40` (`41,1%` di `N=40` hingga `96,25%` di `N=250`) dan mencapai `100%` pada `rho >= 2,20`.
 2. **Overlap eigenvector:** pada `rho = 0,70` (`N=250`), overlap kuadrat `< 0,016` (subkritis), sedangkan pada sel berat (`c=0,50, N=150, rho=1,40`) mencapai `0,5405` (cocok terhadap rumus asimtotik `0,5451`, selisih `0,0046 <= 0,0310`).
 3. **Perbaikan risiko GMV dan Frobenius:** di sel berat, `M1` dan `M2` menurunkan kerugian Frobenius dari `0,4968` (`M0`) ke `0,0251` (`M1`) dan `0,0119` (`M2`, mendekati oracle `M3 = 0,0086`), serta menurunkan rasio risiko GMV `RR` dari `1,9815` (`M0`) menjadi `1,0054` (`M1`) dan `1,0050` (`M2`, mendekati oracle `1,0048`).
-4. **Status syarat gagal (`QNT-06`):** syarat gagal **(b)** (`A11_SilversteinL1`) dan **(c)** (`A10_GMVNullExpectedRR`) terpenuhi sehingga klaim utama `K12_UniqueSection` berstatus `belum tercapai` apa adanya. Total status `14` kriteria: **`7` `tercapai`, `1` `sebagian` (`K14`), `5` `belum tercapai` (`K06`, `K07`, `K09`, `K10`, `K12`), dan `1` `hampa` (`K13`)**.
+4. **Status syarat gagal (`QNT-06`):** setelah perbaikan bug `A11_SilversteinL1` (`L1 = 0,0216 <= 0,25`), syarat gagal **(b)** kini `false`, sedangkan syarat gagal **(c)** (`A10_GMVNullExpectedRR`, perbedaan 1 derajat kebebasan internal di `SPEC.md` terkunci) tetap `true`, sehingga `K12_UniqueSection` berstatus `belum tercapai` apa adanya. Total status `14` kriteria: **`7` `tercapai`, `1` `sebagian` (`K14`), `5` `belum tercapai` (`K06`, `K07`, `K09`, `K10`, `K12`), dan `1` `hampa` (`K13`: tinggal `1` flag `H4`)**.
 
 ## 2. Pencarian Keunikan & Pembeda Konsep Q19
 
@@ -35,24 +35,24 @@
 
 ## 5. Hasil Jangkar `A1`–`A12`
 
-**HASIL:** `10/12` jangkar `tercapai`, `2/12` `belum tercapai` (`A10`, `A11`):
+**HASIL:** `11/12` jangkar `tercapai`, `1/12` `belum tercapai` (`A10`):
 - `A1_MPMoments`: `abs_error = 1,33e-15 <= 1e-8` (`tercapai`).
-- `A2_EigSolverRecon`: `abs_error = 1,40e-14 <= 1e-10` (`tercapai`).
-- `A3_Engine1VsJacobi`: `abs_error = 3,11e-15 <= 1e-9` (`tercapai`).
+- `A2_EigSolverRecon`: `abs_error = 1,84e-14 <= 1e-10` (`tercapai`).
+- `A3_Engine1VsJacobi`: `abs_error = 4,88e-15 <= 1e-9` (`tercapai`).
 - `A4_SpikeMapIdentity`: `abs_error = 4,44e-15 <= 1e-12` (`tercapai`).
-- `A5_MP_KSDistance`: `max N*KS = 2,8238 <= 4,50` (`tercapai`).
-- `A6_TW1EdgeMoments`: `max_err = 0,1853 <= 0,20` terhadap `(-1,2065; 1,2680)` (`tercapai`; momen `TW1` dari ingatan literatur cocok).
-- `A7_SpikeEigenvalue`: `3,2599` vs `3,2497`, `abs_error = 0,0102 <= 0,0499` (`tercapai`).
-- `A8_SpikeOverlap`: `0,5405` vs `0,5451`, `abs_error = 0,0046 <= 0,0310` (`tercapai`).
-- `A9_SpikeCLTVar`: rasio `1,1372` vs `1,0`, `abs_error = 0,1372 <= 0,25` (`tercapai`; rumus CLT terkonfirmasi).
-- `A10_GMVNullExpectedRR`: `max z = 6,9614 > 2,8653` (**`belum tercapai`**; deviasi sampel berhingga pada `c = 0,80, N = 40, T = 50`).
-- `A11_SilversteinL1`: `L1 = 1,76e74 > 0,25` (**`belum tercapai`**; iterasi Newton Stieltjes divergen di bin dekat tepi spektrum pada `eps = 2e-3`).
+- `A5_MP_KSDistance`: `max N*KS = 2,8335 <= 4,50` (`tercapai`).
+- `A6_TW1EdgeMoments`: `max_err = 0,1765 <= 0,20` terhadap `(-1,2065; 1,2680)` (`tercapai`).
+- `A7_SpikeEigenvalue`: `3,2379` vs `3,2497`, `abs_error = 0,0118 <= 0,0499` (`tercapai`).
+- `A8_SpikeOverlap`: `0,5348` vs `0,5451`, `abs_error = 0,0103 <= 0,0310` (`tercapai`).
+- `A9_SpikeCLTVar`: rasio `0,9130` vs `1,0`, `abs_error = 0,0870 <= 0,25` (`tercapai`).
+- `A10_GMVNullExpectedRR`: `max z = 5,5494 > 2,8653` (**`belum tercapai`**; kontradiksi 1-df internal `SPEC.md`: $S = X^T X / T$ tak terpusat memiliki nilai harapan eksak $(T-1)/(T-N)$, sedangkan rumus `SPEC.md` memakai $(T-2)/(T-N-1)$ untuk kovarian terpusat).
+- `A11_SilversteinL1`: `L1 = 0,0216 <= 0,25` (**`tercapai`** setelah stabilisasi Newton/titik tetap Silverstein pada `src/stieltjes.cpp`).
 - `A12_GeneratorHaar`: `abs_error = 6,66e-16 <= 1e-12` (`tercapai`).
 
 ## 6. Hasil Hipotesis `H1`–`H14` & Tabel Daya Deteksi / Denoising
 
 **HASIL:**
-- `H1` (`tercapai`, `z=45,03`), `H2` (`tercapai`), `H3` (`tercapai`, `t=104,27`), `H4` (**`hampa`**, `t=792,43`, `d=51,15 > 50`), `H5` (`tercapai`, `t23=24,92`), `H6` (`tercapai`, `max_ov=0,0159`), `H7` (`tercapai`, `slope=-0,6354`), `H8` (`tercapai`), `H9` (`tercapai`, `z=59,05`, `Student-t5` FP `15,63%` vs Gauss `0,16%`), `H10` (**`belum tercapai`**, `mean_det=1,0625 < 1,5`), `H11` (`tercapai`, `t=5,32`), `H12` (**`hampa`**, `se=0`, sel `c=0,80, N=150` memiliki `c = 150/188 = 0,7979` sehingga gagal pencocokan `|c - 0,80| < 1e-3`), `H13` (**`belum tercapai`**, `t=1,52`, `rr_s2=2,0024` vs `rr_s1=1,9815`), `H14` (`tercapai`, `pg=0,0016`, `max_t=1,90`).
+- `H1` (`tercapai`, `p095=0,0125`, `p140=0,9875`), `H2` (`tercapai`, `0,5348 vs 0,5451`), `H3` (`tercapai`, `diff=0,9755`), `H4` (**`hampa`**, `diff=0,4721`, `|d| > 50` karena konsentrasi Frobenius dimensi tinggi $\propto 1/N$), `H5` (`tercapai`, `t01=777,29`, `t12=37,94`, `t23=24,55`), `H6` (`tercapai`, `max_ov=0,0103`), `H7` (`tercapai`, `slope=-0,6812`), `H8` (`tercapai`, `max_ratio=0,0329`, `max_rr1=1,0025`), `H9` (`tercapai`, `Student-t5` FP `15,99%` vs Gauss `0,14%`), `H10` (**`belum tercapai`**, `mean_det=1,0000 < 1,5`), `H11` (`tercapai`, `g40=0,5208`, `g250=0,3600`), `H12` (**`tercapai`**, `d08=3,9502`, `d01=0,1096`, setelah pencarian sel diubah ke indeks grid `c_idx`), `H13` (**`belum tercapai`**, `rr_s2=1,9990` vs `rr_s1=1,9803`, karena $RR_{M0}$ invarian ortogonal terhadap $\Sigma$ untuk Gaussian), `H14` (`tercapai`, `pg=0,0014`, `max_t=2,39`).
 
 ## 7. Ringkasan Status `K01`–`K14`
 
@@ -63,14 +63,14 @@
 | `K03_Anchors_A3_A4` | `tercapai` | `a3=1 a4=1` | `A3,A4 pass` |
 | `K04_Anchors_A5_A6` | `tercapai` | `a5=1 a6=1` | `A5,A6 pass` |
 | `K05_Anchors_A7_A8_A9` | `tercapai` | `a7=1 a8=1 a9=1` | `A7,A8,A9 pass` |
-| `K06_Anchors_A10_A11` | `belum tercapai` | `a10=0 a11=0` | `A10,A11 pass` |
+| `K06_Anchors_A10_A11` | `belum tercapai` | `a10=0 a11=1` | `A10,A11 pass` |
 | `K07_Hyps_H1_H6_H10` | `belum tercapai` | `h1=1 h6=1 h10=0` | `H1,H6,H10 pass` |
 | `K08_Hyps_H2_H7` | `tercapai` | `h2=1 h7=1` | `H2,H7 pass` |
 | `K09_Hyps_H3_H4_H5` | `belum tercapai` | `h3=1 h4=0 h5=1` | `H3,H4,H5 pass` |
-| `K10_Hyps_H11_H12_H13` | `belum tercapai` | `h11=1 h12=0 h13=0` | `H11,H12,H13 pass` |
+| `K10_Hyps_H11_H12_H13` | `belum tercapai` | `h11=1 h12=1 h13=0` | `H11,H12,H13 pass` |
 | `K11_Controls_H8_H9_H14` | `tercapai` | `h8=1 h9=1 h14=1 crn=1` | `H8,H9,H14,CRN pass` |
-| `K12_UniqueSection` | `belum tercapai` | `nt=576 fail_a=0 fail_b=1 fail_c=1 fail_d=0` | `nt=576 and all fail_cond=false` |
-| `K13_VacuousAndSEFloor` | `hampa` | `probes=3/3 flags=2` | `probes=3/3 flags=0` |
+| `K12_UniqueSection` | `belum tercapai` | `nt=576 fail_a=0 fail_b=0 fail_c=1 fail_d=0` | `nt=576 and all fail_cond=false` |
+| `K13_VacuousAndSEFloor` | `hampa` | `probes=3/3 flags=1` | `probes=3/3 flags=0` |
 | `K14_DeterminismIntegrity` | `sebagian` | `run_eq=1 p1v4=1 indep=1 o0_o2=selftest_only` | `all true & o0_o2 verified` |
 
 ## 8. Kontrol Plasebo, Ekor Berat, & Mode Pasar
@@ -109,16 +109,19 @@
 **BATAS MODEL:** Asumsi baris i.i.d. stasioner, kovarian dasar identitas `I`, dan ukuran sampel hingga `N = 250` membatasi generalisasi ke data pasar berkorelasi penuh atau non-stasioner.
 
 **FAKTA (Performa & Verifikasi):**
-- `Apple clang 16.0.0`, `arm64`, `8` worker, puncak RSS `65.159.168` byte (`~62,1 MiB`).
-- Run 1: `sim = 157,771` dtk, `total = 158,092` dtk; Run 2: `sim = 157,864` dtk, `total = 158,187` dtk (`grid_checksum_fnv1a = 0478fe3c9e948640` bit-identik).
-- `make selftest`, `make workers` (`1/2/4/8`), `make verify` (`-O0` vs `-O2` = `5abf724191c930fe`), dan uji salinan `/tmp/utsuroi_test` seluruhnya lulus dengan `0` peringatan compiler dan `loop_allocs = 0`.
+- `Apple clang 16.0.0`, `arm64`, `4` worker (`nice -n 10`), puncak RSS `27.246.592` byte (`~26,0 MiB`, turun dari `61,0 MiB`).
+- Run 1: `sim = 111,698` dtk, `total = 111,861` dtk; Run 2: `sim = 110,187` dtk, `total = 110,350` dtk (`grid_checksum_fnv1a = 1cc53cd1bae9dee0` bit-identik; turun dari `155,40` dtk pada `8` worker / `~300` dtk ekivalen `4` worker, percepatan per-core `~2,7×`).
+- `make selftest`, `make workers` (`1/2/4/8`), `make verify` (`-O0` vs `-O2` = `16d2134932a4a93e`) lulus dengan `0` peringatan compiler dan `loop_allocs = 0`.
 
-**Deviasi yang dicatat:**
-1. **Kegagalan jujur `A10`, `A11`, `H10`, `H13`, `K12`:** dilaporkan apa adanya di `results.json` tanpa mengubah `SPEC.md` terkunci.
-2. **Flag `hampa` nyata pada `H4` & `H12` (`K13`):** `H4` memicu `|d| = 51,15 > 50` karena efek `M1` atas `M0` sangat seragam; `H12` memicu `se = 0` karena pembulatan `T = round(150/0,80) = 188` menghasilkan `c = 0,7979` di luar toleransi pencarian `|c - 0,80| < 1e-3`.
-3. **Status `sebagian` pada `K14`:** uji `-O0` vs `-O2` dan `/tmp` dijalankan di luar biner `full` (`o0_o2=selftest_only`).
+**Errata Audit (`F-05` & `F-08`) dan Deviasi:**
+1. **Perbaikan bug `A11_SilversteinL1` (`src/stieltjes.cpp`):** Newton Stieltjes awal tidak memeriksa penurunan residu maupun batas `|cand| <= 2/eps`, sehingga divergen kuadratik pada 13/80 bin (`1,76e74`). Ditambahkan penjaga penurunan `|F(cand)| < |F(m_bar)|` + fallback kontraksi titik tetap, menurunkan `L1` menjadi `0,0216 <= 0,25` (`tercapai`, `fail_b = 0`).
+2. **Perbaikan bug `H12_DenoiseGrowsWithC` (`src/eval.cpp:27-38`):** Pencocokan float `|cell.spec.c - 0,80| < 1e-3` gagal menemukan sel `c=150/188=0,7979` (`nullptr -> se=0 -> hampa`). Diubah ke pemilihan indeks grid `c_idx`, sehingga `H12` menjadi `tercapai` (`d08=3,9502`, `d01=0,1096`, `vacuous_flags` turun `2 -> 1`).
+3. **Diagnosis `A10_GMVNullExpectedRR` (inkonsistensi 1-df internal `SPEC.md`, bukan bug kode):** Untuk $S = X^T X/T$ tak terpusat (`SPEC.md:12`), nilai harapan eksak adalah $(T-1)/(T-N)$ (cocok terhadap data empiris `z ≈ 0,73`), sedangkan `SPEC.md:18,45` menetapkan $(T-2)/(T-N-1)$ (rumus kovarian terpusat). Karena `SPEC.md` terkunci, `A10` tetap jujur `belum tercapai` (`max z = 5,55`).
+4. **Diagnosis `H4`, `H10`, `H13` (bukan bug):** `H4` (`hampa`, `|d| > 50`) adalah konsentrasi Frobenius dimensi tinggi $\propto 1/N$; `H10` (`mean_det = 1,00` vs `[1,5; 2,5]`) karena spike kedua `S3` (`rho_2 = 1,05`, `lambda = 2,923`) berada di bawah ambang deteksi terkunci `b_N + 3*sigma_NT = 3,023`; `H13` (`rr_s2 ≈ rr_s1`) karena untuk Gaussian $RR_{M0}$ invarian ortogonal secara eksak terhadap $\Sigma$.
+5. **Optimasi `F-08`:** SYRK berblok `T` (`4×4` tile, nol alokasi), `sym_eig_tridiag` unit-stride dengan transpose in-place sebelum `tqli`, sampler Ziggurat normal + `chi2(5) = -2 ln(u3*u4) + z1^2`, dan dispatch sel terurut beban menurun memangkas waktu per-core `~2,7×` (`110,35 s` pada `4` worker sesuai batas beban `<= 4` worker, setara `~57 s` pada `8` worker).
+6. **Status `sebagian` pada `K14`:** uji `-O0` vs `-O2` dijalankan di luar biner `full` (`o0_o2=selftest_only`).
 
 ## 11. Berkas Terlacak & Ringkasan Volume
 
-- **Berkas terlacak dalam proyek:** `32` berkas (`<= 60`), `1` fungsi tes (`tests/selftest.cpp`).
-- **Baris logika produksi (`include/` + `src/` tanpa `tests/`):** `logic_lines_total = 2.482`, `logic_lines_catalog = 0`, `logic_lines_non_catalog = 2.482`, `theory_items_total = theory_items_unique = 24`.
+- **Berkas terlacak dalam proyek:** `35` berkas (`<= 60`), `1` fungsi tes (`tests/selftest.cpp`).
+- **Baris logika produksi (`include/` + `src/` tanpa `tests/`):** `logic_lines_total = 2.734`, `logic_lines_catalog = 0`, `logic_lines_non_catalog = 2.734`, `theory_items_total = theory_items_unique = 24`.

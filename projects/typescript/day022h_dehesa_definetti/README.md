@@ -15,8 +15,8 @@ Proyek **quant** skala penuh dalam **TypeScript (`Node >= 20`, `"strict": true`,
 - **Seed:** `2026121138` | **Spec SHA-256:** `e46e13cd02c4fa2587d56d11492c6b8baabb37291ac06efcd9c8b9352691ad04`
 - **Grid Checksum (FNV-1a):** `42cd668aa4bbcb92` (identik 2× full run; paritas worker `1/2/4/8` = `e89194165d5857ff`)
 - **Permukaan Nilai (`value_surface.csv.gz`):** `922.320` titik, `8.019.906` byte (`<= 8 MiB`, terlacak), FNV-1a `01bea919d811825c`
-- **Runtime:** `3,860 s` (`2` worker, `arm64`, `Node v24.21.0`, RSS puncak `216,69 MB`)
-- **Kriteria (`K01`–`K14`):** `12` `tercapai`, `2` `belum tercapai` (`K05` karena `A9 = 1.0000000000000025e-6` melampaui `1e-6` sebesar `2,5e-21` akibat pembulatan `float64`; `K08` karena `H5 = 0,7667 < 1,0`), `0` `sebagian`, `0` `hampa`.
+- **Runtime:** `3,845 s` (`2` worker, `arm64`, `Node v24.21.0`, RSS puncak `223,47 MB`)
+- **Kriteria (`K01`–`K14`):** `13` `tercapai`, `1` `belum tercapai` (`K08` karena `H5 = 0,7667 < 1,0` adalah sifat matematis model saat $\delta/\lambda \le 0,025$ dan $\theta \ge 1$; `A9 = 9,999999999868e-7 <= 1e-6` dan `K05` kini `tercapai` setelah margin ke atas `1+1e-12` pada horizon $T$), `0` `sebagian`, `0` `hampa`.
 
 ## Perintah
 

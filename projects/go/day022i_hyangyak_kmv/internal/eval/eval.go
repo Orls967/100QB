@@ -14,6 +14,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -25,14 +26,120 @@ const (
 )
 
 type AnchorEntry struct {
-	ID          string  `json:"id"`
-	Description string  `json:"description"`
-	AnchorValue float64 `json:"anchor_value"`
-	Estimate    float64 `json:"estimate"`
-	AbsError    float64 `json:"abs_error"`
-	Tolerance   float64 `json:"tolerance"`
-	Method      string  `json:"method"`
-	Status      string  `json:"status"`
+	ID                  string  `json:"id"`
+	Description         string  `json:"description"`
+	AnchorValue         float64 `json:"anchor_value"`
+	Estimate            float64 `json:"estimate"`
+	AbsError            float64 `json:"abs_error"`
+	Tolerance           float64 `json:"tolerance"`
+	Method              string  `json:"method"`
+	Status              string  `json:"status"`
+	ConvergenceFailures int     `json:"convergence_failures,omitempty"`
+}
+
+type SlowSetDiag struct {
+	SetID         string  `json:"set_id"`
+	L             float64 `json:"L"`
+	SigV          float64 `json:"sigV"`
+	T             float64 `json:"T"`
+	R             float64 `json:"r"`
+	D1            float64 `json:"d1"`
+	GPrime        float64 `json:"g_prime"`
+	ItersNeeded   int     `json:"iters_needed"`
+	Converged100k bool    `json:"converged_100k"`
+	ErrAt1000     float64 `json:"err_at_1000"`
+	ErrAt100k     float64 `json:"err_at_100k"`
+	Newton2DErr   float64 `json:"newton2d_err"`
+}
+
+type DiagnosticsReport struct {
+	SpecMaxIterLimit     int           `json:"spec_max_iter_limit"`
+	DiagMaxIterLimit     int           `json:"diag_max_iter_limit"`
+	TotalNonConverged    int           `json:"total_non_converged_at_1000"`
+	ConvergedWithin100k  int           `json:"converged_within_100k"`
+	MinItersNeeded       int           `json:"min_iters_needed"`
+	MedianItersNeeded    float64       `json:"median_iters_needed"`
+	MaxItersNeeded       int           `json:"max_iters_needed"`
+	MaxGPrime            float64       `json:"max_g_prime"`
+	MaxErr100k           float64       `json:"max_err_100k"`
+	MaxNewton2DErr       float64       `json:"max_newton2d_err"`
+	SlowSets             []SlowSetDiag `json:"slow_sets"`
+}
+
+// BuildSlowDiagnostics re-runs all noiseless sets that did not converge in SPEC's 1000-iter cap
+// with a 100,000-iteration budget and records exact |g'| and iterations needed.
+func BuildSlowDiagnostics(results []grid.SetResult) DiagnosticsReport {
+	const diagLimit = 100000
+	slow := make([]SlowSetDiag, 0, 128)
+	iters := make([]int, 0, 128)
+	conv100k := 0
+	maxGP := 0.0
+	maxErr100k := 0.0
+	maxN2D := 0.0
+	for _, r := range results {
+		if r.ExactConverged {
+			continue
+		}
+		res100k := fixedpoint.SolveWithMaxIter(r.ETrue, r.SigETrue, r.Spec.L, r.Spec.R, r.Spec.T, diagLimit)
+		vs := r.Spec.SigV * math.Sqrt(r.Spec.T)
+		d1 := (math.Log(1.0/r.Spec.L) + (r.Spec.R+0.5*r.Spec.SigV*r.Spec.SigV)*r.Spec.T) / vs
+		gp := r.ContractionRateTheory
+		err1000 := math.Max(math.Abs(r.VEst-1.0), math.Abs(r.SigVEst-r.Spec.SigV))
+		err100k := math.Max(math.Abs(res100k.V-1.0), math.Abs(res100k.SigV-r.Spec.SigV))
+		if res100k.Converged {
+			conv100k++
+		}
+		if gp > maxGP {
+			maxGP = gp
+		}
+		if err100k > maxErr100k {
+			maxErr100k = err100k
+		}
+		if r.Newton2DErr > maxN2D {
+			maxN2D = r.Newton2DErr
+		}
+		iters = append(iters, res100k.Iters)
+		slow = append(slow, SlowSetDiag{
+			SetID:         r.Spec.ID,
+			L:             r.Spec.L,
+			SigV:          r.Spec.SigV,
+			T:             r.Spec.T,
+			R:             r.Spec.R,
+			D1:            d1,
+			GPrime:        gp,
+			ItersNeeded:   res100k.Iters,
+			Converged100k: res100k.Converged,
+			ErrAt1000:     err1000,
+			ErrAt100k:     err100k,
+			Newton2DErr:   r.Newton2DErr,
+		})
+	}
+	minIt, maxIt := 0, 0
+	medIt := 0.0
+	if len(iters) > 0 {
+		sort.Ints(iters)
+		minIt = iters[0]
+		maxIt = iters[len(iters)-1]
+		mid := len(iters) / 2
+		if len(iters)%2 == 1 {
+			medIt = float64(iters[mid])
+		} else {
+			medIt = 0.5 * float64(iters[mid-1]+iters[mid])
+		}
+	}
+	return DiagnosticsReport{
+		SpecMaxIterLimit:    1000,
+		DiagMaxIterLimit:    diagLimit,
+		TotalNonConverged:   len(slow),
+		ConvergedWithin100k: conv100k,
+		MinItersNeeded:      minIt,
+		MedianItersNeeded:   medIt,
+		MaxItersNeeded:      maxIt,
+		MaxGPrime:           maxGP,
+		MaxErr100k:          maxErr100k,
+		MaxNewton2DErr:      maxN2D,
+		SlowSets:            slow,
+	}
 }
 
 type HypothesisEntry struct {
@@ -211,18 +318,25 @@ func runAnchors(results []grid.SetResult, seed uint64) []AnchorEntry {
 
 	// A3, A4, A5, A7 across 43,200 sets
 	maxA3, maxA4, maxA5, maxA7 := 0.0, 0.0, 0.0, 0.0
+	a4Fails := 0
 	for _, r := range results {
 		if r.DeltaFDErr > maxA3 {
 			maxA3 = r.DeltaFDErr
 		}
+		if !r.Newton2DConverged {
+			a4Fails++
+		}
 		if r.Newton2DErr > maxA4 {
 			maxA4 = r.Newton2DErr
+		}
+		if !r.ExactConverged {
+			a4Fails++
 		}
 		eRec := math.Max(math.Abs(r.VEst-1.0), math.Abs(r.SigVEst-r.Spec.SigV))
 		if eRec > maxA4 {
 			maxA4 = eRec
 		}
-		if r.IterExact >= 8 && r.ContractionRateObs > 0 {
+		if r.ExactConverged && r.IterExact >= 8 && r.ContractionRateObs > 0 {
 			d := math.Abs(r.ContractionRateObs - r.ContractionRateTheory)
 			if d > maxA5 {
 				maxA5 = d
@@ -272,35 +386,36 @@ func runAnchors(results []grid.SetResult, seed uint64) []AnchorEntry {
 		a10Err = 1.0
 	}
 
-	mk := func(id, desc string, anchor, est, tol float64, method string) AnchorEntry {
+	mk := func(id, desc string, anchor, est, tol float64, method string, convFails int) AnchorEntry {
 		absErr := math.Abs(est - anchor)
 		st := "belum tercapai"
-		if absErr <= tol {
+		if convFails == 0 && absErr <= tol {
 			st = "tercapai"
 		}
 		return AnchorEntry{
-			ID:          id,
-			Description: desc,
-			AnchorValue: anchor,
-			Estimate:    est,
-			AbsError:    absErr,
-			Tolerance:   tol,
-			Method:      method,
-			Status:      st,
+			ID:                  id,
+			Description:         desc,
+			AnchorValue:         anchor,
+			Estimate:            est,
+			AbsError:            absErr,
+			Tolerance:           tol,
+			Method:              method,
+			Status:              st,
+			ConvergenceFailures: convFails,
 		}
 	}
 
 	return []AnchorEntry{
-		mk("A1", "N(x) vs Taylor/continued-fraction on [-8,8]", 0, maxA1, 1e-12, "independent_method"),
-		mk("A2", "Merton E vs 4000-pt Gauss-Legendre on 100 sets", 0, maxA2, 1e-9, "independent_method"),
-		mk("A3", "Delta N(d1) vs central FD across 43,200 sets", 0, maxA3, 1e-6, "analytic"),
-		mk("A4", "Noiseless recovery: fixed-point vs Newton 2D vs true", 0, maxA4, 1e-8, "independent_method"),
-		mk("A5", "Observed vs analytic contraction rate |g'| (iter>=8)", 0, maxA5, 5e-3, "analytic"),
-		mk("A6", "Limit D->0 (1e-8): sigV_hat=sigE and V_hat=E", 0, maxA6, 1e-6, "analytic"),
-		mk("A7", "No-arbitrage bounds & sigV_hat <= sigE", 0, maxA7, 1e-12, "exact"),
-		mk("A8", "Normal sampler mean & variance max |z|", 0, maxZ8, zCritA, "exact"),
-		mk("A9", "PRNG SplitMix64/xoshiro256++ & MulNoFMA", 0, a9Err, 0, "exact"),
-		mk("A10", "CRN bit-exact two-path placebo", 0, a10Err, 0, "exact"),
+		mk("A1", "N(x) vs Taylor/continued-fraction on [-8,8]", 0, maxA1, 1e-12, "independent_method", 0),
+		mk("A2", "Merton E vs 4000-pt Gauss-Legendre on 100 sets", 0, maxA2, 1e-9, "independent_method", 0),
+		mk("A3", "Delta N(d1) vs central FD across 43,200 sets", 0, maxA3, 1e-6, "analytic", 0),
+		mk("A4", "Noiseless recovery: fixed-point vs Newton 2D vs true", 0, maxA4, 1e-8, "independent_method", a4Fails),
+		mk("A5", "Observed vs analytic contraction rate |g'| (iter>=8)", 0, maxA5, 5e-3, "analytic", 0),
+		mk("A6", "Limit D->0 (1e-8): sigV_hat=sigE and V_hat=E", 0, maxA6, 1e-6, "analytic", 0),
+		mk("A7", "No-arbitrage bounds & sigV_hat <= sigE", 0, maxA7, 1e-12, "exact", 0),
+		mk("A8", "Normal sampler mean & variance max |z|", 0, maxZ8, zCritA, "exact", 0),
+		mk("A9", "PRNG SplitMix64/xoshiro256++ & MulNoFMA", 0, a9Err, 0, "exact", 0),
+		mk("A10", "CRN bit-exact two-path placebo", 0, a10Err, 0, "exact", 0),
 	}
 }
 
