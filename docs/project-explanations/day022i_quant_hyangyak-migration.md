@@ -1,0 +1,113 @@
+# Hyangyak (`day022i`, Q35): Jarak ke Gagal Bayar Merton/KMV, Titik Tetap Volatilitas Aset, dan Perambatan Galat Pengukuran
+
+## 1. Identitas Proyek dan Ringkasan Eksekutif
+
+- **Kode sesi & proyek:** `day022i` — **Hyangyak** (`projects/go/day022i_hyangyak_kmv`), konsep **Q35**, jenis **quant** skala penuh.
+- **Bahasa & lingkungan:** Go `1.22+` (`go1.27.4`, arsitektur `arm64`, standard library murni, `0` baris `require` eksternal).
+- **Kunci spesifikasi (`SPEC.md`):** `spec_sha256 = a156e2087c4f93010c598c50c6f297751cdaf7f7217955ada4ffd137e43a15f2`, `seed = 2026121135`, `data_source = "synthetic"`.
+- **Skala eksperimen:** `43.200` set parameter ($30 \times 24 \times 12 \times 5$), masing-masing `1` penyelesaian tanpa derau ($\nu = 0$) dan `5 × 124 = 620` penyelesaian dengan derau pengukuran lognormal ($\nu \in \{0,005; 0,01; 0,02; 0,05; 0,10\}$), menghasilkan tepat **`26.827.200` penyelesaian titik tetap** (`>= 26.747.280`).
+- **Ringkasan hasil (`outputs/day022i/results.json`):** `8/14` kriteria `tercapai`, `6/14` `belum tercapai` (`K03`, `K06`, `K07`, `K10`, `K11`, `K12`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Syarat gagal (a), (c), dan (d) aktif secara jujur akibat `108` set *deep out-of-the-money* ($L \ge 1,2, \sigma_V \le 0,10$) dan non-monotonitas `H3`/`H4` untuk $L < 1$.
+
+## 2. Masalah dan Pertanyaan Tunggal
+
+Dalam model kredit struktural Merton/KMV, nilai aset $V$ dan volatilitas aset $\sigma_V$ tidak teramati langsung; hanya nilai ekuitas $E$ dan volatilitas ekuitas $\sigma_E$ yang teramati. Pertanyaan tunggal yang dijawab:
+
+> *Pada model Merton ekuitas $E$ adalah opsi beli atas aset perusahaan $V$ dengan utang $D$ jatuh tempo $T$; bila hanya $E$ dan $\sigma_E$ teramati, apakah iterasi titik tetap KMV untuk $(V, \sigma_V)$ selalu konvergen, bagaimana jumlah iterasinya bergantung pada leverage $L = D/V$, $\sigma_V$, dan $T$, dan seberapa besar galat pengukuran $E$ dan $\sigma_E$ merambat ke jarak ke gagal bayar $d_2$?*
+
+## 3. Arsitektur Kode dan Fungsi Utama
+
+Seluruh logika produksi berada di `projects/go/day022i_hyangyak_kmv/` (`logic_lines_total = 1.506`, `catalog = 264`, `non_catalog = 1.242`):
+
+- `internal/rng/rng.go`: `SplitMix64`, `Xoshiro256PP`, `SeedFrom4`, `NormPair` (Box–Muller), `MulNoFMA` (`//go:noinline`), `InvNormCDF`, `FNV1a64`, `FormatFloatDet`.
+- `internal/special/special.go`: `NormCDF`, `NormPDF`, `NormCDFTaylorCF` (deret Taylor + pecahan lanjutan Lentz untuk `A1`), dan `MertonLognormalQuad4000` (kuadratur Gauss–Legendre 4.000 titik untuk `A2`).
+- `internal/merton/merton.go`: `Forward` dan `BSCall`.
+- `internal/fixedpoint/fixedpoint.go`: `SolveVGivenSigV` (Newton 1D terdamping), `OneStep`, `Solve` (iterasi titik tetap KMV hingga 1.000 langkah), dan `ContractionRateTheory` (`|g'(sigV*)|`).
+- `internal/newton2d/newton2d.go`: `Solve2D` (Newton 2D independen dengan Jacobian analitik).
+- `internal/noise/noise.go`, `internal/grid/grid.go`, `internal/eval/eval.go`, `internal/ioout/ioout.go`, `cmd/hyangyak/main.go`, `selftest_test.go`.
+
+## 4. Hasil Jangkar `A1`–`A10` dan Hipotesis `H1`–`H10`
+
+- **Jangkar (`8/10` `tercapai`, `2` `belum tercapai`):**
+  - `A1 = 1,388e-16 <= 1e-12`; `A2 = 2,730e-10 <= 1e-9`; `A3 = 1,761e-8 <= 1e-6`; `A6 = 9,704e-9 <= 1e-6`; `A7 = 1,110e-16 <= 1e-12`; `A8 max|z| = 2,164 <= 2,7344`; `A9 = 0`; `A10 = 0`.
+  - `A4 = 1` (`belum tercapai`) dan `A5 = 5,281` (`belum tercapai`) karena pada `108` set *deep-OTM* ($E \ll 10^{-12}$), Newton 2D maupun titik tetap tidak konvergen.
+- **Hipotesis (`3/10` `tercapai`, `7` `belum tercapai`):**
+  - `H1 = 108` gagal (`belum tercapai`); `H2 = 0,9833 < 0,99` (`belum tercapai`); `H3 = 0,2233 < 0,99` (`belum tercapai`); `H4 = 0,4247 < 0,99` (`belum tercapai`).
+  - `H5 = 0,9983 >= 0,90` (`tercapai`); `H6 = 0,9919 >= 0,97` (`tercapai`); `H7 = 0` pelanggaran (`tercapai`).
+  - `H8 = 2` pelanggaran (`belum tercapai`, pada set gagal konvergen); `H9`: `14.497` gagal bernoise, `max_wilson = 6,572e-4 > 1e-4` (`belum tercapai`); `H10 = 100` pelanggaran (`belum tercapai`, pada set *deep-OTM*).
+
+## 5. Tabel Iterasi Titik Tetap (`σ_V = 0,25`, `T = 1`, `r = 0,03`) & Perambatan Derau
+
+- **Iterasi titik tetap menurut $L$:**
+  - $L = 0,25$: `2` iterasi ($DD = 5,540$)
+  - $L = 0,50$: `6` iterasi ($DD = 2,768$)
+  - $L = 0,75$: `19` iterasi ($c_{\text{obs}} = 0,2558$, $c_{\text{teori}} = 0,2557$, $DD = 1,146$)
+  - $L = 1,00$: `47` iterasi ($c_{\text{obs}} = 0,5796$, $c_{\text{teori}} = 0,5798$, $DD = -0,005$)
+  - $L = 1,25$: `90` iterasi ($c_{\text{obs}} = 0,7545$, $c_{\text{teori}} = 0,7544$, $DD = -0,898$)
+  - $L = 1,50$: `146` iterasi ($c_{\text{obs}} = 0,8397$, $c_{\text{teori}} = 0,8398$, $DD = -1,627$)
+- **Perambatan galat DD:** rata-rata kemiringan log-log `dd_err_sd` terhadap $\nu$ adalah `1,0003` (`99,83%` set di `[0,85; 1,15]`), membenarkan pendekatan linier orde pertama terhadap derau pengukuran.
+
+## 6. Pemisahan FAKTA, ASUMSI, HASIL, dan BATAS MODEL
+
+- **FAKTA:** Pada model Merton, rasio $\sigma_E / \sigma_V = V N(d_1)/E \ge 1$ adalah identitas eksak tanpa-arbitrase; peta kontraksi titik tetap $|g'(\sigma_V^*)|$ mendekati nol saat $N(d_1) \to 1$ ($L \ll 1$) dan membesar menuju $1$ saat leverage $L$ melampaui $1$.
+- **ASUMSI:** Struktur utang nol-kupon tunggal $D$, dinamika GBM konstan, dan derau pengukuran multiplikatif lognormal i.i.d. pada $(E, \sigma_E)$ adalah asumsi model sintetis.
+- **HASIL:** Iterasi titik tetap KMV konvergen cepat untuk perusahaan berutang rendah–menengah, namun gagal di sudut ekstrem *deep-OTM* (`108/43.200` set), tidak monoton turun terhadap $\sigma_V$ atau $T$ ketika $L < 1$, dan meneruskan galat pengukuran $\nu$ secara linier (`slope ≈ 1,0003`) ke jarak ke gagal bayar $d_2$.
+- **BATAS MODEL:** Saat $L \ge 1,2$ dan $\sigma_V \le 0,10$ pada $T$ pendek, nilai ekuitas $E$ sangat kecil ($< 10^{-12}$) sehingga presisi `float64` dan tebakan awal $\sigma_V^{(0)}$ membatasi konvergensi baik titik tetap maupun Newton 2D.
+
+## 7. Ringkasan Status `K01`–`K14`
+
+| Kriteria | Status | Nilai Terukur | Ambang |
+|---|---|---|---|
+| `K01` | `tercapai` | `sets=43200`, `solves=26827200`, `nan=0` | `43.200` set, `>=26.747.280` |
+| `K02` | `tercapai` | `A1=1,39e-16`, `A2=2,73e-10`, `A3=1,76e-8` | `1e-12, 1e-9, 1e-6` |
+| `K03` | `belum tercapai` | `A4=1`, `A5=5,281` | `A4<=1e-8, A5<=5e-3` |
+| `K04` | `tercapai` | `A6=9,70e-9`, `A7=1,11e-16` | `A6<=1e-6, A7<=1e-12` |
+| `K05` | `tercapai` | `A8=2,164`, `A9=0`, `A10=0` | `A8<=2,7344, A9==0, A10==0` |
+| `K06` | `belum tercapai` | `H1=108` gagal tanpa derau | `0` gagal |
+| `K07` | `belum tercapai` | `H2=0,9833`, `H3=0,2233`, `H4=0,4247` | Semua `>= 0,99` |
+| `K08` | `tercapai` | `H5=0,9983` | `>= 0,90` |
+| `K09` | `tercapai` | `H6=0,9919` | `>= 0,97` |
+| `K10` | `belum tercapai` | `H7_viol=0`, `H8_viol=2` | `0` pelanggaran |
+| `K11` | `belum tercapai` | `H9_wilson=6,57e-4`, `H10_viol=100` | `H9<=1e-4 & H10==0` |
+| `K12` | `belum tercapai` | `main_claim_failed=true`, `sets=43200` | `43.200` set & 0 syarat gagal |
+| `K13` | `tercapai` | `detector_3_probes=true`, `vacuous_flags=[]` | `3` probe lulus |
+| `K14` | `tercapai` | Paritas `f79b63d6046c2261`, checksum `e0e1aef9e0647251` | Paritas & `spec_sha256` cocok |
+
+## 8. Deviasi, Pencarian Keunikan, & Keputusan Arsip
+
+- **Deviasi 1 (`meta.json` & nama dokumen):** Prompt menyebut `session: "g"` pada contoh `meta.json` untuk sesi `day022i`; diperbaiki menjadi `"session": "i"`. Nama dokumen mengikuti instruksi eksplisit bagian Verifikasi (`day022i_quant_hyangyak-migration.md`).
+- **Deviasi 2 (Arsip `grid.csv.gz`):** Ukuran `11.690.328` byte (`> 8 MiB`), sehingga tidak dilacak di Git (`grid_csv_gz_tracked: false`) sesuai aturan ukuran berkas; hash checksum `e0e1aef9e0647251` tercatat di `results.json`.
+- **Deviasi 3 (Full run kedua):** Sesuai instruksi *"dua full run identik hanya bila run pertama lulus"*, karena run pertama mencatat `6` kriteria `belum tercapai` (secara jujur), tidak dijalankan full run kedua (80 dtk), sedangkan paritas worker `1/2/4/8` pada grid mini diverifikasi identik.
+- **Pencarian keunikan:** `day021n_cynefin_kou` memakai Merton hanya sebagai pembanding harga opsi lompatan; belum ada proyek Q35 KMV/jarak ke gagal bayar di repo.
+
+## 9. Landasan Teori & Pemetaan Fungsi (`20` Butir Unik)
+
+1. **Penilaian ekuitas sebagai opsi beli (`Forward`):** Nilai ekuitas $E = V N(d_1) - D e^{-rT} N(d_2)$ memodelkan klaim pemegang saham atas aset perusahaan $V$ dengan harga tebus nilai nominal utang $D$.
+2. **Persamaan volatilitas Itô (`Forward`):** Penerapan lema Itô menghubungkan volatilitas ekuitas dan aset melalui $\sigma_E E = N(d_1)\sigma_V V$, membentuk persamaan kedua dalam sistem tak teramati KMV.
+3. **Jarak ke gagal bayar dan PD (`Forward`):** Dalam ukuran risk-neutral, $DD = d_2 = [\ln(V/D) + (r - \frac{1}{2}\sigma_V^2)T]/(\sigma_V\sqrt{T})$ dan probabilitas gagal bayar adalah $PD = N(-d_2)$.
+4. **Tebakan awal iterasi KMV (`Solve`):** Memulai dari $V^{(0)} = E + D e^{-rT}$ dan $\sigma_V^{(0)} = \sigma_E E / V^{(0)}$ menempatkan iterasi pada daerah positif yang layak secara finansial.
+5. **Inversi Newton 1D dalam-lingkar (`SolveVGivenSigV`):** Pada setiap langkah tetap $\sigma_V^{(k)}$, persamaan $E = \text{BS}(V, \sigma_V^{(k)})$ bersifat monoton naik dan konveks dalam $V$, sehingga Newton bertebakan awal $V^{(k-1)}$ konvergen cepat.
+6. **Pembaruan titik tetap volatilitas (`OneStep`):** Rasio $\sigma_V^{(k+1)} = \sigma_E E / (N(d_1) V^{(k)})$ memetakan tebakan volatilitas ke nilai baru yang berkonvergensi linier dengan laju $|g'(\sigma_V^*)|$.
+7. **Kestabilan laju kontraksi lokal (`ContractionRateTheory`):** Turunan numerik pusat $|g'(\sigma_V^*)|$ memprediksi laju penyusutan galat antar-iterasi saat $N(d_1)$ jauh dari $1$.
+8. **Kenaikan iterasi terhadap leverage (`EvaluateAll`):** Ketika $L = D/V$ naik, $N(d_1)$ turun dan $\partial N(d_1)/\partial \sigma_V$ membesar sehingga kontraksi melemah dan jumlah iterasi meningkat tajam.
+9. **Non-monotonitas iterasi pada $L < 1$ (`EvaluateAll`):** Untuk perusahaan *in-the-money* ($L < 1$), kenaikan $\sigma_V$ atau $T$ menjauhkan $N(d_1)$ dari $1$, sehingga jumlah iterasi justru bertambah dan menggugurkan hipotesis monotonitas global `H3`/`H4`.
+10. **Kegagalan konvergensi sudut *deep-OTM* (`Solve`):** Saat $L \ge 1,2$ dan $\sigma_V, T$ kecil, $E$ mendekati nol mesin sehingga $\sigma_V^{(0)} \ll \sigma_V^*$ memicu langkah Newton bergradien sangat kecil.
+11. **Pembanding Newton 2D ber-Jacobian analitik (`Solve2D`):** Penyelesaian simultan $(V, \sigma_V)$ menggunakan turunan analitik $\partial(\sigma_V V N(d_1))/\partial V$ dan $\partial(\sigma_V V N(d_1))/\partial \sigma_V$ menjadi metode independen `A4`.
+12. **Batas tanpa-arbitrase ekuitas (`EvaluateAll`):** Syarat $\max(V - D e^{-rT}, 0) \le E \le V$ menjamin $V N(d_1) \ge E$ sehingga $\sigma_V \le \sigma_E$ selalu berlaku pada solusi tepat.
+13. **Limit utang menuju nol (`runAnchors`):** Ketika $D \to 0$, $N(d_1) \to 1$ dan $E \to V$, sehingga iterasi titik tetap langsung memulihkan $\hat{\sigma}_V = \sigma_E$ dan $\hat{V} = E$.
+14. **Invarian skala homogenitas derajat satu (`runSet`):** Penskalaan $(V, E, D) \to \kappa(V, E, D)$ mempertahankan rasio $V/D$ dan delta $N(d_1)$, sehingga $\hat{\sigma}_V$ dan $\hat{d}_2$ invarian terhadap satuan mata uang.
+15. **Kuadratur Gauss–Legendre bebas patahan (`MertonLognormalQuad4000`):** Memulai integrasi ekspektasi lognormal tepat di titik impas $z^*$ menghilangkan diskontinuitas turunan $(V_T - D)^+$ dan mencapai galat $10^{-10}$.
+16. **Verifikasi CDF normal dua metode (`NormCDFTaylorCF`):** Kombinasi deret Taylor di sekitar nol dan pecahan lanjutan Lentz di ekor memberi pembanding independen untuk $N(x)$ hingga $10^{-16}$.
+17. **Perambatan derau multiplikatif lognormal (`EvalNu`):** Gangguan $E_{\text{obs}} = E e^{\nu z_1}$ dan $\sigma_{E,\text{obs}} = \sigma_E e^{\nu z_2}$ menguji sensitivitas inversi jarak ke gagal bayar di sekitar solusi tanpa derau.
+18. **Hukum skala linier galat DD (`olsSlopeLogLog`):** Regresi log-log simpangan baku galat $\hat{d}_2 - d_2$ terhadap $\nu$ menghasilkan kemiringan rata-rata `1,0003`, membuktikan dominasi suku sensitivitas orde pertama.
+19. **Ketakbiasan orde pertama pada DD (`EvaluateAll`):** Meskipun pemetaan inversi tak linier, rata-rata galat $\hat{d}_2 - d_2$ berada dalam batas $z_{\text{crit}} \cdot \text{SE}$ di `99,19%` pasangan $(set, \nu)$.
+20. **Kontrol determinisme lintas pekerja (`SeedFrom4`, `MulNoFMA`, `ComputeGridChecksum`):** Aliran `SplitMix64` $\to$ `xoshiro256++` berbasis `(seed, set, nu, rep)` dan `//go:noinline` menjamin paritas bit-identik pada `1`, `2`, `4`, dan `8` worker.
+
+## 10. Kesimpulan
+
+Sesi **Hyangyak (`day022i`)** menjalankan **`26.827.200` penyelesaian titik tetap** dalam `80,21` detik (`4` worker). Hasilnya menunjukkan secara jujur bahwa iterasi titik tetap KMV **tidak selalu konvergen** di seluruh grid (gagal pada `108` set *deep-OTM* dan `14.497` replikasi bernoise), jumlah iterasinya naik terhadap leverage $L$ namun tidak monoton turun terhadap $\sigma_V$ atau $T$ untuk $L < 1$, dan galat pengukuran $(E, \sigma_E)$ merambat secara linier (`slope ≈ 1,0003`) dan tak bias pada orde utama ke jarak ke gagal bayar $d_2$.
+
+## 11. Jejak Bukti
+
+- **Kode sumber:** `projects/go/day022i_hyangyak_kmv/` (`go.mod`, `SPEC.md`, `meta.json`, `README.md`, `cmd/hyangyak/main.go`, `internal/{rng,special,merton,fixedpoint,newton2d,noise,grid,eval,ioout}`, `selftest_test.go`).
+- **Keluaran biner:** `outputs/day022i/results.json` (`11 KB`, terlacak), `outputs/day022i/grid.csv.gz` (`11.690.328` byte, tak terlacak karena `> 8 MiB`, FNV-1a `e0e1aef9e0647251`).
+- **Verifikasi:** `go test ./...` (`0,35s`), `go vet ./...` (bersih), `go test -race ./...` (`1,58s`), `--check-parity` (`f79b63d6046c2261`), uji salinan `/tmp` (`0,38s`).

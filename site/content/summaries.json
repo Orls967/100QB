@@ -770,6 +770,11 @@
    "summary_en": "Dehesa (Q38, full scale) in zero-dependency TypeScript solves de Finetti's optimal dividend barrier problem across 720 parameter sets and 922,320 value evaluations (closed-form vs RK4 ODE, max rel err 2.30e-14). Smooth-fit barrier b* maximizes value across all grids (237 corner sets b*=0), Monte Carlo agrees on fraction 0.9855, and 12/14 criteria pass while K05 (A9 float64 ULP 2.5e-21) and K08 (H5 non-monotonicity in theta, 0.7667) are reported unmet.",
    "summary_id": "Dehesa (Q38, skala penuh) dalam TypeScript tanpa dependensi menyelesaikan masalah penghalang dividen optimal de Finetti pada 720 set parameter dan 922.320 titik nilai (tertutup vs ODE RK4, galat maks 2,30e-14). Penghalang smooth-fit b* memaksimumkan nilai di seluruh grid (237 set sudut b*=0), Monte Carlo sepakat pada fraksi 0,9855, dan 12/14 kriteria tercapai sedangkan K05 (A9 ULP 2,5e-21) dan K08 (H5 non-monoton terhadap theta, 0,7667) dilaporkan belum tercapai.",
    "title_en": "Dehesa: de Finetti Optimal Dividend Barrier, Exponential Claims Closed-Form, and Corner Collapse (TypeScript, Concept Q38)"
+  },
+  "022i": {
+   "summary_en": "Hyangyak (Q35, full scale) in zero-dependency Go runs 26,827,200 Merton/KMV fixed-point solves across 43,200 parameter sets in 80.21s on 4 workers. Measurement noise propagates linearly to distance-to-default (mean log-log slope 1.0003, fraction 0.9983 in [0.85, 1.15]) and unbiasedly (fraction 0.9919); 8/14 criteria pass while 108 deep-OTM sets and non-monotonicity in sigma_V/T for L<1 leave 6 criteria honestly unmet.",
+   "summary_id": "Hyangyak (Q35, skala penuh) dalam Go stdlib murni menjalankan 26.827.200 penyelesaian titik tetap Merton/KMV pada 43.200 set parameter dalam 80,21 dtk pada 4 worker. Derau pengukuran merambat linier ke jarak ke gagal bayar (kemiringan rata-rata 1,0003, fraksi 0,9983 di [0,85; 1,15]) dan tak bias (fraksi 0,9919); 8/14 kriteria tercapai sedangkan 108 set deep-OTM serta non-monotonitas sigma_V/T pada L<1 membuat 6 kriteria jujur belum tercapai.",
+   "title_en": "Hyangyak: Merton/KMV Distance-to-Default, Asset Volatility Fixed-Point Iteration, and Error Propagation (Go, Concept Q35)"
   }
  }
 }

@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022i] — 2026-12-11
+
+### Ringkasan Sesi 22i — `Hyangyak` (`day022i_hyangyak_kmv`, Konsep Q35, Quant Penuh)
+
+- **Proyek:** `projects/go/day022i_hyangyak_kmv` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.506`, `catalog = 264`, `non_catalog = 1.242`, `theory_items_total = theory_items_unique = 20`, `1` `TestHyangyakSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022i/results.json`):** `43.200` set, `26.827.200` penyelesaian titik tetap (`grid.csv.gz` `11.690.328` byte, tak terlacak karena `> 8 MiB`), `seed = 2026121135`, `80,206 dtk` (`4` worker, RSS `88,73 MB`), `spec_sha256 = a156e2087c4f93010c598c50c6f297751cdaf7f7217955ada4ffd137e43a15f2`, `grid_checksum_fnv1a = e0e1aef9e0647251` (paritas worker `1/2/4/8` = `f79b63d6046c2261`).
+- **Kriteria (`criteria_summary`):** **`8/14` `tercapai`**, **`6/14` `belum tercapai`** (`K03`, `K06`, `K07`, `K10`, `K11`, `K12` akibat `108` set *deep-OTM* gagal konvergen & non-monotonitas `H3`/`H4` pada $L < 1$), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Kemiringan log-log galat DD terhadap $\nu$ rata-rata `1,0003` (`99,83%` di `[0,85; 1,15]`).
+
+---
+
 ## [day022h] — 2026-12-11
 
 ### Ringkasan Sesi 22h — `Dehesa` (`day022h_dehesa_definetti`, Konsep Q38, Quant Penuh)

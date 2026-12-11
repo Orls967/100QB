@@ -1,0 +1,371 @@
+{
+  "project": "Hyangyak (day022i, Q35)",
+  "seed": 2026121135,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "a156e2087c4f93010c598c50c6f297751cdaf7f7217955ada4ffd137e43a15f2",
+  "grid_checksum_fnv1a": "e0e1aef9e0647251",
+  "anchors": [
+    {
+      "id": "A1",
+      "description": "N(x) vs Taylor/continued-fraction on [-8,8]",
+      "anchor_value": 0,
+      "estimate": 1.3877787807814457e-16,
+      "abs_error": 1.3877787807814457e-16,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "description": "Merton E vs 4000-pt Gauss-Legendre on 100 sets",
+      "anchor_value": 0,
+      "estimate": 2.7302260452444216e-10,
+      "abs_error": 2.7302260452444216e-10,
+      "tolerance": 1e-9,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "description": "Delta N(d1) vs central FD across 43,200 sets",
+      "anchor_value": 0,
+      "estimate": 1.7611111979274375e-8,
+      "abs_error": 1.7611111979274375e-8,
+      "tolerance": 0.000001,
+      "method": "analytic",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "description": "Noiseless recovery: fixed-point vs Newton 2D vs true",
+      "anchor_value": 0,
+      "estimate": 1,
+      "abs_error": 1,
+      "tolerance": 1e-8,
+      "method": "independent_method",
+      "status": "belum tercapai"
+    },
+    {
+      "id": "A5",
+      "description": "Observed vs analytic contraction rate |g'| (iter\u003e=8)",
+      "anchor_value": 0,
+      "estimate": 5.2812874872924365,
+      "abs_error": 5.2812874872924365,
+      "tolerance": 0.005,
+      "method": "analytic",
+      "status": "belum tercapai"
+    },
+    {
+      "id": "A6",
+      "description": "Limit D-\u003e0 (1e-8): sigV_hat=sigE and V_hat=E",
+      "anchor_value": 0,
+      "estimate": 9.704455350423302e-9,
+      "abs_error": 9.704455350423302e-9,
+      "tolerance": 0.000001,
+      "method": "analytic",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "description": "No-arbitrage bounds \u0026 sigV_hat \u003c= sigE",
+      "anchor_value": 0,
+      "estimate": 1.1102230246251565e-16,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "description": "Normal sampler mean \u0026 variance max |z|",
+      "anchor_value": 0,
+      "estimate": 2.16427431497308,
+      "abs_error": 2.16427431497308,
+      "tolerance": 2.734368786533182,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "description": "PRNG SplitMix64/xoshiro256++ \u0026 MulNoFMA",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "description": "CRN bit-exact two-path placebo",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "All 43,200 noiseless solves converge \u003c=1000 iters \u0026 |err|\u003c=1e-8",
+      "stat_type": "exact_count",
+      "measured": 108,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "\u003e=99% of 1,440 (sigV,T,r) groups iter_exact nondecreasing in L",
+      "stat_type": "proportion",
+      "measured": 0.9833333333333333,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "\u003e=99% of 1,800 (L,T,r) groups iter_exact nonincreasing in sigV",
+      "stat_type": "proportion",
+      "measured": 0.22333333333333333,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "\u003e=99% of 3,600 (L,sigV,r) groups iter_exact nonincreasing in T",
+      "stat_type": "proportion",
+      "measured": 0.4247222222222222,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "\u003e=90% sets log-log dd_err_sd vs nu slope in [0.85, 1.15]",
+      "stat_type": "proportion",
+      "measured": 0.998287037037037,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "\u003e=97% of 216,000 (set,nu) |dd_err_mean| \u003c= z_crit*SE",
+      "stat_type": "proportion",
+      "measured": 0.9919281265195545,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "dd_true strictly decreasing in L across all 1,440 groups",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "sigV_hat \u003c= sigE \u0026 sigE/sigV_hat increasing in L",
+      "stat_type": "exact_count",
+      "measured": 2,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "Noisy failure rate Wilson upper \u003c= 1e-4 at each nu",
+      "stat_type": "proportion",
+      "measured": {
+        "max_wilson_upper": 0.0006572015344246726,
+        "total_noisy_fails": 14497
+      },
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Scale invariance kappa in {7.3, 0.2} rel_err \u003c= 1e-9",
+      "stat_type": "exact_count",
+      "measured": 100,
+      "status": "belum tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "belum_diketahui": 0,
+    "belum_tercapai": 6,
+    "hampa": 0,
+    "sebagian": 0,
+    "tercapai": 8,
+    "total": 14
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": {
+        "nan": 0,
+        "sets": 43200,
+        "solves": 26827200
+      },
+      "threshold": "43200 sets, \u003e=26747280 solves, 0 nan"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": {
+        "A1": 1.3877787807814457e-16,
+        "A2": 2.7302260452444216e-10,
+        "A3": 1.7611111979274375e-8
+      },
+      "threshold": "A1\u003c=1e-12, A2\u003c=1e-9, A3\u003c=1e-6",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.7611111979274375e-8,
+      "abs_error": 1.7611111979274375e-8,
+      "tolerance": 0.000001,
+      "method": "analytic"
+    },
+    {
+      "id": "K03",
+      "status": "belum tercapai",
+      "measured": {
+        "A4": 1,
+        "A5": 5.2812874872924365
+      },
+      "threshold": "A4\u003c=1e-8, A5\u003c=5e-3",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1,
+      "abs_error": 1,
+      "tolerance": 1e-8,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": {
+        "A6": 9.704455350423302e-9,
+        "A7": 1.1102230246251565e-16
+      },
+      "threshold": "A6\u003c=1e-6, A7\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.1102230246251565e-16,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": {
+        "A10": 0,
+        "A8_max_z": 2.16427431497308,
+        "A9": 0
+      },
+      "threshold": "A8\u003c=z_crit_A, A9==0, A10==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact"
+    },
+    {
+      "id": "K06",
+      "status": "belum tercapai",
+      "measured": 108,
+      "threshold": "0 fails"
+    },
+    {
+      "id": "K07",
+      "status": "belum tercapai",
+      "measured": {
+        "H2": 0.9833333333333333,
+        "H3": 0.22333333333333333,
+        "H4": 0.4247222222222222
+      },
+      "threshold": "all \u003e= 0.99"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": 0.998287037037037,
+      "threshold": "\u003e= 0.90"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": 0.9919281265195545,
+      "threshold": "\u003e= 0.97"
+    },
+    {
+      "id": "K10",
+      "status": "belum tercapai",
+      "measured": {
+        "H7_viol": 0,
+        "H8_viol": 2
+      },
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K11",
+      "status": "belum tercapai",
+      "measured": {
+        "H10_viol": 100,
+        "H9_wilson": 0.0006572015344246726
+      },
+      "threshold": "H9\u003c=1e-4 \u0026 H10==0"
+    },
+    {
+      "id": "K12",
+      "status": "belum tercapai",
+      "measured": {
+        "main_claim_failed": true,
+        "sets": 43200
+      },
+      "threshold": "43200 sets \u0026 0 failure conditions"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": {
+        "detector_3_probes": true,
+        "vacuous_count": 0
+      },
+      "threshold": "3-probe detector true"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": {
+        "spec_sha_match": true,
+        "worker_1_vs_4_parity": true
+      },
+      "threshold": "parity \u0026 spec_sha256 match"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 80.205893708,
+    "peak_rss_mb": 88.734375,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 4
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1506,
+  "logic_lines_catalog": 264,
+  "logic_lines_non_catalog": 1242,
+  "theory_items_total": 20,
+  "theory_items_unique": 20,
+  "data_source": "synthetic",
+  "unique_analysis": {
+    "failure_conditions": {
+      "a_noiseless_or_newton2d_failed": true,
+      "b_merton_or_delta_failed": false,
+      "c_contraction_rate_failed": true,
+      "d_scale_invariance_violated": true
+    },
+    "grid_csv_gz_bytes": 11690328,
+    "grid_csv_gz_tracked": false,
+    "main_claim_failed": true,
+    "max_wilson_fail_frac": 0.0006572015344246726,
+    "mean_dd_slope": 1.0002986630827746,
+    "sets_total": 43200,
+    "total_noisy_fails": 14497,
+    "total_solves": 26827200
+  }
+}
