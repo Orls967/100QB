@@ -755,6 +755,11 @@
    "summary_en": "Lagom (Q23, full scale) in Python (numpy/scipy) evaluates Fernholz stochastic portfolio theory across 480 cells (R=500 paths/cell) for equal-weight and diversity-weighted portfolios against the market. Under mean reversion (kappa=0.15), EW grows +0.7498 above market (t=682.08), under momentum (kappa=-0.03) it drops -0.5744 (t=-32.85), symmetric GBM is neutral (t=2.80), and all 14/14 criteria pass.",
    "summary_id": "Lagom (Q23, skala penuh) dalam Python (numpy/scipy) menguji teori portofolio stokastik Fernholz pada 480 sel (R=500 lintasan/sel) untuk portofolio bobot sama dan bobot diversitas terhadap pasar. Pada pasar stabil (kappa=0,15) EW tumbuh +0,7498 di atas pasar, pada momentum (kappa=-0,03) turun -0,5744, GBM simetris netral (t=2,80), dan seluruh 14/14 kriteria tercapai.",
    "title_en": "Lagom: Fernholz Stochastic Portfolio Theory, Diversity Weights, and Relative Growth Sign (Python, Concept Q23)"
+  },
+  "022f": {
+   "summary_en": "Autarkeia (Q39, full scale) in zero-dependency TypeScript evaluates Redington immunization across 720 cells, 434,880 deterministic Nelson-Siegel shifts, and 720,000 Monte Carlo draws. Convex dominance holds exactly for wide barbells on parallel shifts (min -4.44e-16), slope shifts cause losses in 0.488 of cases, and 12/14 criteria pass while K10 and K12 fail honestly because detector accuracy at <=50bp (0.9597) is slightly below <=200bp (0.9656).",
+   "summary_id": "Autarkeia (Q39, skala penuh) dalam TypeScript tanpa dependensi menguji imunisasi Redington pada 720 sel, 434.880 guncangan Nelson-Siegel, dan 720.000 tarikan Monte Carlo. Dominansi konveks barbell lebar berlaku eksak pada pergeseran paralel, pergeseran kemiringan gagal pada fraksi 0,488, dan 12/14 kriteria tercapai sedangkan K10 dan K12 jujur belum tercapai karena akurasi <=50bp (0,9597) di bawah <=200bp (0,9656).",
+   "title_en": "Autarkeia: Redington Immunization, Convex Dominance, and Non-Parallel Curve Failures (TypeScript, Concept Q39)"
   }
  }
 }

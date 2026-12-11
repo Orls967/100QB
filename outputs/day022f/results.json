@@ -1,0 +1,377 @@
+{
+  "project": "day022f_autarkeia_immunization",
+  "concept": "Q39",
+  "data_source": "synthetic",
+  "seed": 2026121139,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "1fb4b84414175e9e6452f06fded5164e9b507f835b5be7e6b02fbfb786dc0bc4",
+  "grid_checksum_fnv1a": "c497b7625c1968cb",
+  "logic_lines_total": 1626,
+  "logic_lines_catalog": 0,
+  "logic_lines_non_catalog": 1626,
+  "theory_items_total": 22,
+  "theory_items_unique": 22,
+  "runtime": {
+    "language": "TypeScript",
+    "node_version": "v24.21.0",
+    "node_major": 24,
+    "arch": "arm64",
+    "workers": 2,
+    "peak_rss_bytes": 201097216,
+    "sim_seconds": 0.189,
+    "total_seconds": 2.288
+  },
+  "vacuous_flags": [],
+  "unique_section": {
+    "cells": 720,
+    "deterministic_scenarios": 434880,
+    "mc_draws_total": 720000,
+    "scenarios_csv_gz_bytes": 2385549,
+    "scenarios_csv_fnv1a": "3de88386a3a23b22",
+    "negative_rate_observed": true,
+    "crn_bit_ok": true,
+    "fail_conditions": {
+      "fail_a": false,
+      "fail_b": false,
+      "fail_c": true,
+      "fail_d": false
+    }
+  },
+  "anchors": [
+    {
+      "id": "A1_DurationConvexityFD",
+      "kind": "anchor",
+      "description": "Closed-form D & C vs central FD across 720 cells",
+      "anchor_value": 0,
+      "estimate": 5.257713419505296e-8,
+      "abs_error": 5.257713419505296e-8,
+      "tolerance": 0.00001,
+      "method": "analytic",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A2_AssetConstruction",
+      "kind": "anchor",
+      "description": "Max |PV_A-PV_L|/PV_L and |D_A-D_L| across 720 cells",
+      "anchor_value": 0,
+      "estimate": 3.552713678800501e-15,
+      "abs_error": 3.552713678800501e-15,
+      "tolerance": 1e-10,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A3_ConvexityVarIdentity",
+      "kind": "anchor",
+      "description": "C_A - C_L = Var_A(t) - Var_L(s) across 720 cells",
+      "anchor_value": 0,
+      "estimate": 1.1368683772161603e-13,
+      "abs_error": 1.1368683772161603e-13,
+      "tolerance": 1e-10,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A4_ZeroShockPlacebo",
+      "kind": "anchor",
+      "description": "S == 0 at zero shock across 720 cells",
+      "anchor_value": 0,
+      "estimate": 5.551115123125783e-16,
+      "abs_error": 5.551115123125783e-16,
+      "tolerance": 1e-14,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A5_TaylorRemainderBound",
+      "kind": "anchor",
+      "description": "Taylor 2nd-order bound violation <= 0 (|Delta|<=100bp)",
+      "anchor_value": 0,
+      "estimate": 5.551115123125783e-16,
+      "abs_error": 5.551115123125783e-16,
+      "tolerance": 1e-14,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A6_CashflowMatchingA5",
+      "kind": "anchor",
+      "description": "Max |S| for A5 across all 604 shocks and 144 cells",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A7_KrdPartitionIdentity",
+      "kind": "anchor",
+      "description": "sum_k KRD_k = D and sum_k h_k(t) = 1",
+      "anchor_value": 0,
+      "estimate": 1.7763568394002505e-15,
+      "abs_error": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A8_NelsonSiegelForward",
+      "kind": "anchor",
+      "description": "NS t->0 limit & analytic forward vs Simpson quadrature",
+      "anchor_value": 0,
+      "estimate": 5.060669244771887e-11,
+      "abs_error": 5.060669244771887e-11,
+      "tolerance": 1e-10,
+      "method": "independent_method",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A9_GeneratorCholeskyMC",
+      "kind": "anchor",
+      "description": "Cholesky ||LL^T - Sigma|| & MC mean within z_crit_A*SE",
+      "anchor_value": 0,
+      "estimate": 6.776263578034403e-21,
+      "abs_error": 6.776263578034403e-21,
+      "tolerance": 1e-14,
+      "method": "exact",
+      "passed": true,
+      "status": "tercapai"
+    },
+    {
+      "id": "A10_QuadraticPredictor",
+      "kind": "anchor",
+      "description": "Max |S - S_hat| for shocks <= 25bp across 720 cells",
+      "anchor_value": 0,
+      "estimate": 0.00009323552335046767,
+      "abs_error": 0.00009323552335046767,
+      "tolerance": 0.005,
+      "method": "analytic",
+      "passed": true,
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1_BarbellConvexDominance",
+      "description": "A3 min surplus_rel_par >= -1e-12 across 144 cells",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "min_par=-4.441e-16"
+    },
+    {
+      "id": "H2_BulletMinimal",
+      "description": "A1 <= 1e-12 & negative at +-100bp for L2..L4; 0 for L1",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "max_spread=4.441e-16"
+    },
+    {
+      "id": "H3_ConvexitySignMatch",
+      "description": "Sign at +-100bp matches sign(C_A-C_L) >= 98%",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "prop=0.9841 (496/504)"
+    },
+    {
+      "id": "H4_SlopeFailureA3",
+      "description": "A3 has both S<0 and S>0 on slope shocks across 144 cells",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "neg_frac in [0.488, 0.488]"
+    },
+    {
+      "id": "H5_CashflowMatchedImmune",
+      "description": "A5 |S| <= 1e-12 across all 144 cells & 604 shocks",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "max_s=0.000e+0"
+    },
+    {
+      "id": "H6_KrdDetectorAccuracy",
+      "description": "Detector acc >= 0.95 at <=100bp & acc50 >= acc200",
+      "passed": false,
+      "status": "belum tercapai",
+      "detail": "acc50=0.9597 acc100=0.9609 acc200=0.9656"
+    },
+    {
+      "id": "H7_McMeanSigns",
+      "description": "MC E[S|A3] > 0 & E[S|A1] < 0 at reference cell",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.000024193369056230634,
+      "t_stat": 18.341417365927825,
+      "cohen_d": 0.5800065439209792,
+      "detail": "tA3=18.34 tA1=-19.95"
+    },
+    {
+      "id": "H8_McNegProbOrder",
+      "description": "P(S<0|A1) > P(S<0|A3) on paired MC draws",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.025505892467242754,
+      "t_stat": 19.211246994368363,
+      "cohen_d": 0.60751297194268,
+      "detail": "pA1=0.763 pA3=0.273"
+    },
+    {
+      "id": "H9_McRiskReward",
+      "description": "sd(S|A3) > sd(S|A1) on paired MC draws",
+      "passed": true,
+      "status": "tercapai",
+      "se": 0.00002191726562223919,
+      "t_stat": 8.964908129138847,
+      "cohen_d": 0.2834952870223768,
+      "detail": "sdA3=0.01405 sdA1=0.00077"
+    },
+    {
+      "id": "H10_PlaceboMatched",
+      "description": "(L1, A1) S==0 across 36 cells & zero shock S==0 across 720 cells",
+      "passed": true,
+      "status": "tercapai",
+      "detail": "max_l1a1=0.000e+0 max_zero=5.551e-16"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 12,
+    "sebagian": 0,
+    "belum_tercapai": 2,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01_GridVolume",
+      "description": "720 cells, 434880 scenarios, 720000 MC, bounds ok",
+      "status": "tercapai",
+      "measured": "cells=720 sc=434880 bounds=ok",
+      "threshold": "cells=720 sc=434880 bounds=ok"
+    },
+    {
+      "id": "K02_Anchors_A1_A2_A3",
+      "description": "Duration/convexity FD, asset construction, convexity identity",
+      "status": "tercapai",
+      "measured": "a1=true a2=true a3=true",
+      "threshold": "A1,A2,A3 pass",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.1368683772161603e-13,
+      "abs_error": 1.1368683772161603e-13,
+      "tolerance": 1e-10,
+      "method": "exact"
+    },
+    {
+      "id": "K03_Anchors_A4_A5",
+      "description": "Zero shock & Taylor 2nd-order remainder bound",
+      "status": "tercapai",
+      "measured": "a4=true a5=true",
+      "threshold": "A4,A5 pass",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 5.551115123125783e-16,
+      "abs_error": 5.551115123125783e-16,
+      "tolerance": 1e-14,
+      "method": "exact"
+    },
+    {
+      "id": "K04_Anchors_A6_A7",
+      "description": "Cashflow matching A5 & KRD partition identity",
+      "status": "tercapai",
+      "measured": "a6=true a7=true",
+      "threshold": "A6,A7 pass",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K05_Anchors_A8_A9_A10",
+      "description": "NS forward, Cholesky/MC generator, quadratic predictor",
+      "status": "tercapai",
+      "measured": "a8=true a9=true a10=true",
+      "threshold": "A8,A9,A10 pass",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.00009323552335046767,
+      "abs_error": 0.00009323552335046767,
+      "tolerance": 0.005,
+      "method": "analytic"
+    },
+    {
+      "id": "K06_H1ConvexDominance",
+      "description": "H1 wide barbell A3 parallel convex dominance",
+      "status": "tercapai",
+      "measured": "min_par=-4.441e-16",
+      "threshold": "min_par >= -1e-12"
+    },
+    {
+      "id": "K07_H2H10BulletPlacebo",
+      "description": "H2 bullet A1 minimal & H10 placebo (L1, A1)",
+      "status": "tercapai",
+      "measured": "h2=true h10=true",
+      "threshold": "H2,H10 pass"
+    },
+    {
+      "id": "K08_H3ConvexitySign",
+      "description": "H3 parallel +-100bp sign matches convexity gap >= 98%",
+      "status": "tercapai",
+      "measured": "prop=0.9841 (496/504)",
+      "threshold": "prop >= 0.98"
+    },
+    {
+      "id": "K09_H4SlopeFailure",
+      "description": "H4 A3 fails on slope shifts across 144 cells",
+      "status": "tercapai",
+      "measured": "neg_frac in [0.488, 0.488]",
+      "threshold": "neg_frac in (0,1)"
+    },
+    {
+      "id": "K10_H5H6MatchedDetector",
+      "description": "H5 A5 immune & H6 KRD detector accuracy >= 0.95",
+      "status": "belum tercapai",
+      "measured": "h5=true acc50=0.9597 acc100=0.9609 acc200=0.9656",
+      "threshold": "H5 pass & acc>=0.95"
+    },
+    {
+      "id": "K11_H7H8H9MonteCarlo",
+      "description": "MC mean signs, negative prob, and risk-reward",
+      "status": "tercapai",
+      "measured": "h7=true h8=true h9=true",
+      "threshold": "H7,H8,H9 pass"
+    },
+    {
+      "id": "K12_UniqueSection",
+      "description": "720-cell map & fail conditions (a)-(d) false",
+      "status": "belum tercapai",
+      "measured": "fail_a=false fail_b=false fail_c=true fail_d=false",
+      "threshold": "all fail_cond=false"
+    },
+    {
+      "id": "K13_VacuousDetector",
+      "description": "Vacuous detector 3/3 probes & vacuous_flags check",
+      "status": "tercapai",
+      "measured": "probes=3/3 flags=0",
+      "threshold": "probes=3/3 flags=0"
+    },
+    {
+      "id": "K14_DeterminismIntegrity",
+      "description": "2x run parity, 1v4 parity, SPEC sha256, tsc clean, <=60 files",
+      "status": "tercapai",
+      "measured": "run_eq=true p1v4=true sha=64 tsc=true files=19",
+      "threshold": "all true & files<=60"
+    }
+  ]
+}

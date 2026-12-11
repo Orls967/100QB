@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022f] — 2026-12-11
+
+### Ringkasan Sesi 22f — `Autarkeia` (`day022f_autarkeia_immunization`, Konsep Q39, Quant Penuh)
+
+- **Proyek:** `projects/typescript/day022f_autarkeia_immunization` (TypeScript `Node v24.21.0`, `0` dependensi runtime, `"strict": true`, `logic_lines_total = 1.626`, `catalog = 0`, `non_catalog = 1.626` di luar `tests/`, `theory_items_total = theory_items_unique = 22`, `1` `test(` di `tests/selftest.test.ts`, `19` berkas terlacak, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022f/results.json`):** `720` sel, `434.880` skenario deterministik (`scenarios.csv.gz` `2,39 MB`, FNV-1a `3de88386a3a23b22`), `720.000` tarikan MC, `seed = 2026121139`, `2,29 dtk` (`2` worker, RSS `191,8 MiB`), `spec_sha256 = 1fb4b84414175e9e6452f06fded5164e9b507f835b5be7e6b02fbfb786dc0bc4`, `grid_checksum_fnv1a = c497b7625c1968cb` (identik 2× full run; paritas worker `1/2/4/8` = `91318f842c88856e`).
+- **Kriteria (`criteria_summary`):** **`12/14` `tercapai`**, **`2/14` `belum tercapai`** (`K10` dan `K12` karena `H6`: akurasi detektor `KRD` pada `<= 100bp` mencapai `0,9609 >= 0,95`, namun `acc50 = 0,9597 < acc200 = 0,9656`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Jangkar `A1`–`A10` (`10/10` `tercapai`), `0` pelanggaran standar dan `0` peringatan duplikasi teori.
+
+---
+
 ## [day022e] — 2026-12-11
 
 ### Ringkasan Sesi 22e — `Lagom` (`day022e_lagom_spt`, Konsep Q23, Quant Penuh)
