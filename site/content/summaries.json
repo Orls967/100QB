@@ -785,6 +785,11 @@
    "summary_en": "Forum (Q30, full scale) in zero-dependency Go verifies the LMSR prediction market maker across 2,304 cells and 2,304,000 paths in 5.06s. Worst-case loss never exceeds b ln(1/p0_i) (0 violations, extreme tightness >= 0.9999999956), identity (2.27e-13), path independence (2.27e-13), b-scale invariance (7.11e-15), and Gibbs inequality all hold (12/14 passed), while K09 (H6 CRN 184/192) and K10 (H8 8 ties at n=2) are honestly unmet.",
    "summary_id": "Forum (Q30, skala penuh) dalam Go stdlib murni menguji pembuat pasar LMSR pada 2.304 sel dan 2.304.000 lintasan dalam 5,06 dtk. Batas kerugian b ln(1/p0_i) tak pernah dilanggar (0 pelanggaran, ketatnya ekstrem >= 0,9999999956), identitas (2,27e-13), independensi lintasan (2,27e-13), skala b (7,11e-15), dan Gibbs seluruhnya berlaku (12/14 tercapai), sementara K09 (H6 CRN 184/192) dan K10 (H8 8 seri di n=2) jujur belum tercapai.",
    "title_en": "Forum: LMSR Prediction Market Maker, Worst-Case Loss b ln n, and KL Divergence Identity (Go, Concept Q30)"
+  },
+  "023a": {
+   "summary_en": "Pnyx (Q31, full scale) in zero-dependency Go verifies first-price IPV auction BNE b(v)=kappa*v and revenue equivalence (err 1.25e-11) across 896 cells and 2,688 damped best-response runs (9.92s). Undamped lambda=1 oscillates on fraction 0.9167 of n>=3 runs while lambda=0.02 settles on all 240 runs with n*alpha<15 (0.8620 overall), yielding 11/14 criteria passed while K06 (H1), K10 (H9 random-start cycles), and K12 remain honestly unmet.",
+   "summary_id": "Pnyx (Q31, skala penuh) dalam Go stdlib murni memverifikasi BNE lelang harga pertama b(v)=kappa*v dan kesetaraan pendapatan (galat 1,25e-11) pada 896 sel dan 2.688 run respons terbaik diredam (9,92 dtk). Tanpa peredam lambda=1 berosilasi di fraksi 0,9167 run n>=3 sementara lambda=0,02 menetap di seluruh 240 run n*alpha<15 (0,8620 total), memberi 11/14 kriteria tercapai sedangkan K06 (H1), K10 (H9 siklus titik awal acak), dan K12 jujur belum tercapai.",
+   "title_en": "Pnyx: First-Price Auctions, Closed-Form Bayes-Nash Equilibrium, and Best-Response Dynamics Convergence Failure (Go, Concept Q31)"
   }
  }
 }
