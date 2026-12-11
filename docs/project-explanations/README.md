@@ -159,6 +159,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `22e` (`day022e`) | `konsep Q23` | `quant` | `python` | [Lagom: Teori Portofolio Stokastik Fernholz, Bobot Diversitas, dan Tanda Pertumbuhan Relatif terhadap Pasar (Python, Penuh, 480 Sel, 14/14 Tercapai)](day022e_quant_lagom-spt.md) |
 | `22f` (`day022f`) | `konsep Q39` | `quant` | `typescript` | [Autarkeia: Imunisasi Redington, Dominansi Konveks, dan Kegagalan pada Pergeseran Kurva Non-Paralel (TypeScript, Penuh, 720 Sel, 12/14 Tercapai, 2 Belum)](day022f_quant_autarkeia-immunization.md) |
 | `22g` (`day022g`) | `konsep Q34` | `quant` | `go` | [Tanomoshi: Migrasi Kredit, Embeddability Generator Markov, dan Kegagalan Estimasi Kohort Berhingga (Go, Penuh, 768 Sel, 9/14 Tercapai, 5 Belum)](day022g_quant_tanomoshi-migration.md) |
+| `22h` (`day022h`) | `konsep Q38` | `quant` | `typescript` | [Dehesa: Penghalang Dividen Optimal de Finetti pada Proses Cramér–Lundberg (TypeScript, Penuh, 720 Set, 12/14 Tercapai, 2 Belum)](day022h_quant_dehesa-definetti.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

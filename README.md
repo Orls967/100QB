@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 161/200 sesi (80%)** · quant: 68 · sim: 93
+**Progres: 162/200 sesi (81%)** · quant: 69 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -229,6 +229,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 22e | 159 | `quant` | `python` | Lagom: Teori Portofolio Stokastik, Bobot Diversitas, dan Tanda Pertumbuhan Relatif terhadap Pasar | 2026-12-11 | [day022e_lagom_spt](projects/python/day022e_lagom_spt) |
 | 22f | 160 | `quant` | `typescript` | Autarkeia: Imunisasi Redington, Dominansi Konveks, dan Kegagalan pada Pergeseran Kurva Non-Paralel | 2026-12-11 | [day022f_autarkeia_immunization](projects/typescript/day022f_autarkeia_immunization) |
 | 22g | 161 | `quant` | `go` | Tanomoshi: Migrasi Kredit, Embeddability Generator Markov, dan Kegagalan Estimasi Kohort Berhingga | 2026-12-11 | [day022g_tanomoshi_migration](projects/go/day022g_tanomoshi_migration) |
+| 22h | 162 | `quant` | `typescript` | Dehesa: Penghalang Dividen Optimal de Finetti, Bentuk Tertutup Klaim Eksponensial, dan Kegagalan Optimalitas pada Sudut | 2026-12-11 | [day022h_dehesa_definetti](projects/typescript/day022h_dehesa_definetti) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

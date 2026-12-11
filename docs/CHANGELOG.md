@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022h] — 2026-12-11
+
+### Ringkasan Sesi 22h — `Dehesa` (`day022h_dehesa_definetti`, Konsep Q38, Quant Penuh)
+
+- **Proyek:** `projects/typescript/day022h_dehesa_definetti` (TypeScript `Node v24.21.0`, `arm64`, `"strict": true`, `0` dependensi runtime, `logic_lines_total = 1.301`, `catalog = 52`, `non_catalog = 1.249`, `theory_items_total = theory_items_unique = 20`, `1` `test(` di `tests/selftest.test.ts`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022h/results.json`):** `720` set, `922.320` evaluasi permukaan nilai (`value_surface.csv.gz` `8.019.906` byte, FNV-1a `01bea919d811825c`), `seed = 2026121138`, `3,860 dtk` (`2` worker, RSS `216,69 MB`), `spec_sha256 = e46e13cd02c4fa2587d56d11492c6b8baabb37291ac06efcd9c8b9352691ad04`, `grid_checksum_fnv1a = 42cd668aa4bbcb92` (identik 2× full run; paritas worker `1/2/4/8` = `e89194165d5857ff`).
+- **Kriteria (`criteria_summary`):** **`12/14` `tercapai`**, **`2/14` `belum tercapai`** (`K05` karena `A9 = 1,0000000000000025e-6` melampaui `1e-6` sebesar `2,5e-21` akibat pembulatan `float64`; `K08` karena `H5 = 0,7667` non-monoton terhadap `theta` pada `delta` kecil), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`.
+
+---
+
 ## [day022g] — 2026-12-11
 
 ### Ringkasan Sesi 22g — `Tanomoshi` (`day022g_tanomoshi_migration`, Konsep Q34, Quant Penuh)

@@ -1,0 +1,395 @@
+{
+  "project": "Dehesa (day022h, Q38)",
+  "seed": 2026121138,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "e46e13cd02c4fa2587d56d11492c6b8baabb37291ac06efcd9c8b9352691ad04",
+  "grid_checksum_fnv1a": "42cd668aa4bbcb92",
+  "anchors": [
+    {
+      "id": "A1",
+      "description": "V(0;0) = c/(lambda+delta) across 720 sets",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "description": "Vieta root identities across 720 sets",
+      "anchor_value": 0,
+      "estimate": 6.661338147750939e-16,
+      "abs_error": 6.661338147750939e-16,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "description": "Boundary conditions across (720 x 61) barriers",
+      "anchor_value": 0,
+      "estimate": 3.48622635577045e-13,
+      "abs_error": 3.48622635577045e-13,
+      "tolerance": 1e-9,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "description": "Integro-differential residual via 2000-step Simpson",
+      "anchor_value": 0,
+      "estimate": 1.1016028213340771e-10,
+      "abs_error": 1.1016028213340771e-10,
+      "tolerance": 1e-7,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "description": "RK4 ODE vs closed-form across 922,320 points",
+      "anchor_value": 0,
+      "estimate": 2.298161660974074e-14,
+      "abs_error": 2.298161660974074e-14,
+      "tolerance": 1e-8,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "description": "Linearity V(x;b) = x-b+V(b;b) for x > b",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "description": "Limit lambda->0 (1e-9) vs deterministic annuity",
+      "anchor_value": 0,
+      "estimate": 8.105361017626206e-9,
+      "abs_error": 8.105361017626206e-9,
+      "tolerance": 0.000001,
+      "method": "analytic",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "description": "Exponential sampler mean/variance max |z|",
+      "anchor_value": 0,
+      "estimate": 1.2913485181269533,
+      "abs_error": 1.2913485181269533,
+      "tolerance": 2.7343687815001805,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "description": "MC truncation remainder c*exp(-delta*T)/delta <= 1e-6",
+      "anchor_value": 0,
+      "estimate": 0.0000010000000000000025,
+      "abs_error": 0.0000010000000000000025,
+      "tolerance": 0.000001,
+      "method": "analytic",
+      "status": "belum tercapai"
+    },
+    {
+      "id": "A10",
+      "description": "PRNG fixed vector & CRN determinism",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "V(x_i; b*) >= V(x_i; b_j) - 1e-12 across 720 sets",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "Smooth-fit V''(b*;b*)=0 & unique sign change",
+      "stat_type": "exact_bound",
+      "measured": {
+        "max_resid": 1.2594246831041942e-16,
+        "violations": 0
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "Corner b*=0 iff q<=1 & V(0;0)=c/(lambda+delta)",
+      "stat_type": "exact_count",
+      "measured": {
+        "violations": 0,
+        "corner_sets": 237
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "b* nonincreasing in delta across 72 groups",
+      "stat_type": "proportion",
+      "measured": 1,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "b* nondecreasing in theta across 90 groups",
+      "stat_type": "proportion",
+      "measured": 0.7666666666666667,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "V(x;b*) increasing in x & bounded in [c/(lambda+delta), c/delta]",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "MC agreement |mc_z| <= z_crit on >= 98% of b*>0 sets",
+      "stat_type": "proportion",
+      "measured": {
+        "prop": 0.9855072463768116,
+        "agree": 476,
+        "total_b_pos": 483
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "REF (R=20000 CRN): V_hat(b*) > V_hat(b*/2) and V_hat(2b*)",
+      "stat_type": "paired_t",
+      "measured": {
+        "v_opt": 2.2559489608393504,
+        "v_half": 2.221306180079211,
+        "v_double": 2.1293535514321964,
+        "t1": 2.953526355968456,
+        "t2": 10.477086517562448
+      },
+      "t_stat": 2.953526355968456,
+      "z_crit": 2.8070337676771886,
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "V(x; b*) >= V(x; 0) - 1e-12 across 720 sets",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Scale invariance kappa in {2, 0.5} rel_err <= 1e-9",
+      "stat_type": "exact_bound",
+      "measured": {
+        "max_rel_err": 0,
+        "violations": 0
+      },
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 12,
+    "sebagian": 0,
+    "belum_tercapai": 2,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": {
+        "sets": 720,
+        "surface_points": 922320
+      },
+      "threshold": "720 sets, 922320 points"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": {
+        "A1": 0,
+        "A2": 6.661338147750939e-16,
+        "A3": 3.48622635577045e-13
+      },
+      "threshold": "A1<=1e-12, A2<=1e-12, A3<=1e-9",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.48622635577045e-13,
+      "abs_error": 3.48622635577045e-13,
+      "tolerance": 1e-9,
+      "method": "exact"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": {
+        "A4": 1.1016028213340771e-10,
+        "A5": 2.298161660974074e-14
+      },
+      "threshold": "A4<=1e-7, A5<=1e-8",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.298161660974074e-14,
+      "abs_error": 2.298161660974074e-14,
+      "tolerance": 1e-8,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": {
+        "A6": 0,
+        "A7": 8.105361017626206e-9
+      },
+      "threshold": "A6<=1e-12, A7<=1e-6",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 8.105361017626206e-9,
+      "abs_error": 8.105361017626206e-9,
+      "tolerance": 0.000001,
+      "method": "analytic"
+    },
+    {
+      "id": "K05",
+      "status": "belum tercapai",
+      "measured": {
+        "A8_max_z": 1.2913485181269533,
+        "A9": 0.0000010000000000000025,
+        "A10": 0
+      },
+      "threshold": "A8<=z_crit_A, A9<=1e-6, A10==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.0000010000000000000025,
+      "abs_error": 0.0000010000000000000025,
+      "tolerance": 0.000001,
+      "method": "analytic"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": 0,
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": {
+        "H2_viol": 0,
+        "H3_viol": 0
+      },
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K08",
+      "status": "belum tercapai",
+      "measured": {
+        "H4_prop": 1,
+        "H5_prop": 0.7666666666666667
+      },
+      "threshold": "1.0 and 1.0"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": {
+        "H6_viol": 0,
+        "H9_viol": 0
+      },
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": {
+        "H7_prop": 0.9855072463768116,
+        "H8_status": "tercapai"
+      },
+      "threshold": "H7>=0.98 & H8 pass"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": {
+        "H10_max_err": 0,
+        "A10": 0
+      },
+      "threshold": "H10<=1e-9 & CRN==0"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": {
+        "main_claim_failed": false,
+        "corner_sets": 237
+      },
+      "threshold": "720 sets & no failure condition"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": {
+        "detector_3_probes": true,
+        "vacuous_count": 0
+      },
+      "threshold": "3-probe detector true"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": {
+        "worker_1_vs_4_parity": true,
+        "spec_sha_match": true
+      },
+      "threshold": "parity & spec_sha256 match"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 3.8602090839999996,
+    "peak_rss_mb": 216.6875,
+    "node_version": "v24.21.0",
+    "node_major_version": 24,
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1301,
+  "logic_lines_catalog": 52,
+  "logic_lines_non_catalog": 1249,
+  "theory_items_total": 20,
+  "theory_items_unique": 20,
+  "data_source": "synthetic",
+  "unique_analysis": {
+    "sets_total": 720,
+    "corner_sets": 237,
+    "non_corner_sets": 483,
+    "mean_delay_gain": 18.53755337166566,
+    "max_delay_gain": 1246.8868833139563,
+    "value_surface_rows": 922320,
+    "value_surface_gz_bytes": 8019906,
+    "value_surface_fnv1a": "01bea919d811825c",
+    "failure_conditions": {
+      "a_bc_or_ode_failed": false,
+      "b_not_grid_optimal": false,
+      "c_smoothfit_or_corner_inconsistent": false,
+      "d_scale_invariance_violated": false
+    },
+    "main_claim_failed": false
+  }
+}

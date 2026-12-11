@@ -765,6 +765,11 @@
    "summary_en": "Tanomoshi (Q34, full scale) in zero-dependency Go evaluates Markov generator embeddability across 768 cohort cells (230,400 estimated matrices) and 53,361 3x3 lattice matrices. Interior jump families recover embeddability above N* (2,500/10,000/25,000 for G2, h=1, dscale=3, K=4/6/8), whereas boundary families G1/G4 fail at fraction ~1.0 even at N=1,000,000; 9/14 criteria pass and det<=0 catches only fraction 0.0616 of failures.",
    "summary_id": "Tanomoshi (Q34, skala penuh) dalam Go stdlib murni menguji embeddability generator Markov pada 768 sel kohort (230.400 matriks estimasi) dan 53.361 matriks kisi 3x3. Keluarga lompatan jauh pulih di atas N*, sedangkan keluarga batas G1/G4 gagal pada fraksi ~1,0 bahkan di N=1.000.000; 9/14 kriteria tercapai dan det<=0 hanya menangkap fraksi 0,0616 kegagalan.",
    "title_en": "Tanomoshi: Credit Migration, Markov Generator Embeddability, and Finite-Cohort Estimation Failures (Go, Concept Q34)"
+  },
+  "022h": {
+   "summary_en": "Dehesa (Q38, full scale) in zero-dependency TypeScript solves de Finetti's optimal dividend barrier problem across 720 parameter sets and 922,320 value evaluations (closed-form vs RK4 ODE, max rel err 2.30e-14). Smooth-fit barrier b* maximizes value across all grids (237 corner sets b*=0), Monte Carlo agrees on fraction 0.9855, and 12/14 criteria pass while K05 (A9 float64 ULP 2.5e-21) and K08 (H5 non-monotonicity in theta, 0.7667) are reported unmet.",
+   "summary_id": "Dehesa (Q38, skala penuh) dalam TypeScript tanpa dependensi menyelesaikan masalah penghalang dividen optimal de Finetti pada 720 set parameter dan 922.320 titik nilai (tertutup vs ODE RK4, galat maks 2,30e-14). Penghalang smooth-fit b* memaksimumkan nilai di seluruh grid (237 set sudut b*=0), Monte Carlo sepakat pada fraksi 0,9855, dan 12/14 kriteria tercapai sedangkan K05 (A9 ULP 2,5e-21) dan K08 (H5 non-monoton terhadap theta, 0,7667) dilaporkan belum tercapai.",
+   "title_en": "Dehesa: de Finetti Optimal Dividend Barrier, Exponential Claims Closed-Form, and Corner Collapse (TypeScript, Concept Q38)"
   }
  }
 }
