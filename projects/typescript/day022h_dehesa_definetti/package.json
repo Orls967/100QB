@@ -1,0 +1,21 @@
+{
+  "name": "day022h_dehesa_definetti",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/selftest.test.js",
+    "small": "node dist/src/main.js --mode small --workers 2 --out out",
+    "run": "node dist/src/main.js --mode full --workers 2 --out ../../../outputs/day022h",
+    "verify": "npm test && node dist/src/main.js --check-parity"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "typescript": "5.8.2"
+  }
+}
