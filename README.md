@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 164/200 sesi (82%)** · quant: 71 · sim: 93
+**Progres: 165/200 sesi (82%)** · quant: 72 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -232,6 +232,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 22h | 162 | `quant` | `typescript` | Dehesa: Penghalang Dividen Optimal de Finetti, Bentuk Tertutup Klaim Eksponensial, dan Kegagalan Optimalitas pada Sudut | 2026-12-11 | [day022h_dehesa_definetti](projects/typescript/day022h_dehesa_definetti) |
 | 22i | 163 | `quant` | `go` | Hyangyak: Jarak ke Gagal Bayar Merton/KMV, Titik Tetap Volatilitas Aset, dan Perambatan Galat Pengukuran | 2026-12-11 | [day022i_hyangyak_kmv](projects/go/day022i_hyangyak_kmv) |
 | 22j | 164 | `quant` | `go` | Piaohao: Run Bank Diamond–Dybvig, Pohon Klasifikasi Ekuilibrium, dan Ambang Sunspot | 2026-12-11 | [day022j_piaohao_diamond](projects/go/day022j_piaohao_diamond) |
+| 22k | 165 | `quant` | `go` | Forum: Pembuat Pasar LMSR, Kerugian Terburuk b ln n, dan Identitas Kerugian Harapan terhadap Divergensi KL | 2026-12-11 | [day022k_forum_lmsr](projects/go/day022k_forum_lmsr) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

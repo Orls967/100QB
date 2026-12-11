@@ -780,6 +780,11 @@
    "summary_en": "Piaohao (Q32, full scale) in zero-dependency Go models Diamond-Dybvig bank runs across 9,801 contracts, 117,612 configurations, and 58,806 sunspot cases with 24 tracked decision branches. Count classification matches full 2^n enumeration identically for N<=8 (0 mismatches), strict run equilibria appear in fraction 0.9653 of configs, H8 sunspot monotonicity passes 1,672/1,672 groups (K09 met), and 13/14 criteria pass while K08 (H7 at W=0, n_e=0) remains honestly unmet.",
    "summary_id": "Piaohao (Q32, skala penuh) dalam Go stdlib murni memodelkan run bank Diamond-Dybvig pada 9.801 kontrak, 117.612 konfigurasi, dan 58.806 kasus sunspot dengan 24 cabang keputusan terlacak. Klasifikasi hitungan cocok eksak dengan enumerasi penuh 2^n untuk N<=8, ekuilibrium run ketat hadir pada fraksi 0,9653, monotonitas sunspot H8 lulus 1.672/1.672 kelompok (K09 tercapai), dan 13/14 kriteria tercapai sedangkan K08 (H7 pada W=0, n_e=0) tetap jujur belum tercapai.",
    "title_en": "Piaohao: Diamond-Dybvig Bank Runs, Branching Equilibrium Tree, and Sunspot Thresholds (Go, Concept Q32)"
+  },
+  "022k": {
+   "summary_en": "Forum (Q30, full scale) in zero-dependency Go verifies the LMSR prediction market maker across 2,304 cells and 2,304,000 paths in 5.06s. Worst-case loss never exceeds b ln(1/p0_i) (0 violations, extreme tightness >= 0.9999999956), identity (2.27e-13), path independence (2.27e-13), b-scale invariance (7.11e-15), and Gibbs inequality all hold (12/14 passed), while K09 (H6 CRN 184/192) and K10 (H8 8 ties at n=2) are honestly unmet.",
+   "summary_id": "Forum (Q30, skala penuh) dalam Go stdlib murni menguji pembuat pasar LMSR pada 2.304 sel dan 2.304.000 lintasan dalam 5,06 dtk. Batas kerugian b ln(1/p0_i) tak pernah dilanggar (0 pelanggaran, ketatnya ekstrem >= 0,9999999956), identitas (2,27e-13), independensi lintasan (2,27e-13), skala b (7,11e-15), dan Gibbs seluruhnya berlaku (12/14 tercapai), sementara K09 (H6 CRN 184/192) dan K10 (H8 8 seri di n=2) jujur belum tercapai.",
+   "title_en": "Forum: LMSR Prediction Market Maker, Worst-Case Loss b ln n, and KL Divergence Identity (Go, Concept Q30)"
   }
  }
 }

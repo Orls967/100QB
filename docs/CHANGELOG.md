@@ -3,6 +3,17 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022k] — 2026-12-11
+
+### Ringkasan Sesi 22k — `Forum` (`day022k_forum_lmsr`, Konsep Q30, Quant Penuh) & Perbaikan Sesi `22d`–`22j`
+
+- **Bagian B (Perbaikan, Optimasi, dan Penyesuaian `22d`–`22j`, dicatat di `docs/analisis/day022_fixes.md`):** Memperbaiki logaritma matriks Denman–Beavers bentuk produk + pivot penuh di `day022g` (`9/14 -> 12/14`), stabilisasi `erfcx` domain-log + Newton 2D + `diagnostics.json` + optimasi `80,21 s -> 36,75 s` di `day022i` (`8/14 -> 9/14`), arah ketidaksamaan `H8` (`0 -> 1,0`) dan `git mv` berkas penjelasan `22i`/`22j` di `day022j` (`12/14 -> 13/14`), margin aman $T$ untuk `A9` di `day022h` (`12/14 -> 13/14`), stabilisasi Silverstein `A11` + `find_cell` `H12` + optimasi `4x4`/Ziggurat `155,40 s (8w) -> 110,35 s (4w)` di `day022d` (`7/14`, `1` `hampa`), koreksi kondisi gagal `K12` di `day022f` (`12/14 -> 13/14`), serta sinkronisasi jumlah berkas di `day022e` (`14/14`). Seluruh `spec_sha256` tetap utuh.
+- **Bagian A — Proyek Baru:** `projects/go/day022k_forum_lmsr` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.920`, `catalog = 53`, `non_catalog = 1.867`, `theory_items_total = theory_items_unique = 22`, `1` `TestForumSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022k/results.json`):** `2.304` sel, `2.304.000` lintasan (`grid.csv.gz` `109.310` byte, terlacak), `seed = 2026121130`, `5,061 dtk` (`2` worker, RSS `12,59 MB`), `spec_sha256 = 625a78172bef8a4558eb11a5182e432fa0a499722055fd4882ead82e603f62a1`, `grid_checksum_fnv1a = 449105f8fe567dd2` (identik 2× full run; paritas worker `1/2/4/8` in-run `286d063becc38d6b`, CLI `bb1db92dc65156b9`).
+- **Kriteria (`criteria_summary`):** **`12/14` `tercapai`**, **`2/14` `belum tercapai`** (`K09` pada `H6` `184/192 = 0,9583 < 0,98` akibat kopling CRN 1 dari 24 aliran acak `(n=6, alpha=0,3)` lintas 8 nilai $b$; `K10` pada `H8` dengan `8` seri eksak pada $n=2$ karena prior `spike == uniform`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Seluruh `10/10` jangkar dan seluruh syarat utama LMSR (`H1`–`H5`, `H7`, `H9`, `H10`, `K12`) `tercapai`.
+
+---
+
 ## [day022j] — 2026-12-11
 
 ### Ringkasan Sesi 22j — `Piaohao` (`day022j_piaohao_diamond`, Konsep Q32, Quant Penuh)
