@@ -3,6 +3,14 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day023a] — 2026-12-12
+
+### Bagian B — Audit Ulang, Uji Regresi, dan Penyesuaian Sesi `22a`–`22k`
+
+- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 2):** Verifikasi `G-01` (`day022k`: Welford SE identik `2,95e-17`, `z = -2,8085` vs `2,807034`, uji `R=100.000` `z = +0,7868`; `H8` `8/192` terdegenerasi `n=2` `spike==uniform`), `G-02` (`day022i`: `0` pelanggaran `A4` pada `43.092` set konvergen; uji regresi `200.000` penyelesaian pada `2.000` set tetap membuktikan `0` regresi sejati dan `220/220` `oldConvNewFail` adalah konvergensi palsu kode lama; 2 set `H10` diidentifikasi `L28_S01_T00_R02` & `L28_S01_T00_R03`), `G-03` (`5/5` reproduksi penuh `22g`–`22k` identik bit-demi-bit), `G-04`/`G-05` (`11/11` proyek `22a`–`22k` `0` pelanggaran standar & dokumen sinkron), `G-06` (profil CPU `22i` `81,9%` panggilan IEEE-754), dan `G-07` (koreksi 2 pembulatan `0,01 s` di `day022_fixes.md`). Seluruh `spec_sha256` tetap utuh.
+
+---
+
 ## [day022k] — 2026-12-11
 
 ### Ringkasan Sesi 22k — `Forum` (`day022k_forum_lmsr`, Konsep Q30, Quant Penuh) & Perbaikan Sesi `22d`–`22j`
