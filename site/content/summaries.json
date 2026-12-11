@@ -775,6 +775,11 @@
    "summary_en": "Hyangyak (Q35, full scale) in zero-dependency Go runs 26,827,200 Merton/KMV fixed-point solves across 43,200 parameter sets in 80.21s on 4 workers. Measurement noise propagates linearly to distance-to-default (mean log-log slope 1.0003, fraction 0.9983 in [0.85, 1.15]) and unbiasedly (fraction 0.9919); 8/14 criteria pass while 108 deep-OTM sets and non-monotonicity in sigma_V/T for L<1 leave 6 criteria honestly unmet.",
    "summary_id": "Hyangyak (Q35, skala penuh) dalam Go stdlib murni menjalankan 26.827.200 penyelesaian titik tetap Merton/KMV pada 43.200 set parameter dalam 80,21 dtk pada 4 worker. Derau pengukuran merambat linier ke jarak ke gagal bayar (kemiringan rata-rata 1,0003, fraksi 0,9983 di [0,85; 1,15]) dan tak bias (fraksi 0,9919); 8/14 kriteria tercapai sedangkan 108 set deep-OTM serta non-monotonitas sigma_V/T pada L<1 membuat 6 kriteria jujur belum tercapai.",
    "title_en": "Hyangyak: Merton/KMV Distance-to-Default, Asset Volatility Fixed-Point Iteration, and Error Propagation (Go, Concept Q35)"
+  },
+  "022j": {
+   "summary_en": "Piaohao (Q32, full scale) in zero-dependency Go models Diamond-Dybvig bank runs across 9,801 contracts, 117,612 configurations, and 58,806 sunspot cases with 24 tracked decision branches. Count classification matches full 2^n enumeration identically for N<=8 (0 mismatches), strict run equilibria appear in fraction 0.9653 of configs, 22,669 sunspot cases yield S_THRESH (mean s*=0.6443), and 12/14 criteria pass.",
+   "summary_id": "Piaohao (Q32, skala penuh) dalam Go stdlib murni memodelkan run bank Diamond-Dybvig pada 9.801 kontrak, 117.612 konfigurasi, dan 58.806 kasus sunspot dengan 24 cabang keputusan terlacak. Klasifikasi hitungan cocok eksak dengan enumerasi penuh 2^n untuk N<=8, ekuilibrium run ketat hadir pada fraksi 0,9653, 22.669 kasus memberi ambang S_THRESH (rata-rata s*=0,6443), dan 12/14 kriteria tercapai.",
+   "title_en": "Piaohao: Diamond-Dybvig Bank Runs, Branching Equilibrium Tree, and Sunspot Thresholds (Go, Concept Q32)"
   }
  }
 }

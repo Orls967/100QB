@@ -1,0 +1,545 @@
+{
+  "project": "Piaohao (day022j, Q32)",
+  "seed": 2026121132,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "2e700696c16ea6e9382a3d3472a5801fc3a0bb1db47ae1de550ca2599f239880",
+  "grid_checksum_fnv1a": "ef1071e8b7460799",
+  "anchors": [
+    {
+      "id": "A1",
+      "description": "Capacity W vs integer method across 9,801 cells",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "description": "Payoff hand table (40 cases)",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "description": "Count vs 2^{n_p} enumeration (N\u003c=8) mismatches",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "description": "Closed-form run/no-run weak eq agreement mismatches",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "analytic",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "description": "Mixed roots |g(q*)| \u0026 sign-change match",
+      "anchor_value": 0,
+      "estimate": 4.004510864772332e-15,
+      "abs_error": 4.004510864772332e-15,
+      "tolerance": 1e-9,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "description": "Ex-ante sum P(n_e)=1 \u0026 V(s*)=1 on S_THRESH",
+      "anchor_value": 0,
+      "estimate": 2.220446049250313e-15,
+      "abs_error": 2.220446049250313e-15,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "description": "Full liquid L=1, c1=1: W=N \u0026 wait(w)=R",
+      "anchor_value": 0,
+      "estimate": 2.220446049250313e-16,
+      "abs_error": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "description": "Resource conservation sum payoffs \u003c= N*R",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-9,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "description": "PRNG SplitMix64/xoshiro256++ \u0026 MulNoFMA",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "description": "Shuffled order vs canonical order bit-exact CRN",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Count equals 2^{n_p} enumeration for all N\u003c=8",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "Full run strict exists in \u003e=95% of 117,612 configs",
+      "stat_type": "proportion",
+      "measured": 0.9653436724143795,
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "R helps no-run in \u003e=99% of 10,692 groups",
+      "stat_type": "proportion",
+      "measured": 1,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "c1 hurts no-run in \u003e=97% of 10,692 groups",
+      "stat_type": "proportion",
+      "measured": 0.9904601571268238,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "L helps no-run in \u003e=97% of 13,068 groups",
+      "stat_type": "proportion",
+      "measured": 0.98270584634221,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "Full liquid L=1, c1=1 has strict eq {0} only",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "W=0 gives EQ_NONE_STRICT \u0026 MX_INDIFFERENT (np\u003e=2)",
+      "stat_type": "exact_count",
+      "measured": 572,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "Sunspot S_THRESH identity=0 \u0026 monotone in pi \u003e=90%",
+      "stat_type": "proportion",
+      "measured": {
+        "ident_viol": 0,
+        "mono_prop": 0,
+        "thresh_groups": 1672
+      },
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "\u003e=99% of EQ_NONE_STRICT have W=0",
+      "stat_type": "proportion",
+      "measured": {
+        "exceptions": [
+          "N04_C00_R08_L06_ne03 (N=4,c1=1.00,R=3.00,L=0.8,W=3)"
+        ],
+        "none_strict_total": 1079,
+        "prop": 0.9990732159406858,
+        "w0": 1078
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Label invariance \u0026 role-swap symmetry",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "belum_diketahui": 0,
+    "belum_tercapai": 2,
+    "hampa": 0,
+    "sebagian": 0,
+    "tercapai": 12,
+    "total": 14
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": {
+        "cells": 9801,
+        "configs": 117612,
+        "sunspots": 58806
+      },
+      "threshold": "9801 cells, 117612 configs, 58806 sunspots"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": {
+        "A1": 0,
+        "A2": 0
+      },
+      "threshold": "A1==0, A2\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": {
+        "A3": 0,
+        "A4": 0
+      },
+      "threshold": "A3==0, A4==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": {
+        "A5": 4.004510864772332e-15,
+        "A6": 2.220446049250313e-15
+      },
+      "threshold": "A5\u003c=1e-9, A6\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 4.004510864772332e-15,
+      "abs_error": 4.004510864772332e-15,
+      "tolerance": 1e-9,
+      "method": "exact"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": {
+        "A10": 0,
+        "A7": 2.220446049250313e-16,
+        "A8": 0,
+        "A9": 0
+      },
+      "threshold": "A7\u003c=1e-12, A8\u003c=1e-9, A9==0, A10==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-9,
+      "method": "exact"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": {
+        "H1_mismatch": 0,
+        "H2_prop": 0.9653436724143795
+      },
+      "threshold": "H1==0 \u0026 H2\u003e=0.95"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": {
+        "H3": 1,
+        "H4": 0.9904601571268238,
+        "H5": 0.98270584634221
+      },
+      "threshold": "H3\u003e=0.99, H4\u003e=0.97, H5\u003e=0.97"
+    },
+    {
+      "id": "K08",
+      "status": "belum tercapai",
+      "measured": {
+        "H6_viol": 0,
+        "H7_viol": 572
+      },
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K09",
+      "status": "belum tercapai",
+      "measured": {
+        "ident_viol": 0,
+        "mono_prop": 0
+      },
+      "threshold": "0 viol \u0026 \u003e=0.90"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": {
+        "exceptions": 1,
+        "prop": 0.9990732159406858
+      },
+      "threshold": "\u003e= 0.99"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": {
+        "A10": 0,
+        "H10_viol": 0
+      },
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": {
+        "branches": 24,
+        "main_claim_failed": false
+      },
+      "threshold": "24 branches \u0026 0 failure conditions"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": {
+        "detector_3_probes": true,
+        "vacuous_count": 0
+      },
+      "threshold": "3-probe detector true"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": {
+        "spec_sha_match": true,
+        "worker_1_vs_4_parity": true
+      },
+      "threshold": "parity \u0026 spec_sha256 match"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 4.102269209,
+    "peak_rss_mb": 64.359375,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1640,
+  "logic_lines_catalog": 401,
+  "logic_lines_non_catalog": 1239,
+  "theory_items_total": 20,
+  "theory_items_unique": 20,
+  "data_source": "synthetic",
+  "branch_coverage": [
+    {
+      "id": "RG_NOCAP",
+      "hits": 286,
+      "first_config_id": "N04_C00_R00_L00",
+      "reachable": true
+    },
+    {
+      "id": "RG_PARTIAL",
+      "hits": 9416,
+      "first_config_id": "N04_C00_R00_L01",
+      "reachable": true
+    },
+    {
+      "id": "RG_FULL",
+      "hits": 99,
+      "first_config_id": "N04_C00_R00_L08",
+      "reachable": true
+    },
+    {
+      "id": "EQ_UNIQ_NORUN",
+      "hits": 2976,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "EQ_UNIQ_RUN",
+      "hits": 85117,
+      "first_config_id": "N04_C00_R00_L01_ne01",
+      "reachable": true
+    },
+    {
+      "id": "EQ_MULTI",
+      "hits": 28440,
+      "first_config_id": "N04_C00_R00_L01_ne00",
+      "reachable": true
+    },
+    {
+      "id": "EQ_NONE_STRICT",
+      "hits": 1079,
+      "first_config_id": "N04_C00_R00_L00_ne01",
+      "reachable": true
+    },
+    {
+      "id": "EQ_NONE_STRICT_W0",
+      "hits": 1078,
+      "first_config_id": "N04_C00_R00_L00_ne01",
+      "reachable": true
+    },
+    {
+      "id": "EQ_NONE_STRICT_OTHER",
+      "hits": 1,
+      "first_config_id": "N04_C00_R08_L06_ne03",
+      "reachable": true
+    },
+    {
+      "id": "EQ_TIE_WEAK_ONLY",
+      "hits": 1079,
+      "first_config_id": "N04_C00_R00_L00_ne01",
+      "reachable": true
+    },
+    {
+      "id": "MX_NONE",
+      "hits": 88137,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "MX_ONE",
+      "hits": 28391,
+      "first_config_id": "N04_C00_R00_L01_ne00",
+      "reachable": true
+    },
+    {
+      "id": "MX_MANY",
+      "hits": 5,
+      "first_config_id": "N08_C01_R00_L08_ne00",
+      "reachable": true
+    },
+    {
+      "id": "MX_INDIFFERENT",
+      "hits": 1079,
+      "first_config_id": "N04_C00_R00_L00_ne01",
+      "reachable": true
+    },
+    {
+      "id": "MX_SKIP_NO_PATIENT",
+      "hits": 0,
+      "first_config_id": "",
+      "reachable": false,
+      "note": "unreachable_on_grid_verified_by_selftest"
+    },
+    {
+      "id": "PAY_RUN_FULL",
+      "hits": 301554,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "PAY_RUN_PRORATA",
+      "hits": 711216,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "PAY_WAIT_POS",
+      "hits": 291282,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "PAY_WAIT_ZERO",
+      "hits": 603876,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "PAY_WAIT_UNDEFINED",
+      "hits": 117612,
+      "first_config_id": "N04_C00_R00_L00_ne00",
+      "reachable": true
+    },
+    {
+      "id": "S_NA",
+      "hits": 19092,
+      "first_config_id": "N04_C00_R00_L00",
+      "reachable": true
+    },
+    {
+      "id": "S_NO_GAIN",
+      "hits": 16475,
+      "first_config_id": "N04_C00_R00_L01",
+      "reachable": true
+    },
+    {
+      "id": "S_ALWAYS",
+      "hits": 570,
+      "first_config_id": "N04_C00_R08_L06",
+      "reachable": true
+    },
+    {
+      "id": "S_THRESH",
+      "hits": 22669,
+      "first_config_id": "N04_C00_R00_L07",
+      "reachable": true
+    }
+  ],
+  "unique_analysis": {
+    "cells_total": 9801,
+    "configs_gz_bytes": 709516,
+    "configs_total": 117612,
+    "configs_tracked": true,
+    "failure_conditions": {
+      "a_enum_mismatch": false,
+      "b_closed_form_mismatch": false,
+      "c_exante_identity_failed": false,
+      "d_branch_coverage_incomplete": false
+    },
+    "grid_csv_gz_bytes": 316625,
+    "grid_tracked": true,
+    "h9_exceptions": [
+      "N04_C00_R08_L06_ne03 (N=4,c1=1.00,R=3.00,L=0.8,W=3)"
+    ],
+    "main_claim_failed": false,
+    "mean_s_star_thresh": 0.6442841154379512,
+    "sunspot_counts": {
+      "S_ALWAYS": 570,
+      "S_NA": 19092,
+      "S_NO_GAIN": 16475,
+      "S_THRESH": 22669
+    },
+    "sunspots_total": 58806
+  }
+}

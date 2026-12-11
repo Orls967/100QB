@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022j] — 2026-12-11
+
+### Ringkasan Sesi 22j — `Piaohao` (`day022j_piaohao_diamond`, Konsep Q32, Quant Penuh)
+
+- **Proyek:** `projects/go/day022j_piaohao_diamond` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.640`, `catalog = 401`, `non_catalog = 1.239`, `theory_items_total = theory_items_unique = 20`, `1` `TestPiaohaoSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022j/results.json`):** `9.801` sel kontrak, `117.612` konfigurasi, `58.806` kasus sunspot (`grid.csv.gz` `316.625` byte, `configs.csv.gz` `709.516` byte, keduanya terlacak), `seed = 2026121132`, `4,102 dtk` (`2` worker, RSS `64,36 MB`), `spec_sha256 = 2e700696c16ea6e9382a3d3472a5801fc3a0bb1db47ae1de550ca2599f239880`, `grid_checksum_fnv1a = ef1071e8b7460799` (identik 2× full run; paritas worker `1/2/4/8` = `a0ebf074a8025e44`).
+- **Kriteria (`criteria_summary`):** **`12/14` `tercapai`**, **`2/14` `belum tercapai`** (`K08` karena `H7` saat $W=0, n_e=0$ memberi `wait(0)=R>0`; `K09` karena `s*` menurun terhadap $\pi$), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`.
+
+---
+
 ## [day022i] — 2026-12-11
 
 ### Ringkasan Sesi 22i — `Hyangyak` (`day022i_hyangyak_kmv`, Konsep Q35, Quant Penuh)

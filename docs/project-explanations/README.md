@@ -161,6 +161,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `22g` (`day022g`) | `konsep Q34` | `quant` | `go` | [Tanomoshi: Migrasi Kredit, Embeddability Generator Markov, dan Kegagalan Estimasi Kohort Berhingga (Go, Penuh, 768 Sel, 9/14 Tercapai, 5 Belum)](day022g_quant_tanomoshi-migration.md) |
 | `22h` (`day022h`) | `konsep Q38` | `quant` | `typescript` | [Dehesa: Penghalang Dividen Optimal de Finetti pada Proses Cramér–Lundberg (TypeScript, Penuh, 720 Set, 12/14 Tercapai, 2 Belum)](day022h_quant_dehesa-definetti.md) |
 | `22i` (`day022i`) | `konsep Q35` | `quant` | `go` | [Hyangyak: Jarak ke Gagal Bayar Merton/KMV, Titik Tetap Volatilitas Aset, dan Perambatan Galat Pengukuran (Go, Penuh, 43.200 Set, 8/14 Tercapai, 6 Belum)](day022i_quant_hyangyak-migration.md) |
+| `22j` (`day022j`) | `konsep Q32` | `quant` | `go` | [Piaohao: Run Bank Diamond–Dybvig, Pohon Klasifikasi Ekuilibrium, dan Ambang Sunspot (Go, Penuh, 9.801 Sel, 12/14 Tercapai, 2 Belum)](day022j_quant_piaohao-migration.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
