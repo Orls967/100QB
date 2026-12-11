@@ -158,6 +158,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `22d` (`day022d`) | `konsep Q19` | `quant` | `cpp` | [Utsuroi: Transisi Fase Spike Kovarian Sampel dan Denoising Marchenko–Pastur untuk Portofolio Varians Minimum (C++20, Penuh, 672 Sel, 7/14 Tercapai, 1 Sebagian, 5 Belum, 1 Hampa)](day022d_quant_utsuroi-marchenko.md) |
 | `22e` (`day022e`) | `konsep Q23` | `quant` | `python` | [Lagom: Teori Portofolio Stokastik Fernholz, Bobot Diversitas, dan Tanda Pertumbuhan Relatif terhadap Pasar (Python, Penuh, 480 Sel, 14/14 Tercapai)](day022e_quant_lagom-spt.md) |
 | `22f` (`day022f`) | `konsep Q39` | `quant` | `typescript` | [Autarkeia: Imunisasi Redington, Dominansi Konveks, dan Kegagalan pada Pergeseran Kurva Non-Paralel (TypeScript, Penuh, 720 Sel, 12/14 Tercapai, 2 Belum)](day022f_quant_autarkeia-immunization.md) |
+| `22g` (`day022g`) | `konsep Q34` | `quant` | `go` | [Tanomoshi: Migrasi Kredit, Embeddability Generator Markov, dan Kegagalan Estimasi Kohort Berhingga (Go, Penuh, 768 Sel, 9/14 Tercapai, 5 Belum)](day022g_quant_tanomoshi-migration.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

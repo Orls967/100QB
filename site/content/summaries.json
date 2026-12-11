@@ -760,6 +760,11 @@
    "summary_en": "Autarkeia (Q39, full scale) in zero-dependency TypeScript evaluates Redington immunization across 720 cells, 434,880 deterministic Nelson-Siegel shifts, and 720,000 Monte Carlo draws. Convex dominance holds exactly for wide barbells on parallel shifts (min -4.44e-16), slope shifts cause losses in 0.488 of cases, and 12/14 criteria pass while K10 and K12 fail honestly because detector accuracy at <=50bp (0.9597) is slightly below <=200bp (0.9656).",
    "summary_id": "Autarkeia (Q39, skala penuh) dalam TypeScript tanpa dependensi menguji imunisasi Redington pada 720 sel, 434.880 guncangan Nelson-Siegel, dan 720.000 tarikan Monte Carlo. Dominansi konveks barbell lebar berlaku eksak pada pergeseran paralel, pergeseran kemiringan gagal pada fraksi 0,488, dan 12/14 kriteria tercapai sedangkan K10 dan K12 jujur belum tercapai karena akurasi <=50bp (0,9597) di bawah <=200bp (0,9656).",
    "title_en": "Autarkeia: Redington Immunization, Convex Dominance, and Non-Parallel Curve Failures (TypeScript, Concept Q39)"
+  },
+  "022g": {
+   "summary_en": "Tanomoshi (Q34, full scale) in zero-dependency Go evaluates Markov generator embeddability across 768 cohort cells (230,400 estimated matrices) and 53,361 3x3 lattice matrices. Interior jump families recover embeddability above N* (2,500/10,000/25,000 for G2, h=1, dscale=3, K=4/6/8), whereas boundary families G1/G4 fail at fraction ~1.0 even at N=1,000,000; 9/14 criteria pass and det<=0 catches only fraction 0.0616 of failures.",
+   "summary_id": "Tanomoshi (Q34, skala penuh) dalam Go stdlib murni menguji embeddability generator Markov pada 768 sel kohort (230.400 matriks estimasi) dan 53.361 matriks kisi 3x3. Keluarga lompatan jauh pulih di atas N*, sedangkan keluarga batas G1/G4 gagal pada fraksi ~1,0 bahkan di N=1.000.000; 9/14 kriteria tercapai dan det<=0 hanya menangkap fraksi 0,0616 kegagalan.",
+   "title_en": "Tanomoshi: Credit Migration, Markov Generator Embeddability, and Finite-Cohort Estimation Failures (Go, Concept Q34)"
   }
  }
 }

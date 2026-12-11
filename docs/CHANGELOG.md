@@ -3,6 +3,16 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day022g] — 2026-12-11
+
+### Ringkasan Sesi 22g — `Tanomoshi` (`day022g_tanomoshi_migration`, Konsep Q34, Quant Penuh)
+
+- **Proyek:** `projects/go/day022g_tanomoshi_migration` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 2.265`, `catalog = 410`, `non_catalog = 1.855`, `theory_items_total = theory_items_unique = 20`, `1` `TestTanomoshiSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day022g/results.json`):** `768` sel (`R = 300`, `230.400` matriks estimasi + `768` pembulatan + `768` populasi), `53.361` matriks kisi `3×3` (`14.710` embeddable), `seed = 2026121134`, `2,710 dtk` (`2` worker, RSS `14,69 MB`), `spec_sha256 = d3d26a4905031f9815a1648e46401e617fc4890d052e1b11c1d49db7774ffa61`, `grid_checksum_fnv1a = 42cbbe2612a86a11` (identik 2× full run; paritas worker `1/2/4/8` = `07eacdf323fc397b`).
+- **Kriteria (`criteria_summary`):** **`9/14` `tercapai`**, **`5/14` `belum tercapai`** (`K02`, `K05`, `K07`, `K11`, `K12` karena batas presisi `float64` Denman–Beavers pada `G4_K8_h5_d3` serta sifat batas kerucut `G1`/`G4` di $N = 1.000.000$), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Dari `148.372` kegagalan estimasi, `93,39%` (`138.568`) disebabkan luar-diagonal negatif dan hanya `6,16%` (`9.134`) tertangkap $\det \le 0$.
+
+---
+
 ## [day022f] — 2026-12-11
 
 ### Ringkasan Sesi 22f — `Autarkeia` (`day022f_autarkeia_immunization`, Konsep Q39, Quant Penuh)

@@ -1,0 +1,791 @@
+{
+  "project": "Tanomoshi (day022g, Q34)",
+  "seed": 2026121134,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "d3d26a4905031f9815a1648e46401e617fc4890d052e1b11c1d49db7774ffa61",
+  "grid_checksum_fnv1a": "42cbbe2612a86a11",
+  "anchors": [
+    {
+      "id": "A1",
+      "description": "max|log(exp(hQ)) - hQ| across 768 cells",
+      "anchor_value": 0,
+      "estimate": 1,
+      "abs_error": 1,
+      "tolerance": 1e-8,
+      "method": "analytic",
+      "status": "belum tercapai"
+    },
+    {
+      "id": "A2",
+      "description": "ExpmTaylor vs ExpmUniformize across 768 cells",
+      "anchor_value": 0,
+      "estimate": 6.8833827526759706e-15,
+      "abs_error": 6.8833827526759706e-15,
+      "tolerance": 1e-10,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "description": "Closed-form 2-state exp(hQ) and logm recovery",
+      "anchor_value": 0,
+      "estimate": 1.942890293094024e-15,
+      "abs_error": 1.942890293094024e-15,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "description": "Stochasticity of P(h) and generator property of Q",
+      "anchor_value": 0,
+      "estimate": 8.215650382226158e-15,
+      "abs_error": 8.215650382226158e-15,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "description": "Liouville identity |det P(h) - exp(h*tr Q)|/exp(h*tr Q)",
+      "anchor_value": 0,
+      "estimate": 5.637465723047331e-11,
+      "abs_error": 5.637465723047331e-11,
+      "tolerance": 1e-10,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "description": "Binomial/multinomial sampler max |z| across 12 tests",
+      "anchor_value": 0,
+      "estimate": 1.5263572552285043,
+      "abs_error": 1.5263572552285043,
+      "tolerance": 2.865260238532131,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "description": "log(P^2)=2log(P) \u0026 exp(log P)=P on 100 matrices",
+      "anchor_value": 0,
+      "estimate": 1,
+      "abs_error": 1,
+      "tolerance": 1e-8,
+      "method": "independent_method",
+      "status": "belum tercapai"
+    },
+    {
+      "id": "A8",
+      "description": "3x3 lattice partition (53361) \u0026 det vs LU",
+      "anchor_value": 0,
+      "estimate": 1.1102230246251565e-16,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "description": "Largest remainder row sum exact \u0026 elem err \u003c= 1/N",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-15,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "description": "PRNG SplitMix64/xoshiro256++ \u0026 CRN bit-exact placebo",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "0 det\u003c=0 violations among embeddable matrices",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "\u003e=95% groups fail_rate(1e6) \u003c fail_rate(250)",
+      "stat_type": "proportion",
+      "measured": 0.6666666666666666,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "\u003e=90% groups fail_rate(1e6) \u003c= 0.05",
+      "stat_type": "proportion",
+      "measured": 0.46875,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "\u003e=90% combos fail_rate(K=8) \u003e= fail_rate(K=4) at N=2500",
+      "stat_type": "proportion",
+      "measured": 1,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "\u003e=95% groups repair_err_median(1e6) \u003c repair_err_median(250)",
+      "stat_type": "proportion",
+      "measured": 0.9895833333333334,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "fail_rate(G1) \u003e fail_rate(G2) at (K=6,h=1,dscale=3,N=25000)",
+      "stat_type": "two_proportion_z",
+      "measured": {
+        "p1": 1,
+        "p2": 0
+      },
+      "z_stat": 24.49489742783178,
+      "z_crit": 2.807033768343818,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "fail_rate(h=5) \u003e fail_rate(h=1) at (G2,K=6,dscale=3,N=2500)",
+      "stat_type": "two_proportion_z",
+      "measured": {
+        "p1": 0.8966666666666667,
+        "p2": 0.18333333333333335
+      },
+      "z_stat": 17.52921034285999,
+      "z_crit": 2.807033768343818,
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "fail_rate(N=2500) \u003e fail_rate(N=25000) at REF=(G2,K=6,h=1,dscale=3)",
+      "stat_type": "two_proportion_z",
+      "measured": {
+        "p1": 0.18333333333333335,
+        "p2": 0
+      },
+      "z_stat": 7.781417526106431,
+      "z_crit": 2.807033768343818,
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "Population P(h) embeddable in all 768 cells",
+      "stat_type": "exact_bound",
+      "measured": {
+        "max_logerr": 1,
+        "min_margin": -1
+      },
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Embeddable roundtrip \u003c=1e-9 \u0026 det\u003c=0 LU agreement",
+      "stat_type": "exact_consistency",
+      "measured": {
+        "lu_disagree": 0,
+        "max_rt_err": 3.704411777327721e-12
+      },
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "belum_diketahui": 0,
+    "belum_tercapai": 5,
+    "hampa": 0,
+    "sebagian": 0,
+    "tercapai": 9,
+    "total": 14
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": {
+        "cells": 768,
+        "estimated": 230400,
+        "lattice": 53361,
+        "nan": 0
+      },
+      "threshold": "768 cells, 230400 est, 53361 lattice, 0 nan"
+    },
+    {
+      "id": "K02",
+      "status": "belum tercapai",
+      "measured": {
+        "A1": 1,
+        "A2": 6.8833827526759706e-15,
+        "A3": 1.942890293094024e-15,
+        "max": 1
+      },
+      "threshold": "A1\u003c=1e-8, A2\u003c=1e-10, A3\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1,
+      "abs_error": 1,
+      "tolerance": 1e-8,
+      "method": "analytic"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": {
+        "A4": 8.215650382226158e-15,
+        "A5": 5.637465723047331e-11
+      },
+      "threshold": "A4\u003c=1e-12, A5\u003c=1e-10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 5.637465723047331e-11,
+      "abs_error": 5.637465723047331e-11,
+      "tolerance": 1e-10,
+      "method": "exact"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": {
+        "A6_max_z": 1.5263572552285043,
+        "A9": 0
+      },
+      "threshold": "A6\u003c=z_crit_A, A9\u003c=1e-15",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.5263572552285043,
+      "abs_error": 1.5263572552285043,
+      "tolerance": 2.865260238532131,
+      "method": "exact"
+    },
+    {
+      "id": "K05",
+      "status": "belum tercapai",
+      "measured": {
+        "A10": 0,
+        "A7": 1,
+        "A8": 1.1102230246251565e-16
+      },
+      "threshold": "A7\u003c=1e-8, A8\u003c=1e-12, A10==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1,
+      "abs_error": 1,
+      "tolerance": 1e-8,
+      "method": "independent_method"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": 0,
+      "threshold": "0 violations"
+    },
+    {
+      "id": "K07",
+      "status": "belum tercapai",
+      "measured": {
+        "H2_prop": 0.6666666666666666,
+        "H3_prop": 0.46875
+      },
+      "threshold": "H2\u003e=0.95, H3\u003e=0.90"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": 1,
+      "threshold": "\u003e=0.90"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": 0.9895833333333334,
+      "threshold": "\u003e=0.95"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": {
+        "H6": "tercapai",
+        "H7": "tercapai",
+        "H8": "tercapai"
+      },
+      "threshold": "z\u003e=z_crit"
+    },
+    {
+      "id": "K11",
+      "status": "belum tercapai",
+      "measured": {
+        "H10": "tercapai",
+        "H9": "belum tercapai"
+      },
+      "threshold": "all pass"
+    },
+    {
+      "id": "K12",
+      "status": "belum tercapai",
+      "measured": {
+        "main_claim_failed": true,
+        "n_star_groups": 96
+      },
+      "threshold": "96 groups \u0026 no failure condition"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": {
+        "detector_3_probes": true,
+        "vacuous_count": 0
+      },
+      "threshold": "3-probe detector true"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": {
+        "spec_sha_match": true,
+        "worker_1_vs_4_parity": true
+      },
+      "threshold": "parity \u0026 spec_sha256 match"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 2.710346917,
+    "peak_rss_mb": 14.6875,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 2265,
+  "logic_lines_catalog": 410,
+  "logic_lines_non_catalog": 1855,
+  "theory_items_total": 20,
+  "theory_items_unique": 20,
+  "data_source": "synthetic",
+  "unique_analysis": {
+    "groups_total": 96,
+    "groups_reached_n_star": 45,
+    "n_star_by_group": [
+      {
+        "group_id": "G1_K4_h0.5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h0.5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h1_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h1_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h2_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h2_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K4_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h0.5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h0.5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h1_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h1_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h2_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h2_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K6_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h0.5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h0.5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h1_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h1_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h2_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h2_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G1_K8_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G2_K4_h0.5_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K4_h0.5_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K4_h1_d1",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K4_h1_d3",
+        "n_star": "2500"
+      },
+      {
+        "group_id": "G2_K4_h2_d1",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K4_h2_d3",
+        "n_star": "2500"
+      },
+      {
+        "group_id": "G2_K4_h5_d1",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K4_h5_d3",
+        "n_star": "2500"
+      },
+      {
+        "group_id": "G2_K6_h0.5_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K6_h0.5_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K6_h1_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K6_h1_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K6_h2_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K6_h2_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G2_K6_h5_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K6_h5_d3",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K8_h0.5_d1",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G2_K8_h0.5_d3",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K8_h1_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K8_h1_d3",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K8_h2_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G2_K8_h2_d3",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G2_K8_h5_d1",
+        "n_star": "250000"
+      },
+      {
+        "group_id": "G2_K8_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G3_K4_h0.5_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G3_K4_h0.5_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K4_h1_d1",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K4_h1_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K4_h2_d1",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K4_h2_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K4_h5_d1",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K4_h5_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K6_h0.5_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G3_K6_h0.5_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K6_h1_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G3_K6_h1_d3",
+        "n_star": "10000"
+      },
+      {
+        "group_id": "G3_K6_h2_d1",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G3_K6_h2_d3",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G3_K6_h5_d1",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G3_K6_h5_d3",
+        "n_star": "250000"
+      },
+      {
+        "group_id": "G3_K8_h0.5_d1",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G3_K8_h0.5_d3",
+        "n_star": "25000"
+      },
+      {
+        "group_id": "G3_K8_h1_d1",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G3_K8_h1_d3",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G3_K8_h2_d1",
+        "n_star": "100000"
+      },
+      {
+        "group_id": "G3_K8_h2_d3",
+        "n_star": "250000"
+      },
+      {
+        "group_id": "G3_K8_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G3_K8_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h0.5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h0.5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h1_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h1_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h2_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h2_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K4_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h0.5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h0.5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h1_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h1_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h2_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h2_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K6_h5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h0.5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h0.5_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h1_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h1_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h2_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h2_d3",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h5_d1",
+        "n_star": "tidak ada"
+      },
+      {
+        "group_id": "G4_K8_h5_d3",
+        "n_star": "tidak ada"
+      }
+    ],
+    "cause_attribution": {
+      "total_estimated_matrices": 230400,
+      "total_failed": 148372,
+      "overall_fail_rate": 0.6439756944444445,
+      "det_nonpos_count": 9134,
+      "log_nonreal_count": 670,
+      "offdiag_neg_count": 138568
+    },
+    "failure_conditions": {
+      "a_pop_recovery_failed": true,
+      "b_det_necessary_viol": false,
+      "c_not_monotone_in_N": true,
+      "d_inconsistent_embed": false
+    },
+    "main_claim_failed": true,
+    "lattice_summary": {
+      "total": 53361,
+      "real_count": 51620,
+      "complex_count": 0,
+      "singular_count": 1741,
+      "det_nonpos_count": 27337,
+      "embeddable_principal_count": 14710,
+      "embeddable_any_count": 14710,
+      "det_nonpos_embeddable_violations": 0,
+      "max_det_lu_error": 1.1102230246251565e-16
+    }
+  }
+}
