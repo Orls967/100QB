@@ -101,13 +101,24 @@ func simpsonUnit(panels int, g func(float64) float64) float64 {
 	return sum * (h / 3.0)
 }
 
-// QuadSimpsonV2 computes E[V_(2)] via composite Simpson's rule with 4,000 intervals
-// using the exact change of variable v = t^2 (dv = 2t dt) so that all exponents 2(n-1)alpha
-// are smooth positive integers even at alpha = 0.5 (Anchor A4).
+// QuadSimpsonV2 computes E[V_(2)] via composite Simpson's rule with 4,000 intervals.
+// Uses exact change of variable v = t^2 for (n-1)*alpha < 10 (eliminating alpha=0.5
+// endpoint singularity) and quantile change of variable u = F(v) = v^alpha for
+// (n-1)*alpha >= 10 (keeping boundary derivative bounded for large n*alpha).
 func QuadSimpsonV2(n int, alpha float64, panels int) float64 {
 	nf := float64(n)
+	if float64(n-1)*alpha >= 10.0 {
+		coeff := nf * float64(n-1)
+		expU := float64(n-2) + 1.0/alpha
+		return simpsonUnit(panels, func(u float64) float64 {
+			if u <= 0.0 || u >= 1.0 {
+				return 0.0
+			}
+			return coeff * math.Pow(u, expU) * (1.0 - u)
+		})
+	}
 	coeff := 2.0 * nf * float64(n-1) * alpha
-	exp1 := 2.0 * float64(n-1) * alpha
+	exp1 := 2.0*float64(n-1)*alpha + 1.0
 	exp2 := 2.0 * alpha
 	return simpsonUnit(panels, func(t float64) float64 {
 		if t == 0.0 {
@@ -118,9 +129,20 @@ func QuadSimpsonV2(n int, alpha float64, panels int) float64 {
 }
 
 // QuadSimpsonV1 computes E[V_(1)] = integral_0^1 v * n*alpha*v^(n*alpha-1) dv via
-// composite Simpson's rule with v = t^2 substitution (Anchor A5).
+// composite Simpson's rule with 4,000 intervals (Anchor A5).
 func QuadSimpsonV1(n int, alpha float64, panels int) float64 {
 	na := float64(n) * alpha
+	if na >= 10.0 {
+		// Exact quantile substitution u = F(v) = v^alpha: E[V_(1)] = n * int_0^1 u^(n-1+1/alpha) du
+		nf := float64(n)
+		expU := float64(n-1) + 1.0/alpha
+		return simpsonUnit(panels, func(u float64) float64 {
+			if u <= 0.0 {
+				return 0.0
+			}
+			return nf * math.Pow(u, expU)
+		})
+	}
 	coeff := 2.0 * na
 	exp := 2.0*na + 1.0
 	return simpsonUnit(panels, func(t float64) float64 {
@@ -132,13 +154,25 @@ func QuadSimpsonV1(n int, alpha float64, panels int) float64 {
 }
 
 // QuadSimpsonPayoff computes the BNE interim expected payoff from the envelope/definition
-// integral U(v) = integral_0^v F(y)^(n-1) dy via composite Simpson's rule with y = v*t^2 (Anchor A6).
+// integral U(v) = integral_0^v F(y)^(n-1) dy via composite Simpson's rule (Anchor A6).
 func QuadSimpsonPayoff(v float64, n int, alpha float64, panels int) float64 {
 	if v <= 0 {
 		return 0.0
 	}
-	exp := 2.0*float64(n-1)*alpha + 1.0
-	vScale := 2.0 * math.Pow(v, float64(n-1)*alpha+1.0)
+	m := float64(n-1) * alpha
+	if m >= 10.0 {
+		// Exact substitution u = (y/v)^alpha: int_0^v y^m dy = (v^(m+1)/alpha) * int_0^1 u^(n-2+1/alpha) du
+		scale := math.Pow(v, m+1.0) / alpha
+		expU := float64(n-2) + 1.0/alpha
+		return simpsonUnit(panels, func(u float64) float64 {
+			if u <= 0.0 {
+				return 0.0
+			}
+			return scale * math.Pow(u, expU)
+		})
+	}
+	exp := 2.0*m + 1.0
+	vScale := 2.0 * math.Pow(v, m+1.0)
 	return simpsonUnit(panels, func(t float64) float64 {
 		if t == 0.0 {
 			return 0.0
