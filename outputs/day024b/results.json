@@ -1,0 +1,331 @@
+{
+  "project": "day024b",
+  "seed": 2026121324,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "83bc30f66ac1da85aa4566868aece69c7edaf3105281f405e9a3e95eb752d928",
+  "grid_checksum_fnv1a": "7d71f3774d9c8d11",
+  "anchors": [
+    {
+      "id": "A1",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-14,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.220446049250313e-16,
+      "abs_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.12020815280176789,
+      "abs_error": 0.12020815280176789,
+      "tolerance": 3.0902323061678136,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.5707625526938174,
+      "abs_error": 1.5707625526938174,
+      "tolerance": 3.0902323061678136,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.73604009080451,
+      "abs_error": 0.73604009080451,
+      "tolerance": 3.0902323061678136,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "BH rejections contain Bonferroni and Holm",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "BY rejections contained in BH",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "indep: fdr_bh \u003c= q + 3*fdr_se",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.95,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "indep: |fdr_bh - target| \u003c= 3*fdr_se",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.9,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "pos/pos8: fdr_bh \u003c= target + 3*fdr_se",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.95,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "neg: fdr_bh \u003c= q + 3*fdr_se",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.9,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "power_bh \u003e= power_bonf and power_holm (pi0 \u003c 1)",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "power_bh non-decreasing in mu",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.95,
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "PLB_ALLNULL: FDR==FWER at pi0=1 and FWER \u003c= q + 3*fdr_se (indep)",
+      "statistic": "pass_flag",
+      "measured": 1,
+      "threshold": 1,
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "BY conservative: power_by \u003c= power_bh and fdr_by \u003c= fdr_bh",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": "cells=288,reps=288000,non_finite=0",
+      "threshold": "cells=288,non_finite=0"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": "A1=0.000e+00,A2=0.000e+00",
+      "threshold": "A1\u003c=0e+00,A2\u003c=1e-14",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": "A3=0.000e+00,A4=0.000e+00",
+      "threshold": "A3\u003c=0e+00,A4\u003c=0e+00",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": "A5=2.220e-16",
+      "threshold": "A5\u003c=1e-10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.220446049250313e-16,
+      "abs_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "method": "independent_method"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": "A6=1.202e-01,A7=1.571e+00",
+      "threshold": "A6\u003c=3e+00,A7\u003c=3e+00",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.12020815280176789,
+      "abs_error": 0.12020815280176789,
+      "tolerance": 3.0902323061678136,
+      "method": "independent_method"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": "A8=0.000e+00,A9=7.360e-01,A10=0.000e+00",
+      "threshold": "A8\u003c=0,A9\u003c=3.09,A10\u003c=0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": "H1=0,H2=0,H10=0",
+      "threshold": "H1=0,H2=0,H10=0"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": "H3=1,H4=1",
+      "threshold": "H3:0.95,H4:0.9"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": "H5=1,H6=1",
+      "threshold": "H5:0.95,H6:0.9"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": "H7=0,H8=1",
+      "threshold": "H7:0,H8:0.95"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": "H9=1",
+      "threshold": "H9=1"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": "main_claim_failed=false,min_fdr_se=3.0799e-04",
+      "threshold": "main_claim_failed=false"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": "vacuous_detector=true,min_fdr_se=3.0799e-04",
+      "threshold": "detector=true,se_floor\u003e=1e-12"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": "parity_1v4=true,spec_sha256=83bc30f66ac1",
+      "threshold": "parity=true,spec_sha256_locked"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 3.566423083,
+    "peak_rss_mb": 12.546875,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1520,
+  "logic_lines_catalog": 34,
+  "logic_lines_non_catalog": 1486,
+  "theory_items_total": 22,
+  "theory_items_unique": 22,
+  "data_source": "synthetic"
+}
