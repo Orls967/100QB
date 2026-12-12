@@ -173,6 +173,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `24b` (`day024b`) | `konsep Q24` | `quant` | `go` | [Jeong: Pengendalian False Discovery Rate dengan Benjamini–Hochberg, Ketergantungan, dan Daya terhadap Holm dan Bonferroni (Go, Penuh, 288 Sel, 14/14 Tercapai)](day024b_quant_jeong-fdr.md) |
 | `24c` (`day024c`) | `konsep Q40` | `quant` | `go` | [Hanok: Prepayment PSA 4,86 Juta Sel, OAS Hull–White, Konveksitas Negatif, dan Punuk Biaya Opsi MBS (Go, Penuh, 4.860.000 Sel + 810 OAS + 12 MC, 14/14 Tercapai)](day024c_quant_hanok-psa.md) |
 | `24d` (`day024d`) | `konsep Q09` | `quant` | `cpp` | [Bojagi: Atlas Butterfly SVI 243 Miliar Sel, Syarat Gatheral–Jacquier SSVI, Kalender, dan Kalibrasi Quasi-Eksplisit Bebas Arbitrase Statis (C++20, Penuh, 243.000.000.000 Sel + 3.024 SSVI + 1.600 Kalibrasi + 576 MC, 14/14 Tercapai)](day024d_quant_bojagi-svi.md) |
+| `24e` (`day024e`) | `konsep Q08` | `quant` | `typescript` | [Nunchi: Klasifikasi Eksak Volatilitas Lokal Dupire 12,15 Kuadriliun Sel, Brute Force 243 Miliar Sel, PDE Dupire Maju, dan Kurva Penguatan Noise (TypeScript, Penuh, 12.150.000.000.000.000 Sel Terklasifikasi + 243.000.000.000 Brute Force + 12×2 PDE + 92.160 Noise, 10/14 Tercapai, 4 Belum)](day024e_quant_nunchi-dupire.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

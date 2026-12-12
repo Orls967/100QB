@@ -835,6 +835,11 @@
    "summary_en": "Bojagi (Q09, full scale, 50,000x day024c) in zero-dependency C++20 evaluates 243B raw SVI Durrleman cells across 60.75M series, 3,024 SSVI slices (11.09M calendar checks), 1,600 calibrations, and 576 MC runs in 260.36s with 39.67 MB RSS and zero loop allocations. The u-space butterfly detector matches brute force with 0 misses, refuting Lee sufficiency (55.41 percent of 54M Lee-safe series have arbitrage) and GJ c2 necessity (497/840 free), passing 14/14 criteria.",
    "summary_id": "Bojagi (Q09, skala penuh, 50.000x day024c) dalam C++20 stdlib murni mengevaluasi 243 miliar sel Durrleman SVI mentah pada 60,75 juta seri, 3.024 irisan SSVI (11,09 juta uji kalender), 1.600 kalibrasi, dan 576 run MC dalam 260,36 dtk dengan RSS 39,67 MB tanpa alokasi loop panas. Detektor butterfly ruang-u sepakat tanpa meleset (0/60,75 juta), membantah kecukupan Lee (55,41 persen aman-Lee tetap berarbitrase) dan kebutuhan c2 GJ (497/840 bebas), lulus 14/14 kriteria.",
    "title_en": "Bojagi: 243B-Cell SVI Butterfly Atlas, SSVI Gatheral-Jacquier and Calendar Conditions, and Quasi-Explicit Calibration (C++20, Concept Q09)"
+  },
+  "024e": {
+   "summary_en": "Nunchi (Q08, full scale, 50,000x day024d) in zero-dependency TypeScript classifies 12.15 quadrillion time-structured SSVI Dupire cells via u-space roots and verifies 243B cells by brute force in 770.69s (260.36 MB RSS, 0 misses, 1.0922 percent butterfly, 0 calendar). All 10 anchors pass, while 4/14 criteria remain unmet due to short-time T^(-gamma) PDE order drop (9/12) and Cauchy-ratio blow-up in raw FD noise amplification (15,100 invalid).",
+   "summary_id": "Nunchi (Q08, skala penuh, 50.000x day024d) dalam TypeScript tanpa dependensi runtime mengklasifikasikan 12,15 kuadriliun sel Dupire SSVI lewat akar ruang-u dan memverifikasi 243 miliar sel secara brute force dalam 770,69 dtk (RSS 260,36 MB, 0 meleset, 1,0922 persen butterfly, 0 kalender). Seluruh 10 jangkar tercapai, sedangkan 4/14 kriteria belum tercapai karena penurunan orde PDE jangka pendek (9/12) dan ledakan rasio Cauchy pada noise beda hingga (15.100 invalid).",
+   "title_en": "Nunchi: 12.15Q-Cell Dupire Local Volatility Classification, 243B Brute Force, Forward PDE, and Noise Amplification (TypeScript, Concept Q08)"
   }
  }
 }
