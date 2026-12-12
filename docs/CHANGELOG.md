@@ -3,6 +3,14 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day023f] — 2026-12-12
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23e`
+
+- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 7):** Verifikasi `L-01` (`day023e`: `12/14` `tercapai`, `H6 = 13/18 = 72,22%` jujur sifat model; rekomputasi Python `/tmp` cocok hingga `4,923e-11 <= 1e-8`), `L-02` (`0` sisa `Dougong`/`HMM`/`Baum-Welch` di dokumen `23e`), `L-03` (`10/10` uji reproduksi `22g`–`23e` ke `/tmp` identik), `L-04`/`L-05` (`14/14` proyek quant pasca-standar `0` pelanggaran, `16/16` dokumen sinkron, tabel jarak waktu commit `23a`–`23e`), `L-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `L-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
+---
+
 ## [day023e] — 2026-12-12
 
 ### Ringkasan Sesi 23e — `Tulou` (`day023e_tulou_bonusmalus`, Konsep Q37, Quant Penuh) & Audit Ulang Sesi `22a`–`23d`

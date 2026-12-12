@@ -222,3 +222,45 @@ Audit ulang menyeluruh, verifikasi independen Python atas `day023b` (`I-01`), uj
 | `day023b` | `5` (`aa554dbc9b`..`caceb3881f`) | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
 | `day023c` | `5` (`ee78cbf8a7`..`1dfa98f3ce`) | `2026-12-12 16:18:33` | `2026-12-12 16:24:28` | `5 mnt 55 dtk` |
 | `day023d` | `5` (`d941106f26`..`c396c4500e`) | `2026-12-12 17:41:31` | `2026-12-12 17:46:37` | `5 mnt 06 dtk` |
+
+---
+
+## Bagian 7 (sesi `day023f`): Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23e`
+
+### Baseline Sebelum Audit `day023f` (`HEAD = 79ad343396`)
+
+| Sesi | `spec_sha256` (12 hex awal) | `grid_checksum_fnv1a` | Kriteria | Runtime (`results.json`) |
+|---|---|---|---|---|
+| `day022g` | `d3d26a490503` | `53eeac84480c13f6` | `12/0/2/0` | `2,885 s` (2w) |
+| `day022h` | `e46e13cd02c4` | `42cd668aa4bbcb92` | `13/0/1/0` | `3,845 s` (2w) |
+| `day022i` | `a156e2087c4f` | `e96fc4e6adf9b410` | `9/0/5/0` | `36,746 s` (4w) |
+| `day022j` | `2e700696c16e` | `ef1071e8b7460799` | `13/0/1/0` | `3,805 s` (2w) |
+| `day022k` | `625a78172bef` | `449105f8fe567dd2` | `12/0/2/0` | `5,061 s` (2w) |
+| `day023a` | `9cb212dfbc61` | `26bf4f681a096f08` | `11/0/3/0` | `9,917 s` (2w) |
+| `day023b` | `038f619dd392` | `9770b726adb36fa9` | `14/0/0/0` | `1,980 s` (2w) |
+| `day023c` | `89eafc3f7def` | `5141ab3182642bfe` | `14/0/0/0` | `0,631 s` (2w) |
+| `day023d` | `231ac6ce382b` | `8d1436f18fad24c4` | `14/0/0/0` | `2,089 s` (2w) |
+| `day023e` | `2a26a820eea1` | `6bf85e4de1636976` | `12/0/2/0` | `0,180 s` (2w) |
+
+### Tabel Tindak Lanjut `L-01`–`L-08`
+
+| Butir | Proyek | Klasifikasi | Temuan & Bukti Diagnosis | Tindakan | Sebelum → Sesudah | Status |
+|---|---|---|---|---|---|---|
+| **L-01** | `day023e` | *Dugaan hipotesis yang meleset* | `12/14` `tercapai`, `2` `belum tercapai` (`K09`, `K12`) karena `H6 = 13/18 = 72,22% < 75%`: (a) `k=1` menang di `(a=0,5, m=0,15, S=5, 9)` (saturasi kelas atas) dan `k=4` menang di `(a=1, m=0,08, S=14)` serta `(a=3, m=0,08, S=9, 14)` (frekuensi rendah, tangga tinggi); (b) `H7`, `H8`, `H10` seluruhnya `0` pelanggaran; (c) `A3 = 3,644e-12 <= 1e-7`, `A4 = 7,922e-12 <= 1e-8`; (e) rekomputasi Python `/tmp` pada `12` sel $\lambda$ & `6` sel portofolio cocok hingga `max_mc=4,923e-11`, `max_eta=5,118e-12`, `max_rc=4,657e-11`, `max_r2=3,904e-11 <= 1e-8`; (f) `check_project_standard.py` `0` pelanggaran. | Bukan bug; `H6` tetap `belum tercapai` apa adanya. | `12/0/2/0` (tetap). | `bukan bug (didokumentasikan)` |
+| **L-02** | `day023e` | *Dokumen* | `day023e_quant_tulou-bonusmalus.md` memuat `0` sisa `Dougong`/`HMM`/`Baum-Welch`/`Viterbi`, kegagalan `H6` dilaporkan jujur, angka & tautan README cocok. | Tidak ada perubahan. | `0` pelanggaran. | `tidak ada temuan` |
+| **L-03** | `22g`–`23e` | *Verifikasi* | Full run ulang ke `/tmp/repro_*`: `22g` (`53eeac84480c13f6`, `3,20 s`), `22h` (`42cd668aa4bbcb92`, `7,70 s`), `22i` (`e96fc4e6adf9b410`, `74,62 s` 2w), `22j` (`ef1071e8b7460799`, `4,70 s`), `22k` (`449105f8fe567dd2`, `5,60 s`), `23a` (`26bf4f681a096f08`, `10,53 s`), `23b` (`9770b726adb36fa9`, `2,12 s`), `23c` (`5141ab3182642bfe`, `0,73 s`), `23d` (`8d1436f18fad24c4`, `2,69 s`), `23e` (`6bf85e4de1636976`, `0,27 s`) — seluruh `10/10` identik. | Tidak ada perubahan kode. | `10/10` identik penuh. | `tidak ada temuan` |
+| **L-04** | `22a`–`23e` | *Audit* | `check_project_standard.py` `0` pelanggaran pada `14/14` proyek quant pasca-standar `22d`–`23e`, `check_docs.py` `0`, `build_book_data.py --check` `0 errors`; baris README `154`–`170` berurutan; seluruh commit memakai `Orls967 <2410817210017@mhs.ulm.ac.id>`, `0` `claude`/`co-authored`, `<= 5` commit/sesi. | Catat tabel jarak waktu commit `23a`–`23e`. | `14/14` bersih. | `tidak ada temuan` |
+| **L-05** | `22a`–`23e` | *Audit* | Pemeriksa `/tmp` memverifikasi sinkronisasi `spec_sha256` & `grid_checksum_fnv1a` pada seluruh `16/16` dokumen `22a`–`23e` (`miss = []`). | Tidak ada dokumen tidak sinkron. | `16/16` sinkron. | `tidak ada temuan` |
+| **L-06** | `22d`, `22i` | *Optimasi* | `22i` (`36,75 s` 4w) didominasi transendental IEEE-754 tanpa optimasi murni bebas risiko ubah checksum; `22d` (`110,35 s` 4w) tak diubah. | Kode dipertahankan demi integritas checksum. | Runtime tetap. | `bukan bug (didokumentasikan)` |
+| **L-07** | `day022_fixes.md` | *Verifikasi* | Seluruh klaim & checksum Bagian 1–6 cocok 100% dengan `outputs/*/results.json` & `git log`. | Tidak ada klaim salah. | 100% cocok. | `tidak ada temuan` |
+| **L-08** | Dokumen | *Dokumen* | Menambahkan `Bagian 7 (sesi day023f)` di `docs/analisis/day022_fixes.md` dan entri `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+### Jarak Waktu Commit per Sesi (`23a`–`23e`, Informatif dari `git log`)
+
+| Sesi | Jumlah Commit | Commit Pertama (`+0800`) | Commit Terakhir (`+0800`) | Rentang Waktu |
+|---|---:|---|---|---|
+| `day023a` | `5` (`3899f494aa`..`052bd10ac8`) | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
+| `day023b` | `5` (`aa554dbc9b`..`caceb3881f`) | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
+| `day023c` | `5` (`ee78cbf8a7`..`1dfa98f3ce`) | `2026-12-12 16:18:33` | `2026-12-12 16:24:28` | `5 mnt 55 dtk` |
+| `day023d` | `5` (`d941106f26`..`c396c4500e`) | `2026-12-12 17:41:31` | `2026-12-12 17:46:37` | `5 mnt 06 dtk` |
+| `day023e` | `5` (`22233c5266`..`79ad343396`) | `2026-12-12 23:21:14` | `2026-12-12 23:25:14` | `4 mnt 00 dtk` |
