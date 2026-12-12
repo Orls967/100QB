@@ -1,0 +1,10 @@
+{
+  "day": 23,
+  "session": "c",
+  "topic_no": null,
+  "date": "2026-12-12",
+  "type": "quant",
+  "language": "go",
+  "topic": "Koinonia: Spread Glosten–Milgrom, Posterior Bayes Tertutup, dan Pembelajaran Harga dengan Trader Berinformasi",
+  "link": "projects/go/day023c_koinonia_glosten"
+}

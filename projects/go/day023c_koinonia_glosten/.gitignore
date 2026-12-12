@@ -1,0 +1,6 @@
+*.exe
+*.test
+*.out
+/koinonia
+build/
+out/
