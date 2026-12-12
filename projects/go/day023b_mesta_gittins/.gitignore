@@ -1,0 +1,6 @@
+*.exe
+*.test
+*.out
+/mesta
+build/
+out/
