@@ -84,12 +84,18 @@ func (x *Xoshiro256PP) NormFloat64() float64 {
 	return z1
 }
 
+// mulOnly prevents Go arm64 from contracting a*b with an outer addition into FMADDD (GO-05).
+//
+//go:noinline
+func mulOnly(a, b float64) float64 {
+	return a * b
+}
+
 // MulNoFMA computes a*b + c without fused multiply-add contraction on arm64 (GO-05).
 //
 //go:noinline
 func MulNoFMA(a, b, c float64) float64 {
-	p := a * b
-	return p + c
+	return mulOnly(a, b) + c
 }
 
 // FormatFloat formats a float64 deterministically for canonical hashing and CSV output.
