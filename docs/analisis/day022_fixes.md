@@ -264,3 +264,30 @@ Audit ulang menyeluruh, verifikasi independen Python atas `day023b` (`I-01`), uj
 | `day023c` | `5` (`ee78cbf8a7`..`1dfa98f3ce`) | `2026-12-12 16:18:33` | `2026-12-12 16:24:28` | `5 mnt 55 dtk` |
 | `day023d` | `5` (`d941106f26`..`c396c4500e`) | `2026-12-12 17:41:31` | `2026-12-12 17:46:37` | `5 mnt 06 dtk` |
 | `day023e` | `5` (`22233c5266`..`79ad343396`) | `2026-12-12 23:21:14` | `2026-12-12 23:25:14` | `4 mnt 00 dtk` |
+
+
+## Bagian 8 (sesi `day024a`): Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23f`
+
+Audit ulang menyeluruh atas seluruh temuan `M-01`–`M-08` dilaksanakan sebelum memulai proyek baru `day024a` (**Kaizen**, Q33). Tidak ditemukan regresi maupun ketidakcocokan checksum pada seluruh proyek yang diaudit ulang; seluruh `spec_sha256` tetap utuh.
+
+| Butir | Sasaran | Klasifikasi | Diagnosis & Bukti | Perbaikan | Hasil Sebelum → Sesudah | Status |
+|---|---|---|---|---|---|---|
+| **M-01** | `day023f` (Wuxing, Go) | *Verifikasi* | `outputs/day023f/results.json`: `14/14` `tercapai`, `0` `sebagian`/`belum_tercapai`/`hampa`; seluruh `A1`–`A10` (`method` `independent_method`/`exact`) dan `H1`–`H10` `tercapai`. Rekomputasi Python independen di `/tmp` atas `18` sel dasar (`max_err = 4,641e-10 <= 1e-8`) dan `6` sel aditivitas (`max_err = 1,463e-09 <= 1e-8`) cocok. | Tidak diperlukan perbaikan kode. | `14/14` tetap `14/14`. | `tidak ada temuan` |
+| **M-02** | `day023f` dokumen | *Dokumen* | `docs/project-explanations/day023f_quant_wuxing-entropic.md` diperiksa: `0` sisa `Tulou`/`bonus-malus`/`Loimaranta`, seluruh angka (`spec_sha256`, `grid_checksum_fnv1a`, runtime `3,190 dtk`, kriteria `14/14`) cocok dengan `results.json`. | Tidak diperlukan suntingan. | `0` ketidaksesuaian. | `tidak ada temuan` |
+| **M-03** | `22g`–`23f` (11 proyek) | *Reproduksi* | Uji ulang full run ke `/tmp/repro_24a` dengan `nice -n 10` (`22g`: `3,04 s`, `53eeac84480c13f6`; `22h`: `4,55 s`, `42cd668aa4bbcb92`; `22i`: `39,07 s`, `e96fc4e6adf9b410`; `22j`: `4,02 s`, `ef1071e8b7460799`; `22k`: `5,33 s`, `449105f8fe567dd2`; `23a`: `9,99 s`, `26bf4f681a096f08`; `23b`: `2,10 s`, `9770b726adb36fa9`; `23c`: `0,71 s`, `5141ab3182642bfe`; `23d`: `2,56 s`, `8d1436f18fad24c4`; `23e`: `0,28 s`, `6bf85e4de1636976`; `23f`: `4,10 s`, `8a309e4c76dd228d`). | Seluruh `11/11` proyek cocok 100% checksum & ringkasan kriteria. | `11/11` identik. | `tidak ada temuan` |
+| **M-04** | `22a`–`23f` | *Audit* | `check_project_standard.py` `0` pelanggaran pada `17/17` proyek (`22a`–`23f`), `check_docs.py` `0`, `build_book_data.py --check` `0 errors`; baris README `155`–`171` (`22a`–`23f`) berurutan; `0` sisa nama proyek lain antar dokumen; seluruh commit memakai `Orls967 <2410817210017@mhs.ulm.ac.id>`, `0` `claude`/`co-authored`, `<= 5` commit/sesi. | Catat tabel jarak waktu commit `23a`–`23f`. | `17/17` bersih. | `tidak ada temuan` |
+| **M-05** | `22a`–`23f` | *Audit* | Pemeriksa `/tmp` memverifikasi sinkronisasi `spec_sha256` & `grid_checksum_fnv1a` pada seluruh `17/17` dokumen `22a`–`23f`. | Tidak ada dokumen tidak sinkron. | `17/17` sinkron. | `tidak ada temuan` |
+| **M-06** | `22d`, `22i` | *Optimasi* | `22i` (`36,75 s` di `results.json` / `39,07 s` repro `2` worker) didominasi transendental IEEE-754 tanpa optimasi murni bebas risiko ubah checksum; `22d` (`110,35 s`) tak diubah. | Kode dipertahankan demi integritas checksum. | Runtime tetap. | `bukan bug (didokumentasikan)` |
+| **M-07** | `day022_fixes.md` | *Verifikasi* | Seluruh klaim & checksum Bagian 1–7 cocok 100% dengan `outputs/*/results.json` & `git log`. | Tidak ada klaim salah. | 100% cocok. | `tidak ada temuan` |
+| **M-08** | Dokumen | *Dokumen* | Menambahkan `Bagian 8 (sesi day024a)` di `docs/analisis/day022_fixes.md` dan entri `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+### Jarak Waktu Commit per Sesi (`23a`–`23f`, Informatif dari `git log`)
+
+| Sesi | Jumlah Commit | Commit Pertama (`+0800`) | Commit Terakhir (`+0800`) | Rentang Waktu |
+|---|---:|---|---|---|
+| `day023a` | `5` | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
+| `day023b` | `5` | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
+| `day023c` | `5` | `2026-12-12 16:18:33` | `2026-12-12 16:24:28` | `5 mnt 55 dtk` |
+| `day023d` | `5` | `2026-12-12 17:41:31` | `2026-12-12 17:46:37` | `5 mnt 06 dtk` |
+| `day023e` | `5` | `2026-12-12 23:21:14` | `2026-12-12 23:25:14` | `4 mnt 00 dtk` |
+| `day023f` | `5` | `2026-12-12 23:38:15` | `2026-12-12 23:43:58` | `5 mnt 43 dtk` |
