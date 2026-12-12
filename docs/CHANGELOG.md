@@ -5,9 +5,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ## [day023e] — 2026-12-12
 
-### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23d`
+### Ringkasan Sesi 23e — `Tulou` (`day023e_tulou_bonusmalus`, Konsep Q37, Quant Penuh) & Audit Ulang Sesi `22a`–`23d`
 
-- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 6):** Verifikasi `K-01` (`day023d`: `14/14` `tercapai`, rekomputasi Python `/tmp` pada `6` dataset cocok eksak `max_ll=4,936e-8`, `max_errA=4,405e-11`, `max_it=0`), `K-02` (`0` sisa `Koinonia`/`Glosten`/`spread` di dokumen `23d`), `K-03` (`9/9` uji reproduksi `22g`–`23d` ke `/tmp` identik), `K-04`/`K-05` (`13/13` proyek quant pasca-standar `0` pelanggaran, `15/15` dokumen sinkron, tabel jarak waktu commit `23a`–`23d`), `K-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `K-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+- **Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23d` (`docs/analisis/day022_fixes.md`, Bagian 6):** Verifikasi `K-01` (`day023d`: `14/14` `tercapai`, rekomputasi Python `/tmp` pada `6` dataset cocok eksak `max_ll=4,936e-8`, `max_errA=4,405e-11`, `max_it=0`), `K-02` (`0` sisa `Koinonia`/`Glosten`/`spread` di dokumen `23d`), `K-03` (`9/9` uji reproduksi `22g`–`23d` ke `/tmp` identik), `K-04`/`K-05` (`13/13` proyek quant pasca-standar `0` pelanggaran, `15/15` dokumen sinkron, tabel jarak waktu commit `23a`–`23d`), `K-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `K-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+- **Bagian A — Proyek Baru:** `projects/go/day023e_tulou_bonusmalus` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.755`, `catalog = 223`, `non_catalog = 1.532`, `theory_items_total = theory_items_unique = 22`, `1` `TestTulouSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day023e/results.json`):** `570` sel (`480` sel $\lambda$, `72` sel portofolio, `18` sel plasebo `k = 0`; `lambda.csv.gz` `12.630` byte, `portfolio.csv.gz` `13.837` byte, keduanya terlacak), `seed = 2026121237`, `0,180 dtk` (`2` worker, RSS `9,38 MB`), `spec_sha256 = 2a26a820eea1a9c8e01bdb37aec0cacfebd3f3d609b73dc2670dae9f650f3cc9`, `grid_checksum_fnv1a = 6bf85e4de1636976` (identik 2× full run; paritas worker `1/2/4/8` = `50ee5aee995b4c2d`).
+- **Kriteria (`criteria_summary`):** **`12/14` `tercapai`**, **`2/14` `belum_tercapai`** (`K09` & `K12` karena `H6 = 13/18 = 72,22% < 75%`), `0` `sebagian`, `0` `hampa`, `vacuous_flags = []`. Seluruh `10/10` jangkar (`A1 = 1,329e-13`, `A2 = 0`, `A3 = 3,644e-12`, `A4 = 7,922e-12`) dan `9/10` hipotesis (`H1`–`H5`, `H7`–`H10` `0` pelanggaran) `tercapai`.
 
 ---
 

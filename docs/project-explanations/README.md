@@ -167,6 +167,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `23b` (`day023b`) | `konsep Q50` | `quant` | `go` | [Mesta: Indeks Gittins Bandit Bernoulli Berdiskon, Keoptimalan Kebijakan Indeks, dan Celah Kebijakan Serakah (Go, Penuh, 17.304 Sel, 14/14 Tercapai)](day023b_quant_mesta-gittins.md) |
 | `23c` (`day023c`) | `konsep Q28` | `quant` | `go` | [Koinonia: Spread Glosten–Milgrom, Posterior Martingale, Pembelajaran Harga, dan Laju Keuntungan Informan (Go, Penuh, 858 Sel, 14/14 Tercapai)](day023c_quant_koinonia-glosten.md) |
 | `23d` (`day023d`) | `konsep Q43` | `quant` | `go` | [Dougong: Baum–Welch HMM Diskret, Monotonitas EM, Pemulihan Transisi, dan Batas Identifiabilitas BIC (Go, Penuh, 39 Sel, 14/14 Tercapai)](day023d_quant_dougong-baumwelch.md) |
+| `23e` (`day023e`) | `konsep Q37` | `quant` | `go` | [Tulou: Sistem Bonus–Malus, Distribusi Stasioner Kelas Premi, Relativitas Optimal, dan Efisiensi Loimaranta (Go, Penuh, 570 Sel, 12/14 Tercapai, 2 Belum)](day023e_quant_tulou-bonusmalus.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

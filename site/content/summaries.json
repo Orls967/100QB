@@ -805,6 +805,11 @@
    "summary_en": "Dougong (Q43, full scale) in zero-dependency Go evaluates discrete K=2, M=3 HMM Baum-Welch EM across 39 cells and 936 datasets (4 restarts each) in 2.09s. Scaled forward and Viterbi match K^T enumeration to 3.55e-15, EM increases log-likelihood monotonically (0 violations) and beats true logL on 853/864 datasets, BIC picks K=2 on 142/144 persistent T=400 datasets and K=1 on all 72 iid datasets, and all 14/14 criteria pass.",
    "summary_id": "Dougong (Q43, skala penuh) dalam Go stdlib murni mengevaluasi Baum-Welch EM HMM diskret K=2, M=3 pada 39 sel dan 936 dataset (4 mulai-ulang) dalam 2,09 dtk. Forward berskala dan Viterbi cocok dengan enumerasi hingga 3,55e-15, EM monoton (0 pelanggaran) dan melampaui logL sebenarnya pada 853/864 dataset, BIC memilih K=2 pada 142/144 kasus persisten T=400 dan K=1 pada seluruh 72 dataset iid, serta 14/14 kriteria tercapai.",
    "title_en": "Dougong: Discrete HMM Baum-Welch EM, Monotonicity, Transition Recovery, and BIC Identifiability Boundary (Go, Concept Q43)"
+  },
+  "023e": {
+   "summary_en": "Tulou (Q37, full scale) in zero-dependency Go evaluates bonus-malus Markov chains (classes 0..S) across 570 cells using Gaussian elimination and 2,001-node Gamma-Simpson quadrature in 0.18s. Optimal relativities r_c increase monotonically across all 72 portfolios, financial balance holds to 7.92e-12, Loimaranta efficiency peaks at interior lambda, and 12/14 criteria pass while K09 and K12 remain honestly unmet (H6 argmax_k in {2,3} holds on 13/18 cases).",
+   "summary_id": "Tulou (Q37, skala penuh) dalam Go stdlib murni mengevaluasi rantai Markov bonus-malus (kelas 0..S) pada 570 sel dengan eliminasi Gauss dan kuadratur Simpson-Gamma 2.001 simpul dalam 0,18 dtk. Relativitas optimal r_c monoton di seluruh 72 portofolio, keseimbangan finansial hingga 7,92e-12, efisiensi Loimaranta memuncak di lambda interior, dan 12/14 kriteria tercapai sementara K09 dan K12 jujur belum tercapai (H6 13/18 kasus).",
+   "title_en": "Tulou: Insurance Bonus-Malus Markov Chains, Optimal Relativities, and Loimaranta Efficiency (Go, Concept Q37)"
   }
  }
 }
