@@ -3,6 +3,14 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day023c] — 2026-12-12
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23b`
+
+- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 4):** Verifikasi `I-01` (`day023b`: `14/14` `tercapai`, rekomputasi independen Python cocok hingga `4,849e-11` pada `24` sel indeks dan `4,93e-10` pada `6` sel kebijakan `N=24`), `I-02` (`0` sisa `Pnyx`/`lelang` di dokumen `23b`), `I-03` (`7/7` uji reproduksi `22g`–`23b` ke `/tmp` identik bit-demi-bit), `I-04`/`I-05` (`13/13` proyek `22a`–`23b` `0` pelanggaran standar, dokumen sinkron, dan tabel jarak waktu commit `23a`–`23b`), `I-06` (`23b` `1,98 s`, `22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `I-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
+---
+
 ## [day023b] — 2026-12-12
 
 ### Ringkasan Sesi 23b — `Mesta` (`day023b_mesta_gittins`, Konsep Q50, Quant Penuh) & Audit Ulang Sesi `22a`–`23a`

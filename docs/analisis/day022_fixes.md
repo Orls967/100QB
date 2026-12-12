@@ -106,3 +106,41 @@ Audit ulang menyeluruh, verifikasi independen Python/NumPy pada `day023a` (`H-01
 |---|---:|---|---|---|
 | `day022k` | `5` (`4a1a5f90e0`..`9eb1f011cc`) | `2026-12-11 23:47:43` | `2026-12-11 23:58:34` | `10 mnt 51 dtk` |
 | `day023a` | `5` (`3899f494aa`..`052bd10ac8`) | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
+
+---
+
+## Bagian 4 (sesi day023c)
+
+Audit ulang menyeluruh, verifikasi independen Python atas `day023b` (`I-01`), uji reproduksi `7` proyek ke `/tmp`, audit standar/dokumen/commit `22a`–`23b`, dan verifikasi klaim Bagian 1–3.
+
+### Baseline Sebelum Audit `day023c` (`HEAD = caceb3881f`)
+
+| Sesi | `spec_sha256` (12 hex awal) | `grid_checksum_fnv1a` | Kriteria | Runtime (`results.json`) |
+|---|---|---|---|---|
+| `day022g` | `d3d26a490503` | `53eeac84480c13f6` | `12/0/2/0` | `2,885 s` (2w) |
+| `day022h` | `e46e13cd02c4` | `42cd668aa4bbcb92` | `13/0/1/0` | `3,845 s` (2w) |
+| `day022i` | `a156e2087c4f` | `e96fc4e6adf9b410` | `9/0/5/0` | `36,746 s` (4w) |
+| `day022j` | `2e700696c16e` | `ef1071e8b7460799` | `13/0/1/0` | `3,805 s` (2w) |
+| `day022k` | `625a78172bef` | `449105f8fe567dd2` | `12/0/2/0` | `5,061 s` (2w) |
+| `day023a` | `9cb212dfbc61` | `26bf4f681a096f08` | `11/0/3/0` | `9,917 s` (2w) |
+| `day023b` | `038f619dd392` | `9770b726adb36fa9` | `14/0/0/0` | `1,980 s` (2w) |
+
+### Tabel Tindak Lanjut `I-01`–`I-08`
+
+| Butir | Proyek | Klasifikasi | Temuan & Bukti Diagnosis | Tindakan | Sebelum → Sesudah | Status |
+|---|---|---|---|---|---|---|
+| **I-01** | `day023b` | *Verifikasi* | Seluruh `14/14` kriteria, `10/10` jangkar, dan `10/10` hipotesis berstatus `tercapai`: (a) `H9` `max_dv_opt=0`, `max_dv_gi=0`; (b) `A4` (`β=0,9, D=250`) = `0,702889` (`abs_err=1,081e-5 <= 3e-4`); (c) `H6` `432/432` (`max_gap_gi=1,207e-5`), `H7` `432/432` (`max_gap_gr=0,07495`), `H10` `2.411/2.411` (`max_diff=1,776e-15 <= 1e-8`); (d) implementasi ulang independen Python pada `24` sel indeks cocok hingga `4,849e-11 <= 1e-9` dan pada `6` sel kebijakan `N=24` hingga `4,93e-10 <= 1e-9`; (e) `check_project_standard.py` `0` pelanggaran. | Tidak ada bug; seluruh hasil terkonfirmasi. | `14/0/0/0` (tetap). | `tidak ada temuan` |
+| **I-02** | `day023b` | *Dokumen* | `day023b_quant_mesta-gittins.md` melaporkan seluruh angka identik dengan `results.json`, tautan `docs/project-explanations/README.md` benar, dan `0` sisa kata `Pnyx`/`lelang`/`auction`/`kappa`. | Tidak ada perubahan. | `0` pelanggaran. | `tidak ada temuan` |
+| **I-03** | `22g`–`23b` | *Verifikasi* | Full run ulang ke `/tmp/repro_*`: `22g` (`53eeac84480c13f6`, `3,058 s`), `22h` (`42cd668aa4bbcb92`, `4,027 s`), `22i` (`e96fc4e6adf9b410`, `37,253 s`), `22j` (`ef1071e8b7460799`, `3,952 s`), `22k` (`449105f8fe567dd2`, `5,144 s`), `23a` (`26bf4f681a096f08`, `9,854 s`), `23b` (`9770b726adb36fa9`, `1,945 s`) — seluruh `7/7` identik bit-demi-bit pada `grid_checksum_fnv1a`, `criteria_summary`, dan JSON non-runtime. | Tidak ada perubahan kode. | `7/7` identik penuh. | `tidak ada temuan` |
+| **I-04** | `22a`–`23b` | *Audit* | `check_project_standard.py` `0` pelanggaran pada `13/13` proyek (`22a`–`23b`), `check_docs.py` `0`, `build_book_data.py --check` `0 errors`; baris README `155`–`167` (`152`=`21n`) berurutan; `0` sisa nama proyek lain; seluruh commit `22a`–`23b` memakai `Orls967 <2410817210017@mhs.ulm.ac.id>`, `0` `claude`/`co-authored`, dan dalam batas kartu. | Catat tabel jarak waktu commit `23a`–`23b`. | `13/13` bersih. | `tidak ada temuan` |
+| **I-05** | `22a`–`23b` | *Audit* | Pemeriksa `/tmp` memverifikasi `spec_sha256` penuh, `grid_checksum_fnv1a`, `logic_lines_total`, runtime, dan RSS puncak pada `13/13` dokumen penjelasan (`miss = []`). | Tidak ada dokumen tidak sinkron. | `13/13` sinkron. | `tidak ada temuan` |
+| **I-06** | `22d`, `22i`, `23b` | *Optimasi* | `23b` hanya `1,98 s` (`<= 30 s`, jauh di bawah target); `22i` (`36,75 s`) tetap didominasi `81,9%` panggilan transendental IEEE-754 kontinu tanpa optimasi murni bebas risiko ubah checksum; `22d` (`110,35 s` 4w) tidak diubah dan tidak dijalankan ulang. | Kode dipertahankan agar `grid_checksum_fnv1a` tetap identik. | Runtime seluruhnya tetap. | `bukan bug (didokumentasikan)` |
+| **I-07** | `day022_fixes.md` | *Verifikasi* | Seluruh baris Bagian 1, 2, dan 3 cocok 100% dengan `results.json` dan `git log`. | Tidak ada klaim salah. | 100% cocok. | `tidak ada temuan` |
+| **I-08** | Dokumen | *Dokumen* | Menambahkan `Bagian 4 (sesi day023c)` di `docs/analisis/day022_fixes.md` dan entri `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+### Jarak Waktu Commit per Sesi (`23a`–`23b`, Informatif dari `git log`)
+
+| Sesi | Jumlah Commit | Commit Pertama (`+0800`) | Commit Terakhir (`+0800`) | Rentang Waktu |
+|---|---:|---|---|---|
+| `day023a` | `5` (`3899f494aa`..`052bd10ac8`) | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
+| `day023b` | `5` (`aa554dbc9b`..`caceb3881f`) | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
