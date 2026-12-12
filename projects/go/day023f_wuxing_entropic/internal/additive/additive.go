@@ -8,7 +8,7 @@ import (
 )
 
 // ConvNodes is the Simpson resolution for independent 2D convolution L1 + L2.
-const ConvNodes = 401
+const ConvNodes = 801
 
 // EvalPairConvolution computes rho_theta(L1 + L2) via numerical 2D product-measure convolution
 // and compares against rho_theta(L1) + rho_theta(L2) computed on full 4,001-node grids.

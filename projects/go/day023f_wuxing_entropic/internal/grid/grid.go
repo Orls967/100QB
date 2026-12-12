@@ -287,8 +287,28 @@ func evalCell(sp CellSpec) CellResult {
 
 	case KindCVarCross:
 		thBis, thCls, cvCls := cvar.SolveGaussianThetaStar(sp.Sigma, sp.Alpha)
-		m, _ := quad.BuildMeasure(dist.Spec{Family: dist.FamGauss, Param1: sp.Sigma}, 0.1, quad.NumSimpsonNodes)
-		cvNum := cvar.NumericalFromSorted(m, sp.Alpha)
+		// Trapezoidal Gaussian grid avoids Simpson [4,2] weight oscillation at the VaR_alpha cutoff
+		const nTrap = 32001
+		xMin, xMax := -8.5*sp.Sigma, 8.5*sp.Sigma
+		h := (xMax - xMin) / float64(nTrap-1)
+		xs := make([]float64, nTrap)
+		ws := make([]float64, nTrap)
+		wSum := 0.0
+		gSpec := dist.Spec{Family: dist.FamGauss, Param1: sp.Sigma}
+		for j := 0; j < nTrap; j++ {
+			x := xMin + float64(j)*h
+			xs[j] = x
+			wt := h * dist.PDF(gSpec, x)
+			if j == 0 || j == nTrap-1 {
+				wt *= 0.5
+			}
+			ws[j] = wt
+			wSum += wt
+		}
+		for j := 0; j < nTrap; j++ {
+			ws[j] /= wSum
+		}
+		cvNum := cvar.NumericalFromSorted(quad.DiscreteMeasure{X: xs, W: ws}, sp.Alpha)
 		cr.CVarClosed = cvCls
 		cr.CVarNum = cvNum
 		cr.ThetaStarBisect = thBis

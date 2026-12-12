@@ -25,16 +25,48 @@ func BuildMeasure(sp dist.Spec, theta float64, nNodes int) (DiscreteMeasure, flo
 		return DiscreteMeasure{X: []float64{0.0, a}, W: []float64{1.0 - p, p}}, 0.0
 	}
 
+	if sp.Family == dist.FamGamma {
+		k := sp.Param1
+		xMax := (k + 40.0*math.Sqrt(k)) / (1.0 - theta)
+		uMax := math.Sqrt(xMax)
+		h := uMax / float64(nNodes-1)
+		xs := make([]float64, nNodes)
+		ws := make([]float64, nNodes)
+		sum := 0.0
+		for j := 0; j < nNodes; j++ {
+			u := float64(j) * h
+			x := u * u
+			xs[j] = x
+			var simp float64
+			if j == 0 || j == nNodes-1 {
+				simp = 1.0
+			} else if j%2 == 1 {
+				simp = 4.0
+			} else {
+				simp = 2.0
+			}
+			w := 0.0
+			if j > 0 {
+				w = simp * (h / 3.0) * 2.0 * u * dist.PDF(sp, x)
+			}
+			ws[j] = w
+			sum += w
+		}
+		inv := 1.0 / sum
+		normSum := 0.0
+		for j := 0; j < nNodes; j++ {
+			ws[j] *= inv
+			normSum += ws[j]
+		}
+		return DiscreteMeasure{X: xs, W: ws}, math.Abs(normSum - 1.0)
+	}
+
 	var xMin, xMax float64
 	switch sp.Family {
 	case dist.FamGauss:
 		s := sp.Param1
 		xMin = -8.5 * s
 		xMax = theta*s*s + 8.5*s
-	case dist.FamGamma:
-		k := sp.Param1
-		xMin = 0.0
-		xMax = (k + 40.0*math.Sqrt(k)) / (1.0 - theta)
 	case dist.FamUnif:
 		xMin = 0.0
 		xMax = sp.Param1
