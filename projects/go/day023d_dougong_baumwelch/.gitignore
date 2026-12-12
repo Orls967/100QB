@@ -1,6 +1,6 @@
 *.exe
 *.test
 *.out
-dougong
+/dougong
 build/
 out/
