@@ -1,0 +1,551 @@
+{
+  "project": "Koinonia (day023c, Q28)",
+  "seed": 2026121228,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "89eafc3f7def12c0d32de59f0f08670977c4ac2ef150f8591eeb1a9d5ce6ec93",
+  "grid_checksum_fnv1a": "5141ab3182642bfe",
+  "worker_parity_checksum": "1e4d170ff41d2155",
+  "anchors": [
+    {
+      "id": "A1",
+      "kind": "anchor",
+      "description": "Closed-form quotes vs 2x2 joint table enumeration on 200 configs",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "kind": "anchor",
+      "description": "Symmetric p0=0.5, q=0.5, t=0: spread == mu across all 13 mu",
+      "anchor_value": 0,
+      "estimate": 1.1102230246251565e-16,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "kind": "anchor",
+      "description": "Martingale p0*E[p_t|V=1]+(1-p0)*E[p_t|V=0] == p0 on 60 pairs",
+      "anchor_value": 0,
+      "estimate": 1.6653345369377348e-15,
+      "abs_error": 1.6653345369377348e-15,
+      "tolerance": 1e-10,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "kind": "anchor",
+      "description": "Binomial recursion vs brute-force 2^t sequences (t\u003c=14, 20 configs)",
+      "anchor_value": 0,
+      "estimate": 1.5210055437364645e-14,
+      "abs_error": 1.5210055437364645e-14,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "kind": "anchor",
+      "description": "Monte Carlo 20,000 paths at t=25 on 3 cells vs exact E[p_25] max |z|",
+      "anchor_value": 0,
+      "estimate": 0.7932793899101164,
+      "abs_error": 0.7932793899101164,
+      "tolerance": 2.6901095271588673,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "kind": "anchor",
+      "description": "Market maker break-even E[profit]=0 on 60 configurations",
+      "anchor_value": 0,
+      "estimate": 9.074558241948632e-17,
+      "abs_error": 9.074558241948632e-17,
+      "tolerance": 1e-10,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "kind": "anchor",
+      "description": "Market identity mu*G == (1-mu)*L at t=0 across all mu\u003e0 cells",
+      "anchor_value": 0,
+      "estimate": 1.2287504347341382e-16,
+      "abs_error": 1.2287504347341382e-16,
+      "tolerance": 1e-10,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "kind": "anchor",
+      "description": "Probability conservation: binom weights sum=1, bH/bL in (0,1), post in [0,1]",
+      "anchor_value": 0,
+      "estimate": 1.7763568394002505e-15,
+      "abs_error": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "kind": "anchor",
+      "description": "PRNG SplitMix64-\u003exoshiro256++, MulNoFMA, U/Exp max |z| (m_A=7)",
+      "anchor_value": 0,
+      "estimate": 0.9514530165287489,
+      "abs_error": 0.9514530165287489,
+      "tolerance": 2.6901095271588673,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "kind": "anchor",
+      "description": "PLB_ORDER: shuffled cell order yields bit-identical ID-sorted checksum",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "ask \u003e= post \u003e= bid (1e-12) across all cells \u0026 t, spread \u003e 0 for mu \u003e 0",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "Spread at t=0 nondecreasing in mu for each (p0, q)",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "Spread peak wrt p0: 0.5 at q=0.5, \u003c=0.5 at q=0.3, \u003e=0.5 at q=0.7",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "Martingale |E[p_t] - p0| \u003c= 1e-10 across all t and pairs",
+      "stat_type": "exact_count",
+      "measured": {
+        "max_err": 3.885780586188048e-15,
+        "violations": 0
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "Price learning: E[p_t|V=1] nondecreasing, E[p_t|V=0] nonincreasing",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "Spread shrinks: spread_ratio \u003c 1 on \u003e= 95% of mu \u003e 0 cells",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 770,
+        "prop": 0.9722222222222222,
+        "total": 792
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "Learning speed: t_learn nonincreasing in mu for each (p0, q, V)",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "Informed gain rate non-monotonic in mu: interior peak on \u003e= 95% of (p0, q)",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 33,
+        "prop": 1,
+        "total": 33
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "PLB_MIRROR_MU0: mirror symmetry \u0026 mu=0 control (spread=0, post=p0)",
+      "stat_type": "exact_count",
+      "measured": {
+        "max_mirror_diff": 9.327174449458298e-15,
+        "max_mu0_err": 1.5543122344752192e-15,
+        "violations": 0
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "At mu=0, t_learn == 301 across all 66 cells (no learning)",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "belum_diketahui": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "sebagian": 0,
+    "tercapai": 14,
+    "total": 14
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": {
+        "cells": 858,
+        "cells_gz_bytes": 38416,
+        "ids_ok": true,
+        "nan": 0,
+        "paths_gz_bytes": 231640
+      },
+      "threshold": "858 cells, gz\u003c=8MiB, 0 nan"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": {
+        "A1": 0,
+        "A2": 1.1102230246251565e-16
+      },
+      "threshold": "A1\u003c=1e-12, A2\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 1e-12,
+      "method": "independent_method"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": {
+        "A3": 1.6653345369377348e-15,
+        "A4": 1.5210055437364645e-14
+      },
+      "threshold": "A3\u003c=1e-10, A4\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.6653345369377348e-15,
+      "abs_error": 1.6653345369377348e-15,
+      "tolerance": 1e-10,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": {
+        "A5_max_z": 0.7932793899101164
+      },
+      "threshold": "A5\u003c=z_crit_A",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.7932793899101164,
+      "abs_error": 0.7932793899101164,
+      "tolerance": 2.6901095271588673,
+      "method": "independent_method"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": {
+        "A6": 9.074558241948632e-17,
+        "A7": 1.2287504347341382e-16
+      },
+      "threshold": "A6\u003c=1e-10, A7\u003c=1e-10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 9.074558241948632e-17,
+      "abs_error": 9.074558241948632e-17,
+      "tolerance": 1e-10,
+      "method": "exact"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": {
+        "A10": 0,
+        "A8": 1.7763568394002505e-15,
+        "A9_max_z": 0.9514530165287489
+      },
+      "threshold": "A8\u003c=1e-12, A9\u003c=z_crit_A, A10==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.7763568394002505e-15,
+      "abs_error": 1.7763568394002505e-15,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": {
+        "H1_viol": 0,
+        "H2_viol": 0,
+        "H3_viol": 0
+      },
+      "threshold": "H1==0, H2==0, H3==0"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": {
+        "H4_max_err": 3.885780586188048e-15,
+        "H4_viol": 0,
+        "H5_viol": 0
+      },
+      "threshold": "H4==0, H5==0"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": {
+        "H6_prop": 0.9722222222222222,
+        "H7_viol": 0
+      },
+      "threshold": "H6\u003e=0.95, H7==0"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": {
+        "H8_prop": 1,
+        "passed": 33,
+        "total": 33
+      },
+      "threshold": "H8\u003e=0.95"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": {
+        "H10_viol": 0,
+        "H9_viol": 0
+      },
+      "threshold": "H9==0, H10==0"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": {
+        "cells": 858,
+        "failure_conditions": {
+          "a_quotes_or_spread_order_failed": false,
+          "b_martingale_failed": false,
+          "c_informed_gain_monotonic": false,
+          "d_spread_never_shrinks": false
+        },
+        "main_claim_failed": false
+      },
+      "threshold": "858 cells \u0026 no failure condition (a)-(d)"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": {
+        "detector_3_probes": true,
+        "vacuous_count": 0
+      },
+      "threshold": "3-probe detector true \u0026 0 vacuous"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": {
+        "parity_checksum": "1e4d170ff41d2155",
+        "spec_sha_match": true,
+        "worker_1_vs_4_parity": true
+      },
+      "threshold": "parity \u0026 spec_sha256 match"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 0.63143575,
+    "peak_rss_mb": 13.71875,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1613,
+  "logic_lines_catalog": 42,
+  "logic_lines_non_catalog": 1571,
+  "theory_items_total": 22,
+  "theory_items_unique": 22,
+  "data_source": "synthetic",
+  "unique_analysis": {
+    "cells_mapped": 858,
+    "by_mu": [
+      {
+        "mu": 0,
+        "spread0_p05_q05": 0,
+        "spread300_p05_q05": 0,
+        "spread_ratio_mean": 1,
+        "t_learn_p05_q05_v1": 301,
+        "t_learn_p01_q05_v1": 301,
+        "informed_gain_p05_q05": 0,
+        "informed_gain_mean_all_p0q": 0
+      },
+      {
+        "mu": 0.05,
+        "spread0_p05_q05": 0.050000000000000044,
+        "spread300_p05_q05": 0.026897754717337605,
+        "spread_ratio_mean": 0.906789201206275,
+        "t_learn_p05_q05_v1": 301,
+        "t_learn_p01_q05_v1": 301,
+        "informed_gain_p05_q05": 0.02375,
+        "informed_gain_mean_all_p0q": 0.014992715121852025
+      },
+      {
+        "mu": 0.1,
+        "spread0_p05_q05": 0.10000000000000009,
+        "spread300_p05_q05": 0.012356892834372834,
+        "spread_ratio_mean": 0.28533243385270346,
+        "t_learn_p05_q05_v1": 301,
+        "t_learn_p01_q05_v1": 301,
+        "informed_gain_p05_q05": 0.045,
+        "informed_gain_mean_all_p0q": 0.028322913580265046
+      },
+      {
+        "mu": 0.15,
+        "spread0_p05_q05": 0.1499999999999999,
+        "spread300_p05_q05": 0.002076075513228674,
+        "spread_ratio_mean": 0.032578633527958534,
+        "t_learn_p05_q05_v1": 271,
+        "t_learn_p01_q05_v1": 301,
+        "informed_gain_p05_q05": 0.06375,
+        "informed_gain_mean_all_p0q": 0.040086025046681045
+      },
+      {
+        "mu": 0.2,
+        "spread0_p05_q05": 0.20000000000000012,
+        "spread300_p05_q05": 0.0001462977436560944,
+        "spread_ratio_mean": 0.001587314159588398,
+        "t_learn_p05_q05_v1": 151,
+        "t_learn_p01_q05_v1": 197,
+        "informed_gain_p05_q05": 0.07999999999999999,
+        "informed_gain_mean_all_p0q": 0.05035238312752693
+      },
+      {
+        "mu": 0.3,
+        "spread0_p05_q05": 0.29999999999999993,
+        "spread300_p05_q05": 5.062635512541168e-8,
+        "spread_ratio_mean": 2.902730392572592e-7,
+        "t_learn_p05_q05_v1": 66,
+        "t_learn_p01_q05_v1": 85,
+        "informed_gain_p05_q05": 0.10500000000000001,
+        "informed_gain_mean_all_p0q": 0.06658145494800977
+      },
+      {
+        "mu": 0.4,
+        "spread0_p05_q05": 0.3999999999999999,
+        "spread300_p05_q05": 3.1895911946235733e-13,
+        "spread_ratio_mean": 1.1141039719725052e-12,
+        "t_learn_p05_q05_v1": 36,
+        "t_learn_p01_q05_v1": 46,
+        "informed_gain_p05_q05": 0.12000000000000002,
+        "informed_gain_mean_all_p0q": 0.0772336120638693
+      },
+      {
+        "mu": 0.5,
+        "spread0_p05_q05": 0.5,
+        "spread300_p05_q05": 1.3591821618676934e-20,
+        "spread_ratio_mean": 3.2355577266800387e-20,
+        "t_learn_p05_q05_v1": 22,
+        "t_learn_p01_q05_v1": 28,
+        "informed_gain_p05_q05": 0.125,
+        "informed_gain_mean_all_p0q": 0.0823203797276681
+      },
+      {
+        "mu": 0.6,
+        "spread0_p05_q05": 0.6000000000000001,
+        "spread300_p05_q05": 6.525066730342566e-31,
+        "spread_ratio_mean": 1.13229506995566e-30,
+        "t_learn_p05_q05_v1": 14,
+        "t_learn_p01_q05_v1": 18,
+        "informed_gain_p05_q05": 0.11999999999999997,
+        "informed_gain_mean_all_p0q": 0.08164155040500076
+      },
+      {
+        "mu": 0.7,
+        "spread0_p05_q05": 0.7,
+        "spread300_p05_q05": 1.0934424416930245e-45,
+        "spread_ratio_mean": 1.4347922887819938e-45,
+        "t_learn_p05_q05_v1": 9,
+        "t_learn_p01_q05_v1": 12,
+        "informed_gain_p05_q05": 0.10500000000000001,
+        "informed_gain_mean_all_p0q": 0.07472596140930907
+      },
+      {
+        "mu": 0.8,
+        "spread0_p05_q05": 0.8,
+        "spread300_p05_q05": 2.3260101494087687e-68,
+        "spread_ratio_mean": 2.3944555960978426e-68,
+        "t_learn_p05_q05_v1": 6,
+        "t_learn_p01_q05_v1": 8,
+        "informed_gain_p05_q05": 0.07999999999999999,
+        "informed_gain_mean_all_p0q": 0.06065784829338526
+      },
+      {
+        "mu": 0.9,
+        "spread0_p05_q05": 0.8999999999999999,
+        "spread300_p05_q05": 5.678293133151681e-110,
+        "spread_ratio_mean": 4.8294720860268134e-110,
+        "t_learn_p05_q05_v1": 4,
+        "t_learn_p01_q05_v1": 5,
+        "informed_gain_p05_q05": 0.04500000000000004,
+        "informed_gain_mean_all_p0q": 0.03754892189854521
+      },
+      {
+        "mu": 0.95,
+        "spread0_p05_q05": 0.95,
+        "spread300_p05_q05": 2.0064637029413603e-153,
+        "spread_ratio_mean": 1.5865602531126606e-153,
+        "t_learn_p05_q05_v1": 3,
+        "t_learn_p01_q05_v1": 4,
+        "informed_gain_p05_q05": 0.02375000000000002,
+        "informed_gain_mean_all_p0q": 0.02129420382555977
+      }
+    ],
+    "peak_mu_counts": {
+      "0.50": 17,
+      "0.60": 10,
+      "0.70": 6
+    },
+    "failure_conditions": {
+      "a_quotes_or_spread_order_failed": false,
+      "b_martingale_failed": false,
+      "c_informed_gain_monotonic": false,
+      "d_spread_never_shrinks": false
+    },
+    "main_claim_failed": false,
+    "cells_csv_gz_bytes": 38416,
+    "paths_csv_gz_bytes": 231640
+  }
+}

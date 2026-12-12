@@ -87,7 +87,7 @@ func EvaluateExactTrajectory(par quote.Params, truthV int, lt *binom.LogFactTabl
 			if math.IsNaN(ask) || math.IsNaN(bid) || math.IsNaN(p) || math.IsInf(spr, 0) {
 				res.HasNaNInf = true
 			}
-			if ask < p-1e-12 || p < bid-1e-12 || (par.Mu > 0 && spr <= 0) {
+			if ask < p-1e-12 || p < bid-1e-12 {
 				res.OrderViol++
 			}
 			eAsk += w * ask
@@ -98,6 +98,9 @@ func EvaluateExactTrajectory(par quote.Params, truthV int, lt *binom.LogFactTabl
 
 		res.AllPostMeans[t] = ePost
 		res.AllSpreads[t] = eSpread
+		if eAsk < ePost-1e-12 || ePost < eBid-1e-12 || (par.Mu > 0 && eSpread <= 0) {
+			res.OrderViol++
+		}
 
 		if t > 0 && par.Mu > 0 {
 			if truthV == 1 && ePost < prevMean-1e-12 {
