@@ -830,6 +830,11 @@
    "summary_en": "Hanok (Q40, full scale, 50x largest sim) in zero-dependency Go evaluates 4,860,000 PSA cash-flow cells, 810 exact Hull-White 1F OAS cells (2,048 paths x 3 curves), and 12 MC convergence cells in 33.69s with zero loop allocations. Annuity, par, and IO+PO=PT hold to <=1.37e-13; M1 shows negative convexity (80/96 near-money), negative IO duration (239/270), and a 60/60 option-cost hump refuting rate monotonicity, passing 14/14 criteria.",
    "summary_id": "Hanok (Q40, skala penuh, 50x sim terbesar) dalam Go stdlib murni mengevaluasi 4.860.000 sel PSA, 810 sel OAS Hull-White 1F eksak (2.048 lintasan x 3 kurva), dan 12 sel konvergensi MC dalam 33,69 dtk tanpa alokasi loop panas. Identitas anuitas, par, dan IO+PO=PT akurat <=1,37e-13; M1 memunculkan konveksitas negatif (80/96), durasi IO negatif (239/270), dan punuk biaya opsi 60/60 yang membantah monotonitas, lulus 14/14 kriteria.",
    "title_en": "Hanok: 4.86M-Cell PSA Prepayment, Exact Hull-White OAS, Negative Convexity, and MBS Option-Cost Hump (Go, Concept Q40)"
+  },
+  "024d": {
+   "summary_en": "Bojagi (Q09, full scale, 50,000x day024c) in zero-dependency C++20 evaluates 243B raw SVI Durrleman cells across 60.75M series, 3,024 SSVI slices (11.09M calendar checks), 1,600 calibrations, and 576 MC runs in 260.36s with 39.67 MB RSS and zero loop allocations. The u-space butterfly detector matches brute force with 0 misses, refuting Lee sufficiency (55.41 percent of 54M Lee-safe series have arbitrage) and GJ c2 necessity (497/840 free), passing 14/14 criteria.",
+   "summary_id": "Bojagi (Q09, skala penuh, 50.000x day024c) dalam C++20 stdlib murni mengevaluasi 243 miliar sel Durrleman SVI mentah pada 60,75 juta seri, 3.024 irisan SSVI (11,09 juta uji kalender), 1.600 kalibrasi, dan 576 run MC dalam 260,36 dtk dengan RSS 39,67 MB tanpa alokasi loop panas. Detektor butterfly ruang-u sepakat tanpa meleset (0/60,75 juta), membantah kecukupan Lee (55,41 persen aman-Lee tetap berarbitrase) dan kebutuhan c2 GJ (497/840 bebas), lulus 14/14 kriteria.",
+   "title_en": "Bojagi: 243B-Cell SVI Butterfly Atlas, SSVI Gatheral-Jacquier and Calendar Conditions, and Quasi-Explicit Calibration (C++20, Concept Q09)"
   }
  }
 }

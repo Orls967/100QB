@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 174/200 sesi (87%)** · quant: 81 · sim: 93
+**Progres: 175/200 sesi (88%)** · quant: 82 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -242,6 +242,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 24a | 172 | `quant` | `go` | Kaizen: Kaplan–Meier, Nelson–Aalen, Kalibrasi Greenwood, dan Dampak Sensor pada MLE Eksponensial dan Weibull | 2026-12-13 | [day024a_kaizen_hazard](projects/go/day024a_kaizen_hazard) |
 | 24b | 173 | `quant` | `go` | Jeong: Pengendalian False Discovery Rate dengan Benjamini–Hochberg, Ketergantungan, dan Daya terhadap Holm dan Bonferroni | 2026-12-13 | [day024b_jeong_fdr](projects/go/day024b_jeong_fdr) |
 | 24c | 174 | `quant` | `go` | Hanok: Prepayment PSA 4,86 Juta Sel, OAS Hull–White, Konveksitas Negatif, dan Punuk Biaya Opsi MBS | 2026-12-13 | [day024c_hanok_psa](projects/go/day024c_hanok_psa) |
+| 24d | 175 | `quant` | `cpp` | Bojagi: Atlas Butterfly SVI 243 Miliar Sel, Syarat Gatheral–Jacquier SSVI, Kalender, dan Kalibrasi Quasi-Eksplisit Bebas Arbitrase Statis | 2026-12-13 | [day024d_bojagi_svi](projects/cpp/day024d_bojagi_svi) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
