@@ -144,3 +144,41 @@ Audit ulang menyeluruh, verifikasi independen Python atas `day023b` (`I-01`), uj
 |---|---:|---|---|---|
 | `day023a` | `5` (`3899f494aa`..`052bd10ac8`) | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
 | `day023b` | `5` (`aa554dbc9b`..`caceb3881f`) | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
+
+---
+
+## Bagian 5 (sesi `day023d`): Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23c`
+
+### Baseline Sebelum Audit `day023d` (`HEAD = 1dfa98f3ce`)
+
+| Sesi | `spec_sha256` (12 hex awal) | `grid_checksum_fnv1a` | Kriteria | Runtime (`results.json`) |
+|---|---|---|---|---|
+| `day022g` | `d3d26a490503` | `53eeac84480c13f6` | `12/0/2/0` | `2,885 s` (2w) |
+| `day022h` | `e46e13cd02c4` | `42cd668aa4bbcb92` | `13/0/1/0` | `3,845 s` (2w) |
+| `day022i` | `a156e2087c4f` | `e96fc4e6adf9b410` | `9/0/5/0` | `36,746 s` (4w) |
+| `day022j` | `2e700696c16e` | `ef1071e8b7460799` | `13/0/1/0` | `3,805 s` (2w) |
+| `day022k` | `625a78172bef` | `449105f8fe567dd2` | `12/0/2/0` | `5,061 s` (2w) |
+| `day023a` | `9cb212dfbc61` | `26bf4f681a096f08` | `11/0/3/0` | `9,917 s` (2w) |
+| `day023b` | `038f619dd392` | `9770b726adb36fa9` | `14/0/0/0` | `1,980 s` (2w) |
+| `day023c` | `89eafc3f7def` | `5141ab3182642bfe` | `14/0/0/0` | `0,631 s` (2w) |
+
+### Tabel Tindak Lanjut `J-01`–`J-08`
+
+| Butir | Proyek | Klasifikasi | Temuan & Bukti Diagnosis | Tindakan | Sebelum → Sesudah | Status |
+|---|---|---|---|---|---|---|
+| **J-01** | `day023c` | *Verifikasi* | Seluruh `14/14` kriteria, `10/10` jangkar, dan `10/10` hipotesis `tercapai`: (a) `H6` `770/792 = 97,22% >= 95%`, tepat `22` sel `mu=0,05` berprior ekstrem (`GM_M01_P00_Q0_V1` dkk., `ratio=2,83..3,07`) melebar sementara; (b) `H3` `0` pelanggaran; (c) `A5` `0,7933 <= 2,6901`; (d) `H8` `33/33`, `H7` `0` pelanggaran; (e) implementasi ulang Python di `/tmp` pada `24` sel (`t ∈ {1,10,100,300}`) cocok hingga `max_ask=4,678e-11`, `max_bid=4,973e-11`, `max_post=4,701e-11 <= 1e-9`; (f) `check_project_standard.py` `0` pelanggaran. | Tidak ada bug; hasil terkonfirmasi. | `14/0/0/0` (tetap). | `tidak ada temuan` |
+| **J-02** | `day023c` | *Dokumen* | `day023c_quant_koinonia-glosten.md` memuat `0` sisa kata `Mesta`/`Gittins`/`bandit`, seluruh angka cocok dengan `results.json`, tautan README benar. | Tidak ada sisa templat. | `0` pelanggaran. | `tidak ada temuan` |
+| **J-03** | `22g`–`23c` | *Verifikasi* | Full run ulang ke `/tmp/repro_*`: `22g` (`53eeac84480c13f6`, `3,21 s`), `22h` (`42cd668aa4bbcb92`, `3,87 s`), `22i` (`e96fc4e6adf9b410`, `67,57 s` 2w), `22j` (`ef1071e8b7460799`, `3,90 s`), `22k` (`449105f8fe567dd2`, `5,30 s`), `23a` (`26bf4f681a096f08`, `9,89 s`), `23b` (`9770b726adb36fa9`, `2,03 s`), `23c` (`5141ab3182642bfe`, `0,69 s`) — seluruh `8/8` identik pada `grid_checksum_fnv1a` & `criteria_summary`. | Tidak ada perubahan kode. | `8/8` identik penuh. | `tidak ada temuan` |
+| **J-04** | `22a`–`23c` | *Audit* | `check_project_standard.py` `0` pelanggaran pada `12/12` proyek quant pasca-standar `22d`–`23c` (`22b`/`22c` proyek sim pra-QNT-17), `check_docs.py` `0`, `build_book_data.py --check` `0 errors`; baris README `154`–`168` berurutan; seluruh commit `22a`–`23c` memakai `Orls967 <2410817210017@mhs.ulm.ac.id>`, `0` `claude`/`co-authored`, dan `<= 5` commit/sesi. | Catat tabel jarak waktu commit `23a`–`23c`. | `12/12` bersih. | `tidak ada temuan` |
+| **J-05** | `22a`–`23c` | *Dokumen* | Pemeriksa `/tmp` menemukan `spec_sha256` penuh belum ditulis eksplisit di `day023c_quant_koinonia-glosten.md` (seluruh `13` sesi lainnya sinkron `miss = []`). | Menambahkan `spec_sha256` penuh ke Bagian 1 dokumen `23c`. | `13/14` → `14/14` sinkron. | `diperbaiki` |
+| **J-06** | `22d`, `22i` | *Optimasi* | `22i` (`36,75 s` 4w) tetap didominasi transendental IEEE-754 tanpa optimasi murni bebas risiko ubah checksum; `22d` (`110,35 s` 4w) tidak diubah dan tidak dijalankan ulang. | Kode dipertahankan demi integritas checksum. | Runtime seluruhnya tetap. | `bukan bug (didokumentasikan)` |
+| **J-07** | `day022_fixes.md` | *Verifikasi* | Seluruh checksum dan klaim Bagian 1–4 cocok 100% dengan `outputs/*/results.json` (`1cc53cd1bae9dee0`..`9770b726adb36fa9`). | Tidak ada klaim salah. | 100% cocok. | `tidak ada temuan` |
+| **J-08** | Dokumen | *Dokumen* | Menambahkan `Bagian 5 (sesi day023d)` di `docs/analisis/day022_fixes.md` dan entri `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+### Jarak Waktu Commit per Sesi (`23a`–`23c`, Informatif dari `git log`)
+
+| Sesi | Jumlah Commit | Commit Pertama (`+0800`) | Commit Terakhir (`+0800`) | Rentang Waktu |
+|---|---:|---|---|---|
+| `day023a` | `5` (`3899f494aa`..`052bd10ac8`) | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
+| `day023b` | `5` (`aa554dbc9b`..`caceb3881f`) | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
+| `day023c` | `5` (`ee78cbf8a7`..`1dfa98f3ce`) | `2026-12-12 16:18:33` | `2026-12-12 16:24:28` | `5 mnt 55 dtk` |
