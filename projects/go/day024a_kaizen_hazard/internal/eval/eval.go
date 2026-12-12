@@ -49,10 +49,16 @@ type HypothesisResult struct {
 
 // CriterionResult records one of K01..K14.
 type CriterionResult struct {
-	ID        string `json:"id"`
-	Status    string `json:"status"`
-	Measured  string `json:"measured"`
-	Threshold string `json:"threshold"`
+	ID          string   `json:"id"`
+	Status      string   `json:"status"`
+	Measured    string   `json:"measured"`
+	Threshold   string   `json:"threshold"`
+	Kind        string   `json:"kind,omitempty"`
+	AnchorValue *float64 `json:"anchor_value,omitempty"`
+	Estimate    *float64 `json:"estimate,omitempty"`
+	AbsError    *float64 `json:"abs_error,omitempty"`
+	Tolerance   *float64 `json:"tolerance,omitempty"`
+	Method      string   `json:"method,omitempty"`
 }
 
 // VacuousFlag records a vacuous/hampa trigger.
@@ -570,7 +576,20 @@ func BuildCriteria(
 		if r1.Status == "tercapai" && r2.Status == "tercapai" {
 			ok = 1.0
 		}
-		addK(id, ok, 1.0, "==", fmt.Sprintf("%s=%.3e,%s=%.3e", a1, r1.AbsError, a2, r2.AbsError), fmt.Sprintf("%s<=%.0e,%s<=%.0e", a1, r1.Tolerance, a2, r2.Tolerance))
+		st := EvaluateCriterion(id, ok, 1.0, "==", minKMSD, false, &flags)
+		av, est, ae, tol := r1.AnchorValue, r1.Estimate, r1.AbsError, r1.Tolerance
+		criteria = append(criteria, CriterionResult{
+			ID:          id,
+			Status:      st,
+			Measured:    fmt.Sprintf("%s=%.3e,%s=%.3e", a1, r1.AbsError, a2, r2.AbsError),
+			Threshold:   fmt.Sprintf("%s<=%.0e,%s<=%.0e", a1, r1.Tolerance, a2, r2.Tolerance),
+			Kind:        "anchor",
+			AnchorValue: &av,
+			Estimate:    &est,
+			AbsError:    &ae,
+			Tolerance:   &tol,
+			Method:      r1.Method,
+		})
 	}
 	pairAnchors("K02", "A1", "A2")
 	pairAnchors("K03", "A3", "A8")

@@ -209,31 +209,61 @@
       "id": "K02",
       "status": "tercapai",
       "measured": "A1=1.110e-16,A2=4.441e-16",
-      "threshold": "A1\u003c=1e-14,A2\u003c=1e-14"
+      "threshold": "A1\u003c=1e-14,A2\u003c=1e-14",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.1102230246251565e-16,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-14,
+      "method": "independent_method"
     },
     {
       "id": "K03",
       "status": "tercapai",
       "measured": "A3=3.331e-16,A8=0.000e+00",
-      "threshold": "A3\u003c=1e-12,A8\u003c=0e+00"
+      "threshold": "A3\u003c=1e-12,A8\u003c=0e+00",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.3306690738754696e-16,
+      "abs_error": 3.3306690738754696e-16,
+      "tolerance": 1e-12,
+      "method": "exact"
     },
     {
       "id": "K04",
       "status": "tercapai",
       "measured": "A4=2.220e-16,A5=4.601e-08",
-      "threshold": "A4\u003c=1e-10,A5\u003c=1e-06"
+      "threshold": "A4\u003c=1e-10,A5\u003c=1e-06",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.220446049250313e-16,
+      "abs_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "method": "independent_method"
     },
     {
       "id": "K05",
       "status": "tercapai",
       "measured": "A6=6.034e-01,A7=2.210e+00",
-      "threshold": "A6\u003c=3e+00,A7\u003c=3e+00"
+      "threshold": "A6\u003c=3e+00,A7\u003c=3e+00",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.6033739340776124,
+      "abs_error": 0.6033739340776124,
+      "tolerance": 3.2905267314919255,
+      "method": "independent_method"
     },
     {
       "id": "K06",
       "status": "tercapai",
       "measured": "A9=1.321e+00,A10=0.000e+00",
-      "threshold": "A9\u003c=3e+00,A10\u003c=0e+00"
+      "threshold": "A9\u003c=3e+00,A10\u003c=0e+00",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.321342262328229,
+      "abs_error": 1.321342262328229,
+      "tolerance": 3.2905267314919255,
+      "method": "exact"
     },
     {
       "id": "K07",
@@ -285,16 +315,16 @@
     }
   ],
   "runtime": {
-    "elapsed_sec": 2.01006625,
-    "peak_rss_mb": 10.953125,
+    "elapsed_sec": 1.969361666,
+    "peak_rss_mb": 11.65625,
     "go_version": "go1.27.4",
     "arch": "arm64",
     "workers": 2
   },
   "vacuous_flags": [],
-  "logic_lines_total": 1671,
+  "logic_lines_total": 1690,
   "logic_lines_catalog": 26,
-  "logic_lines_non_catalog": 1645,
+  "logic_lines_non_catalog": 1664,
   "theory_items_total": 22,
   "theory_items_unique": 22,
   "data_source": "synthetic"

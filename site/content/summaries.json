@@ -815,6 +815,11 @@
    "summary_en": "Wuxing (Q49, full scale) in zero-dependency Go evaluates entropic risk rho_theta(L)=(1/theta)ln E[exp(theta*L)] across 756 cells (17 distributions, 28 additive pairs, 9 Gaussian CVaR crossings, 3 truncated-t tail cells) in 3.19s. Closed-form, Donsker-Varadhan KL dual (err 1.24e-13), independent additivity (err 1.12e-8), scaling, Gaussian CVaR crossing theta*=2*CVaR/sigma^2, 19.37x heavy-tail growth, and all 14/14 criteria pass.",
    "summary_id": "Wuxing (Q49, skala penuh) dalam Go stdlib murni mengevaluasi risiko entropik rho_theta(L)=(1/theta)ln E[exp(theta*L)] pada 756 sel (17 distribusi, 28 pasangan aditif, 9 penyeberangan CVaR, 3 sel t3 terpotong) dalam 3,19 dtk. Bentuk tertutup, dual KL (galat 1,24e-13), aditivitas independen (galat 1,12e-8), skala, penyeberangan CVaR Gaussian, lonjakan ekor berat 19,37x, dan seluruh 14/14 kriteria tercapai.",
    "title_en": "Wuxing: Entropic Risk Measure, KL Dual Representation, Independent Additivity, and Heavy-Tail Sensitivity (Go, Concept Q49)"
+  },
+  "024a": {
+   "summary_en": "Kaizen (Q33, full scale) in zero-dependency Go evaluates Weibull survival under independent censoring across 180 cells and 72,000 datasets in 1.97s. Inequality exp(-NA) >= KM holds with 0 violations, Greenwood SE calibrates well at c <= 0.5 (98.15 percent in [0.9, 1.1]) but collapses at c = 0.8 and n = 20 (coverage down to 0.340), exponential MLE bias shrinks with n, and all 14/14 criteria pass.",
+   "summary_id": "Kaizen (Q33, skala penuh) dalam Go stdlib murni mengevaluasi kesintasan Weibull tersensor independen pada 180 sel dan 72.000 dataset dalam 1,97 dtk. Ketaksamaan exp(-NA) >= KM berlaku tanpa pelanggaran, galat baku Greenwood terkalibrasi baik pada c <= 0,5 (98,15 persen di [0,9, 1,1]) namun runtuh di c = 0,8 dan n = 20 (cakupan 0,340), bias MLE eksponensial menyusut terhadap n, dan 14/14 kriteria tercapai.",
+   "title_en": "Kaizen: Kaplan-Meier, Nelson-Aalen, Greenwood Calibration, and Censoring Impact on Exponential and Weibull MLE (Go, Concept Q33)"
   }
  }
 }

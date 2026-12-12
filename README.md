@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 171/200 sesi (86%)** · quant: 78 · sim: 93
+**Progres: 172/200 sesi (86%)** · quant: 79 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -239,6 +239,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 23d | 169 | `quant` | `go` | Dougong: Baum–Welch untuk HMM Diskret, Monotonitas EM, dan Batas Identifiabilitas Pemilihan Model BIC | 2026-12-12 | [day023d_dougong_baumwelch](projects/go/day023d_dougong_baumwelch) |
 | 23e | 170 | `quant` | `go` | Tulou: Sistem Bonus-Malus, Distribusi Stasioner Kelas Premi, Relativitas Optimal, dan Efisiensi Loimaranta | 2026-12-12 | [day023e_tulou_bonusmalus](projects/go/day023e_tulou_bonusmalus) |
 | 23f | 171 | `quant` | `go` | Wuxing: Risiko Entropik, Representasi Dual KL, Aditivitas Independen, dan Sensitivitas Ekor Berat | 2026-12-12 | [day023f_wuxing_entropic](projects/go/day023f_wuxing_entropic) |
+| 24a | 172 | `quant` | `go` | Kaizen: Kaplan–Meier, Nelson–Aalen, Kalibrasi Greenwood, dan Dampak Sensor pada MLE Eksponensial dan Weibull | 2026-12-13 | [day024a_kaizen_hazard](projects/go/day024a_kaizen_hazard) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi
