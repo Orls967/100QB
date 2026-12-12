@@ -5,9 +5,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ## [day023f] — 2026-12-12
 
-### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23e`
+### Ringkasan Sesi 23f — `Wuxing` (`day023f_wuxing_entropic`, Konsep Q49, Quant Penuh) & Audit Ulang Sesi `22a`–`23e`
 
-- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 7):** Verifikasi `L-01` (`day023e`: `12/14` `tercapai`, `H6 = 13/18 = 72,22%` jujur sifat model; rekomputasi Python `/tmp` cocok hingga `4,923e-11 <= 1e-8`), `L-02` (`0` sisa `Dougong`/`HMM`/`Baum-Welch` di dokumen `23e`), `L-03` (`10/10` uji reproduksi `22g`–`23e` ke `/tmp` identik), `L-04`/`L-05` (`14/14` proyek quant pasca-standar `0` pelanggaran, `16/16` dokumen sinkron, tabel jarak waktu commit `23a`–`23e`), `L-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `L-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+- **Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23e` (`docs/analisis/day022_fixes.md`, Bagian 7):** Verifikasi `L-01` (`day023e`: `12/14` `tercapai`, `H6 = 13/18 = 72,22%` jujur sifat model; rekomputasi Python `/tmp` cocok hingga `4,923e-11 <= 1e-8`), `L-02` (`0` sisa `Dougong`/`HMM`/`Baum-Welch` di dokumen `23e`), `L-03` (`10/10` uji reproduksi `22g`–`23e` ke `/tmp` identik), `L-04`/`L-05` (`14/14` proyek quant pasca-standar `0` pelanggaran, `16/16` dokumen sinkron, tabel jarak waktu commit `23a`–`23e`), `L-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `L-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+- **Bagian A — Proyek Baru:** `projects/go/day023f_wuxing_entropic` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.803`, `catalog = 136`, `non_catalog = 1.667`, `theory_items_total = theory_items_unique = 22`, `1` `TestWuxingSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day023f/results.json`):** `756` sel (`408` sel dasar, `336` sel aditivitas, `9` sel penyeberangan CVaR Gaussian, `3` sel ekor berat $t_3$; `cells.csv.gz` `15.238` byte, `additive.csv.gz` `6.783` byte, keduanya terlacak), `seed = 2026121249`, `3,190 dtk` (`2` worker, RSS `12,56 MB`), `spec_sha256 = fa35ed65508131f879e23a578a0f72622a9efd88971e00ff27ee745f4fe32e75`, `grid_checksum_fnv1a = 8a309e4c76dd228d` (identik 2× full run; paritas worker `1/2/4/8` = `b1c7f6ec9eb3b8c8`).
+- **Kriteria (`criteria_summary`):** **`14/14` `tercapai`**, `0` `sebagian`, `0` `belum_tercapai`, `0` `hampa`, `vacuous_flags = []`. Seluruh `10/10` jangkar (`A1_ratio = 0,0146`, `A2 = 6,051e-13`, `A3 = 8,059e-9`, `A4 = 1,243e-13`, `A5 = 1,210e-7`, `A6 = 8,080e-7`) dan `10/10` hipotesis (`H1`–`H3`, `H5`–`H7`, `H9`–`H10` `0` pelanggaran, `H4 max_err = 1,116e-8`, `H8` rasio `19,37 >= 5`) `tercapai`.
 
 ---
 

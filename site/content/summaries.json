@@ -810,6 +810,11 @@
    "summary_en": "Tulou (Q37, full scale) in zero-dependency Go evaluates bonus-malus Markov chains (classes 0..S) across 570 cells using Gaussian elimination and 2,001-node Gamma-Simpson quadrature in 0.18s. Optimal relativities r_c increase monotonically across all 72 portfolios, financial balance holds to 7.92e-12, Loimaranta efficiency peaks at interior lambda, and 12/14 criteria pass while K09 and K12 remain honestly unmet (H6 argmax_k in {2,3} holds on 13/18 cases).",
    "summary_id": "Tulou (Q37, skala penuh) dalam Go stdlib murni mengevaluasi rantai Markov bonus-malus (kelas 0..S) pada 570 sel dengan eliminasi Gauss dan kuadratur Simpson-Gamma 2.001 simpul dalam 0,18 dtk. Relativitas optimal r_c monoton di seluruh 72 portofolio, keseimbangan finansial hingga 7,92e-12, efisiensi Loimaranta memuncak di lambda interior, dan 12/14 kriteria tercapai sementara K09 dan K12 jujur belum tercapai (H6 13/18 kasus).",
    "title_en": "Tulou: Insurance Bonus-Malus Markov Chains, Optimal Relativities, and Loimaranta Efficiency (Go, Concept Q37)"
+  },
+  "023f": {
+   "summary_en": "Wuxing (Q49, full scale) in zero-dependency Go evaluates entropic risk rho_theta(L)=(1/theta)ln E[exp(theta*L)] across 756 cells (17 distributions, 28 additive pairs, 9 Gaussian CVaR crossings, 3 truncated-t tail cells) in 3.19s. Closed-form, Donsker-Varadhan KL dual (err 1.24e-13), independent additivity (err 1.12e-8), scaling, Gaussian CVaR crossing theta*=2*CVaR/sigma^2, 19.37x heavy-tail growth, and all 14/14 criteria pass.",
+   "summary_id": "Wuxing (Q49, skala penuh) dalam Go stdlib murni mengevaluasi risiko entropik rho_theta(L)=(1/theta)ln E[exp(theta*L)] pada 756 sel (17 distribusi, 28 pasangan aditif, 9 penyeberangan CVaR, 3 sel t3 terpotong) dalam 3,19 dtk. Bentuk tertutup, dual KL (galat 1,24e-13), aditivitas independen (galat 1,12e-8), skala, penyeberangan CVaR Gaussian, lonjakan ekor berat 19,37x, dan seluruh 14/14 kriteria tercapai.",
+   "title_en": "Wuxing: Entropic Risk Measure, KL Dual Representation, Independent Additivity, and Heavy-Tail Sensitivity (Go, Concept Q49)"
   }
  }
 }
