@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 168/200 sesi (84%)** · quant: 75 · sim: 93
+**Progres: 169/200 sesi (84%)** · quant: 76 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -236,6 +236,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 23a | 166 | `quant` | `go` | Pnyx: Lelang Harga Pertama, Ekuilibrium Bayes–Nash Tertutup, dan Kegagalan Konvergensi Dinamika Respons Terbaik | 2026-12-12 | [day023a_pnyx_bidding](projects/go/day023a_pnyx_bidding) |
 | 23b | 167 | `quant` | `go` | Mesta: Indeks Gittins Bandit Bernoulli Berdiskon, Keoptimalan Kebijakan Indeks, dan Celah Kebijakan Serakah | 2026-12-12 | [day023b_mesta_gittins](projects/go/day023b_mesta_gittins) |
 | 23c | 168 | `quant` | `go` | Koinonia: Spread Glosten–Milgrom, Posterior Bayes Tertutup, dan Pembelajaran Harga dengan Trader Berinformasi | 2026-12-12 | [day023c_koinonia_glosten](projects/go/day023c_koinonia_glosten) |
+| 23d | 169 | `quant` | `go` | Dougong: Baum–Welch untuk HMM Diskret, Monotonitas EM, dan Batas Identifiabilitas Pemilihan Model BIC | 2026-12-12 | [day023d_dougong_baumwelch](projects/go/day023d_dougong_baumwelch) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

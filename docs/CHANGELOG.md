@@ -5,9 +5,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ## [day023d] — 2026-12-12
 
-### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23c`
+### Ringkasan Sesi 23d — `Dougong` (`day023d_dougong_baumwelch`, Konsep Q43, Quant Penuh) & Audit Ulang Sesi `22a`–`23c`
 
-- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 5):** Verifikasi `J-01` (`day023c`: `14/14` `tercapai`, rekomputasi independen Python pada `24` sel cocok hingga `4,973e-11 <= 1e-9`, `22` sel `mu=0,05` melebar sementara), `J-02` (`0` sisa `Mesta`/`Gittins`/`bandit` di dokumen `23c`), `J-03` (`8/8` uji reproduksi `22g`–`23c` ke `/tmp` identik), `J-04` (`12/12` proyek quant pasca-standar `0` pelanggaran, tabel jarak waktu commit `23a`–`23c`), `J-05` (menambahkan `spec_sha256` penuh ke dokumen `23c`), `J-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `J-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+- **Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23c` (`docs/analisis/day022_fixes.md`, Bagian 5):** Verifikasi `J-01` (`day023c`: `14/14` `tercapai`, rekomputasi independen Python pada `24` sel cocok hingga `4,973e-11 <= 1e-9`, `22` sel `mu=0,05` melebar sementara), `J-02` (`0` sisa `Mesta`/`Gittins`/`bandit` di dokumen `23c`), `J-03` (`8/8` uji reproduksi `22g`–`23c` ke `/tmp` identik), `J-04` (`12/12` proyek quant pasca-standar `0` pelanggaran, tabel jarak waktu commit `23a`–`23c`), `J-05` (menambahkan `spec_sha256` penuh ke dokumen `23c`), `J-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum), serta `J-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+- **Bagian A — Proyek Baru:** `projects/go/day023d_dougong_baumwelch` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.929`, `catalog = 160`, `non_catalog = 1.769`, `theory_items_total = theory_items_unique = 22`, `1` `TestDougongSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day023d/results.json`):** `39` sel (`36` sel HMM + `3` sel plasebo iid; `936` dataset; `cells.csv.gz` `2.410` byte, `datasets.csv.gz` `39.726` byte, keduanya terlacak), `seed = 2026121243`, `2,089 dtk` (`2` worker, RSS `12,42 MB`), `spec_sha256 = 231ac6ce382b93900e75ce0209012d1db37b4ba9a715d5ea79866ed23a14ede5`, `grid_checksum_fnv1a = 8d1436f18fad24c4` (identik 2× full run; paritas worker `1/2/4/8` = `f7276195d60185d8`).
+- **Kriteria (`criteria_summary`):** **`14/14` `tercapai`**, `0` `sebagian`, `0` `belum_tercapai`, `0` `hampa`, `vacuous_flags = []`. Seluruh `10/10` jangkar (`A1 = 2,665e-15`, `A3 = 3,553e-15`, `A4 = 1,332e-15`, `A8 = 1,3112`) dan `10/10` hipotesis (`H1 = 0`, `H2 = 853/864 = 98,73%`, `H3 = 0`, `H4 = 12/12`, `H5 = 0`, `H6 = 142/144 = 98,61%`, `H7 = 11/12`, `H8 = 0`, `H9 = 72/72`, `H10 = 0/24`) `tercapai`.
 
 ---
 

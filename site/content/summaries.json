@@ -800,6 +800,11 @@
    "summary_en": "Koinonia (Q28, full scale) in zero-dependency Go evaluates exact Glosten-Milgrom quotes and binomial trajectories (t=0..300) across 858 cells in 0.63s. Closed-form ask/bid match joint enumeration exactly (err 0), market identity mu*G=(1-mu)*L holds to 1.23e-16, martingale holds to 3.89e-15, spread shrinks on 770/792 cells, informed gain rate peaks at interior mu on all 33 pairs, and all 14/14 criteria pass.",
    "summary_id": "Koinonia (Q28, skala penuh) dalam Go stdlib murni mengevaluasi eksak kuotasi Glosten-Milgrom dan lintasan binomial (t=0..300) pada 858 sel dalam 0,63 dtk. Kuotasi tertutup cocok dengan enumerasi gabungan (galat 0), identitas pasar mu*G=(1-mu)*L hingga 1,23e-16, martingale hingga 3,89e-15, spread menyusut pada 770/792 sel, untung informan memuncak di mu interior pada seluruh 33 pasangan, dan 14/14 kriteria tercapai.",
    "title_en": "Koinonia: Glosten-Milgrom Bid-Ask Spread, Martingale Posterior, Price Learning, and Informed Profit Non-Monotonicity (Go, Concept Q28)"
+  },
+  "023d": {
+   "summary_en": "Dougong (Q43, full scale) in zero-dependency Go evaluates discrete K=2, M=3 HMM Baum-Welch EM across 39 cells and 936 datasets (4 restarts each) in 2.09s. Scaled forward and Viterbi match K^T enumeration to 3.55e-15, EM increases log-likelihood monotonically (0 violations) and beats true logL on 853/864 datasets, BIC picks K=2 on 142/144 persistent T=400 datasets and K=1 on all 72 iid datasets, and all 14/14 criteria pass.",
+   "summary_id": "Dougong (Q43, skala penuh) dalam Go stdlib murni mengevaluasi Baum-Welch EM HMM diskret K=2, M=3 pada 39 sel dan 936 dataset (4 mulai-ulang) dalam 2,09 dtk. Forward berskala dan Viterbi cocok dengan enumerasi hingga 3,55e-15, EM monoton (0 pelanggaran) dan melampaui logL sebenarnya pada 853/864 dataset, BIC memilih K=2 pada 142/144 kasus persisten T=400 dan K=1 pada seluruh 72 dataset iid, serta 14/14 kriteria tercapai.",
+   "title_en": "Dougong: Discrete HMM Baum-Welch EM, Monotonicity, Transition Recovery, and BIC Identifiability Boundary (Go, Concept Q43)"
   }
  }
 }
