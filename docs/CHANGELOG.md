@@ -3,6 +3,12 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day024c] — 2026-12-13
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24b` (`docs/analisis/day022_fixes.md`, Bagian 10)
+
+- Verifikasi `O-01` (`day024b`: `14/14` `tercapai`, ambang SPEC cocok dengan prompt, rekomputasi Python `/tmp` atas `6` sel terpilih lewat ID cocok eksak hingga `3,870e-14` dan independen NumPy `max |z| = 1,93 <= 3,0`, paritas worker `1/2/4/8` = `b07ec2c9762cbe0d` & full `7d71f3774d9c8d11`; `day024a`: `14/14` `tercapai`, `H4 = 106/108`, `H5 = 78/81`, `H8 = 12/12`, `A7 = 2,2097`), `O-02` (penyelarasan pecahan tereduksi `53/54`, `26/27` → `106/108`, `78/81` + errata di `day024a_quant_kaizen-hazard.md`; `0` sisa templat di `24a`/`24b`), `O-03` (`13/13` uji reproduksi `22g`–`24b` ke `/tmp/repro_24c` identik bit-demi-bit), `O-04`/`O-05` (`19/19` proyek `22a`–`24b` `0` pelanggaran standar, `19/19` dokumen sinkron, seluruh commit `Orls967`), `O-06` (`22i` `36,75 s` & `22d` `110,35 s` dipertahankan demi integritas checksum), serta `O-07` (`day022_fixes.md` Bagian 1–9 cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
 ## [day024b] — 2026-12-13
 
 ### Ringkasan Sesi 24b — `Jeong` (`day024b_jeong_fdr`, Konsep Q24, Quant Penuh) & Audit Ulang Sesi `22a`–`24a`

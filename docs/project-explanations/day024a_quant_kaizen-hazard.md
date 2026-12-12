@@ -48,8 +48,8 @@
 | `H1` | $\exp(-\mathrm{NA}) \ge \mathrm{KM} - 10^{-12}$ | `0` pelanggaran | `0` | `tercapai` |
 | `H2` | $\mathrm{KM} \in [0, 1]$ dan monoton turun | `0` pelanggaran | `0` | `tercapai` |
 | `H3` | Bias MLE eksponensial $> 0$ ($k=1, n \in \{20,50\}$) | `1,0000` (`24/24`) | `>= 0,90` | `tercapai` |
-| `H4` | `se_ratio ∈ [0,9, 1,1]` ($c \le 0{,}5, n \ge 50$) | `0,9815` (`53/54`) | `>= 0,80` | `tercapai` |
-| `H5` | `cover95 ∈ [0,92, 0,98]` ($c \le 0{,}5, n \ge 100$) | `0,9630` (`26/27`) | `>= 0,75` | `tercapai` |
+| `H4` | `se_ratio ∈ [0,9, 1,1]` ($c \le 0{,}5, n \ge 50$) | `0,9815` (`106/108`) | `>= 0,80` | `tercapai` |
+| `H5` | `cover95 ∈ [0,92, 0,98]` ($c \le 0{,}5, n \ge 100$) | `0,9630` (`78/81`) | `>= 0,75` | `tercapai` |
 | `H6` | `se_mean` tak turun dalam $c$ (`45` triplet) | `1,0000` (`45/45`) | `>= 0,95` | `tercapai` |
 | `H7` | `na_km_gap_mean` tak naik dalam $n$ (`36` triplet) | `1,0000` (`36/36`) | `>= 0,95` | `tercapai` |
 | `H8` | $\|\hat{k}_{\mathrm{mean}} - 1{,}5\|$ mengecil ($n=400$ vs $20$) | `1,0000` (`12/12`) | `>= 0,90` | `tercapai` |
@@ -117,6 +117,7 @@
 
 - **BATAS MODEL:** Interval linear $\mathrm{KM} \pm 1{,}96\,\mathrm{SE}$ tidak memakai transformasi $\ln(-\ln)$ sehingga pada $c=0{,}8, n=20$ batas bawah/atas terpotong dan Greenwood meremehkan ketidakpastian ekor. Untuk $d < 2$ pada sensor ekstrem, MLE Weibull tidak terdefinisi (`weibull_fail_frac`, bukan `NaN`).
 - **Deviasi:** Tidak ada penyimpangan dari `SPEC.md` maupun standar `847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`.
+- **Errata audit (`day024c`, `O-02`):** Pecahan tereduksi pada tabel Bagian 5 (`53/54` dan `26/27`) diselaraskan ke jumlah sel aktual yang diuji (`106/108` untuk `H4` dengan 2 sel di luar rentang `KZ_059` dan `KZ_062`; `78/81` untuk `H5` dengan 3 sel marginal `KZ_116`, `KZ_123`, `KZ_131`) tanpa mengubah kode, `SPEC.md`, maupun `results.json`.
 
 ## 11. Daftar Berkas dan Jejak Audit
 
