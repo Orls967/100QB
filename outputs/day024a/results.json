@@ -1,0 +1,301 @@
+{
+  "project": "day024a",
+  "seed": 2026121333,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "35ff07f53e7442ae1264e32bc249f0d5e33d9fb61525cabce3c7ecbe0a1a67fe",
+  "grid_checksum_fnv1a": "59ea51f237b41cde",
+  "anchors": [
+    {
+      "id": "A1",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.1102230246251565e-16,
+      "abs_error": 1.1102230246251565e-16,
+      "tolerance": 1e-14,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 4.440892098500626e-16,
+      "abs_error": 4.440892098500626e-16,
+      "tolerance": 1e-14,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.3306690738754696e-16,
+      "abs_error": 3.3306690738754696e-16,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.220446049250313e-16,
+      "abs_error": 2.220446049250313e-16,
+      "tolerance": 1e-10,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 4.601228908995836e-8,
+      "abs_error": 4.601228908995836e-8,
+      "tolerance": 0.000001,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.6033739340776124,
+      "abs_error": 0.6033739340776124,
+      "tolerance": 3.2905267314919255,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.2097086912079535,
+      "abs_error": 2.2097086912079535,
+      "tolerance": 3.2905267314919255,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.321342262328229,
+      "abs_error": 1.321342262328229,
+      "tolerance": 3.2905267314919255,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "exp(-NA) \u003e= KM - 1e-12 across all datasets",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "KM in [0,1] and non-increasing in t",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "lambda_bias \u003e 0 for k=1, n in {20,50}",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.9,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "0.9 \u003c= se_ratio \u003c= 1.1 for c \u003c= 0.5, n \u003e= 50",
+      "statistic": "proportion",
+      "measured": 0.9814814814814815,
+      "threshold": 0.8,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "0.92 \u003c= cover95 \u003c= 0.98 for c \u003c= 0.5, n \u003e= 100",
+      "statistic": "proportion",
+      "measured": 0.9629629629629629,
+      "threshold": 0.75,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "se_mean non-decreasing in c",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.95,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "na_km_gap_mean non-increasing in n",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.95,
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "|k_hat_mean - 1.5| smaller at n=400 than n=20",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.9,
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "PLB_NOCENSOR: KM(t0) == 1 - F_n(t0) at c=0",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "cover95 \u003c 0.85 at c=0.8, n=20",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.75,
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 14,
+    "sebagian": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": "cells=180,datasets=72000,non_finite=0",
+      "threshold": "cells=180,non_finite=0"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": "A1=1.110e-16,A2=4.441e-16",
+      "threshold": "A1\u003c=1e-14,A2\u003c=1e-14"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": "A3=3.331e-16,A8=0.000e+00",
+      "threshold": "A3\u003c=1e-12,A8\u003c=0e+00"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": "A4=2.220e-16,A5=4.601e-08",
+      "threshold": "A4\u003c=1e-10,A5\u003c=1e-06"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": "A6=6.034e-01,A7=2.210e+00",
+      "threshold": "A6\u003c=3e+00,A7\u003c=3e+00"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": "A9=1.321e+00,A10=0.000e+00",
+      "threshold": "A9\u003c=3e+00,A10\u003c=0e+00"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": "H1=0,H2=0",
+      "threshold": "H1:0,H2:0"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": "H3=1,H8=1",
+      "threshold": "H3:0.9,H8:0.9"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": "H4=0.9814814814814815,H5=0.9629629629629629",
+      "threshold": "H4:0.8,H5:0.75"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": "H6=1,H7=1",
+      "threshold": "H6:0.95,H7:0.95"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": "H9=0,H10=1",
+      "threshold": "H9:0,H10:0.75"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": "main_claim_failed=false,min_km_sd=0.0201",
+      "threshold": "main_claim_failed=false"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": "vacuous_detector=true,min_km_sd=2.0116e-02",
+      "threshold": "detector=true,se_floor\u003e=1e-12"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": "parity_1v4=true,spec_sha256=35ff07f53e74",
+      "threshold": "parity=true,spec_sha256_locked"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 2.01006625,
+    "peak_rss_mb": 10.953125,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1671,
+  "logic_lines_catalog": 26,
+  "logic_lines_non_catalog": 1645,
+  "theory_items_total": 22,
+  "theory_items_unique": 22,
+  "data_source": "synthetic"
+}
