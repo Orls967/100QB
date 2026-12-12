@@ -825,6 +825,11 @@
    "summary_en": "Jeong (Q24, full scale) in zero-dependency Go evaluates Benjamini-Hochberg, Benjamini-Yekutieli, Holm, and Bonferroni across 288 cells and 288,000 replications in 3.57s. BH controls FDR at pi0*q under independence, stays conservative under positive factor dependence, beats Holm and Bonferroni in power (0.556 vs 0.351 and 0.342 at q=0.10), satisfies all subset inclusions, and passes 14/14 criteria.",
    "summary_id": "Jeong (Q24, skala penuh) dalam Go stdlib murni mengevaluasi prosedur BH, BY, Holm, dan Bonferroni pada 288 sel dan 288.000 replikasi dalam 3,57 dtk. BH mengendalikan FDR pada pi0*q saat independen, bersifat konservatif pada ketergantungan positif, mengungguli daya Holm dan Bonferroni (0,556 vs 0,351 dan 0,342 pada q=0,10), memenuhi inklusi himpunan, dan 14/14 kriteria tercapai.",
    "title_en": "Jeong: False Discovery Rate Control with Benjamini-Hochberg, Dependence Structures, and Power vs Holm and Bonferroni (Go, Concept Q24)"
+  },
+  "024c": {
+   "summary_en": "Hanok (Q40, full scale, 50x largest sim) in zero-dependency Go evaluates 4,860,000 PSA cash-flow cells, 810 exact Hull-White 1F OAS cells (2,048 paths x 3 curves), and 12 MC convergence cells in 33.69s with zero loop allocations. Annuity, par, and IO+PO=PT hold to <=1.37e-13; M1 shows negative convexity (80/96 near-money), negative IO duration (239/270), and a 60/60 option-cost hump refuting rate monotonicity, passing 14/14 criteria.",
+   "summary_id": "Hanok (Q40, skala penuh, 50x sim terbesar) dalam Go stdlib murni mengevaluasi 4.860.000 sel PSA, 810 sel OAS Hull-White 1F eksak (2.048 lintasan x 3 kurva), dan 12 sel konvergensi MC dalam 33,69 dtk tanpa alokasi loop panas. Identitas anuitas, par, dan IO+PO=PT akurat <=1,37e-13; M1 memunculkan konveksitas negatif (80/96), durasi IO negatif (239/270), dan punuk biaya opsi 60/60 yang membantah monotonitas, lulus 14/14 kriteria.",
+   "title_en": "Hanok: 4.86M-Cell PSA Prepayment, Exact Hull-White OAS, Negative Convexity, and MBS Option-Cost Hump (Go, Concept Q40)"
   }
  }
 }

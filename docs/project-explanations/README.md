@@ -171,6 +171,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `23f` (`day023f`) | `konsep Q49` | `quant` | `go` | [Wuxing: Risiko Entropik, Representasi Dual KL, Aditivitas Independen, dan Sensitivitas Ekor Berat (Go, Penuh, 756 Sel, 14/14 Tercapai)](day023f_quant_wuxing-entropic.md) |
 | `24a` (`day024a`) | `konsep Q33` | `quant` | `go` | [Kaizen: Kaplan–Meier, Nelson–Aalen, Kalibrasi Greenwood, dan Dampak Sensor pada MLE Eksponensial dan Weibull (Go, Penuh, 180 Sel, 14/14 Tercapai)](day024a_quant_kaizen-hazard.md) |
 | `24b` (`day024b`) | `konsep Q24` | `quant` | `go` | [Jeong: Pengendalian False Discovery Rate dengan Benjamini–Hochberg, Ketergantungan, dan Daya terhadap Holm dan Bonferroni (Go, Penuh, 288 Sel, 14/14 Tercapai)](day024b_quant_jeong-fdr.md) |
+| `24c` (`day024c`) | `konsep Q40` | `quant` | `go` | [Hanok: Prepayment PSA 4,86 Juta Sel, OAS Hull–White, Konveksitas Negatif, dan Punuk Biaya Opsi MBS (Go, Penuh, 4.860.000 Sel + 810 OAS + 12 MC, 14/14 Tercapai)](day024c_quant_hanok-psa.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 
