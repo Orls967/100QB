@@ -164,6 +164,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `22j` (`day022j`) | `konsep Q32` | `quant` | `go` | [Piaohao: Run Bank Diamond–Dybvig, Pohon Klasifikasi Ekuilibrium, dan Ambang Sunspot (Go, Penuh, 9.801 Sel, 13/14 Tercapai, 1 Belum)](day022j_quant_piaohao-diamond.md) |
 | `22k` (`day022k`) | `konsep Q30` | `quant` | `go` | [Forum: Pembuat Pasar LMSR, Kerugian Terburuk b ln n, dan Identitas Kerugian Harapan terhadap Divergensi KL (Go, Penuh, 2.304 Sel, 12/14 Tercapai, 2 Belum)](day022k_quant_forum-lmsr.md) |
 | `23a` (`day023a`) | `konsep Q31` | `quant` | `go` | [Pnyx: Lelang Harga Pertama, Ekuilibrium Bayes–Nash Tertutup, dan Kegagalan Konvergensi Dinamika Respons Terbaik (Go, Penuh, 896 Sel, 11/14 Tercapai, 3 Belum)](day023a_quant_pnyx-bidding.md) |
+| `23b` (`day023b`) | `konsep Q50` | `quant` | `go` | [Mesta: Indeks Gittins Bandit Bernoulli Berdiskon, Keoptimalan Kebijakan Indeks, dan Celah Kebijakan Serakah (Go, Penuh, 17.304 Sel, 14/14 Tercapai)](day023b_quant_mesta-gittins.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

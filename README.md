@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 166/200 sesi (83%)** · quant: 73 · sim: 93
+**Progres: 167/200 sesi (84%)** · quant: 74 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -234,6 +234,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 22j | 164 | `quant` | `go` | Piaohao: Run Bank Diamond–Dybvig, Pohon Klasifikasi Ekuilibrium, dan Ambang Sunspot | 2026-12-11 | [day022j_piaohao_diamond](projects/go/day022j_piaohao_diamond) |
 | 22k | 165 | `quant` | `go` | Forum: Pembuat Pasar LMSR, Kerugian Terburuk b ln n, dan Identitas Kerugian Harapan terhadap Divergensi KL | 2026-12-11 | [day022k_forum_lmsr](projects/go/day022k_forum_lmsr) |
 | 23a | 166 | `quant` | `go` | Pnyx: Lelang Harga Pertama, Ekuilibrium Bayes–Nash Tertutup, dan Kegagalan Konvergensi Dinamika Respons Terbaik | 2026-12-12 | [day023a_pnyx_bidding](projects/go/day023a_pnyx_bidding) |
+| 23b | 167 | `quant` | `go` | Mesta: Indeks Gittins Bandit Bernoulli Berdiskon, Keoptimalan Kebijakan Indeks, dan Celah Kebijakan Serakah | 2026-12-12 | [day023b_mesta_gittins](projects/go/day023b_mesta_gittins) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

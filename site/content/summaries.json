@@ -790,6 +790,11 @@
    "summary_en": "Pnyx (Q31, full scale) in zero-dependency Go verifies first-price IPV auction BNE b(v)=kappa*v and revenue equivalence (err 1.25e-11) across 896 cells and 2,688 damped best-response runs (9.92s). Undamped lambda=1 oscillates on fraction 0.9167 of n>=3 runs while lambda=0.02 settles on all 240 runs with n*alpha<15 (0.8620 overall), yielding 11/14 criteria passed while K06 (H1), K10 (H9 random-start cycles), and K12 remain honestly unmet.",
    "summary_id": "Pnyx (Q31, skala penuh) dalam Go stdlib murni memverifikasi BNE lelang harga pertama b(v)=kappa*v dan kesetaraan pendapatan (galat 1,25e-11) pada 896 sel dan 2.688 run respons terbaik diredam (9,92 dtk). Tanpa peredam lambda=1 berosilasi di fraksi 0,9167 run n>=3 sementara lambda=0,02 menetap di seluruh 240 run n*alpha<15 (0,8620 total), memberi 11/14 kriteria tercapai sedangkan K06 (H1), K10 (H9 siklus titik awal acak), dan K12 jujur belum tercapai.",
    "title_en": "Pnyx: First-Price Auctions, Closed-Form Bayes-Nash Equilibrium, and Best-Response Dynamics Convergence Failure (Go, Concept Q31)"
+  },
+  "023b": {
+   "summary_en": "Mesta (Q50, full scale) in zero-dependency Go calibrates Bernoulli Gittins indices across 16,872 states and evaluates 432 exact two-arm dynamic programs (1.98s). Calibration matches Katehakis-Veinott restart-in-state to 6.10e-14, index policy stays within 1.21e-5 of optimal (6.07e-7 at N=36), greedy lags up to 0.07495, and all 14/14 criteria pass.",
+   "summary_id": "Mesta (Q50, skala penuh) dalam Go stdlib murni mengkalibrasi indeks Gittins Bernoulli pada 16.872 keadaan dan mengevaluasi eksak 432 sel DP dua lengan (1,98 dtk). Kalibrasi cocok dengan restart-in-state hingga 6,10e-14, kebijakan indeks meleset maks 1,21e-5 dari optimum (6,07e-7 di N=36), serakah tertinggal hingga 0,07495, dan seluruh 14/14 kriteria tercapai.",
+   "title_en": "Mesta: Discounted Bernoulli Gittins Index, Two-Arm Index Optimality, and Greedy Policy Gap (Go, Concept Q50)"
   }
  }
 }
