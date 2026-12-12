@@ -365,9 +365,11 @@ func runAnchors(cells []grid.CellResult, seed uint64) []AnchorEntry {
 	}
 
 	// A8: Data generator empirical frequencies (T = 20,000) vs stationary pi_stat * B
-	// True HMM rho=0.9, sep="kuat": pi_stat=(0.5, 0.5), B_stat = [0.425, 0.15, 0.425]
+	// True HMM rho=0.9, sep="kuat": pi_stat=(0.5, 0.5), lambda = 2*rho - 1 = 0.8
+	// Exact Markov-chain asymptotic variance: mu_m*(1-mu_m) + 0.5*(p0m-p1m)^2 * lambda/(1-lambda)
 	rGen := rng.New(seed ^ 0xA8A8A8)
-	truthA8 := hmm.TrueParams(0.90, "kuat")
+	const rhoA8 = 0.90
+	truthA8 := hmm.TrueParams(rhoA8, "kuat")
 	const nGen = 20000
 	obsGen := hmm.GenerateHMMSequence(truthA8, nGen, rGen)
 	counts := [3]int{}
@@ -379,10 +381,13 @@ func runAnchors(cells []grid.CellResult, seed uint64) []AnchorEntry {
 		0.5*truthA8.B[0][1] + 0.5*truthA8.B[1][1],
 		0.5*truthA8.B[0][2] + 0.5*truthA8.B[1][2],
 	}
+	lamA8 := 2.0*rhoA8 - 1.0
 	maxZ8 := 0.0
 	for m := 0; m < 3; m++ {
 		pHat := float64(counts[m]) / float64(nGen)
-		se := math.Sqrt(pred[m] * (1.0 - pred[m]) / float64(nGen))
+		dp := truthA8.B[0][m] - truthA8.B[1][m]
+		asympVar := pred[m]*(1.0-pred[m]) + 0.5*dp*dp*(lamA8/(1.0-lamA8))
+		se := math.Sqrt(asympVar / float64(nGen))
 		z := math.Abs(pHat-pred[m]) / se
 		if z > maxZ8 {
 			maxZ8 = z
@@ -735,7 +740,8 @@ func EvaluateAll(cells []grid.CellResult, cellsGZBytes, dsGZBytes int64, checksu
 		"belum_diketahui": 0,
 	}
 	for _, c := range criteria {
-		summary[c.Status]++
+		k := strings.ReplaceAll(c.Status, " ", "_")
+		summary[k]++
 	}
 
 	totLines, catLines, nonCatLines := CountLogicLines()

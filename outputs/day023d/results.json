@@ -1,0 +1,934 @@
+{
+  "project": "Dougong (day023d, Q43)",
+  "seed": 2026121243,
+  "workers": 2,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "231ac6ce382b93900e75ce0209012d1db37b4ba9a715d5ea79866ed23a14ede5",
+  "grid_checksum_fnv1a": "8d1436f18fad24c4",
+  "worker_parity_checksum": "f7276195d60185d8",
+  "anchors": [
+    {
+      "id": "A1",
+      "kind": "anchor",
+      "description": "Scaled forward logL vs brute-force K^T paths (40 configs)",
+      "anchor_value": 0,
+      "estimate": 2.6645352591003757e-15,
+      "abs_error": 2.6645352591003757e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "kind": "anchor",
+      "description": "Scaled forward vs log-sum-exp forward on 40 grid datasets",
+      "anchor_value": 0,
+      "estimate": 3.694822225952521e-12,
+      "abs_error": 3.694822225952521e-12,
+      "tolerance": 1e-9,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "kind": "anchor",
+      "description": "Viterbi vs brute-force optimal path and log score (40 configs)",
+      "anchor_value": 0,
+      "estimate": 3.552713678800501e-15,
+      "abs_error": 3.552713678800501e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "kind": "anchor",
+      "description": "Marginal posterior gamma vs brute-force enumeration (40 configs)",
+      "anchor_value": 0,
+      "estimate": 1.3322676295501878e-15,
+      "abs_error": 1.3322676295501878e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "kind": "anchor",
+      "description": "Expectation consistency sum_j xi=gamma, sum_i gamma=1, 0 NaN",
+      "anchor_value": 0,
+      "estimate": 1.8984813721090177e-14,
+      "abs_error": 1.8984813721090177e-14,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "kind": "anchor",
+      "description": "K=1 one EM step == closed-form multinomial MLE on 20 datasets",
+      "anchor_value": 0,
+      "estimate": 4.973799150320701e-13,
+      "abs_error": 4.973799150320701e-13,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "kind": "anchor",
+      "description": "EM stationarity: extra step changes logL \u003c 1e-8 on 20 datasets",
+      "anchor_value": 0,
+      "estimate": 9.26291932046297e-10,
+      "abs_error": 9.26291932046297e-10,
+      "tolerance": 1e-8,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "kind": "anchor",
+      "description": "Data generator T=20000 symbol freq vs stationary pi_stat*B max |z|",
+      "anchor_value": 0,
+      "estimate": 1.3112440742913676,
+      "abs_error": 1.3112440742913676,
+      "tolerance": 2.6901095298324313,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "kind": "anchor",
+      "description": "PRNG SplitMix64-\u003exoshiro256++, MulNoFMA, U/Exp max |z| (m_A=7)",
+      "anchor_value": 0,
+      "estimate": 0.4477068106543578,
+      "abs_error": 0.4477068106543578,
+      "tolerance": 2.6901095298324313,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "kind": "anchor",
+      "description": "PLB_ORDER: shuffled cell order yields identical ID-sorted checksum",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "EM monotonicity: delta logL \u003e= -1e-9 across all iterations \u0026 datasets",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "Best EM \u003e= true logL - 1e-6 on \u003e= 95% of HMM datasets",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 853,
+        "prop": 0.9872685185185185,
+        "total": 864
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "Viterbi logProb \u003c= marginal logL + 1e-12 across all datasets",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "err_A(T=400) \u003c err_A(T=100) on \u003e= 75% of 12 (rho, sep) pairs",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 12,
+        "prop": 1,
+        "total": 12
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "Persistence speeds EM: iters_best(rho=0.97) \u003c iters_best(rho=0.6)",
+      "stat_type": "exact_count",
+      "measured": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "BIC chooses K=2 on \u003e= 85% of T=400, rho\u003e=0.9 datasets",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 142,
+        "prop": 0.9861111111111112,
+        "total": 144
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "Local optima: frac_best(lemah) \u003c frac_best(kuat) on \u003e= 75% of 12 (rho, T)",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 11,
+        "prop": 0.9166666666666666,
+        "total": 12
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "Label invariance: state swap changes logL \u003c= 1e-9 across all datasets",
+      "stat_type": "exact_count",
+      "measured": {
+        "max_err": 1.7053025658242404e-13,
+        "violations": 0
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "PLB_IID: BIC chooses K=1 on \u003e= 90% of iid placebo datasets",
+      "stat_type": "proportion",
+      "measured": {
+        "passed": 72,
+        "prop": 1,
+        "total": 72
+      },
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Identifiability boundary: BIC chooses K=2 on \u003c= 50% at rho=0.6, lemah, T=400",
+      "stat_type": "proportion",
+      "measured": {
+        "k2_count": 0,
+        "prop": 0,
+        "total": 24
+      },
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "belum_diketahui": 0,
+    "belum_tercapai": 0,
+    "hampa": 0,
+    "sebagian": 0,
+    "tercapai": 14,
+    "total": 14
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": {
+        "cells": 39,
+        "cells_gz_bytes": 2410,
+        "datasets": 936,
+        "datasets_gz_bytes": 39726,
+        "ids_ok": true,
+        "nan": 0
+      },
+      "threshold": "39 cells, 936 datasets, gz\u003c=8MiB, 0 nan"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": {
+        "A1": 2.6645352591003757e-15,
+        "A2": 3.694822225952521e-12
+      },
+      "threshold": "A1\u003c=1e-12, A2\u003c=1e-9",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.6645352591003757e-15,
+      "abs_error": 2.6645352591003757e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": {
+        "A3": 3.552713678800501e-15,
+        "A4": 1.3322676295501878e-15
+      },
+      "threshold": "A3\u003c=1e-12, A4\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.552713678800501e-15,
+      "abs_error": 3.552713678800501e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": {
+        "A5": 1.8984813721090177e-14,
+        "A6": 4.973799150320701e-13
+      },
+      "threshold": "A5\u003c=1e-12, A6\u003c=1e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.8984813721090177e-14,
+      "abs_error": 1.8984813721090177e-14,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": {
+        "A7": 9.26291932046297e-10,
+        "A8_max_z": 1.3112440742913676
+      },
+      "threshold": "A7\u003c=1e-8, A8\u003c=z_crit_A",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 9.26291932046297e-10,
+      "abs_error": 9.26291932046297e-10,
+      "tolerance": 1e-8,
+      "method": "exact"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": {
+        "A10": 0,
+        "A9_max_z": 0.4477068106543578
+      },
+      "threshold": "A9\u003c=z_crit_A, A10==0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": {
+        "H1_viol": 0,
+        "H3_viol": 0
+      },
+      "threshold": "H1==0, H3==0"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": {
+        "H2_prop": 0.9872685185185185,
+        "H8_max_err": 1.7053025658242404e-13,
+        "H8_viol": 0
+      },
+      "threshold": "H2\u003e=0.95, H8==0"
+    },
+    {
+      "id": "K09",
+      "status": "tercapai",
+      "measured": {
+        "H4_prop": 1,
+        "H5_viol": 0
+      },
+      "threshold": "H4\u003e=0.75, H5==0"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": {
+        "H6_prop": 0.9861111111111112,
+        "H7_prop": 0.9166666666666666
+      },
+      "threshold": "H6\u003e=0.85, H7\u003e=0.75"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": {
+        "H10_prop": 0,
+        "H9_prop": 1
+      },
+      "threshold": "H9\u003e=0.90, H10\u003c=0.50"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": {
+        "cells": 39,
+        "failure_conditions": {
+          "a_enum_or_mono_failed": false,
+          "b_em_below_true": false,
+          "c_bic_fails_iid": false,
+          "d_no_identifiability_boundary": false
+        },
+        "main_claim_failed": false
+      },
+      "threshold": "39 cells \u0026 no failure condition (a)-(d)"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": {
+        "detector_3_probes": true,
+        "vacuous_count": 0
+      },
+      "threshold": "3-probe detector true \u0026 0 vacuous"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": {
+        "parity_checksum": "f7276195d60185d8",
+        "spec_sha_match": true,
+        "worker_1_vs_4_parity": true
+      },
+      "threshold": "parity \u0026 spec_sha256 match"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 2.089058959,
+    "peak_rss_mb": 12.421875,
+    "go_version": "go1.27.4",
+    "arch": "arm64",
+    "workers": 2
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 1929,
+  "logic_lines_catalog": 160,
+  "logic_lines_non_catalog": 1769,
+  "theory_items_total": 22,
+  "theory_items_unique": 22,
+  "data_source": "synthetic",
+  "unique_analysis": {
+    "cells_mapped": 39,
+    "cell_table": [
+      {
+        "cell_id": "DG_PLB_T0",
+        "is_iid": true,
+        "rho": 0,
+        "sep": "iid",
+        "T": 100,
+        "mean_err_A": 0,
+        "mean_iters_best": 249.41666666666666,
+        "mean_frac_best": 0.3333333333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -101.74736548691173,
+        "mean_ll_best": -99.24845975952854
+      },
+      {
+        "cell_id": "DG_PLB_T1",
+        "is_iid": true,
+        "rho": 0,
+        "sep": "iid",
+        "T": 200,
+        "mean_err_A": 0,
+        "mean_iters_best": 287.4166666666667,
+        "mean_frac_best": 0.3020833333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -204.73522600236234,
+        "mean_ll_best": -201.62668906197337
+      },
+      {
+        "cell_id": "DG_PLB_T2",
+        "is_iid": true,
+        "rho": 0,
+        "sep": "iid",
+        "T": 400,
+        "mean_err_A": 0,
+        "mean_iters_best": 295.5833333333333,
+        "mean_frac_best": 0.2604166666666667,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -412.44080501545415,
+        "mean_ll_best": -410.43877899107133
+      },
+      {
+        "cell_id": "DG_R0_S0_T0",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "lemah",
+        "T": 100,
+        "mean_err_A": 0.32201096048815475,
+        "mean_iters_best": 264.7083333333333,
+        "mean_frac_best": 0.2916666666666667,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -109.22151294059842,
+        "mean_ll_best": -106.23050104271579
+      },
+      {
+        "cell_id": "DG_R0_S0_T1",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "lemah",
+        "T": 200,
+        "mean_err_A": 0.3138338393389281,
+        "mean_iters_best": 284.9166666666667,
+        "mean_frac_best": 0.2708333333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -219.06573492842892,
+        "mean_ll_best": -215.84570213416615
+      },
+      {
+        "cell_id": "DG_R0_S0_T2",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "lemah",
+        "T": 400,
+        "mean_err_A": 0.26301539873932417,
+        "mean_iters_best": 292.125,
+        "mean_frac_best": 0.2708333333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -437.11877641385735,
+        "mean_ll_best": -433.7451111274272
+      },
+      {
+        "cell_id": "DG_R0_S1_T0",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "sedang",
+        "T": 100,
+        "mean_err_A": 0.30988788588389243,
+        "mean_iters_best": 239.33333333333334,
+        "mean_frac_best": 0.4583333333333333,
+        "prop_bic_K2": 0.041666666666666664,
+        "mean_ll_true": -107.48451620995833,
+        "mean_ll_best": -103.4806509527147
+      },
+      {
+        "cell_id": "DG_R0_S1_T1",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "sedang",
+        "T": 200,
+        "mean_err_A": 0.27466745448187546,
+        "mean_iters_best": 289.9583333333333,
+        "mean_frac_best": 0.3333333333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -215.52053830359216,
+        "mean_ll_best": -212.66519226626448
+      },
+      {
+        "cell_id": "DG_R0_S1_T2",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "sedang",
+        "T": 400,
+        "mean_err_A": 0.21956939079948992,
+        "mean_iters_best": 298.0833333333333,
+        "mean_frac_best": 0.25,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -432.0856974231942,
+        "mean_ll_best": -428.9360336421715
+      },
+      {
+        "cell_id": "DG_R0_S2_T0",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "kuat",
+        "T": 100,
+        "mean_err_A": 0.2797457596374114,
+        "mean_iters_best": 248.08333333333334,
+        "mean_frac_best": 0.3645833333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -100.18611059192028,
+        "mean_ll_best": -97.04492459967908
+      },
+      {
+        "cell_id": "DG_R0_S2_T1",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "kuat",
+        "T": 200,
+        "mean_err_A": 0.2517078609369959,
+        "mean_iters_best": 273.5416666666667,
+        "mean_frac_best": 0.3541666666666667,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -202.9424283196773,
+        "mean_ll_best": -199.48622781253118
+      },
+      {
+        "cell_id": "DG_R0_S2_T2",
+        "is_iid": false,
+        "rho": 0.6,
+        "sep": "kuat",
+        "T": 400,
+        "mean_err_A": 0.17970213643779498,
+        "mean_iters_best": 294.9166666666667,
+        "mean_frac_best": 0.2708333333333333,
+        "prop_bic_K2": 0,
+        "mean_ll_true": -401.5053208595202,
+        "mean_ll_best": -398.5481321552591
+      },
+      {
+        "cell_id": "DG_R1_S0_T0",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "lemah",
+        "T": 100,
+        "mean_err_A": 0.19986289593747056,
+        "mean_iters_best": 179.625,
+        "mean_frac_best": 0.5833333333333334,
+        "prop_bic_K2": 0.08333333333333333,
+        "mean_ll_true": -106.3338971673795,
+        "mean_ll_best": -102.73274174205282
+      },
+      {
+        "cell_id": "DG_R1_S0_T1",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "lemah",
+        "T": 200,
+        "mean_err_A": 0.16834105915332462,
+        "mean_iters_best": 236.04166666666666,
+        "mean_frac_best": 0.5104166666666666,
+        "prop_bic_K2": 0.041666666666666664,
+        "mean_ll_true": -213.56958027618614,
+        "mean_ll_best": -210.6000779392574
+      },
+      {
+        "cell_id": "DG_R1_S0_T2",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "lemah",
+        "T": 400,
+        "mean_err_A": 0.12152586231992411,
+        "mean_iters_best": 241.625,
+        "mean_frac_best": 0.4166666666666667,
+        "prop_bic_K2": 0.4166666666666667,
+        "mean_ll_true": -426.66550735483224,
+        "mean_ll_best": -422.9053307760716
+      },
+      {
+        "cell_id": "DG_R1_S1_T0",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "sedang",
+        "T": 100,
+        "mean_err_A": 0.12464757073586093,
+        "mean_iters_best": 192.125,
+        "mean_frac_best": 0.59375,
+        "prop_bic_K2": 0.16666666666666666,
+        "mean_ll_true": -101.39469694336044,
+        "mean_ll_best": -97.98797338690561
+      },
+      {
+        "cell_id": "DG_R1_S1_T1",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "sedang",
+        "T": 200,
+        "mean_err_A": 0.09538773613916467,
+        "mean_iters_best": 209.41666666666666,
+        "mean_frac_best": 0.5729166666666666,
+        "prop_bic_K2": 0.5833333333333334,
+        "mean_ll_true": -204.15522644167118,
+        "mean_ll_best": -200.50478558412487
+      },
+      {
+        "cell_id": "DG_R1_S1_T2",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "sedang",
+        "T": 400,
+        "mean_err_A": 0.10747265948981988,
+        "mean_iters_best": 213.625,
+        "mean_frac_best": 0.5416666666666666,
+        "prop_bic_K2": 0.875,
+        "mean_ll_true": -405.78892779108156,
+        "mean_ll_best": -404.2211444999739
+      },
+      {
+        "cell_id": "DG_R1_S2_T0",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "kuat",
+        "T": 100,
+        "mean_err_A": 0.11192962393285294,
+        "mean_iters_best": 192,
+        "mean_frac_best": 0.6770833333333334,
+        "prop_bic_K2": 0.5,
+        "mean_ll_true": -89.36348686607722,
+        "mean_ll_best": -86.38370146516924
+      },
+      {
+        "cell_id": "DG_R1_S2_T1",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "kuat",
+        "T": 200,
+        "mean_err_A": 0.0705698390331229,
+        "mean_iters_best": 200.375,
+        "mean_frac_best": 0.5833333333333334,
+        "prop_bic_K2": 0.9166666666666666,
+        "mean_ll_true": -182.56839050532847,
+        "mean_ll_best": -179.47178478466415
+      },
+      {
+        "cell_id": "DG_R1_S2_T2",
+        "is_iid": false,
+        "rho": 0.8,
+        "sep": "kuat",
+        "T": 400,
+        "mean_err_A": 0.0658356870855858,
+        "mean_iters_best": 208.70833333333334,
+        "mean_frac_best": 0.5729166666666666,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -373.7059530356208,
+        "mean_ll_best": -370.3063327143313
+      },
+      {
+        "cell_id": "DG_R2_S0_T0",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "lemah",
+        "T": 100,
+        "mean_err_A": 0.13118234242670904,
+        "mean_iters_best": 138.70833333333334,
+        "mean_frac_best": 0.6770833333333334,
+        "prop_bic_K2": 0.16666666666666666,
+        "mean_ll_true": -103.1970787143858,
+        "mean_ll_best": -99.50707324378817
+      },
+      {
+        "cell_id": "DG_R2_S0_T1",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "lemah",
+        "T": 200,
+        "mean_err_A": 0.10313568851363498,
+        "mean_iters_best": 150.20833333333334,
+        "mean_frac_best": 0.6145833333333334,
+        "prop_bic_K2": 0.5833333333333334,
+        "mean_ll_true": -205.82142163071435,
+        "mean_ll_best": -203.0075156393292
+      },
+      {
+        "cell_id": "DG_R2_S0_T2",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "lemah",
+        "T": 400,
+        "mean_err_A": 0.0562012151494147,
+        "mean_iters_best": 153.58333333333334,
+        "mean_frac_best": 0.5833333333333334,
+        "prop_bic_K2": 0.9166666666666666,
+        "mean_ll_true": -412.54711209871317,
+        "mean_ll_best": -408.82732711874945
+      },
+      {
+        "cell_id": "DG_R2_S1_T0",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "sedang",
+        "T": 100,
+        "mean_err_A": 0.06171573002882896,
+        "mean_iters_best": 92.83333333333333,
+        "mean_frac_best": 0.6979166666666666,
+        "prop_bic_K2": 0.5833333333333334,
+        "mean_ll_true": -95.69118382129933,
+        "mean_ll_best": -92.3466444908744
+      },
+      {
+        "cell_id": "DG_R2_S1_T1",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "sedang",
+        "T": 200,
+        "mean_err_A": 0.05271029832823818,
+        "mean_iters_best": 104.29166666666667,
+        "mean_frac_best": 0.7291666666666666,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -188.25792307117334,
+        "mean_ll_best": -184.55284043583137
+      },
+      {
+        "cell_id": "DG_R2_S1_T2",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "sedang",
+        "T": 400,
+        "mean_err_A": 0.029719196748451526,
+        "mean_iters_best": 74.08333333333333,
+        "mean_frac_best": 0.7291666666666666,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -377.1569987906625,
+        "mean_ll_best": -374.3133164575547
+      },
+      {
+        "cell_id": "DG_R2_S2_T0",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "kuat",
+        "T": 100,
+        "mean_err_A": 0.09504226649715837,
+        "mean_iters_best": 117.875,
+        "mean_frac_best": 0.7291666666666666,
+        "prop_bic_K2": 0.75,
+        "mean_ll_true": -83.30791627824472,
+        "mean_ll_best": -79.35573914701415
+      },
+      {
+        "cell_id": "DG_R2_S2_T1",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "kuat",
+        "T": 200,
+        "mean_err_A": 0.049922036825790585,
+        "mean_iters_best": 84.16666666666667,
+        "mean_frac_best": 0.75,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -166.18496905262268,
+        "mean_ll_best": -162.27428129183127
+      },
+      {
+        "cell_id": "DG_R2_S2_T2",
+        "is_iid": false,
+        "rho": 0.9,
+        "sep": "kuat",
+        "T": 400,
+        "mean_err_A": 0.03462071380196546,
+        "mean_iters_best": 63,
+        "mean_frac_best": 0.7708333333333334,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -325.26805038392564,
+        "mean_ll_best": -320.6840658590911
+      },
+      {
+        "cell_id": "DG_R3_S0_T0",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "lemah",
+        "T": 100,
+        "mean_err_A": 0.15275231119033914,
+        "mean_iters_best": 128.375,
+        "mean_frac_best": 0.65625,
+        "prop_bic_K2": 0.25,
+        "mean_ll_true": -98.67310918282946,
+        "mean_ll_best": -95.87355401624444
+      },
+      {
+        "cell_id": "DG_R3_S0_T1",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "lemah",
+        "T": 200,
+        "mean_err_A": 0.08996220322810815,
+        "mean_iters_best": 83.875,
+        "mean_frac_best": 0.6875,
+        "prop_bic_K2": 0.8333333333333334,
+        "mean_ll_true": -193.4931243639206,
+        "mean_ll_best": -190.11762699800886
+      },
+      {
+        "cell_id": "DG_R3_S0_T2",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "lemah",
+        "T": 400,
+        "mean_err_A": 0.022565166153037854,
+        "mean_iters_best": 73.375,
+        "mean_frac_best": 0.71875,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -389.2879018640249,
+        "mean_ll_best": -385.33004530758325
+      },
+      {
+        "cell_id": "DG_R3_S1_T0",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "sedang",
+        "T": 100,
+        "mean_err_A": 0.16678179324647738,
+        "mean_iters_best": 84.33333333333333,
+        "mean_frac_best": 0.6354166666666666,
+        "prop_bic_K2": 0.75,
+        "mean_ll_true": -84.06056786420264,
+        "mean_ll_best": -79.62819990306151
+      },
+      {
+        "cell_id": "DG_R3_S1_T1",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "sedang",
+        "T": 200,
+        "mean_err_A": 0.06262246060170502,
+        "mean_iters_best": 61.666666666666664,
+        "mean_frac_best": 0.6770833333333334,
+        "prop_bic_K2": 0.9583333333333334,
+        "mean_ll_true": -168.56333645995645,
+        "mean_ll_best": -165.15216155630586
+      },
+      {
+        "cell_id": "DG_R3_S1_T2",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "sedang",
+        "T": 400,
+        "mean_err_A": 0.02132158618640587,
+        "mean_iters_best": 46.375,
+        "mean_frac_best": 0.75,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -334.6489026092515,
+        "mean_ll_best": -330.89744501801243
+      },
+      {
+        "cell_id": "DG_R3_S2_T0",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "kuat",
+        "T": 100,
+        "mean_err_A": 0.1789136065222633,
+        "mean_iters_best": 84.25,
+        "mean_frac_best": 0.6875,
+        "prop_bic_K2": 0.7916666666666666,
+        "mean_ll_true": -71.48282480315574,
+        "mean_ll_best": -67.38128039404542
+      },
+      {
+        "cell_id": "DG_R3_S2_T1",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "kuat",
+        "T": 200,
+        "mean_err_A": 0.06804814171205224,
+        "mean_iters_best": 58.208333333333336,
+        "mean_frac_best": 0.7708333333333334,
+        "prop_bic_K2": 0.9583333333333334,
+        "mean_ll_true": -144.1814541821407,
+        "mean_ll_best": -140.01391558545575
+      },
+      {
+        "cell_id": "DG_R3_S2_T2",
+        "is_iid": false,
+        "rho": 0.97,
+        "sep": "kuat",
+        "T": 400,
+        "mean_err_A": 0.016106524120143517,
+        "mean_iters_best": 42.875,
+        "mean_frac_best": 0.8229166666666666,
+        "prop_bic_K2": 1,
+        "mean_ll_true": -283.7587900463057,
+        "mean_ll_best": -280.23048671961465
+      }
+    ],
+    "failure_conditions": {
+      "a_enum_or_mono_failed": false,
+      "b_em_below_true": false,
+      "c_bic_fails_iid": false,
+      "d_no_identifiability_boundary": false
+    },
+    "main_claim_failed": false,
+    "cells_csv_gz_bytes": 2410,
+    "datasets_csv_gz_bytes": 39726
+  }
+}
