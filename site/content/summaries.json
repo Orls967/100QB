@@ -820,6 +820,11 @@
    "summary_en": "Kaizen (Q33, full scale) in zero-dependency Go evaluates Weibull survival under independent censoring across 180 cells and 72,000 datasets in 1.97s. Inequality exp(-NA) >= KM holds with 0 violations, Greenwood SE calibrates well at c <= 0.5 (98.15 percent in [0.9, 1.1]) but collapses at c = 0.8 and n = 20 (coverage down to 0.340), exponential MLE bias shrinks with n, and all 14/14 criteria pass.",
    "summary_id": "Kaizen (Q33, skala penuh) dalam Go stdlib murni mengevaluasi kesintasan Weibull tersensor independen pada 180 sel dan 72.000 dataset dalam 1,97 dtk. Ketaksamaan exp(-NA) >= KM berlaku tanpa pelanggaran, galat baku Greenwood terkalibrasi baik pada c <= 0,5 (98,15 persen di [0,9, 1,1]) namun runtuh di c = 0,8 dan n = 20 (cakupan 0,340), bias MLE eksponensial menyusut terhadap n, dan 14/14 kriteria tercapai.",
    "title_en": "Kaizen: Kaplan-Meier, Nelson-Aalen, Greenwood Calibration, and Censoring Impact on Exponential and Weibull MLE (Go, Concept Q33)"
+  },
+  "024b": {
+   "summary_en": "Jeong (Q24, full scale) in zero-dependency Go evaluates Benjamini-Hochberg, Benjamini-Yekutieli, Holm, and Bonferroni across 288 cells and 288,000 replications in 3.57s. BH controls FDR at pi0*q under independence, stays conservative under positive factor dependence, beats Holm and Bonferroni in power (0.556 vs 0.351 and 0.342 at q=0.10), satisfies all subset inclusions, and passes 14/14 criteria.",
+   "summary_id": "Jeong (Q24, skala penuh) dalam Go stdlib murni mengevaluasi prosedur BH, BY, Holm, dan Bonferroni pada 288 sel dan 288.000 replikasi dalam 3,57 dtk. BH mengendalikan FDR pada pi0*q saat independen, bersifat konservatif pada ketergantungan positif, mengungguli daya Holm dan Bonferroni (0,556 vs 0,351 dan 0,342 pada q=0,10), memenuhi inklusi himpunan, dan 14/14 kriteria tercapai.",
+   "title_en": "Jeong: False Discovery Rate Control with Benjamini-Hochberg, Dependence Structures, and Power vs Holm and Bonferroni (Go, Concept Q24)"
   }
  }
 }

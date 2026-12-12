@@ -170,6 +170,7 @@ Folder ini menyimpan dokumen penjelasan teknis berbahasa Indonesia untuk setiap 
 | `23e` (`day023e`) | `konsep Q37` | `quant` | `go` | [Tulou: Sistem Bonus–Malus, Distribusi Stasioner Kelas Premi, Relativitas Optimal, dan Efisiensi Loimaranta (Go, Penuh, 570 Sel, 12/14 Tercapai, 2 Belum)](day023e_quant_tulou-bonusmalus.md) |
 | `23f` (`day023f`) | `konsep Q49` | `quant` | `go` | [Wuxing: Risiko Entropik, Representasi Dual KL, Aditivitas Independen, dan Sensitivitas Ekor Berat (Go, Penuh, 756 Sel, 14/14 Tercapai)](day023f_quant_wuxing-entropic.md) |
 | `24a` (`day024a`) | `konsep Q33` | `quant` | `go` | [Kaizen: Kaplan–Meier, Nelson–Aalen, Kalibrasi Greenwood, dan Dampak Sensor pada MLE Eksponensial dan Weibull (Go, Penuh, 180 Sel, 14/14 Tercapai)](day024a_quant_kaizen-hazard.md) |
+| `24b` (`day024b`) | `konsep Q24` | `quant` | `go` | [Jeong: Pengendalian False Discovery Rate dengan Benjamini–Hochberg, Ketergantungan, dan Daya terhadap Holm dan Bonferroni (Go, Penuh, 288 Sel, 14/14 Tercapai)](day024b_quant_jeong-fdr.md) |
 
 ## Sesi yang Tidak Ada di Repositori
 

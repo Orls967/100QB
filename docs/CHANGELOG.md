@@ -5,6 +5,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
 ## [day024b] — 2026-12-13
 
+### Ringkasan Sesi 24b — `Jeong` (`day024b_jeong_fdr`, Konsep Q24, Quant Penuh) & Audit Ulang Sesi `22a`–`24a`
+
+- **Bagian A — Proyek Baru:** `projects/go/day024b_jeong_fdr` (Go `go1.27.4`, `arm64`, stdlib murni, `0` baris `require` eksternal, `logic_lines_total = 1.520`, `catalog = 34`, `non_catalog = 1.486`, `theory_items_total = theory_items_unique = 22`, `1` `TestJeongSelftest` di `selftest_test.go`, `versi_standar = 847d6f922062ab9993bedfa433ff71d7e8feba8ebd05a0beb97f20c3fcdb9b56`).
+- **Hasil Biner (`outputs/day024b/results.json`):** `288` sel × `1.000` replikasi (`288.000` replikasi; `cells.csv.gz` & `repl_sample.csv.gz` terlacak), `seed = 2026121324`, `3,566 dtk` (`2` worker, RSS `12,55 MB`), `spec_sha256 = 83bc30f66ac1da85aa4566868aece69c7edaf3105281f405e9a3e95eb752d928`, `grid_checksum_fnv1a = 7d71f3774d9c8d11` (identik 2× full run; paritas worker `1/2/4/8` = `b07ec2c9762cbe0d`).
+- **Kriteria (`criteria_summary`):** **`14/14` `tercapai`**, `0` `sebagian`, `0` `belum_tercapai`, `0` `hampa`, `vacuous_flags = []`. Seluruh `10/10` jangkar (`A1`–`A4`/`A8`/`A10` `0`, `A5 = 2,220e-16`, `A6 = 0,1202`, `A7 = 1,5708`, `A9 = 0,7360`) dan `10/10` hipotesis (`H1`/`H2`/`H7`/`H10` `0` pelanggaran, `H3`–`H6`/`H8` `1,0000`, `H9 = 1`) `tercapai`.
+
 ### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24a` (`docs/analisis/day022_fixes.md`, Bagian 9)
 
 - Verifikasi `N-01` (`day024a`: `14/14` `tercapai`; rekomputasi Python `/tmp` atas `6` sel × `400` replikasi cocok hingga `3,344e-13 <= 1e-9`), `N-02` (`0` sisa `Wuxing`/`entropik` di dokumen `24a`), `N-03` (`12/12` uji reproduksi `22g`–`24a` ke `/tmp` identik), `N-04`/`N-05` (`18/18` proyek `22a`–`24a` `0` pelanggaran standar, `18/18` dokumen sinkron, tabel jarak waktu commit `23a`–`24a`), `N-06` (`22i` `36,75 s` tanpa optimasi berisiko ubah checksum; `22d` tak diubah), serta `N-07` (`day022_fixes.md` Bagian 1–8 cocok 100%). Seluruh `spec_sha256` tetap utuh.
