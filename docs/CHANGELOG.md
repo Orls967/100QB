@@ -3,6 +3,12 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day024d] — 2026-12-13
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24c` (`docs/analisis/day022_fixes.md`, Bagian 11)
+
+- Verifikasi `O-01` (`day024c`: `14/14` `tercapai`, ambang SPEC cocok dengan prompt, penyebut `H4 = 80/96` dari `16` pasangan `(c, L)` dekat-uang × `6`, pelanggaran konsep `133/480` = `M1` `65/240` + `M2` `68/240`, puncak global `M1` `122,98 bp` pada `σ=0,015, a=0,03` vs irisan acuan `60,38 bp`, `loop_allocs = 0` dan paritas `f30a32ef40f755a5` terukur nyata di `run`; rekomputasi Python `/tmp` pada `6` seri Lapis A cocok 12 digit signifikan pada `price`/`wal`/`mod_dur`/`principal_sum` dengan selisih `eff_conv <= 1,57e-7` akibat amplifikasi beda kedua `O(ε/Δy²)`, serta `2` sel Lapis B `512` lintasan independen `max |z| = 1,14 <= 3,0`; `day024b` bebas regresi `7d71f3774d9c8d11`), `O-02` (`day024b`/`day024c` `0` sisa templat, `22`/`24` butir teori unik cocok), `O-03` (`14/14` uji reproduksi `22g`–`24c` ke `/tmp/repro_24d` identik bit-demi-bit), `O-04`/`O-05` (`20/20` proyek `22a`–`24c` `0` pelanggaran standar, `20/20` dokumen sinkron, seluruh `87` commit `Orls967`), `O-06` (profil CPU `24c` `33,69 s` didominasi `math.archExp`/`pow`/`Atan`/`log` dengan `loop_allocs = 0`, dipertahankan bersama `22i`/`22d` demi integritas checksum), serta `O-07` (perbaikan 1 salah ketik label baris README pada `G-04`: `154 = 21p`). Seluruh `spec_sha256` tetap utuh.
+
 ## [day024c] — 2026-12-13
 
 ### Ringkasan Sesi 24c — `Hanok` (`day024c_hanok_psa`, Konsep Q40, Quant Penuh 50× Sim) & Audit Ulang Sesi `22a`–`24b`
