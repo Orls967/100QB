@@ -69,3 +69,40 @@ Audit ulang menyeluruh, uji regresi berpasangan, uji reproduksi ke `/tmp`, audit
 | **G-06** | `22d`, `22i` | *Optimasi* | Profil CPU tunggal pada `day022i` (`36,75 s`, 4w): `81,9%` CPU berada di panggilan transendental IEEE-754 tak tereduksi (`math.Erfc` `38,2%`, `math.Exp` `24,1%`, `math.Log` `19,6%`) di dalam `solveVFast`, sedangkan pembagian kerja `RunGrid` sudah strided lintas 4 worker dan nol alokasi loop panas (`2,18×` lebih cepat dari `80,21 s`). `day022d` (`110,35 s` 4w, setara `~57 s` 8w) tidak diubah kodenya dan tidak dijalankan ulang sesuai aturan. | Tidak mengubah kode demi menjaga presisi IEEE-754 dan checksum identik. | Runtime `22i` `36,75 s`, `22d` `110,35 s` (tetap). | `bukan bug (didokumentasikan)` |
 | **G-07** | `day022_fixes.md` | *Dokumen* | Cocokkan seluruh angka Bagian 1 terhadap `git show 5e3310dbdf:outputs/day022*/results.json` dan `HEAD`: semua hash, kriteria, dan `spec_sha256` cocok 100%; ditemukan 2 salah pembulatan ganda `0,01 s` (`22h`: `3,8446 s` tertulis `3,85 s`; `22j`: `3,8049 s` tertulis `3,81 s`). | Koreksi kedua angka menjadi `3,84 s` dan `3,80 s`. | `2` pembulatan dikoreksi. | `diperbaiki` |
 | **G-08** | Dokumen | *Dokumen* | Menambahkan `Bagian 2 (sesi day023a)` di `docs/analisis/day022_fixes.md`, errata di `day022i`/`day022k`, dan entri `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+---
+
+## Bagian 3 (sesi day023b)
+
+Audit ulang menyeluruh, verifikasi independen Python/NumPy pada `day023a` (`H-01`), uji reproduksi `6` proyek ke `/tmp`, audit standar/dokumen/commit `22a`–`23a`, dan verifikasi klaim Bagian 1–2.
+
+### Baseline Sebelum Audit `day023b` (`HEAD = 052bd10ac8`)
+
+| Sesi | `spec_sha256` (12 hex awal) | `grid_checksum_fnv1a` | Kriteria | Runtime (`results.json`) |
+|---|---|---|---|---|
+| `day022g` | `d3d26a490503` | `53eeac84480c13f6` | `12/0/2/0` | `2,885 s` (2w) |
+| `day022h` | `e46e13cd02c4` | `42cd668aa4bbcb92` | `13/0/1/0` | `3,845 s` (2w) |
+| `day022i` | `a156e2087c4f` | `e96fc4e6adf9b410` | `9/0/5/0` | `36,746 s` (4w) |
+| `day022j` | `2e700696c16e` | `ef1071e8b7460799` | `13/0/1/0` | `3,805 s` (2w) |
+| `day022k` | `625a78172bef` | `449105f8fe567dd2` | `12/0/2/0` | `5,061 s` (2w) |
+| `day023a` | `9cb212dfbc61` | `26bf4f681a096f08` | `11/0/3/0` | `9,917 s` (2w) |
+
+### Tabel Tindak Lanjut `H-01`–`H-08`
+
+| Butir | Proyek | Klasifikasi | Temuan & Bukti Diagnosis | Tindakan | Sebelum → Sesudah | Status |
+|---|---|---|---|---|---|---|
+| **H-01** | `day023a` | *Dugaan hipotesis yang meleset* | (a) Implementasi ulang independen Python/NumPy pada `12` run gagal `H1` ($\lambda=0,02$, `N08..N15`) cocok dengan Go hingga `1,23e-5` (efek pelenyapan `WinProbPowerDiff` pada `pb` kecil vs `WinProbSum` bebas pelenyapan; mayoritas `<= 4,6e-12`). Ekstrapolasi hingga $T = 5.000$ ronde tetap mempertahankan `osc = 0,0010–0,0116`, membuktikan sebab **(iii) sifat model kisi diskret** pada $n\cdot\alpha \ge 15$, bukan bug definisi `converged` dan bukan sisa transien. (b) Pada `H9` ($n=2,\alpha=1$), seluruh `26/84` pelanggaran berasal dari `S1`/`S2` pada $\lambda \ge 0,10$ (siklus cobweb diskret sejati; cocok dengan NumPy hingga `4,75e-12` di $\lambda \ge 0,5$), sedangkan `S0` lulus `28/28` dan $\lambda \le 0,05$ lulus `36/36`. (c) `K12` `main_claim_failed = true` konsisten penuh dengan `H1`. | Dicatat sebagai errata di `day023a_quant_pnyx-bidding.md` tanpa mengubah kode atau SPEC. | `11/0/3/0` tetap; checksum `26bf4f681a096f08` tetap. | `bukan bug (didokumentasikan)` |
+| **H-02** | `day023a` | *Dokumen* | `day023a_quant_pnyx-bidding.md` melaporkan `H1`, `H2`, `H9`, `K12` apa adanya, tautan di `docs/project-explanations/README.md` benar, seluruh angka cocok dengan `results.json`, dan `0` sisa kata `Forum`/`LMSR`. | Tambah catatan errata hasil verifikasi `H-01`. | `0` pelanggaran. | `tidak ada temuan` |
+| **H-03** | `22g`–`23a` | *Verifikasi* | Full run ulang ke `/tmp/repro_*`: `22g` (`53eeac84480c13f6`, `2,955 s`), `22h` (`42cd668aa4bbcb92`, `3,798 s`), `22i` (`e96fc4e6adf9b410`, `36,538 s`), `22j` (`ef1071e8b7460799`, `3,909 s`), `22k` (`449105f8fe567dd2`, `5,061 s`), `23a` (`26bf4f681a096f08`, `9,745 s`) — seluruh `6/6` identik bit-demi-bit pada `grid_checksum_fnv1a`, `criteria_summary`, dan JSON non-runtime. | Tidak ada perubahan kode. | `6/6` identik penuh. | `tidak ada temuan` |
+| **H-04** | `22a`–`23a` | *Audit* | `check_project_standard.py` `0` pelanggaran pada `12/12` proyek (`22a`–`23a`), `check_docs.py` `0`, `build_book_data.py --check` `0 errors`; baris README `155`–`166` (`152` = `21n`) berurutan; `0` sisa nama proyek lain; seluruh commit `22a`–`23a` memakai `Orls967 <2410817210017@mhs.ulm.ac.id>`, `0` `claude`/`co-authored`, dan dalam batas kartu. | Catat tabel jarak waktu commit `22k`–`23a` di bawah. | `12/12` bersih. | `tidak ada temuan` |
+| **H-05** | `22a`–`23a` | *Audit* | Pemeriksa `/tmp` memverifikasi `spec_sha256` penuh, `grid_checksum_fnv1a`, `logic_lines_total`, runtime, dan RSS puncak pada `12/12` dokumen penjelasan (`miss = []`). | Tidak ada dokumen tidak sinkron. | `12/12` sinkron. | `tidak ada temuan` |
+| **H-06** | `22d`, `22i` | *Optimasi* | Profil `22i` (`36,75 s`, 4w) didominasi `81,9%` panggilan transendental IEEE-754 (`math.Erfc`, `math.Exp`, `math.Log`) di `solveVFast` dengan argumen kontinu; tidak ada optimasi murni tanpa risiko mengubah ULP/`grid_checksum_fnv1a`. `22d` (`110,35 s` 4w) tidak diubah kodenya dan tidak dijalankan ulang. | Kode dipertahankan agar `grid_checksum_fnv1a` tetap identik. | Runtime `22i` `36,75 s`, `22d` `110,35 s` tetap. | `bukan bug (didokumentasikan)` |
+| **H-07** | `day022_fixes.md` | *Verifikasi* | Seluruh baris Bagian 1 dan Bagian 2 (`G-01`–`G-08`) dicocokkan dengan `outputs/day022*/results.json` dan `day023a/results.json`; semua angka, hash, dan kriteria cocok 100%. | Tidak ada klaim salah. | 100% cocok. | `tidak ada temuan` |
+| **H-08** | Dokumen | *Dokumen* | Menambahkan `Bagian 3 (sesi day023b)` di `docs/analisis/day022_fixes.md`, errata `H-01` di `day023a`, dan entri `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+### Jarak Waktu Commit per Sesi (`22k`–`23a`, Informatif dari `git log`)
+
+| Sesi | Jumlah Commit | Commit Pertama (`+0800`) | Commit Terakhir (`+0800`) | Rentang Waktu |
+|---|---:|---|---|---|
+| `day022k` | `5` (`4a1a5f90e0`..`9eb1f011cc`) | `2026-12-11 23:47:43` | `2026-12-11 23:58:34` | `10 mnt 51 dtk` |
+| `day023a` | `5` (`3899f494aa`..`052bd10ac8`) | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |

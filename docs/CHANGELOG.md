@@ -3,6 +3,14 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day023b] — 2026-12-12
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`23a`
+
+- **Ringkasan Audit (`docs/analisis/day022_fixes.md`, Bagian 3):** Verifikasi `H-01` (`day023a`: rekomputasi independen Python/NumPy pada `12` run gagal `H1` cocok hingga `1,23e-5` dan pada $T = 5.000$ tetap berosilasi `0,0010–0,0116`, membuktikan siklus batas permanen kisi diskret pada $n\cdot\alpha \ge 15$; `H9` `26/84` terkonfirmasi pada `S1`/`S2` $\lambda \ge 0,10$), `H-02` (`0` sisa `Forum`/`LMSR` di dokumen `23a`), `H-03` (`6/6` uji reproduksi `22g`–`23a` ke `/tmp` identik bit-demi-bit), `H-04`/`H-05` (`12/12` proyek `22a`–`23a` `0` pelanggaran standar, dokumen sinkron, dan tabel jarak waktu commit `22k`–`23a`), `H-06` (profil `22i` `81,9%` IEEE-754 tanpa optimasi berisiko ubah checksum), serta `H-07` (`day022_fixes.md` cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
+---
+
 ## [day023a] — 2026-12-12
 
 ### Ringkasan Sesi 23a — `Pnyx` (`day023a_pnyx_bidding`, Konsep Q31, Quant Penuh) & Audit Ulang Sesi `22a`–`22k`
