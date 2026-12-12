@@ -3,6 +3,12 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day024e] — 2026-12-13
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24d` (`docs/analisis/day022_fixes.md`, Bagian 12)
+
+- Verifikasi `O-01` (`day024d`: `14/14` `tercapai`, `0` kemelesetan `H2` pada `60,75` juta seri, `H8 = 48/48` dengan `0` Lee dan `171`/`176` degenerat, `cells_layer_a` dari penghitung blok nyata, `loop_allocs = 0` & paritas `63d519276f8f3e59` terukur nyata di `run`, flag `Makefile` tepat `CPP-02`; rekomputasi Python `/tmp` pada `6` seri Lapis A cocok eksak `neg_count`/`neg_runs`, `|Δg_min_grid| <= 4,80e-13`, `|Δdet_gmin| <= 7,17e-14`, dan `2` irisan SSVI `|Δc1|,|Δc2|,|Δmass| <= 3,81e-12`; `day024c` bebas regresi `1ad394ac9747791c`), `O-02` (`24c`/`24d` `0` sisa templat, seluruh angka cocok `results.json`), `O-03` (`14/14` penuh `22g`–`24c` ke `/tmp/repro_24e` + `24d` `make verify` grid mini `63d519276f8f3e59` identik 100%), `O-04`/`O-05` (`21/21` proyek `22a`–`24d` `0` pelanggaran standar, `21/21` dokumen sinkron, README `154`–`175` berurutan, seluruh commit `Orls967`), `O-06` (`24d` `3,79 ns/sel` bebas alokasi bersama `22d`/`22i`/`24c` dipertahankan demi integritas checksum), dan `O-07` (`day022_fixes.md` Bagian 1–11 cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
 ## [day024d] — 2026-12-13
 
 ### Ringkasan Sesi 24d — `Bojagi` (`day024d_bojagi_svi`, Konsep Q09, Quant Penuh 50.000× `24c`) & Audit Ulang Sesi `22a`–`24c`
