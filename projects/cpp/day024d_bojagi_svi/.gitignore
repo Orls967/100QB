@@ -1,0 +1,8 @@
+build/
+*.o
+out/
+*.csv
+*.gz
+bojagi
+bojagi_o0
+selftest
