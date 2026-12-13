@@ -1,0 +1,495 @@
+{
+  "project": "day024f",
+  "seed": 2026121313,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "5b2e07cae37432bdb235f11aa8a41ff738ff18a8be542418a764b88fdaecc712",
+  "grid_checksum_fnv1a": "d2d3f686b872dcce",
+  "layer_a_digest": "d18fa8ed86a3e7f6",
+  "bruteforce_digest": "1c9fbaf5f1403f92",
+  "layer_b_digest": "b8b4f22d9875954e",
+  "layer_c_digest": "5082aa1e3fcbd869",
+  "cells_classified": 607500000000000000000,
+  "cells_classified_str": "607500000000000000000",
+  "cells_evaluated_bruteforce": 243000000000,
+  "cells_evaluated_bruteforce_str": "243000000000",
+  "rows_layer_a": 121500000,
+  "rows_bruteforce": 2430,
+  "size_multiple_vs_day024e": 50000,
+  "size_multiple_vs_day024d": 2500000000,
+  "s_valid_count": 54534802,
+  "s12_row_ids": [1500, 9609642, 19377919, 29380284, 39680447, 50343904, 61284413, 72578570, 84268281, 96239172, 108670287, 121499999],
+  "archives": {
+    "russian_atlas_bytes": 7765545,
+    "russian_rows_sample_bytes": 1027420,
+    "bruteforce_bytes": 76011,
+    "free_boundary_bytes": 4282,
+    "mc_policy_bytes": 20788
+  },
+  "determinism": {
+    "compare_with_provided": true,
+    "run1_checksum": "d2d3f686b872dcce",
+    "run2_checksum": "d2d3f686b872dcce",
+    "runs_match": true,
+    "parity_1_2_4_8_match": true,
+    "parity_hash_1_2_4_8": "3c90ab32b3d2cfc8",
+    "jitless_checked": true,
+    "jitless_match": true,
+    "jitless_hash": "3c90ab32b3d2cfc8"
+  },
+  "unique_section": {
+    "cells_classified": 607500000000000000000,
+    "cells_classified_str": "607500000000000000000",
+    "cells_evaluated_bruteforce": 243000000000,
+    "cells_evaluated_bruteforce_str": "243000000000",
+    "rows_layer_a": 121500000,
+    "rows_bruteforce": 2430,
+    "total_stop_cells": 549212118403016391360,
+    "total_stop_cells_str": "549212118403016391360",
+    "total_cont_cells": 58287881596983608640,
+    "total_cont_cells_str": "58287881596983608640",
+    "frac_stop_cells": 0.904052869799,
+    "frac_cont_cells": 0.0959471302,
+    "boundary_outside_grid_rows": 22290,
+    "n_boundary_fixed_total": 6902,
+    "h1_mismatched_windows": 0,
+    "h2_dom_violations": 0,
+    "h7_windows_with_bstar": 2426,
+    "h7_misclass_pass_windows": 0,
+    "h7_fuzzy_count_pass_windows": 2426,
+    "h7_fuzzy_count_pass_prop": 1,
+    "total_fuzzy_count": 115630345,
+    "total_fuzzy_count_str": "115630345",
+    "total_fuzzy_misclass": 121300071672,
+    "total_fuzzy_misclass_str": "121300071672",
+    "total_fuzzy_misclass_left": 21991398,
+    "total_fuzzy_misclass_left_str": "21991398",
+    "h9_equiv_classes_checked": 23100000,
+    "h9_mismatched_classes": 0,
+    "lcp_max_a5_grid_err": 0.9797974191839953,
+    "lcp_h5_pass_count": 11,
+    "lcp_h5_slopes": [1.1587954206972455, 0.8001410762281479, 0.9673825749370242, 1.0924998947271387, 1.1084330479382407, 0.8605579813395385, 0.9415975955302177, 0.7411828667487428, 0.8671747870300014, 1.0468849754493665, 1.0585466507002967, 1.0519391854251074],
+    "lcp_h6_pass_count": 12,
+    "b_star_minus_b64": [
+      {
+        "rowId": 1500,
+        "bStar": 1.6927879706085946,
+        "b64": 1.3368879762506325,
+        "gap": 0.35589999435796216
+      },
+      {
+        "rowId": 9609642,
+        "bStar": 2.2115382319544366,
+        "b64": 2.2061210832987648,
+        "gap": 0.005417148655671777
+      },
+      {
+        "rowId": 19377919,
+        "bStar": 2.783411435421163,
+        "b64": 2.776618082492084,
+        "gap": 0.006793352929079344
+      },
+      {
+        "rowId": 29380284,
+        "bStar": 5.300930123149339,
+        "b64": 5.289840280342485,
+        "gap": 0.011089842806853767
+      },
+      {
+        "rowId": 39680447,
+        "bStar": 3.664938991884099,
+        "b64": 3.6603081009367595,
+        "gap": 0.004630890947339594
+      },
+      {
+        "rowId": 50343904,
+        "bStar": 12.408099375802244,
+        "b64": 9.33230175421674,
+        "gap": 3.0757976215855045
+      },
+      {
+        "rowId": 61284413,
+        "bStar": 2.4907741451493237,
+        "b64": 2.4865002950513486,
+        "gap": 0.004273850097975096
+      },
+      {
+        "rowId": 72578570,
+        "bStar": 2.0459248933346843,
+        "b64": 2.0414177950040595,
+        "gap": 0.0045070983306247925
+      },
+      {
+        "rowId": 84268281,
+        "bStar": 2.15986343664402,
+        "b64": 2.1562158986079902,
+        "gap": 0.003647538036029907
+      },
+      {
+        "rowId": 96239172,
+        "bStar": 1.8956776352352804,
+        "b64": 1.8929253988591255,
+        "gap": 0.0027522363761549595
+      },
+      {
+        "rowId": 108670287,
+        "bStar": 3.2809752836016295,
+        "b64": 3.274182556946797,
+        "gap": 0.006792726654832659
+      },
+      {
+        "rowId": 121499999,
+        "bStar": 1.8371160790204621,
+        "b64": 1.8332639789610974,
+        "gap": 0.0038521000593647603
+      }
+    ],
+    "mc_max_a6_abs_z": 2.3589042051375118,
+    "mc_h10_pass_count": 12,
+    "mc_h10_slopes": [-0.4917672881518953, -0.4084758145847142, -0.4854545807318055, -0.37023012992271526, -0.4921711053416634, -0.6373282958656028, -0.5062117332081042, -0.5797489821687357, -0.39705945425691536, -0.6688384306220267, -0.46417845880130854, -0.5890305429712248],
+    "mc_min_se": 0.00026096409676257953,
+    "mc_total_trunc_count": 0,
+    "mc_max_trunc_bias_bound": 0,
+    "fail_cond_a_classifier_or_identities": false,
+    "fail_cond_b_lcp_or_order": false,
+    "fail_cond_c_opt_dom_reparam": false,
+    "fail_cond_d_mc_or_conv": false,
+    "main_claim_failed": false
+  },
+  "anchors": [
+    {
+      "id": "A1",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 8.526512829121202e-14,
+      "abs_error": 8.526512829121202e-14,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 5.684341886080802e-14,
+      "abs_error": 5.684341886080802e-14,
+      "tolerance": 1e-11,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.956608785434827e-16,
+      "abs_error": 1.956608785434827e-16,
+      "tolerance": 1e-10,
+      "method": "analytic",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.552713678800501e-15,
+      "abs_error": 3.552713678800501e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.9797974191839953,
+      "abs_error": 0.9797974191839953,
+      "tolerance": 2,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.3589042051375118,
+      "abs_error": 2.3589042051375118,
+      "tolerance": 3.569881420923236,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.5871356428638084,
+      "abs_error": 2.5871356428638084,
+      "tolerance": 3.569881420923236,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.735306198932332e-12,
+      "abs_error": 3.735306198932332e-12,
+      "tolerance": 1e-10,
+      "method": "analytic",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Exact closed-form classifier matches independent h-prime brute force across 2,430 windows (243B cells)",
+      "statistic": "mismatched_windows",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "Dominance V_ext(psi_i) >= psi_i - 4*ulp(psi_i) across all brute-force cells",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "Impatience lowers free boundary: b* strictly decreasing in lambda across 405,000 (r,delta,sigma) series",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 1,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "Option value of waiting increases with volatility: b* increasing in sigma across 810,000 (r,delta,lambda) series",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.99,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "Numerical LCP free-boundary convergence slope ln|b_num - b*| vs ln(dy) in [0.8, 2.2] on >= 10/12 S12 rows",
+      "statistic": "proportion",
+      "measured": 0.9166666666666666,
+      "threshold": 0.8333333333333334,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "Finite-maturity free boundary b_T non-decreasing over 9 maturities and <= b* + 2*b*dy on >= 10/12 S12 rows",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.8333333333333334,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "Smooth-fit fuzzy width: fuzzy_misclass / fuzzy_pred in [1/3, 3] on >= 90% of brute-force windows containing b*",
+      "statistic": "proportion",
+      "measured": 0,
+      "threshold": 0.9,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "Global optimality: V_b(1) <= V_{b*}(1)*(1 + 1e-13) across 31 thresholds and all 121.5M rows",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "PLB_REPARAM: identical (mu_bp, beta_bp, sigma_bp) triples produce bit-identical canonical records",
+      "statistic": "mismatched_classes",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Monte Carlo threshold-policy convergence slope ln(sd_n) vs ln(n) in [-0.70, -0.30] on >= 10/12 S12 rows",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.8333333333333334,
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 13,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": "classified=607500000000000000000(rows=121500000),bf=243000000000(win=2430),B=12x(4+9),C=576+24,nf=0,bp=0,max_gz=7765545B",
+      "threshold": "classified=607500000000000000000(rows=121500000),bf=243000000000(win=2430),B=12x(4+9),C=576+24,nf=0,bp=0,gz<=8MiB"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": "A1=8.527e-14,A2=5.684e-14",
+      "threshold": "A1<=1.00e-12,A2<=1.00e-11",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 8.526512829121202e-14,
+      "abs_error": 8.526512829121202e-14,
+      "tolerance": 1e-12,
+      "method": "exact"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": "A3=1.957e-16,A4=3.553e-15",
+      "threshold": "A3<=1.00e-10,A4<=1.00e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.552713678800501e-15,
+      "abs_error": 3.552713678800501e-15,
+      "tolerance": 1e-12,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": "A5=9.798e-1,A6=2.359e+0",
+      "threshold": "A5<=2.00e+0,A6<=3.57e+0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.3589042051375118,
+      "abs_error": 2.3589042051375118,
+      "tolerance": 3.569881420923236,
+      "method": "independent_method"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": "A7=2.587e+0,A8=0.000e+0",
+      "threshold": "A7<=3.57e+0,A8<=0.00e+0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.5871356428638084,
+      "abs_error": 2.5871356428638084,
+      "tolerance": 3.569881420923236,
+      "method": "exact"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": "A9=0.000e+0,A10=3.735e-12",
+      "threshold": "A9<=0.00e+0,A10<=1.00e-10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 3.735306198932332e-12,
+      "abs_error": 3.735306198932332e-12,
+      "tolerance": 1e-10,
+      "method": "analytic"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": "H1=0,H2=0,H3=1.000000(405000/405000),H4=1.000000(810000/810000)",
+      "threshold": "H1=0,H2=0,H3=1.0,H4>=0.99"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": "H5=0.9167(11/12),H6=1.0000(12/12)",
+      "threshold": "H5>=0.8333(>=10/12),H6>=0.8333(>=10/12)"
+    },
+    {
+      "id": "K09",
+      "status": "belum tercapai",
+      "measured": "H7=0.0000(0/2426;cnt_ratio_pass=2426/2426),H8=0",
+      "threshold": "H7>=0.90,H8=0"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": "H9_mis=0(equiv_classes=23100000)",
+      "threshold": "H9_mis=0"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": "H10=1.0000(12/12),min_se=2.610e-4",
+      "threshold": "H10>=0.8333(>=10/12),min_se>=1e-12"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": "fail_a=false,fail_b=false,fail_c=false,fail_d=false,outside=22290,bnd_fix=6902,fuzzy_cnt=115630345,fuzzy_mis=121300071672,trunc=0",
+      "threshold": "main_claim_failed=false"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": "probes=3/3,min_se=2.6096e-4,flags=0",
+      "threshold": "probes=3/3,min_se>=1e-12,flags=0"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": "parity_1248=true(3c90ab32b3d2cfc8),run1_vs_run2=match,jitless_vs_jit=match(3c90ab32b3d2cfc8),spec=5b2e07cae374,files=26,tests=1,loop_allocs=0(gc_proxy,heap_delta=150568B),elapsed=1924.42s,rss=1718.48MB",
+      "threshold": "parity=true,run1==run2,jitless==jit,spec_locked,files<=60,tests=1,loop_allocs=0,elapsed<=5400s,rss<=2048MB"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 1924.419772209,
+    "classify_sec": 80.853043542,
+    "bruteforce_sec": 682.0007827919999,
+    "layer_b_lcp_sec": 1.4464919169999193,
+    "layer_c_mc_sec": 849.738395333,
+    "anchors_sec": 16.57988512500003,
+    "ns_per_cell_bf_1core_equiv": 11.226350334024689,
+    "us_per_row_classify_1core_equiv": 2.6618285939753084,
+    "peak_rss_mb": 1718.484375,
+    "language": "TypeScript",
+    "node_version": "v24.21.0",
+    "node_major": 24,
+    "arch": "arm64",
+    "workers": 4,
+    "loop_allocs": 0,
+    "loop_allocs_proxy": "PerformanceObserver(gc)+heapUsed(--expose-gc)",
+    "heap_delta_bytes": 150568,
+    "parity_hash_1_2_4_8": "3c90ab32b3d2cfc8"
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 4390,
+  "logic_lines_catalog": 44,
+  "logic_lines_non_catalog": 4346,
+  "theory_items_total": 24,
+  "theory_items_unique": 24,
+  "data_source": "synthetic"
+}
