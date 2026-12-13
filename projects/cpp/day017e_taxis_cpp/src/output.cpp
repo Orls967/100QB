@@ -219,6 +219,10 @@ bool finalize_results_json(const std::string& run_dir, const std::string& small_
     }
 
     if (peak_rss_override > 0.0) peak_rss_mb = peak_rss_override;
+    // SIM-10: line counts come from the current source at build time (like spec_sha256),
+    // so a stale run_meta.txt can never carry a count that includes tests/.
+    log_lines = TAXIS_LOGICAL_CPP_LINES;
+    tot_lines = TAXIS_TOTAL_CPP_LINES;
 
     std::string small_hash = read_trimmed_file(small_out_dir + "/small_hash.txt");
     std::string run2_hash = read_trimmed_file(run_dir + "/run2_hash.txt");

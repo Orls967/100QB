@@ -21,7 +21,7 @@
     "ecosystems": 30,
     "entities": 1020,
     "entities_per_eco": 34,
-    "logical_lines": 2811,
+    "logical_lines": 2735,
     "logical_manifest_entries": 106405,
     "max_svg_bytes": 4698,
     "med_svg_bytes": 1770,
@@ -33,7 +33,7 @@
     "svg_chart_types": 6,
     "svg_files": 6555,
     "svg_unique_hashes": 6555,
-    "total_lines": 3187
+    "total_lines": 3089
   },
   "determinism": {
     "det_csv_fnv1a": "6acfc2b9865d2106",
@@ -166,8 +166,8 @@
     {
       "id": "C15_ScopePortabilityDocs",
       "description": "Synthetic scope, Go 1.22+ stdlib, 0 loop allocs, \u003e=2775 logical lines",
-      "status": "tercapai",
-      "measured": "logical=2811 total=3187 loop_allocs=0",
+      "status": "belum tercapai",
+      "measured": "logical=2735 total=3089 loop_allocs=0",
       "threshold": "logical\u003e=2775, allocs=0"
     }
   ],

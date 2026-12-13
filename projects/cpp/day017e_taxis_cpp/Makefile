@@ -1,6 +1,6 @@
 CXX ?= c++
-LOGICAL_LINES := $(shell python3 -c 'import glob; files=sorted(glob.glob("src/*.cpp")+glob.glob("include/*.hpp")+glob.glob("tests/*.cpp")); print(sum(1 for f in files for l in open(f) if l.strip() and not l.strip().startswith("//") and not l.strip().startswith("/*") and not l.strip().startswith("*")))')
-TOTAL_LINES := $(shell python3 -c 'import glob; files=sorted(glob.glob("src/*.cpp")+glob.glob("include/*.hpp")+glob.glob("tests/*.cpp")); print(sum(1 for f in files for _ in open(f)))')
+LOGICAL_LINES := $(shell python3 -c 'import glob; files=sorted(glob.glob("src/*.cpp")+glob.glob("include/*.hpp")); print(sum(1 for f in files for l in open(f) if l.strip() and not l.strip().startswith("//") and not l.strip().startswith("/*") and not l.strip().startswith("*")))')
+TOTAL_LINES := $(shell python3 -c 'import glob; files=sorted(glob.glob("src/*.cpp")+glob.glob("include/*.hpp")); print(sum(1 for f in files for _ in open(f)))')
 SPEC_SHA256 := $(shell shasum -a 256 SPEC.md 2>/dev/null | awk '{print $$1}')
 
 CXXFLAGS = -std=c++20 -O2 -Wall -Wextra -Wpedantic -ffp-contract=off -Iinclude

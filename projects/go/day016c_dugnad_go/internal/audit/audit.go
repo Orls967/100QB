@@ -20,10 +20,18 @@ import (
 func CountGoLines(projectRoot string) (logicalLines int, totalLines int) {
 	var files []string
 	_ = filepath.Walk(projectRoot, func(path string, info os.FileInfo, err error) error {
-		if err != nil || info.IsDir() {
+		if err != nil {
 			return nil
 		}
-		if strings.HasSuffix(path, ".go") {
+		if info.IsDir() {
+			switch info.Name() {
+			case "build", "out", "tests", "test":
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		// SIM-10: only production code counts; *_test.go (selftest) is excluded.
+		if strings.HasSuffix(path, ".go") && !strings.HasSuffix(path, "_test.go") {
 			files = append(files, path)
 		}
 		return nil

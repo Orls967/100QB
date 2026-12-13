@@ -72,9 +72,11 @@
 | `C12_AntiVacuous` | `tercapai` | `vacuous_flags=[]`, lantai `SE >= 1e-6` |
 | `C13_CRNAndHypotheses` | `sebagian` | `live=8/8`, `H2 t=-8.92 (loss t=59.35)` & `H3 t=-3.22 (curt t=4.92)` & `Placebo t=0.00` lulus; `H1` menurunkan outage `-180.03` tick (`t=-110.21`) namun total ekspor horizon naik (`+39614.13`, `t=40.24`) |
 | `C14_ArchiveAndSchema` | `tercapai` | `bundle_svgs.py verify 016e` OK (`6555` berkas), `merge_scenarios.py verify 016e` OK (`97200` baris, `0` mismatch), `spec_lock_hash` cocok |
-| `C15_ScopePortabilityDocs` | `tercapai` | `logical_lines=2782`, `total_lines=3153`, `loop_allocs=0`, `go vet` & `go test -race` bersih, `-gcflags='all=-N -l'` & `/tmp` identik (`c78b214b104d602f`) |
+| `C15_ScopePortabilityDocs` | `belum tercapai` | `logical_lines=2696` (< `2775`, tanpa `selftest_test.go`; semula `2782`), `total_lines=3047`, `loop_allocs=0`, `go vet` & `go test -race` bersih, `-gcflags='all=-N -l'` & `/tmp` identik (`c78b214b104d602f`) |
 
 ## 8. Jika Belum Tercapai, Deviasi, dan Penyebabnya
+
+- **Errata audit 2026-12-13 (`F-05` retroaktif, `SIM-10`)**: Penghitung baris semula ikut memindai berkas uji (`selftest_test.go`; selisih bersih `-86` baris logika). Setelah berkas uji dikecualikan, baris logika produksi menjadi `2.696` (< `2.775`), sehingga `C15_ScopePortabilityDocs` turun jujur menjadi `belum tercapai` tanpa kode pengisi. `results.json` dibangkitkan ulang lewat `finalize` dari artefak run yang sama; seluruh hash, runtime, dan RSS tidak berubah. Ringkasan kriteria menjadi `13/15` `tercapai`, `1/15` `sebagian` (`C13`), `1/15` `belum tercapai` (`C15`) (semula `14/15` + `1/15` `sebagian`).
 
 - **HASIL (`C13_CRNAndHypotheses` = `sebagian`, `UMM-03`)**:
   - **Fakta**: Pada `H1_POL3_CorrosionTradeoff`, `POL_3_TargetedCorrInspect` berhasil menurunkan `forced_outage_ticks` sebesar `-180,03` tick (`t = -110,21`, jauh melampaui ambang `-2` tick). Namun, alih-alih menurunkan `net_export_energy_unit` secara keseluruhan, `POL_3` justru menaikkan ekspor total horizon sebesar `+39.614,13 energy-unit` (`t = +40,24`), sehingga syarat falsifier penurunan ekspor total tidak terpenuhi.
@@ -118,12 +120,12 @@
 32. **Pemformatan CSV Deterministik** (`output.FormatFixed6`, `AppendScenarioRow`): Penulisan bilangan tetap bebas lokal OS via `strconv.AppendFloat`.
 33. **Statistik Non-Parametrik Median & MAD** (`stats.MedianAndMAD`): Ringkasan lokasi dan sebaran runtime benchmark.
 34. **Enam Struktur Grafik SVG Berbeda** (`svg.GenerateAll`): Pembuatan `6.555` berkas SVG valid XML dengan `<rect>`, `<polyline>`+`<polygon>`, `<circle>`, graf aset `<line>`+`<path>`, whisker CI, dan heatmap.
-35. **Audit Baris Logika vs Total** (`audit.CountGoLines`): Pemisahan `2.782` baris logika Go dari baris kosong dan komentar (`3.153` total).
+35. **Audit Baris Logika vs Total** (`audit.CountGoLines`): Pemisahan `2.696` baris logika Go produksi (tanpa `selftest_test.go`) dari baris kosong dan komentar (`3.047` total).
 36. **Kompresi Arsip Deterministik** (`Makefile`, `bundle_svgs.py`, `merge_scenarios.py`): Pembuatan `.csv.gz` (`gzip -n -9`) dan `.tar.gz` (`mtime=0`) terverifikasi bit-per-bit.
 
 ## 10. Kesimpulan dan Batasan
 
-- **HASIL**: Simulasi **Hydria** (`day016e_hydria_go`) selesai dibangun dalam Go 1.22+ murni (`0` dependensi eksternal), menyelesaikan dua *full run* `97.200` skenario dalam `93,49 s` dan `87,13 s` (`8` worker, RSS `50,89 MB` / `52,56 MB`), hash FNV-1a identik `18e772e59142d16a`, `8/8` tuas kebijakan hidup, `H2` & `H3` & plasebo (`t=0.00`) lulus, serta **`14/15` kriteria `tercapai`** dan **`1/15` `sebagian`** (`C13`, dilaporkan jujur sesuai `UMM-03`).
+- **HASIL**: Simulasi **Hydria** (`day016e_hydria_go`) selesai dibangun dalam Go 1.22+ murni (`0` dependensi eksternal), menyelesaikan dua *full run* `97.200` skenario dalam `93,49 s` dan `87,13 s` (`8` worker, RSS `50,89 MB` / `52,56 MB`), hash FNV-1a identik `18e772e59142d16a`, `8/8` tuas kebijakan hidup, `H2` & `H3` & plasebo (`t=0.00`) lulus, serta **`13/15` kriteria `tercapai`**, **`1/15` `sebagian`** (`C13`, dilaporkan jujur sesuai `UMM-03`), dan **`1/15` `belum tercapai`** (`C15`: `2.696` baris logika produksi < `2.775`).
 - **BATAS MODEL**: Seluruh parameter pasang, gelombang, korosi, dan `26` ekosistem tambahan adalah konstruksi sintetis untuk studi mekanistik dispatch dan keandalan aset.
 
 ## 11. Referensi dan Jejak Bukti

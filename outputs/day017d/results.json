@@ -16,7 +16,7 @@
     "ecosystems": 30,
     "entities": 1020,
     "entities_per_eco": 34,
-    "logical_lines": 2806,
+    "logical_lines": 2736,
     "logical_manifest_entries": 105660,
     "max_svg_bytes": 2644,
     "med_svg_bytes": 722,
@@ -28,7 +28,7 @@
     "svg_chart_types": 6,
     "svg_files": 6555,
     "svg_unique_hashes": 6555,
-    "total_lines": 3242
+    "total_lines": 3156
   },
   "criteria": [
     {
@@ -132,8 +132,8 @@
     {
       "id": "C15_ScopePortabilityDocs",
       "description": "Pure Go 1.22+, vet/race clean, \u003e=2775 logical lines, \u003e=35 theory points",
-      "status": "tercapai",
-      "measured": "logical_lines=2806",
+      "status": "belum tercapai",
+      "measured": "logical_lines=2736",
       "threshold": "\u003e=2775 lines"
     }
   ],

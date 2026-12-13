@@ -3,6 +3,15 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [audit-2026-12-13] — 2026-12-13
+
+### Perbaikan `F-05` Retroaktif (`SIM-10`) pada `16c`, `16e`, `17d`, `17e`
+
+- **Temuan** (audit keseluruhan, `docs/analisis/audit_keseluruhan_2026-12-13.md`): penghitung baris logika keempat proyek ikut memindai berkas uji (`selftest_test.go` / `tests/selftest.cpp`), sehingga `C15_ScopePortabilityDocs` berstatus `tercapai` padahal baris produksi < `2.775`. Pola sama dengan `F-05` (`21b`/`21c`) yang belum diterapkan surut.
+- **Kode**: `CountGoLines` (`16c`, `16e`, `17d`) melewati `*_test.go` dan folder `tests/`; `17d` `FinalizeResultsJSON` menghitung ulang baris dari sumber; `17e` `Makefile` tidak lagi memindai `tests/*.cpp` dan `finalize_results_json` memakai hitungan saat build.
+- **Hasil** (`results.json` dibangkitkan ulang lewat `finalize`, hash/runtime/RSS tidak berubah): `16c` `2811 → 2735` (`15/15 → 14/15`, `1` `belum tercapai`); `16e` `2782 → 2696` (`14+1s → 13/15`, `1` `sebagian`, `1` `belum tercapai`); `17d` `2806 → 2736` (`15/15 → 14/15`, `1` `belum tercapai`); `17e` `2785 → 2676` (`14+1s → 13/15`, `1` `sebagian`, `1` `belum tercapai`). Tanpa kode pengisi.
+- **Dokumen**: errata di dokumen penjelasan dan bagian "Status Kriteria & Catatan Audit" di README keempat proyek.
+
 ## [day024f] — 2026-12-13
 
 ### Ringkasan Sesi 24f — `Onggi` (`day024f_onggi_russian`, Konsep Q13, Quant Penuh 50.000× `24e`) & Audit Ulang Sesi `22a`–`24e`

@@ -76,11 +76,12 @@
 | `C12_AntiVacuous` | `tercapai` | `vacuous_flags=[]`, lantai `SE >= 1e-6` |
 | `C13_CRNAndHypotheses` | `tercapai` | `live=8/8`, `H1 t=-10.21`, `H2 t=-41.04`, `H3 t=-20.53`, `INT_POL8 t=-3.47 (subadditive_offset)`, `Placebo t=0.00` |
 | `C14_ArchiveAndSchema` | `tercapai` | `bundle_svgs.py verify 016c` OK (`6555` berkas), `merge_scenarios.py verify 016c` OK (`97200` baris, `0` mismatch), `spec_lock_hash` cocok |
-| `C15_ScopePortabilityDocs` | `tercapai` | `logical_lines=2811`, `total_lines=3187`, `loop_allocs=0`, `go vet` & `go test -race` bersih, `-gcflags='all=-N -l'` & `/tmp` identik (`372e7403c25c56ab`) |
+| `C15_ScopePortabilityDocs` | `belum tercapai` | `logical_lines=2735` (< `2775`, tanpa `selftest_test.go`; semula `2811`), `total_lines=3089`, `loop_allocs=0`, `go vet` & `go test -race` bersih, `-gcflags='all=-N -l'` & `/tmp` identik (`372e7403c25c56ab`) |
 
 ## 8. Catatan Deviasi dan Kegagalan
 
-- **HASIL**: Seluruh `15/15` kriteria berstatus `tercapai` dan `0` kolom `hampa`.
+- **HASIL**: `14/15` kriteria berstatus `tercapai`, `1/15` `belum tercapai` (`C15_ScopePortabilityDocs`), dan `0` kolom `hampa`.
+- **Errata audit 2026-12-13 (`F-05` retroaktif, `SIM-10`)**: Penghitung baris semula ikut memindai berkas uji (`selftest_test.go`; selisih bersih `-76` baris logika). Setelah berkas uji dikecualikan, baris logika produksi menjadi `2.735` (< `2.775`), sehingga `C15_ScopePortabilityDocs` turun jujur menjadi `belum tercapai` tanpa kode pengisi. `results.json` dibangkitkan ulang lewat `finalize` dari artefak run yang sama; seluruh hash, runtime, dan RSS tidak berubah. Ringkasan kriteria menjadi `14/15` `tercapai`, `1/15` `belum tercapai` (semula `15/15`).
 - **Deviasi skrip `scripts/compare_sim_code.py`**: Skrip bawaan repo hanya memindai `src/*.c` dan `src/*.cpp` sehingga mengembalikan `baris=0, domain_spesifik=0.0%` saat dijalankan langsung pada proyek Go. Sebagai verifikasi tambahan atas baris kode Go yang dinormalisasi terhadap proyek pembanding (`day016b_stoa_cpp`, `day016a_cursus_c`, `day015f_kleroterion_c`), tingkat baris domain-spesifik Go mencapai **`99.18%`** (`19` baris identik dari `2.321` baris).
 - **Deviasi `samples/sc_*.csv`**: Kolom `_scenario` pada `scenarios_all.csv` dipisahkan dari `samples/sc_00000.csv`–`sc_00059.csv` agar konsisten dengan `scripts/merge_scenarios.py verify 016c` (`sample_mismatch=0`).
 
@@ -120,12 +121,12 @@
 32. **Statistik Non-Parametrik Median & MAD** (`stats.MedianAndMAD`): Ringkasan lokasi dan sebaran waktu eksekusi benchmark yang tahan terhadap pencilan.
 33. **Enam Struktur Grafik SVG Berbeda** (`svg.GenerateAll`): Pembuatan `6.555` berkas SVG valid XML memakai `<rect>` bar, `<polyline>`+`<polygon>`, `<circle>` sebar, graf berarah `<line>`+`<path>`, whisker CI, dan matriks heatmap.
 34. **Hash Deterministik Korpus SVG** (`svg.GenerateAll`): Penghitungan FNV-1a berurutan atas seluruh `6.555` berkas SVG (`c599650839f4fb60`) dengan `6.555` hash unik.
-35. **Audit Kode Logika vs Total** (`audit.CountGoLines`): Pemisahan baris kode logika Go (`2.811`) dari baris kosong dan komentar (`3.187` total).
+35. **Audit Kode Logika vs Total** (`audit.CountGoLines`): Pemisahan baris kode logika Go produksi (`2.735`, tanpa `selftest_test.go`) dari baris kosong dan komentar (`3.089` total).
 36. **Kompresi Arsip Deterministik** (`Makefile`, `bundle_svgs.py`, `merge_scenarios.py`): Pembuatan `.csv.gz` (`gzip -n -9`) dan `.tar.gz` (`mtime=0`, UID/GID `0`) yang terverifikasi bit-per-bit.
 
 ## 10. Kesimpulan dan Batasan
 
-- **HASIL**: Simulasi **Dugnad** (`day016c_dugnad_go`) berhasil dibangun dalam Go 1.22+ murni (`0` dependensi eksternal), menyelesaikan dua *full run* `97.200` skenario dalam `187,45 s` dan `180,26 s` (`8` worker, puncak RSS `51,83 MB` / `50,86 MB`), dengan hash FNV-1a identik `6acfc2b9865d2106`, `8/8` tuas kebijakan hidup, `3/3` hipotesis & `2` trade-off terkonfirmasi, plasebo `t=0.00`, serta **`15/15` kriteria `tercapai`**.
+- **HASIL**: Simulasi **Dugnad** (`day016c_dugnad_go`) berhasil dibangun dalam Go 1.22+ murni (`0` dependensi eksternal), menyelesaikan dua *full run* `97.200` skenario dalam `187,45 s` dan `180,26 s` (`8` worker, puncak RSS `51,83 MB` / `50,86 MB`), dengan hash FNV-1a identik `6acfc2b9865d2106`, `8/8` tuas kebijakan hidup, `3/3` hipotesis & `2` trade-off terkonfirmasi, plasebo `t=0.00`, serta **`14/15` kriteria `tercapai`** dan **`1/15` `belum tercapai`** (`C15`: `2.735` baris logika produksi < `2.775`).
 - **BATAS MODEL**: Seluruh angka adalah hasil model matematis sintetis; struktur 26 ekosistem tambahan dan bobot gangguan merupakan asumsi simulasi untuk pengujian mekanisme dispatch dan kelelahan, bukan kalibrasi empiris lapangan.
 
 ## 11. Referensi dan Jejak Bukti

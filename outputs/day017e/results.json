@@ -32,8 +32,8 @@
     "med_svg_bytes": 722,
     "max_svg_bytes": 2645,
     "logical_manifest_entries": 105660,
-    "logical_lines": 2785,
-    "total_lines": 3195
+    "logical_lines": 2676,
+    "total_lines": 3070
   },
   "determinism": {
     "det_csv_fnv1a": "c55764c589f509e3",
@@ -77,7 +77,7 @@
     {"id": "C12_AntiVacuous", "description": "Zero vacuous flags and zero hot-loop allocations", "status": "tercapai", "measured": "loop_allocs=0 vacuous_flags=0", "threshold": "vacuous=0 allocs=0"},
     {"id": "C13_CRNAndHypotheses", "description": "CRN 9 policies, H1..H3, POL_1xPOL_5, and placebo negative control", "status": "sebagian", "measured": "H1=true H2=true H3=false live=8/8 placebo_sig=false", "threshold": "H1..H3 pass, placebo ns"},
     {"id": "C14_ArchiveAndSchema", "description": "CSV/SVG archives verified bit-by-bit and spec_lock_hash recorded", "status": "tercapai", "measured": "archive_verified=true", "threshold": "verified=true"},
-    {"id": "C15_ScopePortabilityDocs", "description": "C++20 stdlib only, 0 warnings, >=2775 logical lines, >=35 theory points", "status": "tercapai", "measured": "logical_lines=2785", "threshold": ">=2775 lines"}
+    {"id": "C15_ScopePortabilityDocs", "description": "C++20 stdlib only, 0 warnings, >=2775 logical lines, >=35 theory points", "status": "belum tercapai", "measured": "logical_lines=2676", "threshold": ">=2775 lines"}
   ],
   "policy_crn_summary": [
     {"policy_id": 0, "policy_code": "POL_0_Control", "n_rep": 10800, "mean_carried_load": 188374, "mean_abandoned_load": 3222.65, "mean_stranded_load": 0, "mean_prop_delay": 928.988, "mean_on_time_ratio": 0.97686, "mean_conn_ratio": 0.803489, "mean_overtime": 420, "mean_policy_cost": 14707.9, "delta_delay_vs_ctrl": 0, "se_delay_diff": 1e-06, "t_stat_delay": 0, "cohen_d_delay": 0, "vacuous": false},

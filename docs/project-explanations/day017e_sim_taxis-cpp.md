@@ -27,7 +27,7 @@
 - **HASIL**:
   - `H1_POL2_BufferTradeoff` **tercapai** (`D1 prop_delay = -77,65%`, `t = -321,45`; `carried = -4,31%`, `t = -20,47`).
   - `H2_POL3_HoldContagion` **tercapai** (`conn_ratio = +12,93%`, `t = 1.039,45`; `prop_delay = +1.686,26%`, `t = 101,57`).
-  - `H3_POL7_ShortTurnStranding` **tidak tercapai** pada ambang `+5%` (`D1 healthy_carried = +2,04%`, `t = 13,18`; `stranded = +80.164,07%`, `t = 154,72`), sehingga `C13_CRNAndHypotheses` berstatus `sebagian` (`14/15` `tercapai`, `1/15` `sebagian`).
+  - `H3_POL7_ShortTurnStranding` **tidak tercapai** pada ambang `+5%` (`D1 healthy_carried = +2,04%`, `t = 13,18`; `stranded = +80.164,07%`, `t = 154,72`), sehingga `C13_CRNAndHypotheses` berstatus `sebagian` (`13/15` `tercapai`, `1/15` `belum tercapai` `C15` setelah errata `F-05`, `1/15` `sebagian`).
   - Interaksi `POL_1 × POL_5` = `+46,62` (`SE = 0,80`); plasebo `t = 0,00` (`placebo_significant = false`); `vacuous_flags = []`.
 
 ## 7. Audit All-Pairs, Determinisme, dan Portabilitas
@@ -39,7 +39,7 @@
 | All-Pairs Bitmap (`1.039.380`) | `tercapai` | `pair_failures=0`, `self_pairs=0`, `loop_allocs=0` |
 | Tiga Neraca Independen | `tercapai` | `ledger_failures=0` |
 | Determinisme & Paritas `1/2/4/8` | `tercapai` | `run1==run2==c55764c589f509e3`, `small==1628e91bef287ca3` |
-| Kriteria `C01`–`C15` | `sebagian` | `14/15 tercapai`, `1/15 sebagian` (`C13` `H3` `+2,04%`) |
+| Kriteria `C01`–`C15` | `sebagian` | `13/15 tercapai`, `1/15 sebagian` (`C13` `H3` `+2,04%`), `1/15 belum tercapai` (`C15` `logical_lines=2676` < `2775` tanpa `tests/`) |
 
 ## 8. Tahapan `S001`–`S165`, Volume Output, dan Perbandingan Kode
 - **FAKTA**: `run_stages` menulis artefak `S001`–`S165` (kelompok `A`–`H`) dan `105.660` entri manifest logis (`>= 105.470`), `6.555` SVG valid (`6` jenis grafik), serta `97.200` baris skenario terverifikasi `bundle_svgs.py` dan `merge_scenarios.py`.
@@ -83,6 +83,7 @@
 36. **Serialisasi & Finalisasi (`write_scenarios_and_samples`, `write_traces`, `finalize_results_json`)**: ekspor CSV deterministik, 60 sampel, trace gabungan, dan `results.json`.
 
 ## 10. Deviasi & Batas Model
+- **Errata audit 2026-12-13 (`F-05` retroaktif, `SIM-10`)**: Penghitung baris semula ikut memindai berkas uji (`tests/selftest.cpp` lewat `Makefile`; selisih bersih `-109` baris logika; `finalize` kini memakai hitungan saat build, bukan `run_meta.txt`). Setelah berkas uji dikecualikan, baris logika produksi menjadi `2.676` (< `2.775`), sehingga `C15_ScopePortabilityDocs` turun jujur menjadi `belum tercapai` tanpa kode pengisi. `results.json` dibangkitkan ulang lewat `finalize` dari artefak run yang sama; seluruh hash, runtime, dan RSS tidak berubah. Ringkasan kriteria menjadi `13/15` `tercapai`, `1/15` `sebagian` (`C13`), `1/15` `belum tercapai` (`C15`) (semula `14/15` + `1/15` `sebagian`).
 - **Deviasi Izin Pengguna (`SIM-10`)**: jumlah commit untuk `day017e` ditetapkan wajib **20–22 commit** (1,5× dari batas standar `15`) atas izin eksplisit pengguna.
 - **Batas Model**: seluruh parameter slot, rotasi, dan keterlambatan bersifat sintetis.
 

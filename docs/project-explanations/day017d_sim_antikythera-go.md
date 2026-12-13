@@ -28,7 +28,7 @@
   - `H1_POL2_SetpointTradeoff` **tercapai** (`D1 cooling_energy = -8,56%`, `t = -32,17`; `throttle = +12.370,53%`, `t = 12,69`).
   - `H2_POL3_MigrationRelief` **tercapai** (`peak_temp = -6,66%`, `t = -74,23`; `mig_util = +45.633,27%`, `t = 32,90`).
   - `H3_POL5_PeakShavingReserve` **tercapai** (`D3 cost = -13,26%`, `t = -168,47`; `backup_reserve = -93,26%`, `t = -1.019,84`).
-  - Interaksi `POL_1 × POL_4` = `-580,81` (`SE = 13,86`); plasebo `t = 0,00` (`placebo_significant = false`); `vacuous_flags = []` (`15/15` kriteria `tercapai`).
+  - Interaksi `POL_1 × POL_4` = `-580,81` (`SE = 13,86`); plasebo `t = 0,00` (`placebo_significant = false`); `vacuous_flags = []` (`14/15` kriteria `tercapai`, `1/15` `belum tercapai`: `C15`).
 
 ## 7. Audit All-Pairs, Determinisme, dan Portabilitas
 - **FAKTA**: `EvaluateAllPairs` mengevaluasi `1.039.380` pasangan berarah per skenario memakai bitmap pra-alokasi (`0` alokasi hot-loop), dengan audit lubang (`missing_pairs=1`) dan sensitivitas atribut pasangan di `selftest_test.go`.
@@ -39,7 +39,7 @@
 | All-Pairs Bitmap (`1.039.380`) | `tercapai` | `pair_failures=0`, `self_pairs=0` |
 | Tiga Neraca Independen | `tercapai` | `ledger_failures=0` |
 | Determinisme & Paritas `1/2/4/8` | `tercapai` | `run1==run2==7bb0703cd7acb1ba`, `small==0048cadfe10f5cc1` |
-| Kriteria `C01`–`C15` | `tercapai` | `15/15 tercapai`, `vacuous_flags=0` |
+| Kriteria `C01`–`C15` | `belum tercapai` (`C15`) | `14/15 tercapai`, `1/15 belum tercapai` (`C15` `logical_lines=2736` < `2775` tanpa `selftest_test.go`), `vacuous_flags=0` |
 
 ## 8. Tahapan `S001`–`S165`, Volume Output, dan Perbandingan Kode
 - **FAKTA**: `RunStages` menghasilkan artefak `S001`–`S165` (kelompok `A`–`H`) dan `105.660` entri manifest logis (`>= 105.470`), `6.555` SVG valid dalam `6` jenis grafik, serta `97.200` baris skenario terverifikasi `bundle_svgs.py` dan `merge_scenarios.py`.
@@ -83,6 +83,7 @@
 36. **Serialisasi & Finalisasi (`WriteScenariosAndSamples`, `WriteTraces`, `FinalizeResultsJSON`)**: ekspor CSV deterministik, 60 sampel, trace gabungan, dan `results.json`.
 
 ## 10. Deviasi & Batas Model
+- **Errata audit 2026-12-13 (`F-05` retroaktif, `SIM-10`)**: Penghitung baris semula ikut memindai berkas uji (`selftest_test.go`; selisih bersih `-70` baris logika; `finalize` kini menghitung ulang baris dari sumber, bukan dari `run_meta.json`). Setelah berkas uji dikecualikan, baris logika produksi menjadi `2.736` (< `2.775`), sehingga `C15_ScopePortabilityDocs` turun jujur menjadi `belum tercapai` tanpa kode pengisi. `results.json` dibangkitkan ulang lewat `finalize` dari artefak run yang sama; seluruh hash, runtime, dan RSS tidak berubah. Ringkasan kriteria menjadi `14/15` `tercapai`, `1/15` `belum tercapai` (semula `15/15`).
 - **Deviasi Izin Pengguna (`SIM-10`)**: batas maksimum commit untuk `day017d` dinaikkan dari `15` menjadi `22` sesuai izin eksplisit pengguna (realisasi tetap hemat).
 - **Batas Model**: kapasitas, tarif, ambang throttling, dan efek kebijakan bersifat sintetis; tidak ada klaim validitas empiris.
 

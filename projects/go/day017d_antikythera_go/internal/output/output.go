@@ -131,12 +131,13 @@ func WriteTraces(outDir string, results []model.ScenarioResult) error {
 func CountGoLines(projectRoot string) (logical int, total int) {
 	_ = filepath.WalkDir(projectRoot, func(path string, d os.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
-			if d != nil && d.IsDir() && (d.Name() == "build" || d.Name() == "out") {
+			if d != nil && d.IsDir() && (d.Name() == "build" || d.Name() == "out" || d.Name() == "tests" || d.Name() == "test") {
 				return filepath.SkipDir
 			}
 			return nil
 		}
-		if !strings.HasSuffix(path, ".go") {
+		// SIM-10: only production code counts; *_test.go (selftest) is excluded.
+		if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
 			return nil
 		}
 		data, err := os.ReadFile(path)
@@ -189,6 +190,9 @@ func FinalizeResultsJSON(runDir, smallOutDir, projectRoot string, peakRSSOverrid
 	if peakRSSOverride > 0 {
 		meta.PeakRSSMB = peakRSSOverride
 	}
+	// SIM-10: recount production lines from source at finalize time (like spec_sha256),
+	// so a stale run_meta.json can never carry a count that includes *_test.go.
+	meta.LogicalLines, meta.TotalLines = CountGoLines(projectRoot)
 
 	smallHash := meta.SmallCSVFNV1a
 	if b, err := os.ReadFile(filepath.Join(smallOutDir, "small_hash.txt")); err == nil {

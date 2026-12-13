@@ -10,3 +10,8 @@ Simulasi federasi brigade relawan darurat **100% sintetis** (Konsep `S09`, Skala
 - `make run` : jalankan penuh `97.200` skenario ke `RUN_DIR` (`../../../outputs/day016c`) dan buat arsip `.csv.gz`
 - `make workers` : uji paritas worker `1/2/4/8`
 - `make verify` : bundel SVG, verifikasi arsip bit-per-bit, dan finalisasi `results.json`
+
+## Status Kriteria & Catatan Audit
+
+- **Kriteria**: `14/15` `tercapai`, `1/15` `belum tercapai` (`C15_ScopePortabilityDocs`: `logical_lines=2735 < 2775` setelah `selftest_test.go` dikecualikan sesuai `SIM-10`; tanpa kode pengisi).
+- **Errata 2026-12-13 (`F-05` retroaktif)**: `audit.CountGoLines` kini melewati `*_test.go` serta folder `build/`, `out/`, `tests/`; `results.json` dibangkitkan ulang lewat `finalize` (hash, runtime, dan RSS tidak berubah).
