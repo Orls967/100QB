@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/
+*.csv
+*.gz
+*.cpuprofile
+.DS_Store
