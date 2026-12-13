@@ -335,17 +335,26 @@ export function processSingleClassBlocks(
         hHi = (Math.imul(hHi, 0x1b3) + (p1 >>> 16) + (hLo << 8)) | 0; hLo = nLo;
       }
 
-      // H9 placebo PLB_TIMESCALE: row_id % 1000 === 0 in full mode, or every row in small mode
+      // H9 placebo PLB_TIMESCALE: row_id % 1000 === 0 in full mode, or every row in small mode.
+      // Compare standard physical realization (mu=1, sigma^2=2/s^2, r=kappa) against power-of-two
+      // rescaled realization (mu=2, sigma^2=4/s^2, r=2*kappa): bit-identical kappa, s, b*, n_sell.
       const rowId = rowBase + is;
       if (!fullMode || rowId % 1000 === 0) {
         h9Checked++;
+        const mu1 = 1.0;
+        const sigma2_1 = 2.0 / (s * s);
+        const r1 = kappa;
+        const kappa1 = r1 / mu1;
+        const s1 = Math.sqrt((2.0 * mu1) / sigma2_1);
+        const cls1 = xunhuanRowClassify(zStar, theta, s1, nX);
+
         const mu2 = 2.0;
         const sigma2_2 = 4.0 / (s * s);
         const r2 = 2.0 * kappa;
         const kappa2 = r2 / mu2;
         const s2 = Math.sqrt((2.0 * mu2) / sigma2_2);
         const cls2 = xunhuanRowClassify(zStar, theta, s2, nX);
-        if (kappa2 !== kappa || s2 !== s || cls2.bStar !== bStar || cls2.nSell !== nSell) {
+        if (kappa2 !== kappa1 || s2 !== s1 || cls2.bStar !== cls1.bStar || cls2.nSell !== cls1.nSell) {
           h9Mismatch++;
         }
       }

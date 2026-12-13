@@ -113,14 +113,20 @@ test('xunhuan_selftest', async () => {
   // 10. FNV-1a reference vectors + binary 16-byte record vs BigInt
   assert.equal(verifyFnv1aReferenceVectors(), true, 'FNV-1a reference vectors failed');
 
-  // 11. PLB_TIMESCALE bit-exact identity
-  const sOrig = 50.0;
-  const s2 = Math.sqrt((2.0 * 2.0) / (4.0 / (sOrig * sOrig)));
-  const c1 = xunhuanRowClassify(clsTest.zStar, 0.1, sOrig, FULL_N_X);
-  const c2 = xunhuanRowClassify(clsTest.zStar, 0.1, s2, FULL_N_X);
-  assert.equal(s2, sOrig);
-  assert.equal(c1.bStar, c2.bStar);
-  assert.equal(c1.nSell, c2.nSell);
+  // 11. PLB_TIMESCALE bit-exact identity between physical realization 1 (mu=1, sigma^2=2/s^2, r=kappa)
+  // and power-of-two rescaled realization 2 (mu=2, sigma^2=4/s^2, r=2*kappa), including non-dyadic s=250.5 (is=500)
+  for (const sOrig of [0.5, 50.0, 250.5, 450.0]) {
+    const kappa1 = clsTest.kappa / 1.0;
+    const s1 = Math.sqrt((2.0 * 1.0) / (2.0 / (sOrig * sOrig)));
+    const kappa2 = (2.0 * clsTest.kappa) / 2.0;
+    const s2 = Math.sqrt((2.0 * 2.0) / (4.0 / (sOrig * sOrig)));
+    const c1 = xunhuanRowClassify(clsTest.zStar, 0.1, s1, FULL_N_X);
+    const c2 = xunhuanRowClassify(clsTest.zStar, 0.1, s2, FULL_N_X);
+    assert.equal(kappa2, kappa1);
+    assert.equal(s2, s1);
+    assert.equal(c2.bStar, c1.bStar);
+    assert.equal(c2.nSell, c1.nSell);
+  }
 
   // 12. PLB_ORDER single-block digest determinism & worker parity 1 vs 4 on mini-grid
   const sIdxSmall = Int32Array.from([0, 1, 99, 899]);

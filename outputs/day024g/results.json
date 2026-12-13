@@ -1,0 +1,433 @@
+{
+  "project": "day024g",
+  "seed": 2026121345,
+  "workers": 4,
+  "tests_count": 1,
+  "run_completed_without_errors": true,
+  "spec_sha256": "ebf7235d6d38db2cd25327a14801852697a40422c8e71ca011d90573e8744638",
+  "grid_checksum_fnv1a": "50114ad210a6ba50",
+  "layer_a_digest": "0cde191189c425a2",
+  "class_digest": "a6fc6f759d51bc1b",
+  "bruteforce_digest": "da7f364e4966f82c",
+  "layer_b_digest": "dc838717dec05cdf",
+  "layer_c_digest": "7b342e5a8bec6965",
+  "cells_classified": 30375000000000000000000000,
+  "cells_classified_str": "30375000000000000000000000",
+  "cells_evaluated_bruteforce": 243000000000,
+  "cells_evaluated_bruteforce_str": "243000000000",
+  "rows_layer_a": 30375000000,
+  "classes_layer_a": 22500,
+  "rows_share_class_solution": true,
+  "rows_bruteforce": 2430,
+  "size_multiple_vs_day024f": 50000,
+  "s_valid_count": 15128,
+  "s12_class_ids": [600, 2067, 3534, 5122, 6881, 8828, 10913, 13120, 15382, 17684, 20082, 22492],
+  "archives": {
+    "ou_classes_bytes": 1304227,
+    "ou_atlas_bytes": 4653844,
+    "ou_rows_sample_bytes": 721032,
+    "bruteforce_bytes": 84380,
+    "threshold_numeric_bytes": 2065,
+    "mc_policy_bytes": 27470
+  },
+  "determinism": {
+    "compare_with_provided": true,
+    "run1_checksum": "50114ad210a6ba50",
+    "run2_checksum": "50114ad210a6ba50",
+    "runs_match": true,
+    "parity_1_2_4_8_match": true,
+    "parity_hash_1_2_4_8": "b9b4960abd1f8cc3",
+    "jitless_checked": true,
+    "jitless_match": true,
+    "jitless_hash": "b9b4960abd1f8cc3"
+  },
+  "unique_section": {
+    "cells_classified": 30375000000000000000000000,
+    "cells_classified_str": "30375000000000000000000000",
+    "cells_evaluated_bruteforce": 243000000000,
+    "cells_evaluated_bruteforce_str": "243000000000",
+    "rows_layer_a": 30375000000,
+    "classes_layer_a": 22500,
+    "rows_share_class_solution": true,
+    "total_sell_cells": 14788379246521297949415348,
+    "total_sell_cells_str": "14788379246521297949415348",
+    "total_hold_cells": 15586620753478702050584652,
+    "total_hold_cells_str": "15586620753478702050584652",
+    "frac_sell_cells": 0.486860222107,
+    "frac_hold_cells": 0.513139777892,
+    "boundary_outside_grid_rows": 574249762,
+    "n_boundary_fixed_total": 1141668745,
+    "h1_failed_windows": 0,
+    "h1_total_diff_cells": 62,
+    "h2_dom_violations": 0,
+    "h6_opt_violations": 0,
+    "h7_windows_with_bstar": 2196,
+    "h7_misclass_pass_windows": 33,
+    "h7_fuzzy_count_pass_windows": 2187,
+    "h7_fuzzy_count_pass_prop": 0.9959016393442623,
+    "total_fuzzy_count": 7863998511,
+    "total_fuzzy_count_str": "7863998511",
+    "total_fuzzy_misclass": 115300000002,
+    "total_fuzzy_misclass_str": "115300000002",
+    "total_fuzzy_misclass_left": 1069841091,
+    "total_fuzzy_misclass_left_str": "1069841091",
+    "z_star_min": -1.420893819979799,
+    "z_star_max": 3.4073138847373445,
+    "h8_blocks_checked": 33750000,
+    "h8_blocks_pass": 33750000,
+    "h9_rows_checked": 30375000,
+    "h9_mismatches": 0,
+    "lcp_max_a5_grid_err": 0.9479972045815188,
+    "lcp_h5_pass_count": 11,
+    "lcp_h5_slopes": [0.7125358931576534, 0.8334055084184894, 0.8789854282467562, 0.870972083529874, 1.0120644977593598, 1.1606689586416892, 1.1038988933161802, 1.2049186939462233, 0.8475190246969244, 0.9241760633091547, 0.8356721706027288, 0.9752260436302247],
+    "mc_max_a6_abs_z": 2.161838562069702,
+    "mc_h10_pass_count": 10,
+    "mc_h10_slopes": [-0.506594820665416, -0.29560427834006797, -0.35885589243010396, -0.5045105868390187, -0.33834432465469266, -0.4778893211015646, -0.4696641448218061, -0.5732672525891548, -0.46238530124780375, -0.268877901487164, -0.6027028680479073, -0.5372703044638744],
+    "mc_min_se": 0.00004046145608690672,
+    "mc_total_trunc_count": 4609070,
+    "mc_max_trunc_bias_bound": 2.463801742066683e-11,
+    "mc_max_discrete_monitoring_bias": 0.0027051209832763545,
+    "fail_cond_a_classifier_or_identities": false,
+    "fail_cond_b_opt_or_lcp": false,
+    "fail_cond_c_dom_or_timescale": false,
+    "fail_cond_d_mc_or_conv": false,
+    "main_claim_failed": false
+  },
+  "anchors": [
+    {
+      "id": "A1",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.77332852574809e-14,
+      "abs_error": 1.77332852574809e-14,
+      "tolerance": 1e-10,
+      "method": "analytic",
+      "status": "tercapai"
+    },
+    {
+      "id": "A2",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 4.339619625919129e-15,
+      "abs_error": 4.339619625919129e-15,
+      "tolerance": 1e-12,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A3",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.0652890274753112e-13,
+      "abs_error": 2.0652890274753112e-13,
+      "tolerance": 1e-9,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A4",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 6.650959805121204e-8,
+      "abs_error": 6.650959805121204e-8,
+      "tolerance": 1e-7,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A5",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0.9479972045815188,
+      "abs_error": 0.9479972045815188,
+      "tolerance": 2,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A6",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.161838562069702,
+      "abs_error": 2.161838562069702,
+      "tolerance": 3.569881420923236,
+      "method": "independent_method",
+      "status": "tercapai"
+    },
+    {
+      "id": "A7",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.6347823794838183,
+      "abs_error": 1.6347823794838183,
+      "tolerance": 3.569881420923236,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A8",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A9",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 0,
+      "abs_error": 0,
+      "tolerance": 0,
+      "method": "exact",
+      "status": "tercapai"
+    },
+    {
+      "id": "A10",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 7.200648869383379e-13,
+      "abs_error": 7.200648869383379e-13,
+      "tolerance": 1e-11,
+      "method": "independent_method",
+      "status": "tercapai"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "claim": "Exact closed-form class-mapped classifier matches independent Taylor h-prime brute force within <= 2 cells & <= 2*dx across 2,430 windows (243B cells)",
+      "statistic": "failed_windows",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H2",
+      "claim": "Dominance V_ext(x_i) >= (x_i - c) - 4*ulp on all brute-force hold cells",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H3",
+      "claim": "Higher transaction cost raises liquidation threshold: z* strictly increasing in cHat across 150 kappa series",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H4",
+      "claim": "Higher relative discount lowers liquidation threshold: z* decreasing in kappa across 150 cHat series",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.99,
+      "status": "tercapai"
+    },
+    {
+      "id": "H5",
+      "claim": "Numerical LCP threshold convergence slope ln|z_num - z*| vs ln(dz) in [0.8, 2.2] on >= 10/12 S12 classes",
+      "statistic": "proportion",
+      "measured": 0.9166666666666666,
+      "threshold": 0.8333333333333334,
+      "status": "tercapai"
+    },
+    {
+      "id": "H6",
+      "claim": "Global optimality (Q45): (b - c)/F(b) maximized at b* over 61 thresholds z* + 0.05j across all 22,500 classes (rel tol 1e-13)",
+      "statistic": "violations",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H7",
+      "claim": "Smooth-fit fuzzy width: fuzzy_misclass / fuzzy_pred in [1/3, 3] on >= 90% of brute-force windows containing b*",
+      "statistic": "proportion",
+      "measured": 0.015027322404371584,
+      "threshold": 0.9,
+      "status": "belum tercapai"
+    },
+    {
+      "id": "H8",
+      "claim": "Placement consistency: n_sell monotone in s with direction sign(z*) across 33,750,000 (class, theta) series",
+      "statistic": "proportion",
+      "measured": 1,
+      "threshold": 0.999,
+      "status": "tercapai"
+    },
+    {
+      "id": "H9",
+      "claim": "PLB_TIMESCALE: power-of-two rescaling (mu=2, sigma^2=4/s^2, r=2*kappa) gives bit-identical kappa, s, b*, n_sell across 30.375M rows",
+      "statistic": "mismatches",
+      "measured": 0,
+      "threshold": 0,
+      "status": "tercapai"
+    },
+    {
+      "id": "H10",
+      "claim": "Monte Carlo threshold-policy convergence slope ln(sd_n) vs ln(n) in [-0.70, -0.30] on >= 10/12 S12 classes",
+      "statistic": "proportion",
+      "measured": 0.8333333333333334,
+      "threshold": 0.8333333333333334,
+      "status": "tercapai"
+    }
+  ],
+  "criteria_summary": {
+    "total": 14,
+    "tercapai": 13,
+    "sebagian": 0,
+    "belum_tercapai": 1,
+    "hampa": 0,
+    "belum_diketahui": 0
+  },
+  "criteria": [
+    {
+      "id": "K01",
+      "status": "tercapai",
+      "measured": "classified=30375000000000000000000000(rows=30375000000,cls=22500),bf=243000000000(win=2430),B=48,C=600,nf=0,bp=0,max_gz=4653844B",
+      "threshold": "classified=30375000000000000000000000,bf=243000000000,B=12x4,C=576+24,nf=0,bp=0,gz<=8MiB"
+    },
+    {
+      "id": "K02",
+      "status": "tercapai",
+      "measured": "A1=1.773e-14,A2=4.340e-15",
+      "threshold": "A1<=1.00e-10,A2<=1.00e-12",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.77332852574809e-14,
+      "abs_error": 1.77332852574809e-14,
+      "tolerance": 1e-10,
+      "method": "analytic"
+    },
+    {
+      "id": "K03",
+      "status": "tercapai",
+      "measured": "A3=2.065e-13,A4=6.651e-8",
+      "threshold": "A3<=1.00e-9,A4<=1.00e-7",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.0652890274753112e-13,
+      "abs_error": 2.0652890274753112e-13,
+      "tolerance": 1e-9,
+      "method": "independent_method"
+    },
+    {
+      "id": "K04",
+      "status": "tercapai",
+      "measured": "A5=9.480e-1,A6=2.162e+0",
+      "threshold": "A5<=2.00e+0,A6<=3.57e+0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 2.161838562069702,
+      "abs_error": 2.161838562069702,
+      "tolerance": 3.569881420923236,
+      "method": "independent_method"
+    },
+    {
+      "id": "K05",
+      "status": "tercapai",
+      "measured": "A7=1.635e+0,A8=0.000e+0",
+      "threshold": "A7<=3.57e+0,A8<=0.00e+0",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 1.6347823794838183,
+      "abs_error": 1.6347823794838183,
+      "tolerance": 3.569881420923236,
+      "method": "exact"
+    },
+    {
+      "id": "K06",
+      "status": "tercapai",
+      "measured": "A9=0.000e+0,A10=7.201e-13",
+      "threshold": "A9<=0.00e+0,A10<=1.00e-11",
+      "kind": "anchor",
+      "anchor_value": 0,
+      "estimate": 7.200648869383379e-13,
+      "abs_error": 7.200648869383379e-13,
+      "tolerance": 1e-11,
+      "method": "independent_method"
+    },
+    {
+      "id": "K07",
+      "status": "tercapai",
+      "measured": "H1=0,H2=0,H3=0,H4=1.000000(150/150)",
+      "threshold": "H1=0,H2=0,H3=0,H4>=0.99"
+    },
+    {
+      "id": "K08",
+      "status": "tercapai",
+      "measured": "H5=0.9167(11/12),H6=0",
+      "threshold": "H5>=0.8333(>=10/12),H6=0"
+    },
+    {
+      "id": "K09",
+      "status": "belum tercapai",
+      "measured": "H7=0.0150(33/2196;cnt_ratio_pass=2187/2196),H8=1.000000(33750000/33750000)",
+      "threshold": "H7>=0.90,H8>=0.999"
+    },
+    {
+      "id": "K10",
+      "status": "tercapai",
+      "measured": "H9_mis=0(checked=30375000)",
+      "threshold": "H9_mis=0"
+    },
+    {
+      "id": "K11",
+      "status": "tercapai",
+      "measured": "H10=0.8333(10/12),min_se=4.046e-5",
+      "threshold": "H10>=0.8333(>=10/12),min_se>=1e-12"
+    },
+    {
+      "id": "K12",
+      "status": "tercapai",
+      "measured": "fail_a=false,fail_b=false,fail_c=false,fail_d=false,outside=574249762,bnd_fix=1141668745,h1_diff=62,fuzzy_cnt=7863998511,fuzzy_mis=115300000002,trunc=4609070",
+      "threshold": "main_claim_failed=false"
+    },
+    {
+      "id": "K13",
+      "status": "tercapai",
+      "measured": "probes=3/3,min_se=4.0461e-5,flags=0",
+      "threshold": "probes=3/3,min_se>=1e-12,flags=0"
+    },
+    {
+      "id": "K14",
+      "status": "tercapai",
+      "measured": "parity_1248=true(b9b4960abd1f8cc3),run1_vs_run2=match,jitless_vs_jit=match(b9b4960abd1f8cc3),spec=ebf7235d6d38,files=27,tests=1,loop_allocs=0(gc_proxy,heap_delta=246616B),elapsed=1626.86s,rss=690.41MB",
+      "threshold": "parity=true,run1==run2,jitless==jit,spec_locked,files<=60,tests=1,loop_allocs=0,elapsed<=5400s,rss<=2048MB"
+    }
+  ],
+  "runtime": {
+    "elapsed_sec": 1626.855980125,
+    "classes_sec": 28.223785875,
+    "classify_sec": 502.9650717089999,
+    "bruteforce_sec": 651.194205917,
+    "layer_b_lcp_sec": 0.031064790999982505,
+    "layer_c_mc_sec": 394.44235429099996,
+    "anchors_sec": 0.264064250000054,
+    "ns_per_row_classify_1core_equiv": 66.23408351723457,
+    "ns_per_cell_bf_1core_equiv": 10.719246187934157,
+    "peak_rss_mb": 690.40625,
+    "language": "TypeScript",
+    "node_version": "v24.21.0",
+    "node_major": 24,
+    "node_minor": 21,
+    "arch": "arm64",
+    "workers": 4,
+    "loop_allocs": 0,
+    "loop_allocs_proxy": "PerformanceObserver(gc)+heapUsed(--expose-gc)",
+    "heap_delta_bytes": 246616,
+    "parity_hash_1_2_4_8": "b9b4960abd1f8cc3"
+  },
+  "vacuous_flags": [],
+  "logic_lines_total": 4827,
+  "logic_lines_catalog": 34,
+  "logic_lines_non_catalog": 4793,
+  "theory_items_total": 24,
+  "theory_items_unique": 24,
+  "data_source": "synthetic"
+}
