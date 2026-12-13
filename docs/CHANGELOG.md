@@ -12,6 +12,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 - **Hasil** (`results.json` dibangkitkan ulang lewat `finalize`, hash/runtime/RSS tidak berubah): `16c` `2811 → 2735` (`15/15 → 14/15`, `1` `belum tercapai`); `16e` `2782 → 2696` (`14+1s → 13/15`, `1` `sebagian`, `1` `belum tercapai`); `17d` `2806 → 2736` (`15/15 → 14/15`, `1` `belum tercapai`); `17e` `2785 → 2676` (`14+1s → 13/15`, `1` `sebagian`, `1` `belum tercapai`). Tanpa kode pengisi.
 - **Dokumen**: errata di dokumen penjelasan dan bagian "Status Kriteria & Catatan Audit" di README keempat proyek.
 
+## [day024g] — 2026-12-13
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24f` (`docs/analisis/day022_fixes.md`, Bagian 14)
+
+- Verifikasi `O-01` (`day024f`: `13/14` `tercapai`, `1/14` `belum tercapai` (`K09`/`H7`) bukan bug melainkan sifat geometris akar ganda cembung *smooth fit* $V_{\mathrm{ext}} > \psi$ di kedua sisi $b^*$ dengan pita `fuzzy_count / fuzzy_pred` lulus `2.426/2.426`, `cells_classified = 607500000000000000000` `BigInt` cocok `cells_classified_str`, `H1 = 0`, `n_boundary_fixed = 6.902`, `loop_allocs = 0` & `--jitless` `3c90ab32b3d2cfc8` terukur nyata, `1.924,42 s` = `32,07 mnt` vs perkiraan `35–85 mnt`; rekomputasi Python 50-digit `/tmp` cocok `<= 2,06e-16` & `n_stop_diff = 0` pada `6/6` baris + `<= 4,44e-12` pada `2` baris Lapis B Brennan–Schwartz; `day024e` bebas regresi `d594ce62b5cf1c64`), `O-02` (`24e`/`24f` sinkron `0` sisa templat & `0` duplikasi teori), `O-03` (`14/14` penuh `22g`–`24c` ke `/tmp/repro_24g` + `24d` `make verify` `63d519276f8f3e59` + `24e` `npm run verify` `70bad68a378f64b2` + `24f` `npm run verify` `3c90ab32b3d2cfc8` identik 100%), `O-04`/`O-05` (`23/23` proyek `22a`–`24f` `0` pelanggaran standar, `23/23` dokumen sinkron, README `154`–`177` berurutan, `104/104` commit `Orls967`, `0` `claude`/`co-authored`), `O-06` (`24f` bersama `22d`/`22i`/`24c`/`24d`/`24e` dipertahankan demi integritas checksum), dan `O-07` (`day022_fixes.md` Bagian 1–13 cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
 ## [day024f] — 2026-12-13
 
 ### Ringkasan Sesi 24f — `Onggi` (`day024f_onggi_russian`, Konsep Q13, Quant Penuh 50.000× `24e`) & Audit Ulang Sesi `22a`–`24e`
