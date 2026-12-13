@@ -162,7 +162,7 @@ Setiap notebook (dibuat dari `templates/day_template.ipynb`) wajib memiliki:
 Tabel di bawah dibuat otomatis oleh `python scripts/update_readme.py`. Rencana lengkap: [docs/ROADMAP.md](docs/ROADMAP.md) · Riwayat: [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
 <!-- PROGRESS:START -->
-**Progres: 177/200 sesi (88%)** · quant: 84 · sim: 93
+**Progres: 178/200 sesi (89%)** · quant: 85 · sim: 93
 
 Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_100QB.md); tabel di bawah mulai dari sesi 101.
 
@@ -245,6 +245,7 @@ Sesi 001–100 sudah selesai dan dirangkum di [docs/REKAP_100QB.md](docs/REKAP_1
 | 24d | 175 | `quant` | `cpp` | Bojagi: Atlas Butterfly SVI 243 Miliar Sel, Syarat Gatheral–Jacquier SSVI, Kalender, dan Kalibrasi Quasi-Eksplisit Bebas Arbitrase Statis | 2026-12-13 | [day024d_bojagi_svi](projects/cpp/day024d_bojagi_svi) |
 | 24e | 176 | `quant` | `typescript` | Nunchi: Klasifikasi Volatilitas Lokal Dupire 12,15 Kuadriliun Sel, Brute Force 243 Miliar Sel, PDE Dupire Maju, dan Kurva Penguatan Noise | 2026-12-13 | [day024e_nunchi_dupire](projects/typescript/day024e_nunchi_dupire) |
 | 24f | 177 | `quant` | `typescript` | Onggi: Batas Bebas Opsi Rusia Shepp–Shiryaev pada 607,5 Triliun Triliun Sel, Brute Force 243 Miliar Sel, Lebar Kabur Smooth Fit, dan Kebijakan Ambang Monte Carlo | 2026-12-13 | [day024f_onggi_russian](projects/typescript/day024f_onggi_russian) |
+| 24g | 178 | `quant` | `typescript` | Xunhuan: Ambang Likuidasi OU Leung–Li pada 30,375 Septiliun Sel, Brute Force 243 Miliar Sel, Optimalitas Ambang, dan Smooth Fit | 2026-12-13 | [day024g_xunhuan_leungli](projects/typescript/day024g_xunhuan_leungli) |
 <!-- PROGRESS:END -->
 
 ## 📄 Lisensi

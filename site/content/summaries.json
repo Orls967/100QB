@@ -845,6 +845,11 @@
    "summary_en": "Onggi (Q13, full scale, 50,000x day024e) in zero-dependency TypeScript classifies 607.5e18 Shepp-Shiryaev Russian option cells across 121.5M rows via closed-form b* and BigInt, verifying 243B cells by brute force in 1924.42s (1718.48 MB RSS, 0 misses, 90.41 percent stop). All 10 anchors, LCP (11/12), finite-maturity bounds (12/12), global optimality, and MC (12/12) pass (13/14); H7 fails as convex smooth fit keeps V_ext > psi on both sides.",
    "summary_id": "Onggi (Q13, skala penuh, 50.000x day024e) dalam TypeScript tanpa dependensi runtime mengklasifikasikan 607,5e18 sel opsi Rusia Shepp-Shiryaev pada 121,5 juta baris lewat b* dan BigInt, memverifikasi 243 miliar sel brute force dalam 1924,42 dtk (RSS 1718,48 MB, 0 meleset, 90,41 persen berhenti). Seluruh 10 jangkar, LCP (11/12), jatuh tempo terhingga (12/12), optimalitas global, dan MC (12/12) tercapai (13/14); H7 gagal karena V_ext > psi di kedua sisi.",
    "title_en": "Onggi: 607.5e18-Cell Shepp-Shiryaev Russian Option Classification, 243B Brute Force, Smooth-Fit Fuzzy Width, and MC Threshold Policy (TypeScript, Concept Q13)"
+  },
+  "024g": {
+   "summary_en": "Xunhuan (Q45, full scale, 50,000x day024f) in zero-dependency TypeScript classifies 30.375e24 Leung-Li OU liquidation cells via 22,500 dimensionless classes and location-scale invariance, verifying 243B cells by Taylor brute force in 1626.86s (690.41 MB RSS, 0 failed windows, 48.69 percent sell). All 10 anchors, optimality, LCP (11/12), timescale placebo, and MC (10/12) pass (13/14); H7 fails as convex smooth fit keeps V_ext > x - c on both sides.",
+   "summary_id": "Xunhuan (Q45, skala penuh, 50.000x day024f) dalam TypeScript tanpa dependensi runtime mengklasifikasikan 30,375e24 sel likuidasi OU Leung-Li lewat 22.500 kelas tak berdimensi dan invariansi lokasi-skala, memverifikasi 243 miliar sel brute force Taylor dalam 1626,86 dtk (RSS 690,41 MB, 0 jendela gagal, 48,69 persen jual). Seluruh 10 jangkar, optimalitas, LCP (11/12), plasebo skala waktu, dan MC (10/12) tercapai (13/14); H7 gagal karena V_ext > x - c di kedua sisi.",
+   "title_en": "Xunhuan: 30.375e24-Cell Leung-Li OU Optimal Liquidation Classification, 243B Brute Force, LCP, and MC Threshold Policy (TypeScript, Concept Q45)"
   }
  }
 }
