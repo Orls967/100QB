@@ -3,6 +3,12 @@
 Semua perubahan penting pada project **100QB** dicatat di sini, per hari.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/).
 
+## [day024f] — 2026-12-13
+
+### Bagian B — Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24e` (`docs/analisis/day022_fixes.md`, Bagian 13)
+
+- Verifikasi `O-01` (`day024e`: `10/14` `tercapai`, `4/14` `belum tercapai` bukan bug melainkan fenomena matematis singularitas $T^{-\gamma}$ pada PDE dan ledakan rasio Cauchy beda hingga mentah, `cells_classified` `BigInt` cocok `cells_classified_str`, `H1 = 0` pada `243e9` sel BF, `n_boundary_fixed = 0`, `loop_allocs = 0` & `--jitless` `70bad68a378f64b2` terukur nyata, `8,79 ns/sel` V8, `erfcCody <= 1e-15`; rekomputasi Python `/tmp` cocok eksak `6/6` baris Lapis A dan `2` permukaan PDE; `day024d` bebas regresi `d31bca0dfcb45bf6`), `O-02` (`24d`/`24e` sinkron `0` sisa templat & `0` duplikasi teori), `O-03` (`14/14` penuh `22g`–`24c` ke `/tmp/repro_24f` + `24d` `make verify` `63d519276f8f3e59` + `24e` `npm run verify` `70bad68a378f64b2` identik 100%), `O-04`/`O-05` (`22/22` proyek `22a`–`24e` `0` pelanggaran standar, `22/22` dokumen sinkron, README `154`–`176` berurutan, `99/99` commit `Orls967`), `O-06` (`24e` `8,79 ns/sel` V8 bersama `22d`/`22i`/`24c`/`24d` dipertahankan demi integritas checksum), dan `O-07` (`day022_fixes.md` Bagian 1–12 cocok 100%). Seluruh `spec_sha256` tetap utuh.
+
 ## [day024e] — 2026-12-13
 
 ### Ringkasan Sesi 24e — `Nunchi` (`day024e_nunchi_dupire`, Konsep Q08, Quant Penuh 50.000× `24d`) & Audit Ulang Sesi `22a`–`24d`

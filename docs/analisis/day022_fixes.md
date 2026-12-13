@@ -472,3 +472,58 @@ Audit ulang menyeluruh atas seluruh butir `O-01`–`O-08` dilaksanakan sebelum m
 | `day024b` | `5` | `2026-12-13 01:03:58` | `2026-12-13 01:07:00` | `3 mnt 02 dtk` |
 | `day024c` | `5` | `2026-12-13 02:15:23` | `2026-12-13 02:29:43` | `14 mnt 20 dtk` |
 | `day024d` | `5` | `2026-12-13 04:13:11` | `2026-12-13 04:54:50` | `41 mnt 39 dtk` |
+
+
+## Bagian 13 (sesi day024f): Audit Ulang dan Verifikasi Lanjutan Sesi `22a`–`24e`
+
+Audit ulang menyeluruh atas seluruh butir `O-01`–`O-08` dilaksanakan sebelum memulai proyek baru `day024f` (**Onggi**, Q13). Tidak ditemukan regresi maupun ketidakcocokan checksum pada `14` proyek penuh (`22g`–`24c`), `make verify` grid mini `day024d`, maupun `npm run verify` grid mini `day024e`; seluruh `spec_sha256` tetap utuh.
+
+### Baseline Sebelum Audit `day024f` (`HEAD = 8bdc4bf258`)
+
+| Sesi | `spec_sha256` (12 hex awal) | `grid_checksum_fnv1a` | Kriteria | Runtime (`results.json`) |
+|---|---|---|---|---|
+| `day022g` | `d3d26a490503` | `53eeac84480c13f6` | `12/0/2/0` | `2,885 s` (2w) |
+| `day022h` | `e46e13cd02c4` | `42cd668aa4bbcb92` | `13/0/1/0` | `3,845 s` (2w) |
+| `day022i` | `a156e2087c4f` | `e96fc4e6adf9b410` | `9/0/5/0` | `36,746 s` (4w) |
+| `day022j` | `2e700696c16e` | `ef1071e8b7460799` | `13/0/1/0` | `3,805 s` (2w) |
+| `day022k` | `625a78172bef` | `449105f8fe567dd2` | `12/0/2/0` | `5,061 s` (2w) |
+| `day023a` | `9cb212dfbc61` | `26bf4f681a096f08` | `11/0/3/0` | `9,917 s` (2w) |
+| `day023b` | `038f619dd392` | `9770b726adb36fa9` | `14/0/0/0` | `1,980 s` (2w) |
+| `day023c` | `89eafc3f7def` | `5141ab3182642bfe` | `14/0/0/0` | `0,631 s` (2w) |
+| `day023d` | `231ac6ce382b` | `8d1436f18fad24c4` | `14/0/0/0` | `2,089 s` (2w) |
+| `day023e` | `2a26a820eea1` | `6bf85e4de1636976` | `12/0/2/0` | `0,180 s` (2w) |
+| `day023f` | `fa35ed655081` | `8a309e4c76dd228d` | `14/0/0/0` | `3,190 s` (2w) |
+| `day024a` | `35ff07f53e74` | `59ea51f237b41cde` | `14/0/0/0` | `1,969 s` (2w) |
+| `day024b` | `83bc30f66ac1` | `7d71f3774d9c8d11` | `14/0/0/0` | `3,566 s` (2w) |
+| `day024c` | `244c7387c0d5` | `1ad394ac9747791c` | `14/0/0/0` | `33,693 s` (4w) |
+| `day024d` | `6982fbe30b38` | `d31bca0dfcb45bf6` | `14/0/0/0` | `260,357 s` (4w) |
+| `day024e` | `d3f9c0fa6f9f` | `d594ce62b5cf1c64` | `10/0/4/0` | `770,692 s` (4w) |
+
+### Tabel Tindak Lanjut `O-01`–`O-08`
+
+| Butir | Sasaran | Klasifikasi | Diagnosis & Bukti | Perbaikan | Hasil Sebelum → Sesudah | Status |
+|---|---|---|---|---|---|---|
+| **O-01** | `day024d` & `day024e` (C++/TS) | *Verifikasi* | (a) Ambang `SPEC.md` `day024e` cocok prompt (`A1` `1e-12`, `A2` `1e-9`, `A3` `1e-12`, `A4` `1e-13`, `A5` `1e-3`, `A6` `1e-10`, `A7` `1e-12`, `m_A=4`, `z_crit_A=3,0233`, `H5 >= 0,95`, `H6 >= 10/12`, `H7 >= 0,90`, `H8 >= 0,83`, `H10 >= 0,75`); `10/10` jangkar `tercapai`, `4/14` kriteria (`K08`, `K09`, `K11`, `K12`) berstatus `belum tercapai` bukan karena bug kode melainkan *dugaan hipotesis yang meleset* / sifat matematis (singularitas $v_{\mathrm{loc}} \propto T^{-\gamma}$ menurunkan orde CN pada `3/12` permukaan `H6 = 9/12`; ledakan rasio Cauchy pada beda hingga mentah saat $\sqrt{6}\varepsilon/h^2 \ge \partial_{kk} c - \partial_k c$ memicu `15.100` `fd_invalid`, `H7 = 116/288`, `H8 = 115/288`, `H10 = 12/96`). (b) `cells_classified = 12150000000000000` cocok persis dengan `cells_classified_str` dan berasal dari akumulasi `BigInt` nyata; dokumen secara eksplisit memisahkan klasifikasi eksak vs brute force `243e9`. (c) `H1 = 0` baris berselisih pada `2.430` baris (`243e9` sel), `n_boundary_fixed = 0`. (d) `loop_allocs = 0` diukur nyata via `PerformanceObserver('gc')` + `heapUsed` (`--expose-gc`), dan `--jitless` vs JIT (`70bad68a378f64b2`) berjalan nyata di `run`. (e) Runtime aktual `770,69 s` (`12,85` mnt, lebih cepat dari perkiraan `25–70` mnt), `8,79 ns/sel` brute force 1-inti, `5,12 µs/baris` klasifikasi 1-inti, RSS `260,36 MB`. (f) `erfcCody` teruji `<= 1e-15` di selftest dan `A7 = 2,942e-14`. Rekomputasi Python `/tmp/audit_24f_partb.py` pada `6` baris `24e` (`row_id ∈ {0, 56691900, 121493925, 10813500, 105747525, 121481775}`): `n_ok`/`n_butterfly`/`n_calendar` cocok eksak `6/6` (`0` selisih); pada `2` permukaan PDE (`sid ∈ {4, 15484}`, `coarse`, `T ∈ {0,5; 2,0}`): `sid=4` cocok `<= 1,80e-12`, `sid=15484` `6,70e-5` vs `6,91e-5` (selisih `2,05e-6` dari evaluasi titik-tengah vs titik-akhir pada 4 langkah Rannacher singular). `day024d` bebas regresi (`d31bca0dfcb45bf6`, `14/14`). | Tidak ada bug kode; `4` hipotesis gagal tetap `belum tercapai`. | `24d` `14/14`, `24e` `10/0/4/0` tetap. | `tidak ada temuan` |
+| **O-02** | Dokumen `day024d`/`day024e` | *Dokumen* | Pemeriksaan `day024d_quant_bojagi-svi.md` dan `day024e_quant_nunchi-dupire.md`: seluruh angka cocok `results.json`, tautan README valid, `0` kemunculan `Nunchi` di dokumen lain, rujukan `Bojagi`/`SVI mentah` di `24e` hanya pada konteks sah (kelanjutan skala `50.000×`, pemetaan jangkar `A4`, dan pembedaan keunikan di Deviasi), dan `24` butir teori Bagian 9 ditulis dari sudut Dupire (`0` peringatan duplikasi). | Tidak diperlukan suntingan. | `0` ketidaksesuaian. | `tidak ada temuan` |
+| **O-03** | `22g`–`24c` (`14` penuh) + `24d`/`24e` (`verify`) | *Verifikasi* | Uji ulang full run ke `/tmp/repro_24f` (`nice -n 10`): `22g` (`2,98 s`, `53eeac84480c13f6`), `22h` (`3,86 s`, `42cd668aa4bbcb92`), `22i` (`39,83 s`, `e96fc4e6adf9b410`), `22j` (`3,88 s`, `ef1071e8b7460799`), `22k` (`5,07 s`, `449105f8fe567dd2`), `23a` (`9,85 s`, `26bf4f681a096f08`), `23b` (`2,02 s`, `9770b726adb36fa9`), `23c` (`0,64 s`, `5141ab3182642bfe`), `23d` (`2,05 s`, `8d1436f18fad24c4`), `23e` (`0,13 s`, `6bf85e4de1636976`), `23f` (`3,09 s`, `8a309e4c76dd228d`), `24a` (`1,97 s`, `59ea51f237b41cde`), `24b` (`3,05 s`, `7d71f3774d9c8d11`), `24c` (`34,10 s`, `1ad394ac9747791c`). `24d` `make verify` (`63d519276f8f3e59` identik 1/2/4/8 & `-O0`/`-O2`) dan `24e` `npm run verify` (`70bad68a378f64b2` identik 1/2/4/8 & `--jitless`/JIT) cocok 100% dengan `parity_hash_1_2_4_8` terlacak. | Seluruh `14/14` penuh + `24d`/`24e` grid mini identik 100%. | `16/16` identik. | `tidak ada temuan` |
+| **O-04** | `22a`–`24e` (`22` proyek) | *Audit* | `check_project_standard.py` `0` pelanggaran pada `22/22` proyek (`22a`–`24e`), `check_docs.py` `0`, `build_book_data.py --check` `0 errors`; baris README `154` (`21p`)–`176` (`24e`) berurutan dan sesuai metadata; seluruh `22/22` nama berkas dokumen sesuai format; seluruh `99` commit `22a`–`24e` memakai `Orls967 <2410817210017@mhs.ulm.ac.id>`, `0` `claude`/`co-authored`, dan jumlah commit sesuai batas kartu masing-masing. | Tidak diperlukan perbaikan. | `22/22` bersih. | `tidak ada temuan` |
+| **O-05** | `22a`–`24e` dokumen vs JSON | *Audit* | Pemeriksa `/tmp/audit_24f_partb.py` + skrip sinkronisasi `22a`–`24e` memverifikasi `spec_sha256`, `grid_checksum_fnv1a`, `logic_lines_total`, `criteria_summary`, runtime, RSS, jumlah berkas, dan `cells_*` pada seluruh `22/22` sesi. | Seluruh dokumen sinkron. | `22/22` sinkron. | `tidak ada temuan` |
+| **O-06** | `22d`, `22i`, `24c`, `24d`, `24e` (`> 30 s`) | *Optimasi* | `24e` (`770,69 s` 4w, brute force `534,21 s` = `8,79 ns/sel` ekuivalen 1 inti di V8, klasifikasi `155,60 s` = `5,12 µs/baris`, `loop_allocs = 0` proksi GC): loop sel sudah monomorfik bebas alokasi dan terikat pada `Math.sqrt` + pembagian; tidak ada peluang hemat `>= 20%` yang menjamin `grid_checksum_fnv1a = d594ce62b5cf1c64` tetap bit-identik. `22d` (`110,35 s`), `22i` (`36,75 s`), `24c` (`33,69 s`), dan `24d` (`260,36 s`) tetap dipertahankan demi integritas checksum. | Kode tidak diubah. | Runtime tetap (`22d` `110,35 s`, `22i` `36,75 s`, `24c` `33,69 s`, `24d` `260,36 s`, `24e` `770,69 s`). | `bukan bug (didokumentasikan)` |
+| **O-07** | `day022_fixes.md` Bagian 1–12 | *Verifikasi* | Seluruh hash, kriteria, runtime, dan cap waktu commit pada Bagian 1–12 cocok 100% terhadap `results.json` dan `git log` (`0` ketidakcocokan hash pada Bagian 12). | Tidak ada klaim salah. | 100% cocok. | `tidak ada temuan` |
+| **O-08** | Dokumentasi Bagian B | *Dokumen* | Menambahkan `Bagian 13 (sesi day024f)` di `docs/analisis/day022_fixes.md` dan entri Bagian B di `docs/CHANGELOG.md`; `update_readme.py`, `check_docs.py`, dan `build_book_data.py --check` lulus. | Diterapkan & diverifikasi. | `0` pelanggaran. | `diperbaiki` |
+
+### Jarak Waktu Commit per Sesi (`23a`–`24e`, Informatif dari `git log`)
+
+| Sesi | Jumlah Commit | Commit Pertama (`+0800`) | Commit Terakhir (`+0800`) | Rentang Waktu |
+|---|---:|---|---|---|
+| `day023a` | `5` | `2026-12-12 03:24:42` | `2026-12-12 03:34:15` | `9 mnt 33 dtk` |
+| `day023b` | `5` | `2026-12-12 15:48:14` | `2026-12-12 15:52:25` | `4 mnt 11 dtk` |
+| `day023c` | `5` | `2026-12-12 16:18:33` | `2026-12-12 16:24:28` | `5 mnt 55 dtk` |
+| `day023d` | `5` | `2026-12-12 17:41:31` | `2026-12-12 17:46:37` | `5 mnt 06 dtk` |
+| `day023e` | `5` | `2026-12-12 23:21:14` | `2026-12-12 23:25:14` | `4 mnt 00 dtk` |
+| `day023f` | `5` | `2026-12-12 23:38:15` | `2026-12-12 23:43:58` | `5 mnt 43 dtk` |
+| `day024a` | `5` | `2026-12-13 00:09:11` | `2026-12-13 00:13:34` | `4 mnt 23 dtk` |
+| `day024b` | `5` | `2026-12-13 01:03:58` | `2026-12-13 01:07:00` | `3 mnt 02 dtk` |
+| `day024c` | `5` | `2026-12-13 02:15:23` | `2026-12-13 02:29:43` | `14 mnt 20 dtk` |
+| `day024d` | `5` | `2026-12-13 04:13:11` | `2026-12-13 04:54:50` | `41 mnt 39 dtk` |
+| `day024e` | `5` | `2026-12-13 05:05:07` | `2026-12-13 06:01:53` | `56 mnt 46 dtk` |
